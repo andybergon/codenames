@@ -4,7 +4,7 @@ import {
   semanticExplanationSchema,
 } from "./recommendation-explanation-prompt.js";
 
-export const SEMANTIC_EXPLANATION_MODEL = "gpt-5.4-nano";
+export const SEMANTIC_EXPLANATION_MODEL = "gpt-5.6-luna";
 export const SEMANTIC_EXPLANATION_REASONING = "none";
 const MAX_RECOMMENDATIONS = 15;
 const MAX_WORD_LENGTH = 40;
