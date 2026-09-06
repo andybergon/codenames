@@ -31,7 +31,7 @@ import {
   modelConfigurationForLanguage,
   modelOption,
 } from "../model-lab.js";
-import { analyzeEmbeddedBoard } from "../model.js";
+import { analyzeEmbeddedBoardPair } from "../model.js";
 import { createRecommendationExplanationControl } from "../recommendation-explanation-control.js";
 import { translate } from "../locales.js";
 import { LANGUAGE, WORD_SET } from "../word-data.js";
@@ -1522,29 +1522,24 @@ export function createPlayMode(options = {}) {
       boardVectors = centered;
       clueIndex = loadedIndex;
       activeModelId = modelId;
-      analysis = {
-        [SIDE.BLUE]: analyzeEmbeddedBoard(cards, centered, loadedIndex, {
+      analysis = analyzeEmbeddedBoardPair(cards, centered, loadedIndex, {
+        blue: {
           excludedClues: botClueExclusions(
             cluesForSide(gameAtStart, SIDE.BLUE),
             gameAtStart.botSettings.clueRepeatPolicy,
           ),
           limit: RESULTS_PER_SIZE,
           language,
-        }),
-        [SIDE.RED]: analyzeEmbeddedBoard(
-          boardForSide(cards, SIDE.RED),
-          centered,
-          loadedIndex,
-          {
-            excludedClues: botClueExclusions(
-              cluesForSide(gameAtStart, SIDE.RED),
-              gameAtStart.botSettings.clueRepeatPolicy,
-            ),
-            limit: RESULTS_PER_SIZE,
-            language,
-          },
-        ),
-      };
+        },
+        red: {
+          excludedClues: botClueExclusions(
+            cluesForSide(gameAtStart, SIDE.RED),
+            gameAtStart.botSettings.clueRepeatPolicy,
+          ),
+          limit: RESULTS_PER_SIZE,
+          language,
+        },
+      });
       statusMessage = "";
       statusMessageIsError = false;
       renderGame();

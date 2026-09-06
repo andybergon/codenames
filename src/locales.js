@@ -2,6 +2,7 @@ import { LANGUAGE } from "./word-data.js";
 
 const COPY = Object.freeze({
   [LANGUAGE.ENGLISH]: Object.freeze({
+    analysisBudgetExceeded: "Analysis supports at most nine remaining cards per team. Edit the board to continue.",
     play: "Play",
     train: "Train",
     useEnglish: "Use English",
@@ -384,6 +385,7 @@ const COPY = Object.freeze({
       `Review turn ${turn}: ${side} clue ${clue} ${number}`,
   }),
   [LANGUAGE.ITALIAN]: Object.freeze({
+    analysisBudgetExceeded: "L'analisi supporta al massimo nove carte rimanenti per squadra. Modifica il tabellone per continuare.",
     play: "Gioca",
     train: "Allenati",
     useEnglish: "Usa l'inglese",

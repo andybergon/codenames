@@ -96,6 +96,11 @@ version, it creates a `history-only` review from the explicit action context,
 board reveals, and outcome. Active links require the matching rules and
 settings versions because an unsupported game cannot safely continue.
 
+Playable boards support at most nine cards per competitive team, counting
+revealed cards too. Oversized active imports and saved sessions fail before
+persistence or scoring. Completed oversized exports retain history-only review
+and their original code instead of entering the combinatorial scorer.
+
 The decoded game retains the original raw settings and actions in
 `shareMetadata`. The local archive preserves the original code for
 history-only records, so reviewing or copying one does not silently rewrite it

@@ -13,6 +13,7 @@ import {
   giveClue,
   guessCard,
   isReplayablePlayRulesVersion,
+  hasPlayableRoleCounts,
   passTurn,
   validateStoredGame,
 } from "./game-state.js";
@@ -275,7 +276,8 @@ function decodeParsedCompletedGame(parsed) {
   );
   if (
     !isReplayablePlayRulesVersion(parsed.rulesVersion) ||
-    botSettings === null
+    botSettings === null ||
+    !hasPlayableRoleCounts(cards)
   ) {
     return reconstructHistoricalGame({
       actions,
@@ -745,6 +747,7 @@ function reconstructHistoricalGame({
     throw new Error("Historical completed game has no explicit outcome.");
   }
   const base = createPlayGame({
+    historyOnly: true,
     cards,
     developerMode: parsed.developerMode,
     humanSeat: { side, role },

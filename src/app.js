@@ -46,7 +46,7 @@ import {
 } from "./gameplay.js";
 import { closeInfoPopovers, createInfoControl } from "./info-control.js";
 import { applyStaticLocale, translate } from "./locales.js";
-import { analyzeEmbeddedBoard, calculateBoardMetrics } from "./model.js";
+import { analyzeEmbeddedBoardPair, assertAnalysisBudget, calculateBoardMetrics } from "./model.js";
 import { explainRecommendation } from "./recommendation-explanation.js";
 import { createRecommendationExplanationControl } from "./recommendation-explanation-control.js";
 import { createPlayMode } from "./play/mode.js";
@@ -1376,6 +1376,8 @@ async function runAnalysis() {
 
   try {
     const configuration = `${boardLanguage}:${selectedModelId}:${selectedCandidateCount}`;
+    assertAnalysisBudget(board, selectedCandidateCount);
+    assertAnalysisBudget(boardForSide(board, SIDE.RED), selectedCandidateCount);
     if (!clueIndexPromises.has(configuration)) {
       const candidateOptions =
         boardLanguage === LANGUAGE.ITALIAN
@@ -1438,15 +1440,11 @@ async function runAnalysis() {
 
     const scoreStartedAt = performance.now();
     const centeredBoardVectors = centerEmbeddings(boardVectors, clueIndex.centering.mean);
-    const blueResult = analyzeEmbeddedBoard(boardSnapshot, centeredBoardVectors, clueIndex, {
-      limit: RESULTS_PER_SIZE,
-      language: boardLanguage,
-    });
-    const redResult = analyzeEmbeddedBoard(
-      boardForSide(boardSnapshot, SIDE.RED),
-      centeredBoardVectors,
-      clueIndex,
-      { limit: RESULTS_PER_SIZE, language: boardLanguage },
+    const { blue: blueResult, red: redResult } = analyzeEmbeddedBoardPair(
+      boardSnapshot, centeredBoardVectors, clueIndex, {
+        blue: { limit: RESULTS_PER_SIZE, language: boardLanguage },
+        red: { limit: RESULTS_PER_SIZE, language: boardLanguage },
+      },
     );
     const boardMetrics = calculateBoardMetrics(blueResult, redResult);
     latestAnalyses = { [SIDE.BLUE]: blueResult, [SIDE.RED]: redResult };
@@ -1535,7 +1533,9 @@ function renderError(error) {
   invalidateAnalyses();
   renderBoardMetrics();
   renderWorthDistribution([]);
-  const message = error instanceof Error ? error.message : String(error);
+  const message = error?.code === "analysis_budget_exceeded"
+    ? translate(boardLanguage, "analysisBudgetExceeded")
+    : error instanceof Error ? error.message : String(error);
   renderMessage(elements.recommendationResults, "Analysis unavailable.", "error");
   elements.recommendationCount.textContent = "-";
   elements.analysisStatus.textContent = message;

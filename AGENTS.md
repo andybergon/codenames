@@ -12,6 +12,7 @@ Local-first Vite application for embedding-powered word-association clue recomme
 
 ## Checks
 
+- `analyzeEmbeddedBoardPair` shares geometry only within one board/model pair while preserving side-specific exclusions and scoring. Keep the preflight combination/work budget before allocation, active Play role caps before persistence, and historical completed-game review compatibility. `scripts/scoring-bounds-smoke.mjs` checks exact outputs and operation counts.
 - Run `npm test` before publishing changes. It covers the smoke suite, production build, and responsive Playwright tests.
 - Playwright owns port `42873` with server reuse disabled. Keep it isolated so tests cannot silently run against another repo's local server. If another Codenames worktree already owns the port, use a temporary config with a distinct port; do not stop the other worktree's server.
 - Playwright explicitly clears `DATABASE_URL` and `CALIBRATION_SYNC_SECRET`. Keep browser tests isolated from real calibration answers even when `.env.local` is configured.

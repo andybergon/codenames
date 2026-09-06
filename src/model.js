@@ -4,6 +4,7 @@ import {
   LANGUAGE,
 } from "./word-data.js";
 import { ENGLISH_WORD_RELATIONS } from "./generated/english-word-relations.js";
+import { boardForSide, SIDE } from "./gameplay.js";
 
 export const HAZARD_POLICY = Object.freeze({
   friendly: { multiplier: 0, offset: 0 },
@@ -27,7 +28,40 @@ const SIDE_EASE_STRETCH_WEIGHT = 0.2;
 const SIDE_EASE_BREADTH_WEIGHT = 0.15;
 const FULL_SAFE_BREADTH = 4;
 
+// The largest supported board has nine targets and a 100,000-clue index.
+export function assertAnalysisBudget(board, candidateCount = 0) {
+  const targets = board.filter((card) => !card.done && String(card.word ?? "").trim() && card.team === "friendly").length;
+  let combinations = 0;
+  let groupCount = 1;
+  for (let size = 1; size <= Math.min(targets, MAX_TARGET_SIZE); size += 1) {
+    groupCount = groupCount * (targets - size + 1) / size;
+    combinations += groupCount;
+    if (combinations > 511 || combinations * candidateCount > 51_100_000) {
+      const error = new Error("Analysis supports at most nine remaining cards per team. Edit the board to continue.");
+      error.code = "analysis_budget_exceeded";
+      throw error;
+    }
+  }
+}
+
+export function analyzeEmbeddedBoardPair(board, boardVectors, clueIndex, options = {}) {
+  const redBoard = boardForSide(board, SIDE.RED);
+  assertAnalysisBudget(board, clueIndex.clues.length);
+  assertAnalysisBudget(redBoard, clueIndex.clues.length);
+  // The workspace lives for one pair only, never across board/model changes.
+  const workspace = new Map();
+  return {
+    [SIDE.BLUE]: analyzeBoard(board, boardVectors, clueIndex, options.blue ?? {}, workspace),
+    [SIDE.RED]: analyzeBoard(redBoard, boardVectors, clueIndex, options.red ?? {}, workspace),
+  };
+}
+
 export function analyzeEmbeddedBoard(board, boardVectors, clueIndex, options = {}) {
+  return analyzeBoard(board, boardVectors, clueIndex, options, new Map());
+}
+
+function analyzeBoard(board, boardVectors, clueIndex, options, workspace) {
+  assertAnalysisBudget(board, clueIndex.clues.length);
   const limit = options.limit ?? 8;
   const similarityCalibration = options.similarityCalibration;
   const entries = board
@@ -57,17 +91,24 @@ export function analyzeEmbeddedBoard(board, boardVectors, clueIndex, options = {
     return emptyAnalysis(friendlies.length, candidateIndices.length);
   }
 
+  const geometryKey = JSON.stringify([options.language, similarityCalibration ?? null]);
+  let geometry = workspace.get(geometryKey);
+  if (!geometry) {
+    geometry = { computed: new Set(), board: buildBoardSimilarities(entries, similarityCalibration) };
+    workspace.set(geometryKey, geometry);
+  }
+  const missingCandidates = candidateIndices.filter((index) => !geometry.computed.has(index));
   const candidateSimilarities = buildCandidateSimilarities(
     entries,
-    candidateIndices,
+    missingCandidates,
     clueIndex,
     options.language,
     similarityCalibration,
+    geometry.candidates,
   );
-  const boardSimilarities = buildBoardSimilarities(
-    entries,
-    similarityCalibration,
-  );
+  geometry.candidates = candidateSimilarities;
+  for (const index of missingCandidates) geometry.computed.add(index);
+  const boardSimilarities = geometry.board;
   const preparedCandidates = prepareCandidates({
     candidateIndices,
     candidateSimilarities,
@@ -619,8 +660,9 @@ function buildCandidateSimilarities(
   clueIndex,
   language,
   similarityCalibration,
+  existingSimilarities,
 ) {
-  const similarities = new Float32Array(clueIndex.clues.length * entries.length);
+  const similarities = existingSimilarities ?? new Float32Array(clueIndex.clues.length * entries.length);
   const scale = clueIndex.quantization.scale;
   const useItalianGuard = language === LANGUAGE.ITALIAN;
   const entryForms = useItalianGuard

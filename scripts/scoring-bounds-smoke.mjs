@@ -1,0 +1,80 @@
+import assert from "node:assert/strict";
+import { createSampleBoardState, encodeBoardParam, decodeBoardParam } from "../src/board-share.js";
+import { analyzeEmbeddedBoard, analyzeEmbeddedBoardPair, assertAnalysisBudget } from "../src/model.js";
+import { boardForSide, SIDE } from "../src/gameplay.js";
+import { createPlayGame, validateStoredGame } from "../src/play/game-state.js";
+import { encodePlayGame, decodePlayGame, completedGameIdentity } from "../src/play/game-share.js";
+import { loadPlaySession, savePlaySession } from "../src/play/session-store.js";
+
+const sample = createSampleBoardState();
+const oversized = sample.cards.map((card, index) => ({ ...card, team: index < 23 ? "friendly" : index === 23 ? "enemy" : "assassin" }));
+const boardCode = encodeBoardParam({ ...sample, cards: oversized, source: { type: "explicit" } });
+assert.equal(decodeBoardParam(boardCode).cards.length, 25, "Train still displays editable custom boards");
+let vectorReads = 0;
+const vectors = sample.cards.map((_, index) => Float32Array.from([Math.sin(index), Math.cos(index), 0.5]));
+const rawVectors = Int8Array.from({ length: 48 }, (_, index) => index % 17 - 8);
+const index = {
+  dimensions: 3, quantization: { scale: 16 },
+  frequencies: Array(16).fill(3),
+  clues: Array.from({ length: 16 }, (_, index) => `zebra${String.fromCharCode(97 + index)}`),
+  vectors: new Proxy(rawVectors, { get(target, key) { if (/^\d+$/.test(String(key))) vectorReads += 1; return Reflect.get(target, key, target); } }),
+};
+assert.throws(() => analyzeEmbeddedBoard(oversized, vectors, index), { code: "analysis_budget_exceeded" });
+assert.equal(vectorReads, 0);
+assert.throws(() => assertAnalysisBudget(oversized, 10000), /nine/);
+const game = createPlayGame({ cards: sample.cards, humanSeat: { side: "blue", role: "operative" }, seed: "bounded", wordSet: sample.wordSet });
+assert.throws(() => createPlayGame({ ...game, cards: oversized }), /nine/);
+assert.throws(() => validateStoredGame({ ...game, cards: oversized }), /nine/);
+let sessionWrites = 0;
+globalThis.window = { localStorage: {
+  getItem: () => JSON.stringify({ ...game, cards: oversized }),
+  setItem: () => { sessionWrites += 1; },
+} };
+assert.equal(loadPlaySession(), null);
+assert.equal(savePlaySession({ ...game, cards: oversized }), false);
+assert.equal(sessionWrites, 0);
+delete globalThis.window;
+// Forge only compact metadata, never execute the oversized search.
+const code = encodePlayGame(game);
+const payload = JSON.parse(Buffer.from(code, "base64url").toString());
+// Locate the explicit board without coupling the fixture to its field offset.
+const originalBoard = payload.findIndex((value) => typeof value === "string" && value.startsWith("3e"));
+assert.ok(originalBoard >= 0);
+payload[originalBoard] = boardCode;
+payload[3] = completedGameIdentity(game, boardCode);
+assert.throws(() => decodePlayGame(Buffer.from(JSON.stringify(payload)).toString("base64url")), /no explicit outcome/);
+payload[10] = ["b", "assassin"];
+const historical = decodePlayGame(Buffer.from(JSON.stringify(payload)).toString("base64url"));
+assert.equal(historical.reviewCompatibility, "history-only");
+assert.equal(historical.phase, "complete");
+assert.equal(decodePlayGame(code).phase, game.phase);
+
+const variants = [
+  { blue: {}, red: {} },
+  { blue: { excludedClues: [index.clues[0]] }, red: { excludedClues: [index.clues[1]] } },
+  { blue: { language: "it" }, red: { language: "it" } },
+  { blue: { similarityCalibration: { scale: 0.8, offset: 0.03 } }, red: {} },
+  { blue: { candidateSimilarityOverrides: { rows: new Map([[0, new Map(sample.cards.map((card) => [card.layoutId, 0.2]))]]) } }, red: {} },
+];
+let ordinaryReads;
+let pairedReads;
+for (const cards of [sample.cards, sample.cards.map((card, index) => ({ ...card, done: index % 4 === 0 }))]) {
+  for (const options of variants) {
+    vectorReads = 0;
+    const expected = {
+      blue: analyzeEmbeddedBoard(cards, vectors, index, options.blue),
+      red: analyzeEmbeddedBoard(boardForSide(cards, SIDE.RED), vectors, index, options.red),
+    };
+    const before = vectorReads;
+    vectorReads = 0;
+    const actual = analyzeEmbeddedBoardPair(cards, vectors, index, options);
+    assert.deepEqual(actual, expected);
+    if (cards === sample.cards && options === variants[0]) {
+      ordinaryReads = before;
+      pairedReads = vectorReads;
+      assert.equal(pairedReads * 2, ordinaryReads);
+    }
+  }
+}
+assert.doesNotThrow(() => assertAnalysisBudget(sample.cards, 100000));
+console.log(JSON.stringify({ result: "passed", exactOutputComparisons: 10, ordinaryVectorReads: ordinaryReads, pairedVectorReads: pairedReads, oversizedVectorReads: 0 }));

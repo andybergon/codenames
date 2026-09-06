@@ -2,8 +2,7 @@ import { cpus, freemem, platform, release, totalmem } from "node:os";
 import { readFile, writeFile } from "node:fs/promises";
 import { performance } from "node:perf_hooks";
 import { hydrateClueShards } from "../src/clue-index.js";
-import { boardForSide, SIDE } from "../src/gameplay.js";
-import { analyzeEmbeddedBoard, calculateBoardMetrics } from "../src/model.js";
+import { analyzeEmbeddedBoardPair, calculateBoardMetrics } from "../src/model.js";
 import { CANDIDATE_OPTIONS, PICKER_MODEL_OPTIONS } from "../src/model-lab.js";
 import { DEFAULT_BOARD } from "../src/word-data.js";
 
@@ -24,13 +23,9 @@ for (const model of PICKER_MODEL_OPTIONS) {
   for (const { count } of CANDIDATE_OPTIONS) {
     const clueIndex = hydrateClueShards(manifest, shards, count);
     const run = () => {
-      const blue = analyzeEmbeddedBoard(DEFAULT_BOARD, boardVectors, clueIndex, { limit: 6 });
-      const red = analyzeEmbeddedBoard(
-        boardForSide(DEFAULT_BOARD, SIDE.RED),
-        boardVectors,
-        clueIndex,
-        { limit: 6 },
-      );
+      const { blue, red } = analyzeEmbeddedBoardPair(DEFAULT_BOARD, boardVectors, clueIndex, {
+        blue: { limit: 6 }, red: { limit: 6 },
+      });
       calculateBoardMetrics(blue, red);
       return blue.summary.candidateTotal;
     };

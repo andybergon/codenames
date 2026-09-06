@@ -34,6 +34,10 @@ flowchart LR
 
 The runtime embeds only active board words. Guessed cards are excluded from embeddings, candidate legality, role counts, target combinations, and later recommendations.
 
+Train and Play score both teams with a pair-scoped similarity workspace. Candidate-to-board rows and board-to-board similarities are reused only within that pair and only with matching language and calibration. Each side still owns its legality exclusions, hazards, overrides, and ranking. No workspace survives a board or model change.
+
+Scoring preflights at most 511 target groups and 51,100,000 group/candidate visits per side, covering nine remaining targets at the largest 100,000-clue picker setting. Oversized custom Train boards remain editable but stop before model loading or combination allocation. Play rejects oversized active boards before persistence; completed historical boards retain history-only review.
+
 ## ⚖️ Candidate legality
 
 A candidate clue is removed when it:

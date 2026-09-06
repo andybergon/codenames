@@ -13,6 +13,7 @@ const MAX_COMPLETED_GAME_CHARACTERS = 262_144;
 
 export function savePlaySession(game) {
   try {
+    validateStoredGame(game);
     game.analyticsSequence =
       (Number.isSafeInteger(game.analyticsSequence)
         ? game.analyticsSequence

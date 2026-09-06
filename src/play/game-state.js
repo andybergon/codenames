@@ -87,6 +87,7 @@ export function createPlayGame({
   seed,
   wordSet,
   wordReusePolicy,
+  historyOnly = false,
 }) {
   validateSeat(humanSeat);
   validateLanguage(language);
@@ -96,6 +97,7 @@ export function createPlayGame({
   if (!Array.isArray(cards) || cards.length !== 25) {
     throw new Error("A Play game requires exactly 25 cards.");
   }
+  if (!historyOnly) validatePlayableRoleCounts(cards);
 
   const normalizedBotSettings = normalizePlayBotSettings(botSettings, language);
   const normalizedDeveloperMode = developerMode === true;
@@ -598,6 +600,7 @@ export function validateStoredGame(value) {
     throw new Error("Unsupported saved Play session.");
   }
   validateSeat(value.humanSeat);
+  if (value.phase !== GAME_PHASE.COMPLETE) validatePlayableRoleCounts(value.cards);
   const language = Object.values(LANGUAGE).includes(value.language)
     ? value.language
     : LANGUAGE.ENGLISH;
@@ -648,6 +651,16 @@ export function validateStoredGame(value) {
       value.wordReusePolicy,
     ),
   };
+}
+
+function validatePlayableRoleCounts(cards) {
+  if (!hasPlayableRoleCounts(cards)) {
+    throw new Error("A playable game supports at most nine cards per team.");
+  }
+}
+
+export function hasPlayableRoleCounts(cards) {
+  return ["friendly", "enemy"].every((team) => cards.filter((card) => card.team === team).length <= 9);
 }
 
 function endTurn(game, reason) {
