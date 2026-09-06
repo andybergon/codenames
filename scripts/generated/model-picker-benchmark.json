@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-06T14:19:49.432Z",
+  "generatedAt": "2026-09-06T15:05:24.287Z",
   "environment": {
     "node": "v26.8.1",
     "platform": "darwin",
@@ -8,7 +8,7 @@
     "cpu": "Apple M5 Pro",
     "logicalCores": 18,
     "totalMemoryBytes": 51539607552,
-    "freeMemoryBytesAtReport": 4725194752,
+    "freeMemoryBytesAtReport": 10788536320,
     "garbageCollectionExposed": true
   },
   "methodology": {
@@ -25,207 +25,207 @@
       "dimensions": 384,
       "candidateCount": 3000,
       "legalCandidateCount": 2974,
-      "medianMs": 60.7,
-      "p25Ms": 59.4,
-      "p75Ms": 70.3,
-      "samplesMs": [
-        55.3,
-        58.5,
-        60.2,
-        60.7,
-        69.7,
-        70.9,
-        71.6
-      ]
-    },
-    {
-      "modelId": "minilm-l3",
-      "model": "Xenova/paraphrase-MiniLM-L3-v2",
-      "dimensions": 384,
-      "candidateCount": 10000,
-      "legalCandidateCount": 9945,
-      "medianMs": 185.6,
-      "p25Ms": 173.2,
-      "p75Ms": 204.9,
-      "samplesMs": [
-        167.3,
-        167.9,
-        178.4,
-        185.6,
-        186.1,
-        223.7,
-        229.1
-      ]
-    },
-    {
-      "modelId": "minilm-l3",
-      "model": "Xenova/paraphrase-MiniLM-L3-v2",
-      "dimensions": 384,
-      "candidateCount": 30000,
-      "legalCandidateCount": 29895,
-      "medianMs": 501.6,
-      "p25Ms": 497,
-      "p75Ms": 577.3,
-      "samplesMs": [
-        490.4,
-        494.5,
-        499.5,
-        501.6,
-        503.4,
-        651.2,
-        654
-      ]
-    },
-    {
-      "modelId": "minilm-l3",
-      "model": "Xenova/paraphrase-MiniLM-L3-v2",
-      "dimensions": 384,
-      "candidateCount": 100000,
-      "legalCandidateCount": 99794,
-      "medianMs": 1777.1,
-      "p25Ms": 1711.6,
-      "p75Ms": 2175.5,
-      "samplesMs": [
-        1704.4,
-        1707.7,
-        1715.5,
-        1777.1,
-        1990.4,
-        2360.7,
-        2449.2
-      ]
-    },
-    {
-      "modelId": "minilm-l6",
-      "model": "Xenova/all-MiniLM-L6-v2",
-      "dimensions": 384,
-      "candidateCount": 3000,
-      "legalCandidateCount": 2974,
-      "medianMs": 66,
-      "p25Ms": 60.7,
-      "p75Ms": 74.9,
+      "medianMs": 61.6,
+      "p25Ms": 58.8,
+      "p75Ms": 71.6,
       "samplesMs": [
         55.4,
-        55.8,
-        65.6,
-        66,
-        74.1,
-        75.8,
-        83.3
+        58.1,
+        59.5,
+        61.6,
+        71.4,
+        71.7,
+        74.3
       ]
     },
     {
-      "modelId": "minilm-l6",
-      "model": "Xenova/all-MiniLM-L6-v2",
+      "modelId": "minilm-l3",
+      "model": "Xenova/paraphrase-MiniLM-L3-v2",
       "dimensions": 384,
       "candidateCount": 10000,
       "legalCandidateCount": 9945,
-      "medianMs": 178.6,
-      "p25Ms": 169.5,
-      "p75Ms": 204.3,
+      "medianMs": 177.9,
+      "p25Ms": 175,
+      "p75Ms": 213.8,
       "samplesMs": [
-        168.1,
-        168.4,
-        170.7,
-        178.6,
-        182.2,
+        169,
+        172.2,
+        177.8,
+        177.9,
+        201.1,
         226.4,
-        228.2
+        241.8
       ]
     },
     {
-      "modelId": "minilm-l6",
-      "model": "Xenova/all-MiniLM-L6-v2",
+      "modelId": "minilm-l3",
+      "model": "Xenova/paraphrase-MiniLM-L3-v2",
       "dimensions": 384,
       "candidateCount": 30000,
       "legalCandidateCount": 29895,
-      "medianMs": 497,
-      "p25Ms": 492.7,
-      "p75Ms": 587.4,
+      "medianMs": 496.3,
+      "p25Ms": 489.5,
+      "p75Ms": 576.6,
       "samplesMs": [
-        489.6,
+        486.2,
+        488.9,
         490.2,
-        495.1,
-        497,
-        503.2,
-        671.5,
-        687.8
+        496.3,
+        499.3,
+        654,
+        654.1
+      ]
+    },
+    {
+      "modelId": "minilm-l3",
+      "model": "Xenova/paraphrase-MiniLM-L3-v2",
+      "dimensions": 384,
+      "candidateCount": 100000,
+      "legalCandidateCount": 99794,
+      "medianMs": 1692.4,
+      "p25Ms": 1685.5,
+      "p75Ms": 1965.1,
+      "samplesMs": [
+        1667,
+        1682.6,
+        1688.4,
+        1692.4,
+        1713.7,
+        2216.5,
+        2234.7
       ]
     },
     {
       "modelId": "minilm-l6",
       "model": "Xenova/all-MiniLM-L6-v2",
       "dimensions": 384,
-      "candidateCount": 100000,
-      "legalCandidateCount": 99794,
-      "medianMs": 1713.3,
-      "p25Ms": 1701.7,
-      "p75Ms": 1719.8,
-      "samplesMs": [
-        1690.4,
-        1697,
-        1706.3,
-        1713.3,
-        1713.9,
-        1725.6,
-        2249.1
-      ]
-    },
-    {
-      "modelId": "bge-small",
-      "model": "Xenova/bge-small-en-v1.5",
-      "dimensions": 384,
       "candidateCount": 3000,
       "legalCandidateCount": 2974,
-      "medianMs": 59.2,
-      "p25Ms": 54.2,
-      "p75Ms": 66.2,
+      "medianMs": 55.1,
+      "p25Ms": 54.9,
+      "p75Ms": 57.3,
       "samplesMs": [
-        53.9,
-        54.2,
-        54.2,
-        59.2,
-        61.6,
-        70.9,
-        72.8
+        54.7,
+        54.9,
+        54.9,
+        55.1,
+        55.3,
+        59.3,
+        71.3
       ]
     },
     {
-      "modelId": "bge-small",
-      "model": "Xenova/bge-small-en-v1.5",
+      "modelId": "minilm-l6",
+      "model": "Xenova/all-MiniLM-L6-v2",
       "dimensions": 384,
       "candidateCount": 10000,
       "legalCandidateCount": 9945,
-      "medianMs": 178.2,
-      "p25Ms": 168.6,
-      "p75Ms": 201,
+      "medianMs": 180.3,
+      "p25Ms": 172.9,
+      "p75Ms": 206.2,
       "samplesMs": [
-        167.4,
-        168.6,
-        168.7,
-        178.2,
-        179,
-        223.1,
-        227.1
+        169.3,
+        171.3,
+        174.5,
+        180.3,
+        186.1,
+        226.4,
+        230.6
       ]
     },
     {
-      "modelId": "bge-small",
-      "model": "Xenova/bge-small-en-v1.5",
+      "modelId": "minilm-l6",
+      "model": "Xenova/all-MiniLM-L6-v2",
       "dimensions": 384,
       "candidateCount": 30000,
       "legalCandidateCount": 29895,
       "medianMs": 494.1,
-      "p25Ms": 492.8,
-      "p75Ms": 578.7,
+      "p25Ms": 490.2,
+      "p75Ms": 581,
       "samplesMs": [
-        490.8,
-        492,
-        493.5,
+        480.3,
+        487.9,
+        492.6,
         494.1,
-        502.8,
-        654.5,
-        658.5
+        508.1,
+        653.9,
+        654.9
+      ]
+    },
+    {
+      "modelId": "minilm-l6",
+      "model": "Xenova/all-MiniLM-L6-v2",
+      "dimensions": 384,
+      "candidateCount": 100000,
+      "legalCandidateCount": 99794,
+      "medianMs": 1706.1,
+      "p25Ms": 1694.8,
+      "p75Ms": 1717.7,
+      "samplesMs": [
+        1687.8,
+        1688.4,
+        1701.2,
+        1706.1,
+        1714.7,
+        1720.7,
+        2225.3
+      ]
+    },
+    {
+      "modelId": "bge-small",
+      "model": "Xenova/bge-small-en-v1.5",
+      "dimensions": 384,
+      "candidateCount": 3000,
+      "legalCandidateCount": 2974,
+      "medianMs": 60,
+      "p25Ms": 54.8,
+      "p75Ms": 66.3,
+      "samplesMs": [
+        54.1,
+        54.5,
+        55,
+        60,
+        61.3,
+        71.3,
+        74
+      ]
+    },
+    {
+      "modelId": "bge-small",
+      "model": "Xenova/bge-small-en-v1.5",
+      "dimensions": 384,
+      "candidateCount": 10000,
+      "legalCandidateCount": 9945,
+      "medianMs": 178,
+      "p25Ms": 172.6,
+      "p75Ms": 201.3,
+      "samplesMs": [
+        167.9,
+        168.1,
+        177.2,
+        178,
+        178.3,
+        224.2,
+        225.8
+      ]
+    },
+    {
+      "modelId": "bge-small",
+      "model": "Xenova/bge-small-en-v1.5",
+      "dimensions": 384,
+      "candidateCount": 30000,
+      "legalCandidateCount": 29895,
+      "medianMs": 496.1,
+      "p25Ms": 489.3,
+      "p75Ms": 574.8,
+      "samplesMs": [
+        488,
+        488.2,
+        490.4,
+        496.1,
+        497.1,
+        652.5,
+        658.9
       ]
     },
     {
@@ -234,17 +234,17 @@
       "dimensions": 384,
       "candidateCount": 100000,
       "legalCandidateCount": 99794,
-      "medianMs": 1723.3,
-      "p25Ms": 1719.3,
-      "p75Ms": 2201.3,
+      "medianMs": 1701.3,
+      "p25Ms": 1690.7,
+      "p75Ms": 1971.9,
       "samplesMs": [
-        1702.3,
-        1717.3,
-        1721.4,
-        1723.3,
-        2157.2,
-        2245.4,
-        2486.5
+        1679.3,
+        1683.7,
+        1697.6,
+        1701.3,
+        1712.7,
+        2231.2,
+        2341.8
       ]
     }
   ]
