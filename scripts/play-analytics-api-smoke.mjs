@@ -14,8 +14,13 @@ import {
 import {
   PLAY_ANALYTICS_ADMIN_COOKIE,
   PLAY_ANALYTICS_COOKIE,
-  handlePlayAnalyticsRequest,
+  handlePlayAnalyticsRequest as handleRequest,
 } from "../server/play-analytics-service.js";
+
+const handlePlayAnalyticsRequest = (options) => handleRequest({
+  admissionFactory: () => ({ acquire: async () => ({ release: async () => {} }) }),
+  ...options,
+});
 
 const databaseUrl = "postgresql://smoke.invalid/analytics";
 const reviewSecret = "analytics-review-secret";

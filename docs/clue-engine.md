@@ -38,6 +38,10 @@ Train and Play score both teams with a pair-scoped similarity workspace. Candida
 
 Scoring preflights at most 511 target groups and 51,100,000 group/candidate visits per side, covering nine remaining targets at the largest 100,000-clue picker setting. Oversized custom Train boards remain editable but stop before model loading or combination allocation. Play rejects oversized active boards before persistence; completed historical boards retain history-only review.
 
+## Public resource budgets
+
+`server/resource-admission.js` enforces shared PostgreSQL admission for public semantic explanations and analytics ingestion. See [resource admission](resource-admission.md) for budgets, failure behavior, testing, and rollout requirements. Public guest access does not require an account.
+
 ## ⚖️ Candidate legality
 
 A candidate clue is removed when it:

@@ -3,6 +3,7 @@ import {
   semanticExplanationDeveloperPrompt,
   semanticExplanationSchema,
 } from "./recommendation-explanation-prompt.js";
+import { createResourceAdmission, throttledResult } from "./resource-admission.js";
 
 export const SEMANTIC_EXPLANATION_MODEL = "gpt-5.6-luna";
 export const SEMANTIC_EXPLANATION_REASONING = "none";
@@ -14,6 +15,8 @@ export async function handleRecommendationExplanationRequest({
   method,
   body,
   apiKey,
+  databaseUrl,
+  admissionFactory = createResourceAdmission,
   fetchImpl = fetch,
 }) {
   if (method !== "POST") {
@@ -24,7 +27,7 @@ export async function handleRecommendationExplanationRequest({
     };
   }
 
-  if (!apiKey) {
+  if (!apiKey || !databaseUrl) {
     return {
       status: 503,
       body: {
@@ -43,6 +46,19 @@ export async function handleRecommendationExplanationRequest({
     return {
       status: 400,
       body: { error: error.message },
+    };
+  }
+
+  let lease;
+  try {
+    lease = await admissionFactory(databaseUrl).acquire(
+      "semantic", Math.ceil(recommendations.length / REQUEST_CHUNK_SIZE),
+    );
+    if (!lease) return throttledResult();
+  } catch {
+    return {
+      status: 503,
+      body: { code: "semantic_explanations_temporarily_unavailable", error: "Semantic explanations are temporarily unavailable." },
     };
   }
 
@@ -68,6 +84,9 @@ export async function handleRecommendationExplanationRequest({
         error: "Semantic explanations are temporarily unavailable.",
       },
     };
+  } finally {
+    // Expiry recovers a crashed worker; cleanup failure must not repeat paid work.
+    await lease.release().catch(() => {});
   }
 }
 
@@ -79,7 +98,7 @@ export async function generateSemanticExplanations(
   for (let index = 0; index < recommendations.length; index += REQUEST_CHUNK_SIZE) {
     chunks.push(recommendations.slice(index, index + REQUEST_CHUNK_SIZE));
   }
-  const results = await Promise.all(
+  const results = await Promise.allSettled(
     chunks.map((chunk) =>
       requestSemanticExplanationChunk(chunk, {
         apiKey,
@@ -88,7 +107,9 @@ export async function generateSemanticExplanations(
       }),
     ),
   );
-  return results.flat();
+  const failure = results.find((result) => result.status === "rejected");
+  if (failure) throw failure.reason;
+  return results.flatMap((result) => result.value);
 }
 
 async function requestSemanticExplanationChunk(

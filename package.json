@@ -42,7 +42,8 @@
     "generate:words": "python3 scripts/generate-clue-words.py",
     "generate:index": "node scripts/generate-clue-index.mjs",
     "experiment:api-index": "node scripts/generate-api-clue-index.mjs",
-    "generate:data": "npm run generate:words && npm run generate:index"
+    "generate:data": "npm run generate:words && npm run generate:index",
+    "test:admission": "node scripts/admission-http-smoke.mjs && node scripts/resource-admission-smoke.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "3.8.1",
@@ -51,6 +52,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
+    "embedded-postgres": "18.4.0-beta.17",
     "vite": "8.1.4"
   }
 }

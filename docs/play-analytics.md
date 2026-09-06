@@ -16,6 +16,9 @@ server replays it before accepting the write.
   undo/forward restoration, a 60-second active interval, and `pagehide`.
 - Completion flushes immediately. Failed writes retry with bounded exponential
   backoff and never block gameplay.
+- `503/not_configured` disables uploads, timers, and beacons until reload.
+  Transient failures still retry; 429 preserves the latest snapshot and honors
+  `Retry-After` across explicit flushes, intervals, and pagehide.
 - Developer games upload through the same path with `developer_mode = true`.
   Automatic snapshots omit local Developer diagnostics, keeping the request
   within the normal 12,000-character share-code limit.
@@ -45,7 +48,7 @@ a high-priority product requirement in `TODO.md`.
 
 ## Database model
 
-All tables use the `analytics_` prefix:
+Analytics content tables use the `analytics_` prefix:
 
 - `analytics_games`: one row per participant and locally created game. It owns
   the compact snapshot plus the small set of indexed review fields, including
@@ -57,6 +60,10 @@ All tables use the `analytics_` prefix:
 - `analytics_player_feedback`: player-authored category and bounded note,
   scoped to a validated game, turn, or action. Feedback inserts never rewrite
   the game row.
+
+The shared `resource_admission` table holds three aggregate budget rows, not
+player data. Admission precedes replay and writes, including for new cookie-less
+guests. See [resource admission](resource-admission.md) for limits and verification.
 
 `first_seen_at` and `last_seen_at` are server receipt times. An unfinished row
 means the latest eligible snapshot was received without a later completion,

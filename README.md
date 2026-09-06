@@ -55,7 +55,7 @@ The Vite server accepts explicit host and port arguments:
 npm run dev -- --host 127.0.0.1 --port 3535
 ```
 
-Production uses the `OPENAI_API_KEY` Vercel environment variable. The browser never receives the key.
+Semantic explanations require server-side `OPENAI_API_KEY` and `DATABASE_URL` for shared resource admission, including local paid development. The browser never receives these values. Keyless gameplay remains local. See [resource admission](docs/resource-admission.md) for budgets, isolated concurrency tests, and rollout requirements.
 
 The hidden human-calibration page remains fully usable with browser storage alone. To sync answers between browsers, connect a Neon database to the Vercel project and provide server-side `DATABASE_URL` and `CALIBRATION_SYNC_SECRET` variables. Production asks for the sync key once, exchanges it for an HTTP-only cookie, and then records each correction automatically in both browser storage and Postgres. Sync retries transient failures, resolves concurrent edits by timestamp, and stores clears as deletion records so older answers cannot reappear. Only requests arriving from a loopback socket bypass the pairing key in Vite. Copy `.env.example` to `.env.local` to exercise the local flow.
 

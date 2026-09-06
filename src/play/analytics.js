@@ -21,6 +21,8 @@ export function createPlayAnalyticsSync({
   initialRetryDelayMs = INITIAL_RETRY_DELAY_MS,
   maxRetryDelayMs = MAX_RETRY_DELAY_MS,
   onStatus = () => {},
+  timers = globalThis,
+  now = () => Date.now(),
 } = {}) {
   const acknowledgments = loadAcknowledgments(storage);
   let pending = null;
@@ -29,6 +31,10 @@ export function createPlayAnalyticsSync({
   let retryAttempt = 0;
   let intervalTimer = null;
   let state = "idle";
+  let disabled = false;
+  let destroyed = false;
+  let retryAt = 0;
+  const lifetime = new AbortController();
 
   const onPageHide = () => {
     flushWithBeacon();
@@ -37,6 +43,7 @@ export function createPlayAnalyticsSync({
 
   return {
     record(game, { flush = false } = {}) {
+      if (disabled || destroyed) return false;
       const snapshot = createAnalyticsSnapshot(game);
       if (!snapshot) return false;
       if (
@@ -84,9 +91,11 @@ export function createPlayAnalyticsSync({
       return result.body.feedback;
     },
     destroy() {
+      destroyed = true;
+      lifetime.abort();
       windowImpl?.removeEventListener?.("pagehide", onPageHide);
-      clearTimeout(retryTimer);
-      clearInterval(intervalTimer);
+      timers.clearTimeout(retryTimer);
+      timers.clearInterval(intervalTimer);
       retryTimer = null;
       intervalTimer = null;
     },
@@ -96,27 +105,30 @@ export function createPlayAnalyticsSync({
   };
 
   function ensureInterval() {
-    if (intervalTimer || !activeFlushIntervalMs) return;
-    intervalTimer = setInterval(() => {
+    if (disabled || destroyed || intervalTimer || !activeFlushIntervalMs) return;
+    intervalTimer = timers.setInterval(() => {
       if (pending) void runFlush();
     }, activeFlushIntervalMs);
   }
 
-  function scheduleRetry() {
-    clearTimeout(retryTimer);
-    const delay = Math.min(
+  function scheduleRetry(retryAfterMs = 0) {
+    if (disabled || destroyed) return;
+    timers.clearTimeout(retryTimer);
+    const delay = Math.max(retryAfterMs, Math.min(
       initialRetryDelayMs * 2 ** retryAttempt,
       maxRetryDelayMs,
-    );
+    ));
+    retryAt = now() + delay;
     retryAttempt += 1;
-    retryTimer = setTimeout(() => {
+    retryTimer = timers.setTimeout(() => {
       retryTimer = null;
       void runFlush();
     }, delay);
   }
 
   async function runFlush() {
-    clearTimeout(retryTimer);
+    if (disabled || destroyed || now() < retryAt) return false;
+    timers.clearTimeout(retryTimer);
     retryTimer = null;
     if (flushPromise) return flushPromise;
     if (!pending || !fetchImpl) return true;
@@ -136,12 +148,29 @@ export function createPlayAnalyticsSync({
       if (result.ok) {
         if (pending === snapshot) pending = null;
         retryAttempt = 0;
+        retryAt = 0;
         acknowledgments[snapshot.gameId] = Math.max(
           acknowledgments[snapshot.gameId] ?? 0,
           snapshot.snapshotSequence,
         );
         saveAcknowledgments(storage, acknowledgments);
+        if (destroyed) return true;
         continue;
+      }
+      if (destroyed) return false;
+      if (result.status === 503 && result.body?.code === "not_configured") {
+        disabled = true;
+        timers.clearTimeout(retryTimer);
+        timers.clearInterval(intervalTimer);
+        retryTimer = null;
+        intervalTimer = null;
+        setState("disabled");
+        return false;
+      }
+      if (result.status === 429) {
+        setState("throttled");
+        scheduleRetry(result.retryAfterMs || 60_000);
+        return false;
       }
       if (result.status >= 400 && result.status < 500) {
         if (pending === snapshot) pending = null;
@@ -157,7 +186,7 @@ export function createPlayAnalyticsSync({
   }
 
   function flushWithBeacon() {
-    if (!pending || !navigatorImpl?.sendBeacon) return false;
+    if (disabled || destroyed || now() < retryAt || !pending || !navigatorImpl?.sendBeacon) return false;
     const body = JSON.stringify(pending);
     const accepted = navigatorImpl.sendBeacon(
       endpoint,
@@ -168,11 +197,17 @@ export function createPlayAnalyticsSync({
   }
 
   async function request(body) {
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    lifetime.signal.addEventListener("abort", abort, { once: true });
+    if (lifetime.signal.aborted) abort();
+    const timeout = timers.setTimeout(abort, 30_000);
     try {
       const response = await fetchImpl(endpoint, {
         method: "POST",
         credentials: "same-origin",
         keepalive: true,
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
@@ -181,9 +216,13 @@ export function createPlayAnalyticsSync({
         ok: response.ok,
         status: response.status,
         body: payload,
+        retryAfterMs: parseRetryAfter(response.headers?.get?.("Retry-After"), now()),
       };
     } catch {
       return { ok: false, status: 0, body: null };
+    } finally {
+      timers.clearTimeout(timeout);
+      lifetime.signal.removeEventListener("abort", abort);
     }
   }
 
@@ -191,6 +230,13 @@ export function createPlayAnalyticsSync({
     state = nextState;
     onStatus(nextState);
   }
+}
+
+function parseRetryAfter(value, now) {
+  if (!value) return 0;
+  const seconds = Number(value);
+  const delay = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(value) - now;
+  return Number.isFinite(delay) ? Math.min(86_400_000, Math.max(0, delay)) : 0;
 }
 
 export function createAnalyticsSnapshot(game) {

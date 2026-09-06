@@ -7,6 +7,7 @@ import {
 import { neon } from "@neondatabase/serverless";
 import { GAME_PHASE } from "../src/play/game-state.js";
 import { decodePlayGame } from "../src/play/game-share.js";
+import { createResourceAdmission, throttledResult } from "./resource-admission.js";
 
 export const PLAY_ANALYTICS_COOKIE = "codenames_play_analytics";
 export const PLAY_ANALYTICS_ADMIN_COOKIE =
@@ -52,6 +53,7 @@ export async function handlePlayAnalyticsRequest({
   secureCookie = true,
   trustLocalClient = false,
   storeFactory = createNeonPlayAnalyticsStore,
+  admissionFactory = createResourceAdmission,
 }) {
   if (!databaseUrl) {
     return jsonResult(503, {
@@ -63,8 +65,13 @@ export async function handlePlayAnalyticsRequest({
   const requestUrl = new URL(url, "http://analytics.local");
   const cookies = parseCookies(headers.cookie);
   const store = storeFactory(databaseUrl);
+  let lease;
 
   try {
+    if (method === "POST" && ["snapshot", "feedback"].includes(body?.action)) {
+      lease = await admissionFactory(databaseUrl).acquire(`analytics_${body.action}`);
+      if (!lease) return throttledResult();
+    }
     if (method === "POST" && body?.action === "authenticate") {
       if (!reviewSecret || !safeEqual(body?.key, reviewSecret)) {
         return jsonResult(401, {
@@ -241,6 +248,8 @@ export async function handlePlayAnalyticsRequest({
       error: "Play analytics is temporarily unavailable.",
       code: "database_unavailable",
     });
+  } finally {
+    await lease?.release().catch(() => {});
   }
 }
 

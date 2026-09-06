@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   return {
     plugins: [
-      semanticExplanationApi(env.OPENAI_API_KEY),
+      semanticExplanationApi(env.OPENAI_API_KEY, env.DATABASE_URL),
       calibrationSyncApi({
         databaseUrl: env.DATABASE_URL,
         syncSecret: env.CALIBRATION_SYNC_SECRET,
@@ -25,7 +25,7 @@ export default defineConfig(({ mode }) => {
   };
 });
 
-function semanticExplanationApi(apiKey) {
+function semanticExplanationApi(apiKey, databaseUrl) {
   return {
     name: "codenames-semantic-explanation-api",
     configureServer(server) {
@@ -38,6 +38,7 @@ function semanticExplanationApi(apiKey) {
           method: request.method,
           body,
           apiKey,
+          databaseUrl,
         });
         response.statusCode = result.status;
         response.setHeader("Content-Type", "application/json; charset=utf-8");

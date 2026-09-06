@@ -1,10 +1,16 @@
 import assert from "node:assert/strict";
 import {
-  handleRecommendationExplanationRequest,
+  handleRecommendationExplanationRequest as handleRequest,
   SEMANTIC_EXPLANATION_MODEL,
   SEMANTIC_EXPLANATION_REASONING,
   validateRecommendations,
 } from "../server/recommendation-explanation-service.js";
+
+const handleRecommendationExplanationRequest = (options) => handleRequest({
+  databaseUrl: "synthetic",
+  admissionFactory: () => ({ acquire: async () => ({ release: async () => {} }) }),
+  ...options,
+});
 
 const recommendations = [
   {

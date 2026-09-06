@@ -12,6 +12,7 @@ export default async function explainRecommendations(request, response) {
     method: request.method,
     body,
     apiKey: process.env.OPENAI_API_KEY,
+    databaseUrl: process.env.DATABASE_URL,
   });
   if (result.status >= 500) {
     console.error("[explain-recommendations] request failed", {
