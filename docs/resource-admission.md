@@ -52,6 +52,53 @@ permissions to create that table. No existing analytics rows are migrated or
 deleted. Review these source defaults and confirm aliases share one database
 before rollout. Source tests do not verify production edge controls or exposure.
 
+### Legacy deployment fence
+
+Old immutable deployments retain their original semantic handler and can bypass
+new application admission limits. The `treats-game` project firewall rule
+`Fence legacy semantic explanation deployments` denies requests when the host
+is outside its reviewed allowlist and either `path` or resolved `target_path`
+starts with `/api/explain-recommendations`. Both OR groups carry the same
+negated host-set condition. There is no method restriction, client identifier,
+SSO requirement, or persistent client ban. Other routes remain unchanged.
+
+The allowlist contains the current public and compatibility aliases plus
+explicitly verified guarded immutable deployments. Unknown hosts, including
+new preview URLs, cannot use this endpoint until reviewed. Root pages and
+local gameplay remain public. The `.js`, trailing-slash, query-string, and
+percent-encoded route forms receive the same legacy-host denial.
+
+For firewall commands, set process-scoped `VERCEL_PROJECT_ID` to
+`prj_YQoXdpK9outFCz3D8hexcQCVdSpI` and `VERCEL_ORG_ID` to
+`team_AcOSN9hD0vACgWTSNVWjf0ri`. Use the existing authenticated CLI; never
+export application secrets to inspect or change this rule.
+
+1. Before moving any allowed alias, verify the target deployment's exact commit
+   contains the admission implementation from `fdbd52c` and retains its database
+   binding. List every deployment, project alias, and domain through terminal
+   pagination; compare host coverage rather than inferring it from one probe.
+2. Inspect `vercel firewall overview --json` and `vercel firewall diff --json`.
+   Preserve unrelated rules and pending changes. Add a reviewed immutable host
+   to **both** host conditions without a wildcard or a separate bypass rule.
+3. Review the staged rule and publish through the approved release workflow with
+   `vercel firewall publish --yes`. This is a project-level control, not a rule
+   embedded in a new deployment. See the [Vercel firewall API](https://vercel.com/docs/vercel-firewall/firewall-api).
+4. Verify invalid semantic POST requests return application `400` on current
+   aliases and approved immutable URLs, but edge `403` with
+   `x-vercel-mitigated: deny` on a representative old deployment and legacy
+   aliases. Verify homepages remain `200`. Never use valid paid requests as a
+   security probe. Recheck active configuration and absence of unpublished changes.
+
+Keep rollback deployment artifacts. Prefer rolling back to a guarded version.
+Before promoting pre-admission source onto an allowed alias, first publish a
+temporary all-host denial for this endpoint and verify it; otherwise moving the
+alias would reopen paid work. Reintroduce host exceptions only after the guarded
+version is restored and checked. Do not remove or disable the legacy fence until
+all reachable old handlers have another verified equivalent protection. To
+correct an over-block, edit the narrow host conditions rather than turning off
+the whole firewall or enabling SSO. Firewall edits and removals require draft
+review, explicit lifecycle authority, publication, and the same before/after checks.
+
 ## Verification
 
 `npm run test:admission` launches a fresh loopback-only PostgreSQL instance in an

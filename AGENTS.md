@@ -118,4 +118,5 @@ Local-first Vite application for embedding-powered word-association clue recomme
 - Public Vercel alias: `https://treats-game.vercel.app`
 - Deploy through pushes to `main`; do not upload the working directory directly with the Vercel CLI.
 - Keep Vercel SSO deployment protection disabled so the public `vercel.app` alias does not redirect visitors to Vercel login.
+- The project firewall fences semantic explanation routes on unapproved deployment hosts. Preserve both host/path groups in `Fence legacy semantic explanation deployments`; verify guarded source before adding an immutable URL or moving an allowed alias. See `docs/resource-admission.md#legacy-deployment-fence` for release and rollback checks.
 - Cloudflare owns DNS. `treats.andybergon.me` and `codenames.andybergon.me` are DNS-only `CNAME` records targeting `90043d1adb0620da.vercel-dns-016.com`.
