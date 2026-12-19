@@ -41,6 +41,8 @@ Local-first Vite application for embedding-powered word-association clue recomme
 
 ## Embedding Model Evaluation
 
+- [Association experiments](docs/evaluations/association-study/README.md) keep local model vectors and unlicensed source rows under `.cache`. Use fresh matched controls. The historical development baseline predates the tolerance change. The optional `--gemma-review` Owner experiment only reranks legal equal-count candidates in offline comparison runs. Never feed intended targets or card roles to a guesser.
+
 - Mean-centering improves every tested model on the human Codenames datasets; compare centered variants when evaluating a production swap. The checked report and runtime indexes use the same 30,000-clue centering corpus, including the experimental 100k tail.
 - The July 2026 benchmark identifies BGE-small as the strongest target-recall candidate and MiniLM-L12 as the strongest two-target candidate with more avoid-word errors. Treat this as an embedding-layer result, not proof that generated clue rankings improve end to end.
 - Model size is not a quality proxy here: centered MiniLM-L3 is 17.5 MB with 56.09% target recall, while 110 MB MPNet-base reaches only 55.85%; both trail the 23 MB MiniLM-L6 default at 57.43%.

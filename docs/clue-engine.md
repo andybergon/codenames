@@ -366,6 +366,10 @@ The explanation evaluation compares GPT-5 nano, GPT-5.4 nano, and GPT-5.6 Luna a
 
 The first 1,024-dimensional `text-embedding-3-large` experiment improved human clue recovery but failed default-policy fun and cross-model transfer safety, so BGE-small remains the production choice. See [Play fun optimization](play-fun-optimization.md) for the compact result and promotion workflow.
 
+### Offline Owner review
+
+The [association study](evaluations/association-study/README.md) includes `--gemma-review` for English BGE 30k tempo comparisons on smoke, calibration or development boards. After the ordinary number decision, the Owner adds 100 times the difference between its weakest intended target and strongest other active card under centered Gemma cosine to each equal-count candidate's Play score. The highest score wins, with existing rank breaking ties. The benchmark stores the local selector, revision, vector and code hashes in `spymaster.clueReranker`. The guesser, browser settings, saved games, and deployed assets are unchanged.
+
 ## 🧩 Source map
 
 - [`src/model.js`](../src/model.js) · legality, similarity, scoring, lanes, risk, and board metrics

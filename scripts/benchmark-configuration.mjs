@@ -245,7 +245,7 @@ export function configurationLabels(configuration) {
     "guarded-wordnet-reranker": "concept bridges + reranker",
   }[operative.conceptBridges.resolved];
   const reranker = spymaster.clueReranker
-    ? `, CLI reranker ${spymaster.clueReranker.selector}`
+    ? `, ${spymaster.clueReranker.transport === "local" ? "local" : "CLI"} reranker ${spymaster.clueReranker.selector}`
     : "";
   return {
     modelIndex: `${spymaster.modelIndex.id} ${candidateCount}`,

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import "./association-study/reviewer-smoke.mjs";
 import {
   classifyMetricChanges,
   comparePairedGameResults,

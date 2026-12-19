@@ -133,6 +133,9 @@ const BENCHMARK_SPLITS = Object.freeze({
 });
 
 const options = parseOptions(process.argv.slice(2));
+const reviewer = options.gemmaReview
+  ? await (await import("./association-study/reviewer.mjs")).loadReviewer(ROOT)
+  : null;
 const subscriptionClueReranker = options.subscriptionCliModel
   ? await createSubscriptionCliClueReranker({
       cacheDirectory: resolve(
@@ -295,7 +298,7 @@ const benchmarkConfiguration = createBenchmarkConfiguration({
   operativeAsset: operativeContext.asset,
   options,
   resultsPerTargetSize: RESULTS_PER_SIZE,
-  subscriptionClueReranker: subscriptionClueReranker?.identity ?? null,
+  subscriptionClueReranker: subscriptionClueReranker?.identity ?? reviewer?.identity ?? null,
 });
 const resultsByPolicy = new Map(
   activePolicies.map((policy) => [policy, []]),
@@ -763,6 +766,9 @@ async function simulateGame({
           bestMulti && bestMulti.score >= best.score - multiTolerance
             ? bestMulti.candidate
             : best?.candidate;
+        if (reviewer && suggestion) {
+          suggestion = reviewer.select(scoredSuggestions, suggestion, game.cards);
+        }
       } else {
         suggestion = chooseBotClue({
           analysis,
@@ -1486,6 +1492,9 @@ function parseOptions(args) {
       values.similarityScale = positiveNumber(value, option);
     } else if (option === "--similarity-offset") {
       values.similarityOffset = finiteNumber(value, option);
+    } else if (option === "--gemma-review") {
+      values.gemmaReview = true;
+      index -= 1;
     } else if (option === "--comparison-only") {
       values.comparisonOnly = true;
       index -= 1;
@@ -1539,6 +1548,15 @@ function parseOptions(args) {
       throw new Error(`Unknown benchmark option: ${option}`);
     }
     index += 1;
+  }
+  if (values.gemmaReview && (!values.comparisonOnly || values.subscriptionCliModel ||
+      values.language !== LANGUAGE.ENGLISH || values.modelId !== "bge-small" ||
+      values.indexDir || values.candidates !== 30000 || values.clueSelection !== "tempo" ||
+      !["smoke", "development", "calibration"].includes(values.split) ||
+      values.boardOffset < splitDefaults.boardOffset ||
+      values.boardOffset + values.boards > splitDefaults.boardOffset + splitDefaults.boards ||
+      values.output === DEFAULT_OUTPUT)) {
+    throw new Error("--gemma-review requires a non-test comparison split, explicit output and English BGE 30k tempo.");
   }
   if (values.language === LANGUAGE.ITALIAN) {
     if (!explicit.has("model")) {

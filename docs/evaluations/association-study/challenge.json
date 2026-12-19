@@ -1,0 +1,722 @@
+[
+  {
+    "category": "polysemy",
+    "clue": "bank",
+    "targets": [
+      "river",
+      "loan"
+    ],
+    "others": [
+      "shore",
+      "wallet"
+    ],
+    "bge-small": [
+      "loan",
+      "wallet"
+    ],
+    "gemma2": [
+      "loan",
+      "wallet"
+    ]
+  },
+  {
+    "category": "polysemy",
+    "clue": "light",
+    "targets": [
+      "lamp",
+      "feather"
+    ],
+    "others": [
+      "bulb",
+      "wing"
+    ],
+    "bge-small": [
+      "lamp",
+      "bulb"
+    ],
+    "gemma2": [
+      "lamp",
+      "bulb"
+    ]
+  },
+  {
+    "category": "polysemy",
+    "clue": "seal",
+    "targets": [
+      "stamp",
+      "animal"
+    ],
+    "others": [
+      "letter",
+      "whale"
+    ],
+    "bge-small": [
+      "stamp",
+      "whale"
+    ],
+    "gemma2": [
+      "stamp",
+      "letter"
+    ]
+  },
+  {
+    "category": "polysemy",
+    "clue": "crane",
+    "targets": [
+      "bird",
+      "machine"
+    ],
+    "others": [
+      "wing",
+      "lift"
+    ],
+    "bge-small": [
+      "lift",
+      "machine"
+    ],
+    "gemma2": [
+      "bird",
+      "lift"
+    ]
+  },
+  {
+    "category": "polysemy",
+    "clue": "bat",
+    "targets": [
+      "animal",
+      "club"
+    ],
+    "others": [
+      "cave",
+      "ball"
+    ],
+    "bge-small": [
+      "ball",
+      "animal"
+    ],
+    "gemma2": [
+      "cave",
+      "animal"
+    ]
+  },
+  {
+    "category": "polysemy",
+    "clue": "watch",
+    "targets": [
+      "time",
+      "guard"
+    ],
+    "others": [
+      "clock",
+      "police"
+    ],
+    "bge-small": [
+      "time",
+      "clock"
+    ],
+    "gemma2": [
+      "clock",
+      "time"
+    ]
+  },
+  {
+    "category": "everyday",
+    "clue": "kitchen",
+    "targets": [
+      "sink",
+      "stove"
+    ],
+    "others": [
+      "plate",
+      "apron"
+    ],
+    "bge-small": [
+      "stove",
+      "apron"
+    ],
+    "gemma2": [
+      "stove",
+      "apron"
+    ]
+  },
+  {
+    "category": "everyday",
+    "clue": "bedroom",
+    "targets": [
+      "pillow",
+      "closet"
+    ],
+    "others": [
+      "blanket",
+      "mirror"
+    ],
+    "bge-small": [
+      "closet",
+      "pillow"
+    ],
+    "gemma2": [
+      "pillow",
+      "blanket"
+    ]
+  },
+  {
+    "category": "everyday",
+    "clue": "office",
+    "targets": [
+      "desk",
+      "printer"
+    ],
+    "others": [
+      "chair",
+      "paper"
+    ],
+    "bge-small": [
+      "desk",
+      "paper"
+    ],
+    "gemma2": [
+      "desk",
+      "chair"
+    ]
+  },
+  {
+    "category": "everyday",
+    "clue": "garden",
+    "targets": [
+      "hose",
+      "shovel"
+    ],
+    "others": [
+      "flower",
+      "fence"
+    ],
+    "bge-small": [
+      "flower",
+      "shovel"
+    ],
+    "gemma2": [
+      "flower",
+      "fence"
+    ]
+  },
+  {
+    "category": "everyday",
+    "clue": "picnic",
+    "targets": [
+      "basket",
+      "blanket"
+    ],
+    "others": [
+      "sandwich",
+      "park"
+    ],
+    "bge-small": [
+      "park",
+      "sandwich"
+    ],
+    "gemma2": [
+      "park",
+      "sandwich"
+    ]
+  },
+  {
+    "category": "everyday",
+    "clue": "airport",
+    "targets": [
+      "ticket",
+      "luggage"
+    ],
+    "others": [
+      "pilot",
+      "runway"
+    ],
+    "bge-small": [
+      "runway",
+      "pilot"
+    ],
+    "gemma2": [
+      "runway",
+      "luggage"
+    ]
+  },
+  {
+    "category": "culture",
+    "clue": "pirate",
+    "targets": [
+      "treasure",
+      "parrot"
+    ],
+    "others": [
+      "ship",
+      "ocean"
+    ],
+    "bge-small": [
+      "ship",
+      "treasure"
+    ],
+    "gemma2": [
+      "ship",
+      "parrot"
+    ]
+  },
+  {
+    "category": "culture",
+    "clue": "wizard",
+    "targets": [
+      "wand",
+      "spell"
+    ],
+    "others": [
+      "hat",
+      "broom"
+    ],
+    "bge-small": [
+      "wand",
+      "spell"
+    ],
+    "gemma2": [
+      "wand",
+      "spell"
+    ]
+  },
+  {
+    "category": "culture",
+    "clue": "vampire",
+    "targets": [
+      "coffin",
+      "fang"
+    ],
+    "others": [
+      "moon",
+      "castle"
+    ],
+    "bge-small": [
+      "fang",
+      "moon"
+    ],
+    "gemma2": [
+      "fang",
+      "coffin"
+    ]
+  },
+  {
+    "category": "culture",
+    "clue": "cowboy",
+    "targets": [
+      "lasso",
+      "ranch"
+    ],
+    "others": [
+      "horse",
+      "boot"
+    ],
+    "bge-small": [
+      "ranch",
+      "horse"
+    ],
+    "gemma2": [
+      "horse",
+      "ranch"
+    ]
+  },
+  {
+    "category": "culture",
+    "clue": "carnival",
+    "targets": [
+      "mask",
+      "parade"
+    ],
+    "others": [
+      "clown",
+      "music"
+    ],
+    "bge-small": [
+      "parade",
+      "clown"
+    ],
+    "gemma2": [
+      "parade",
+      "clown"
+    ]
+  },
+  {
+    "category": "culture",
+    "clue": "ballet",
+    "targets": [
+      "tutu",
+      "pointe"
+    ],
+    "others": [
+      "dancer",
+      "stage"
+    ],
+    "bge-small": [
+      "dancer",
+      "pointe"
+    ],
+    "gemma2": [
+      "dancer",
+      "tutu"
+    ]
+  },
+  {
+    "category": "indirect",
+    "clue": "time",
+    "targets": [
+      "money",
+      "zone"
+    ],
+    "others": [
+      "clock",
+      "hour"
+    ],
+    "bge-small": [
+      "hour",
+      "clock"
+    ],
+    "gemma2": [
+      "clock",
+      "hour"
+    ]
+  },
+  {
+    "category": "indirect",
+    "clue": "cold",
+    "targets": [
+      "shoulder",
+      "drink"
+    ],
+    "others": [
+      "ice",
+      "snow"
+    ],
+    "bge-small": [
+      "snow",
+      "ice"
+    ],
+    "gemma2": [
+      "ice",
+      "snow"
+    ]
+  },
+  {
+    "category": "indirect",
+    "clue": "common",
+    "targets": [
+      "sense",
+      "ground"
+    ],
+    "others": [
+      "usual",
+      "normal"
+    ],
+    "bge-small": [
+      "usual",
+      "normal"
+    ],
+    "gemma2": [
+      "usual",
+      "normal"
+    ]
+  },
+  {
+    "category": "indirect",
+    "clue": "dark",
+    "targets": [
+      "horse",
+      "chocolate"
+    ],
+    "others": [
+      "night",
+      "moon"
+    ],
+    "bge-small": [
+      "night",
+      "moon"
+    ],
+    "gemma2": [
+      "night",
+      "chocolate"
+    ]
+  },
+  {
+    "category": "indirect",
+    "clue": "safe",
+    "targets": [
+      "house",
+      "deposit"
+    ],
+    "others": [
+      "lock",
+      "guard"
+    ],
+    "bge-small": [
+      "lock",
+      "guard"
+    ],
+    "gemma2": [
+      "guard",
+      "lock"
+    ]
+  },
+  {
+    "category": "indirect",
+    "clue": "public",
+    "targets": [
+      "school",
+      "enemy"
+    ],
+    "others": [
+      "crowd",
+      "park"
+    ],
+    "bge-small": [
+      "crowd",
+      "park"
+    ],
+    "gemma2": [
+      "crowd",
+      "park"
+    ]
+  },
+  {
+    "category": "function",
+    "clue": "cut",
+    "targets": [
+      "scissors",
+      "knife"
+    ],
+    "others": [
+      "paper",
+      "bread"
+    ],
+    "bge-small": [
+      "scissors",
+      "knife"
+    ],
+    "gemma2": [
+      "scissors",
+      "knife"
+    ]
+  },
+  {
+    "category": "function",
+    "clue": "protect",
+    "targets": [
+      "helmet",
+      "shield"
+    ],
+    "others": [
+      "head",
+      "treasure"
+    ],
+    "bge-small": [
+      "shield",
+      "helmet"
+    ],
+    "gemma2": [
+      "shield",
+      "helmet"
+    ]
+  },
+  {
+    "category": "function",
+    "clue": "measure",
+    "targets": [
+      "ruler",
+      "scale"
+    ],
+    "others": [
+      "length",
+      "weight"
+    ],
+    "bge-small": [
+      "scale",
+      "ruler"
+    ],
+    "gemma2": [
+      "ruler",
+      "length"
+    ]
+  },
+  {
+    "category": "function",
+    "clue": "carry",
+    "targets": [
+      "backpack",
+      "wagon"
+    ],
+    "others": [
+      "book",
+      "luggage"
+    ],
+    "bge-small": [
+      "luggage",
+      "backpack"
+    ],
+    "gemma2": [
+      "luggage",
+      "backpack"
+    ]
+  },
+  {
+    "category": "function",
+    "clue": "illuminate",
+    "targets": [
+      "lantern",
+      "candle"
+    ],
+    "others": [
+      "room",
+      "night"
+    ],
+    "bge-small": [
+      "lantern",
+      "candle"
+    ],
+    "gemma2": [
+      "lantern",
+      "night"
+    ]
+  },
+  {
+    "category": "function",
+    "clue": "connect",
+    "targets": [
+      "bridge",
+      "cable"
+    ],
+    "others": [
+      "gap",
+      "phone"
+    ],
+    "bge-small": [
+      "cable",
+      "phone"
+    ],
+    "gemma2": [
+      "cable",
+      "phone"
+    ]
+  },
+  {
+    "category": "nature",
+    "clue": "pollination",
+    "targets": [
+      "bee",
+      "flower"
+    ],
+    "others": [
+      "hive",
+      "honey"
+    ],
+    "bge-small": [
+      "bee",
+      "flower"
+    ],
+    "gemma2": [
+      "flower",
+      "bee"
+    ]
+  },
+  {
+    "category": "nature",
+    "clue": "photosynthesis",
+    "targets": [
+      "leaf",
+      "chlorophyll"
+    ],
+    "others": [
+      "sun",
+      "plant"
+    ],
+    "bge-small": [
+      "chlorophyll",
+      "plant"
+    ],
+    "gemma2": [
+      "chlorophyll",
+      "plant"
+    ]
+  },
+  {
+    "category": "nature",
+    "clue": "erosion",
+    "targets": [
+      "canyon",
+      "sediment"
+    ],
+    "others": [
+      "river",
+      "cliff"
+    ],
+    "bge-small": [
+      "sediment",
+      "river"
+    ],
+    "gemma2": [
+      "sediment",
+      "cliff"
+    ]
+  },
+  {
+    "category": "nature",
+    "clue": "hibernation",
+    "targets": [
+      "bear",
+      "den"
+    ],
+    "others": [
+      "winter",
+      "cave"
+    ],
+    "bge-small": [
+      "winter",
+      "bear"
+    ],
+    "gemma2": [
+      "winter",
+      "bear"
+    ]
+  },
+  {
+    "category": "nature",
+    "clue": "tide",
+    "targets": [
+      "moon",
+      "shore"
+    ],
+    "others": [
+      "wave",
+      "boat"
+    ],
+    "bge-small": [
+      "moon",
+      "wave"
+    ],
+    "gemma2": [
+      "shore",
+      "wave"
+    ]
+  },
+  {
+    "category": "nature",
+    "clue": "volcano",
+    "targets": [
+      "lava",
+      "crater"
+    ],
+    "others": [
+      "ash",
+      "island"
+    ],
+    "bge-small": [
+      "lava",
+      "crater"
+    ],
+    "gemma2": [
+      "lava",
+      "crater"
+    ]
+  }
+]

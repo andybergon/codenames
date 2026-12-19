@@ -59,7 +59,7 @@ The settings audit and subscription CLI artifacts own the summary counts display
 
 ### Accepted development baseline
 
-The checked baseline uses the documented current English production behavior on development boards 120 through 247:
+The checked baseline reproduces the July English policy on development boards 120 through 247. Its multi-clue tolerance is 5. Current Play uses 10. Generate a fresh matched baseline for new comparisons and check implementation and asset identities before interpreting deltas.
 
 - Generated at: `2026-07-29T05:29:40.258Z`.
 - Full artifact: [`play-accepted-baseline-development.json`](../scripts/generated/play-accepted-baseline-development.json), SHA-256 `b6de3330918736092afa8965a12df88e7bb86e6401201ef065ec13747a3d024c`.

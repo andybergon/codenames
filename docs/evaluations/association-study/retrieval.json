@@ -1,0 +1,516 @@
+{
+  "termsHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+  "sources": {
+    "culturalCodes": {
+      "name": "Cultural Codes",
+      "repository": "https://github.com/SALT-NLP/codenames",
+      "commit": "9bf4550e681f7a42ac406439b00b0c717f59f13c",
+      "turns": 7703
+    },
+    "connector": {
+      "name": "Lexical Search and Pragmatics in Connector, Experiment 1",
+      "repository": "https://github.com/hawkrobe/lexical-search-and-pragmatics",
+      "commit": "8d824794d623adf4dd19cbff13d987d539b19c5e",
+      "turns": 2250
+    },
+    "strategyHumanClues": {
+      "name": "Strategy and Structure, human clues",
+      "repository": "https://github.com/NoahPrescott/Codenames-Strategy-and-Structure",
+      "commit": "936b9f412fa0368f84800dd46f66d493d623418c",
+      "boards": 400,
+      "responses": 4009
+    },
+    "strategyGptClues": {
+      "name": "Strategy and Structure, GPT-4o clues",
+      "repository": "https://github.com/NoahPrescott/Codenames-Strategy-and-Structure",
+      "commit": "936b9f412fa0368f84800dd46f66d493d623418c",
+      "boards": 400,
+      "responses": 2327
+    },
+    "cooccurrence": {
+      "name": "Codenames as a Game of Co-occurrence Counting, English",
+      "repository": "https://github.com/xerevity/CodeNamesAgent",
+      "commit": "1902049d9a5e3fa9c7b1b78b4340c648a780b920",
+      "clueBoards": 367,
+      "responses": 443
+    },
+    "licenseNote": "The upstream data repositories do not declare explicit dataset licenses. Raw snapshots are kept in the private codenames-calibration-data Blob store and a gitignored local cache; they are not publicly redistributed.",
+    "storage": {
+      "blobStore": "codenames-calibration-data",
+      "access": "private",
+      "region": "dub1",
+      "fallback": "Pinned upstream source"
+    }
+  },
+  "results": {
+    "culturalCodes": {
+      "recall": {
+        "n": 7703,
+        "clues": 2148,
+        "rates": {
+          "BGE": 0.58807,
+          "MiniLM6": 0.579367,
+          "MiniLM12": 0.581873,
+          "MPNet": 0.558326,
+          "Gemma raw": 0.685737,
+          "Gemma": 0.710156,
+          "Gemma 128": 0.625936,
+          "Gemma 256": 0.68607,
+          "Gemma 512": 0.703174,
+          "BGE+MiniLM12": 0.620618,
+          "BGE+Gemma": 0.687494,
+          "Voyage": 0.666082,
+          "Gemma+Voyage": 0.710195,
+          "Gemma scaled": 0.714018,
+          "Gemma coherent": 0.710476,
+          "Gemma contrast": 0.710658
+        },
+        "gemmaMinusBge": 0.122087,
+        "interval": [
+          0.1052,
+          0.14101
+        ]
+      },
+      "exact": {
+        "n": 7703,
+        "clues": 2148,
+        "rates": {
+          "BGE": 0.527327,
+          "MiniLM6": 0.518369,
+          "MiniLM12": 0.522134,
+          "MPNet": 0.497858,
+          "Gemma raw": 0.625211,
+          "Gemma": 0.649617,
+          "Gemma 128": 0.564585,
+          "Gemma 256": 0.624692,
+          "Gemma 512": 0.642866,
+          "BGE+MiniLM12": 0.560301,
+          "BGE+Gemma": 0.627548,
+          "Voyage": 0.606777,
+          "Gemma+Voyage": 0.651045,
+          "Gemma scaled": 0.653771,
+          "Gemma coherent": 0.650785,
+          "Gemma contrast": 0.649228
+        },
+        "gemmaMinusBge": 0.12229,
+        "interval": [
+          0.10527,
+          0.141256
+        ]
+      },
+      "avoid": {
+        "n": 7703,
+        "clues": 2148,
+        "rates": {
+          "BGE": 0.092691,
+          "MiniLM6": 0.094638,
+          "MiniLM12": 0.103726,
+          "MPNet": 0.106712,
+          "Gemma raw": 0.07179,
+          "Gemma": 0.066857,
+          "Gemma 128": 0.085811,
+          "Gemma 256": 0.069713,
+          "Gemma 512": 0.069064,
+          "BGE+MiniLM12": 0.088277,
+          "BGE+Gemma": 0.073738,
+          "Voyage": 0.07919,
+          "Gemma+Voyage": 0.068675,
+          "Gemma scaled": 0.066857,
+          "Gemma coherent": 0.066857,
+          "Gemma contrast": 0.067376
+        },
+        "gemmaMinusBge": -0.025834,
+        "interval": [
+          -0.033443,
+          -0.018275
+        ]
+      },
+      "first": {
+        "n": 7625,
+        "clues": 2132,
+        "rates": {
+          "BGE": 0.524197,
+          "MiniLM6": 0.519344,
+          "MiniLM12": 0.52,
+          "MPNet": 0.498623,
+          "Gemma raw": 0.614557,
+          "Gemma": 0.635541,
+          "Gemma 128": 0.564197,
+          "Gemma 256": 0.612984,
+          "Gemma 512": 0.631082,
+          "BGE+MiniLM12": 0.553705,
+          "BGE+Gemma": 0.616393,
+          "Voyage": 0.595934,
+          "Gemma+Voyage": 0.636852,
+          "Gemma scaled": 0.639869,
+          "Gemma coherent": 0.635541,
+          "Gemma contrast": 0.637508
+        },
+        "gemmaMinusBge": 0.111344,
+        "interval": [
+          0.092953,
+          0.129894
+        ]
+      },
+      "guessRecall": {
+        "n": 7625,
+        "clues": 2132,
+        "rates": {
+          "BGE": 0.519906,
+          "MiniLM6": 0.516119,
+          "MiniLM12": 0.515993,
+          "MPNet": 0.49472,
+          "Gemma raw": 0.607932,
+          "Gemma": 0.628401,
+          "Gemma 128": 0.556137,
+          "Gemma 256": 0.606083,
+          "Gemma 512": 0.621921,
+          "BGE+MiniLM12": 0.54908,
+          "BGE+Gemma": 0.607714,
+          "Voyage": 0.589457,
+          "Gemma+Voyage": 0.62827,
+          "Gemma scaled": 0.62985,
+          "Gemma coherent": 0.628364,
+          "Gemma contrast": 0.62898
+        },
+        "gemmaMinusBge": 0.108495,
+        "interval": [
+          0.091606,
+          0.126315
+        ]
+      }
+    },
+    "connector": {
+      "recall": {
+        "n": 2250,
+        "clues": 920,
+        "rates": {
+          "BGE": 0.525556,
+          "MiniLM6": 0.509111,
+          "MiniLM12": 0.542889,
+          "MPNet": 0.499778,
+          "Gemma raw": 0.614444,
+          "Gemma": 0.626,
+          "Gemma 128": 0.582667,
+          "Gemma 256": 0.616,
+          "Gemma 512": 0.627556,
+          "BGE+MiniLM12": 0.562444,
+          "BGE+Gemma": 0.612667,
+          "Voyage": 0.625556,
+          "Gemma+Voyage": 0.630667,
+          "Gemma scaled": 0.627778,
+          "Gemma coherent": 0.620222,
+          "Gemma contrast": 0.620667
+        },
+        "gemmaMinusBge": 0.100444,
+        "interval": [
+          0.071515,
+          0.130709
+        ]
+      },
+      "exact": {
+        "n": 2250,
+        "clues": 920,
+        "rates": {
+          "BGE": 0.239111,
+          "MiniLM6": 0.242667,
+          "MiniLM12": 0.281778,
+          "MPNet": 0.198222,
+          "Gemma raw": 0.359556,
+          "Gemma": 0.367111,
+          "Gemma 128": 0.323556,
+          "Gemma 256": 0.349778,
+          "Gemma 512": 0.366667,
+          "BGE+MiniLM12": 0.290667,
+          "BGE+Gemma": 0.346222,
+          "Voyage": 0.362667,
+          "Gemma+Voyage": 0.371111,
+          "Gemma scaled": 0.369333,
+          "Gemma coherent": 0.361333,
+          "Gemma contrast": 0.355111
+        },
+        "gemmaMinusBge": 0.128,
+        "interval": [
+          0.077958,
+          0.179532
+        ]
+      }
+    },
+    "strategyHumanClues": {
+      "recall": {
+        "n": 400,
+        "clues": 276,
+        "rates": {
+          "BGE": 0.624167,
+          "MiniLM6": 0.6275,
+          "MiniLM12": 0.625,
+          "MPNet": 0.609167,
+          "Gemma raw": 0.704167,
+          "Gemma": 0.730833,
+          "Gemma 128": 0.658333,
+          "Gemma 256": 0.7125,
+          "Gemma 512": 0.726667,
+          "BGE+MiniLM12": 0.655,
+          "BGE+Gemma": 0.701667,
+          "Voyage": 0.711667,
+          "Gemma+Voyage": 0.745833,
+          "Gemma scaled": 0.729167,
+          "Gemma coherent": 0.736667,
+          "Gemma contrast": 0.714167
+        },
+        "gemmaMinusBge": 0.106667,
+        "interval": [
+          0.0829,
+          0.131148
+        ]
+      },
+      "exact": {
+        "n": 400,
+        "clues": 276,
+        "rates": {
+          "BGE": 0.1875,
+          "MiniLM6": 0.205,
+          "MiniLM12": 0.1875,
+          "MPNet": 0.185,
+          "Gemma raw": 0.3075,
+          "Gemma": 0.36,
+          "Gemma 128": 0.1975,
+          "Gemma 256": 0.3125,
+          "Gemma 512": 0.345,
+          "BGE+MiniLM12": 0.2325,
+          "BGE+Gemma": 0.2975,
+          "Voyage": 0.335,
+          "Gemma+Voyage": 0.39,
+          "Gemma scaled": 0.34,
+          "Gemma coherent": 0.365,
+          "Gemma contrast": 0.315
+        },
+        "gemmaMinusBge": 0.1725,
+        "interval": [
+          0.125,
+          0.223271
+        ]
+      },
+      "first": {
+        "n": 4009,
+        "clues": 276,
+        "rates": {
+          "BGE": 0.407832,
+          "MiniLM6": 0.401846,
+          "MiniLM12": 0.381392,
+          "MPNet": 0.407333,
+          "Gemma raw": 0.44899,
+          "Gemma": 0.442005,
+          "Gemma 128": 0.418059,
+          "Gemma 256": 0.438763,
+          "Gemma 512": 0.447493,
+          "BGE+MiniLM12": 0.424545,
+          "BGE+Gemma": 0.451983,
+          "Voyage": 0.44425,
+          "Gemma+Voyage": 0.445248,
+          "Gemma scaled": 0.444749,
+          "Gemma coherent": 0.442504,
+          "Gemma contrast": 0.442255
+        },
+        "gemmaMinusBge": 0.034173,
+        "interval": [
+          0.009196,
+          0.060538
+        ]
+      },
+      "guessRecall": {
+        "n": 4009,
+        "clues": 276,
+        "rates": {
+          "BGE": 0.6147,
+          "MiniLM6": 0.62368,
+          "MiniLM12": 0.620604,
+          "MPNet": 0.595161,
+          "Gemma raw": 0.680552,
+          "Gemma": 0.701921,
+          "Gemma 128": 0.644134,
+          "Gemma 256": 0.690862,
+          "Gemma 512": 0.700673,
+          "BGE+MiniLM12": 0.646961,
+          "BGE+Gemma": 0.684543,
+          "Voyage": 0.687121,
+          "Gemma+Voyage": 0.719631,
+          "Gemma scaled": 0.704498,
+          "Gemma coherent": 0.705912,
+          "Gemma contrast": 0.690613
+        },
+        "gemmaMinusBge": 0.08722,
+        "interval": [
+          0.068076,
+          0.107102
+        ]
+      }
+    },
+    "strategyGptClues": {
+      "recall": {
+        "n": 400,
+        "clues": 159,
+        "rates": {
+          "BGE": 0.658333,
+          "MiniLM6": 0.665833,
+          "MiniLM12": 0.671667,
+          "MPNet": 0.6325,
+          "Gemma raw": 0.711667,
+          "Gemma": 0.733333,
+          "Gemma 128": 0.694167,
+          "Gemma 256": 0.718333,
+          "Gemma 512": 0.738333,
+          "BGE+MiniLM12": 0.675833,
+          "BGE+Gemma": 0.7325,
+          "Voyage": 0.735,
+          "Gemma+Voyage": 0.753333,
+          "Gemma scaled": 0.7375,
+          "Gemma coherent": 0.740833,
+          "Gemma contrast": 0.72
+        },
+        "gemmaMinusBge": 0.075,
+        "interval": [
+          0.053715,
+          0.097817
+        ]
+      },
+      "exact": {
+        "n": 400,
+        "clues": 159,
+        "rates": {
+          "BGE": 0.2075,
+          "MiniLM6": 0.2375,
+          "MiniLM12": 0.2425,
+          "MPNet": 0.195,
+          "Gemma raw": 0.3,
+          "Gemma": 0.33,
+          "Gemma 128": 0.255,
+          "Gemma 256": 0.3025,
+          "Gemma 512": 0.3425,
+          "BGE+MiniLM12": 0.24,
+          "BGE+Gemma": 0.33,
+          "Voyage": 0.33,
+          "Gemma+Voyage": 0.36,
+          "Gemma scaled": 0.335,
+          "Gemma coherent": 0.3425,
+          "Gemma contrast": 0.31
+        },
+        "gemmaMinusBge": 0.1225,
+        "interval": [
+          0.06976,
+          0.168639
+        ]
+      },
+      "first": {
+        "n": 2327,
+        "clues": 159,
+        "rates": {
+          "BGE": 0.455952,
+          "MiniLM6": 0.473571,
+          "MiniLM12": 0.463257,
+          "MPNet": 0.446498,
+          "Gemma raw": 0.504083,
+          "Gemma": 0.511388,
+          "Gemma 128": 0.493769,
+          "Gemma 256": 0.516975,
+          "Gemma 512": 0.520413,
+          "BGE+MiniLM12": 0.467985,
+          "BGE+Gemma": 0.489471,
+          "Voyage": 0.516975,
+          "Gemma+Voyage": 0.532875,
+          "Gemma scaled": 0.513107,
+          "Gemma coherent": 0.50881,
+          "Gemma contrast": 0.510958
+        },
+        "gemmaMinusBge": 0.055436,
+        "interval": [
+          0.016818,
+          0.098012
+        ]
+      },
+      "guessRecall": {
+        "n": 2327,
+        "clues": 159,
+        "rates": {
+          "BGE": 0.626415,
+          "MiniLM6": 0.638877,
+          "MiniLM12": 0.647901,
+          "MPNet": 0.614382,
+          "Gemma raw": 0.68801,
+          "Gemma": 0.697035,
+          "Gemma 128": 0.665091,
+          "Gemma 256": 0.694886,
+          "Gemma 512": 0.701762,
+          "BGE+MiniLM12": 0.651196,
+          "BGE+Gemma": 0.691878,
+          "Voyage": 0.694027,
+          "Gemma+Voyage": 0.70964,
+          "Gemma scaled": 0.702478,
+          "Gemma coherent": 0.701332,
+          "Gemma contrast": 0.68887
+        },
+        "gemmaMinusBge": 0.07062,
+        "interval": [
+          0.052634,
+          0.089824
+        ]
+      }
+    },
+    "cooccurrence": {
+      "first": {
+        "n": 443,
+        "clues": 302,
+        "rates": {
+          "BGE": 0.334086,
+          "MiniLM6": 0.325056,
+          "MiniLM12": 0.318284,
+          "MPNet": 0.322799,
+          "Gemma raw": 0.388262,
+          "Gemma": 0.370203,
+          "Gemma 128": 0.354402,
+          "Gemma 256": 0.37246,
+          "Gemma 512": 0.379233,
+          "BGE+MiniLM12": 0.34763,
+          "BGE+Gemma": 0.365688,
+          "Voyage": 0.395034,
+          "Gemma+Voyage": 0.395034,
+          "Gemma scaled": 0.363431,
+          "Gemma coherent": 0.37246,
+          "Gemma contrast": 0.365688
+        },
+        "gemmaMinusBge": 0.036117,
+        "interval": [
+          0.0,
+          0.07273
+        ]
+      },
+      "guessRecall": {
+        "n": 443,
+        "clues": 302,
+        "rates": {
+          "BGE": 0.421257,
+          "MiniLM6": 0.436644,
+          "MiniLM12": 0.436268,
+          "MPNet": 0.409744,
+          "Gemma raw": 0.457374,
+          "Gemma": 0.469187,
+          "Gemma 128": 0.415914,
+          "Gemma 256": 0.453348,
+          "Gemma 512": 0.468548,
+          "BGE+MiniLM12": 0.450301,
+          "BGE+Gemma": 0.477126,
+          "Voyage": 0.474718,
+          "Gemma+Voyage": 0.496238,
+          "Gemma scaled": 0.461964,
+          "Gemma coherent": 0.479646,
+          "Gemma contrast": 0.462792
+        },
+        "gemmaMinusBge": 0.047931,
+        "interval": [
+          0.022391,
+          0.073433
+        ]
+      }
+    }
+  }
+}

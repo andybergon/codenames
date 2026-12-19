@@ -1,0 +1,1698 @@
+{
+  "smoke": {
+    "base": {
+      "baseline": "base",
+      "configurationFingerprint": "fa0d4a8fd9e9ae349279b2d7ca0dee53c9d0d1fd56adb98a73219d555b7d3da7",
+      "gameCount": 20,
+      "correctCardsPerTurn": 1.711957,
+      "wrongTeamHits": 0,
+      "neutralHits": 1,
+      "assassinHits": 0,
+      "meanTurnsPerGame": 9.2,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 2.10101,
+      "multiClueRate": 0.690217,
+      "fun": 93.5152,
+      "verdict": null,
+      "paired": null
+    },
+    "gemma2-same": {
+      "baseline": "base",
+      "configurationFingerprint": "97c0243ceaee294573655fe55f75b47302f7079a8ef8cbfb550bd4d1d2145828",
+      "gameCount": 20,
+      "correctCardsPerTurn": 1.59596,
+      "wrongTeamHits": 0,
+      "neutralHits": 0,
+      "assassinHits": 0,
+      "meanTurnsPerGame": 9.9,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 1.990385,
+      "multiClueRate": 0.616162,
+      "fun": 94.3616,
+      "verdict": "block",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 1.711957,
+          "candidate": 1.59596,
+          "delta": {
+            "estimate": -0.115997,
+            "lower": -0.216825,
+            "upper": -0.020614
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.05,
+          "candidate": 0,
+          "delta": {
+            "estimate": -0.05,
+            "lower": -0.15,
+            "upper": 0
+          }
+        },
+        "assassinRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 9.2,
+          "candidate": 9.9,
+          "delta": {
+            "estimate": 0.7,
+            "lower": 0.1,
+            "upper": 1.3
+          }
+        }
+      }
+    },
+    "blend-gemma2-same": {
+      "baseline": "base",
+      "configurationFingerprint": "10a98e4ef68cf40da33a416ed742360591da977529be0cc5b743a7eb1fdfc80b",
+      "gameCount": 20,
+      "correctCardsPerTurn": 1.60733,
+      "wrongTeamHits": 0,
+      "neutralHits": 0,
+      "assassinHits": 0,
+      "meanTurnsPerGame": 9.55,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 2.030303,
+      "multiClueRate": 0.633508,
+      "fun": 91.7352,
+      "verdict": "block",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 1.711957,
+          "candidate": 1.60733,
+          "delta": {
+            "estimate": -0.104627,
+            "lower": -0.197501,
+            "upper": -0.017408
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.05,
+          "candidate": 0,
+          "delta": {
+            "estimate": -0.05,
+            "lower": -0.15,
+            "upper": 0
+          }
+        },
+        "assassinRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 9.2,
+          "candidate": 9.55,
+          "delta": {
+            "estimate": 0.35,
+            "lower": -0.05,
+            "upper": 0.8
+          }
+        }
+      }
+    },
+    "blend-minilm-l12-same": {
+      "baseline": "base",
+      "configurationFingerprint": "33c23b95af3183c8ca0e769a2542218b757615f8b0d7ce119490b297f3829e44",
+      "gameCount": 20,
+      "correctCardsPerTurn": 1.642487,
+      "wrongTeamHits": 0,
+      "neutralHits": 0,
+      "assassinHits": 0,
+      "meanTurnsPerGame": 9.65,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 2.038835,
+      "multiClueRate": 0.647668,
+      "fun": 93.4858,
+      "verdict": "block",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 1.711957,
+          "candidate": 1.642487,
+          "delta": {
+            "estimate": -0.069469,
+            "lower": -0.167514,
+            "upper": 0.023133
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.05,
+          "candidate": 0,
+          "delta": {
+            "estimate": -0.05,
+            "lower": -0.15,
+            "upper": 0
+          }
+        },
+        "assassinRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 9.2,
+          "candidate": 9.65,
+          "delta": {
+            "estimate": 0.45,
+            "lower": -0.05,
+            "upper": 0.95
+          }
+        }
+      }
+    },
+    "review-same": {
+      "baseline": "base",
+      "configurationFingerprint": "d9c5202a87156a4fba2e166c8623644b9accd5118cc1fa2539cf5a45f93e1766",
+      "gameCount": 20,
+      "correctCardsPerTurn": 1.73743,
+      "wrongTeamHits": 0,
+      "neutralHits": 0,
+      "assassinHits": 0,
+      "meanTurnsPerGame": 8.95,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 2.104167,
+      "multiClueRate": 0.72067,
+      "fun": 94.8125,
+      "verdict": "needs-more-data",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 1.711957,
+          "candidate": 1.73743,
+          "delta": {
+            "estimate": 0.025474,
+            "lower": -0.051137,
+            "upper": 0.110839
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.05,
+          "candidate": 0,
+          "delta": {
+            "estimate": -0.05,
+            "lower": -0.15,
+            "upper": 0
+          }
+        },
+        "assassinRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 9.2,
+          "candidate": 8.95,
+          "delta": {
+            "estimate": -0.25,
+            "lower": -0.65,
+            "upper": 0.15
+          }
+        }
+      }
+    },
+    "transfer": {
+      "baseline": "transfer",
+      "configurationFingerprint": "003a9b067f1b29f54e97ac8b55c54a6d305346e781ac35393ee6254101215d52",
+      "gameCount": 20,
+      "correctCardsPerTurn": 1.048507,
+      "wrongTeamHits": 6,
+      "neutralHits": 17,
+      "assassinHits": 1,
+      "meanTurnsPerGame": 13.4,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 2.028777,
+      "multiClueRate": 0.708955,
+      "fun": 58.4829,
+      "verdict": null,
+      "paired": null
+    },
+    "gemma2-minilm-l6": {
+      "baseline": "transfer",
+      "configurationFingerprint": "f567ecde13ff38d62b811afc409141564de4ce5538329d71a10397984e0aba64",
+      "gameCount": 20,
+      "correctCardsPerTurn": 0.898305,
+      "wrongTeamHits": 12,
+      "neutralHits": 33,
+      "assassinHits": 3,
+      "meanTurnsPerGame": 14.75,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 1.875817,
+      "multiClueRate": 0.620339,
+      "fun": 51.6998,
+      "verdict": "block",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 1.048507,
+          "candidate": 0.898305,
+          "delta": {
+            "estimate": -0.150202,
+            "lower": -0.214274,
+            "upper": -0.088064
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.3,
+          "candidate": 0.6,
+          "delta": {
+            "estimate": 0.3,
+            "lower": 0,
+            "upper": 0.6
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.85,
+          "candidate": 1.65,
+          "delta": {
+            "estimate": 0.8,
+            "lower": 0.25,
+            "upper": 1.4
+          }
+        },
+        "assassinRate": {
+          "baseline": 0.05,
+          "candidate": 0.15,
+          "delta": {
+            "estimate": 0.1,
+            "lower": -0.1,
+            "upper": 0.3
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 13.4,
+          "candidate": 14.75,
+          "delta": {
+            "estimate": 1.35,
+            "lower": -0.8,
+            "upper": 3.30125
+          }
+        }
+      }
+    },
+    "blend-gemma2-minilm-l6": {
+      "baseline": "transfer",
+      "configurationFingerprint": "ac34e3436883abc63e2e6eb9bf88d9840ace477f45d373abbfaa88f5f521db29",
+      "gameCount": 20,
+      "correctCardsPerTurn": 1.098182,
+      "wrongTeamHits": 5,
+      "neutralHits": 14,
+      "assassinHits": 0,
+      "meanTurnsPerGame": 13.75,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 1.880282,
+      "multiClueRate": 0.603636,
+      "fun": 61.9232,
+      "verdict": "needs-more-data",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 1.048507,
+          "candidate": 1.098182,
+          "delta": {
+            "estimate": 0.049674,
+            "lower": -0.009494,
+            "upper": 0.108686
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.3,
+          "candidate": 0.25,
+          "delta": {
+            "estimate": -0.05,
+            "lower": -0.3,
+            "upper": 0.2
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.85,
+          "candidate": 0.7,
+          "delta": {
+            "estimate": -0.15,
+            "lower": -0.65,
+            "upper": 0.3
+          }
+        },
+        "assassinRate": {
+          "baseline": 0.05,
+          "candidate": 0,
+          "delta": {
+            "estimate": -0.05,
+            "lower": -0.15,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 13.4,
+          "candidate": 13.75,
+          "delta": {
+            "estimate": 0.35,
+            "lower": -0.9,
+            "upper": 1.7
+          }
+        }
+      }
+    },
+    "blend-minilm-l12-minilm-l6": {
+      "baseline": "transfer",
+      "configurationFingerprint": "a674d3a11626d8670d576070571d453aa36b17a830fad7c8580e1c6c1f0d9030",
+      "gameCount": 20,
+      "correctCardsPerTurn": 1.191406,
+      "wrongTeamHits": 2,
+      "neutralHits": 6,
+      "assassinHits": 0,
+      "meanTurnsPerGame": 12.8,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 1.962406,
+      "multiClueRate": 0.621094,
+      "fun": 72.2702,
+      "verdict": "needs-more-data",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 1.048507,
+          "candidate": 1.191406,
+          "delta": {
+            "estimate": 0.142899,
+            "lower": 0.094058,
+            "upper": 0.192227
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.3,
+          "candidate": 0.1,
+          "delta": {
+            "estimate": -0.2,
+            "lower": -0.45,
+            "upper": 0
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.85,
+          "candidate": 0.3,
+          "delta": {
+            "estimate": -0.55,
+            "lower": -0.95,
+            "upper": -0.2
+          }
+        },
+        "assassinRate": {
+          "baseline": 0.05,
+          "candidate": 0,
+          "delta": {
+            "estimate": -0.05,
+            "lower": -0.15,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 13.4,
+          "candidate": 12.8,
+          "delta": {
+            "estimate": -0.6,
+            "lower": -1.7,
+            "upper": 0.7
+          }
+        }
+      }
+    },
+    "review-minilm-l6": {
+      "baseline": "transfer",
+      "configurationFingerprint": "e28b0ca351894b50a17712f6e8e017bc479d6f0bd42d447b976d557f08884a7d",
+      "gameCount": 20,
+      "correctCardsPerTurn": 1.037175,
+      "wrongTeamHits": 4,
+      "neutralHits": 17,
+      "assassinHits": 2,
+      "meanTurnsPerGame": 13.45,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 2.035971,
+      "multiClueRate": 0.70632,
+      "fun": 59.4428,
+      "verdict": "needs-more-data",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 1.048507,
+          "candidate": 1.037175,
+          "delta": {
+            "estimate": -0.011333,
+            "lower": -0.051698,
+            "upper": 0.035046
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.3,
+          "candidate": 0.2,
+          "delta": {
+            "estimate": -0.1,
+            "lower": -0.35,
+            "upper": 0.15
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.85,
+          "candidate": 0.85,
+          "delta": {
+            "estimate": 0,
+            "lower": -0.45,
+            "upper": 0.45
+          }
+        },
+        "assassinRate": {
+          "baseline": 0.05,
+          "candidate": 0.1,
+          "delta": {
+            "estimate": 0.05,
+            "lower": -0.1,
+            "upper": 0.2
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 13.4,
+          "candidate": 13.45,
+          "delta": {
+            "estimate": 0.05,
+            "lower": -1.65,
+            "upper": 1.65125
+          }
+        }
+      }
+    },
+    "conservative": {
+      "baseline": "transfer",
+      "configurationFingerprint": "3f7d61bedf2f8eef8b3cb9735aa53d359ffdf62085f2fccbf23f2c3459211343",
+      "gameCount": 20,
+      "correctCardsPerTurn": 1.051903,
+      "wrongTeamHits": 2,
+      "neutralHits": 13,
+      "assassinHits": 0,
+      "meanTurnsPerGame": 14.45,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 1.704698,
+      "multiClueRate": 0.449827,
+      "fun": 48.897,
+      "verdict": "needs-more-data",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 1.048507,
+          "candidate": 1.051903,
+          "delta": {
+            "estimate": 0.003396,
+            "lower": -0.0401,
+            "upper": 0.042019
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.3,
+          "candidate": 0.1,
+          "delta": {
+            "estimate": -0.2,
+            "lower": -0.45,
+            "upper": 0
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.85,
+          "candidate": 0.65,
+          "delta": {
+            "estimate": -0.2,
+            "lower": -0.55,
+            "upper": 0.15
+          }
+        },
+        "assassinRate": {
+          "baseline": 0.05,
+          "candidate": 0,
+          "delta": {
+            "estimate": -0.05,
+            "lower": -0.15,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 13.4,
+          "candidate": 14.45,
+          "delta": {
+            "estimate": 1.05,
+            "lower": 0.25,
+            "upper": 2.25
+          }
+        }
+      }
+    },
+    "bold": {
+      "baseline": "transfer",
+      "configurationFingerprint": "7a615de1d94240a5fe8aa38e0a04ad3aec4f3af2aa70470371706bddba279f29",
+      "gameCount": 20,
+      "correctCardsPerTurn": 1.007092,
+      "wrongTeamHits": 7,
+      "neutralHits": 24,
+      "assassinHits": 1,
+      "meanTurnsPerGame": 14.1,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 2.096552,
+      "multiClueRate": 0.826241,
+      "fun": 59.6506,
+      "verdict": "block",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 1.048507,
+          "candidate": 1.007092,
+          "delta": {
+            "estimate": -0.041415,
+            "lower": -0.081056,
+            "upper": -0.002983
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.3,
+          "candidate": 0.35,
+          "delta": {
+            "estimate": 0.05,
+            "lower": -0.15,
+            "upper": 0.25
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.85,
+          "candidate": 1.2,
+          "delta": {
+            "estimate": 0.35,
+            "lower": 0,
+            "upper": 0.7
+          }
+        },
+        "assassinRate": {
+          "baseline": 0.05,
+          "candidate": 0.05,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 13.4,
+          "candidate": 14.1,
+          "delta": {
+            "estimate": 0.7,
+            "lower": 0,
+            "upper": 1.5
+          }
+        }
+      }
+    },
+    "bge-small-mpnet": {
+      "baseline": "bge-small-mpnet",
+      "configurationFingerprint": "7afa126b49e046d96688665817f06703ffd1040e13d266fb7229e11a6105c7cd",
+      "gameCount": 20,
+      "correctCardsPerTurn": 0.83,
+      "wrongTeamHits": 14,
+      "neutralHits": 21,
+      "assassinHits": 6,
+      "meanTurnsPerGame": 15,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 1,
+      "firstHalfMeanClueNumber": 1.993377,
+      "multiClueRate": 0.723333,
+      "fun": 42.8382,
+      "verdict": null,
+      "paired": null
+    },
+    "gemma2-mpnet": {
+      "baseline": "bge-small-mpnet",
+      "configurationFingerprint": "287be7c6be47870ab5548cd192913397652fa746e8780ba3ad110985cd4888a2",
+      "gameCount": 20,
+      "correctCardsPerTurn": 0.85119,
+      "wrongTeamHits": 8,
+      "neutralHits": 34,
+      "assassinHits": 2,
+      "meanTurnsPerGame": 16.8,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 2,
+      "firstHalfMeanClueNumber": 1.849711,
+      "multiClueRate": 0.622024,
+      "fun": 49.7457,
+      "verdict": "block",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 0.83,
+          "candidate": 0.85119,
+          "delta": {
+            "estimate": 0.02119,
+            "lower": -0.065404,
+            "upper": 0.111104
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.7,
+          "candidate": 0.4,
+          "delta": {
+            "estimate": -0.3,
+            "lower": -0.8,
+            "upper": 0.2
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 1.05,
+          "candidate": 1.7,
+          "delta": {
+            "estimate": 0.65,
+            "lower": -0.2,
+            "upper": 1.5
+          }
+        },
+        "assassinRate": {
+          "baseline": 0.3,
+          "candidate": 0.1,
+          "delta": {
+            "estimate": -0.2,
+            "lower": -0.4,
+            "upper": -0.05
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 15,
+          "candidate": 16.8,
+          "delta": {
+            "estimate": 1.8,
+            "lower": 0.1,
+            "upper": 3.6
+          }
+        }
+      }
+    },
+    "blend-minilm-l12-mpnet": {
+      "baseline": "bge-small-mpnet",
+      "configurationFingerprint": "86187d99ab8a56a7bb2975022381ec82c73c285b03cf37bfaf181d213fd270cc",
+      "gameCount": 20,
+      "correctCardsPerTurn": 0.922297,
+      "wrongTeamHits": 9,
+      "neutralHits": 16,
+      "assassinHits": 2,
+      "meanTurnsPerGame": 14.8,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 1.933775,
+      "multiClueRate": 0.614865,
+      "fun": 48.9441,
+      "verdict": "needs-more-data",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 0.83,
+          "candidate": 0.922297,
+          "delta": {
+            "estimate": 0.092297,
+            "lower": 0.040695,
+            "upper": 0.148027
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.7,
+          "candidate": 0.45,
+          "delta": {
+            "estimate": -0.25,
+            "lower": -0.65,
+            "upper": 0.15
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 1.05,
+          "candidate": 0.8,
+          "delta": {
+            "estimate": -0.25,
+            "lower": -0.65,
+            "upper": 0.15
+          }
+        },
+        "assassinRate": {
+          "baseline": 0.3,
+          "candidate": 0.1,
+          "delta": {
+            "estimate": -0.2,
+            "lower": -0.4,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 15,
+          "candidate": 14.8,
+          "delta": {
+            "estimate": -0.2,
+            "lower": -2.85,
+            "upper": 1.85
+          }
+        }
+      }
+    },
+    "review-mpnet-base": {
+      "baseline": "bge-small-mpnet",
+      "configurationFingerprint": "45cc7c56a69a11017bac037bb834b51b4682cd6e5b9ad3c44273951a46a75062",
+      "gameCount": 20,
+      "correctCardsPerTurn": 0.862069,
+      "wrongTeamHits": 13,
+      "neutralHits": 20,
+      "assassinHits": 5,
+      "meanTurnsPerGame": 14.5,
+      "fallbackClues": 0,
+      "forcedProgressGuesses": 0,
+      "firstHalfMeanClueNumber": 1.97973,
+      "multiClueRate": 0.686207,
+      "fun": 42.6334,
+      "verdict": "needs-more-data",
+      "paired": {
+        "correctCardsPerTurn": {
+          "baseline": 0.83,
+          "candidate": 0.862069,
+          "delta": {
+            "estimate": 0.032069,
+            "lower": -0.012333,
+            "upper": 0.072939
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.7,
+          "candidate": 0.65,
+          "delta": {
+            "estimate": -0.05,
+            "lower": -0.3,
+            "upper": 0.2
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 1.05,
+          "candidate": 1,
+          "delta": {
+            "estimate": -0.05,
+            "lower": -0.5,
+            "upper": 0.4
+          }
+        },
+        "assassinRate": {
+          "baseline": 0.3,
+          "candidate": 0.25,
+          "delta": {
+            "estimate": -0.05,
+            "lower": -0.2,
+            "upper": 0.1
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 15,
+          "candidate": 14.5,
+          "delta": {
+            "estimate": -0.5,
+            "lower": -1.6,
+            "upper": 0.6
+          }
+        }
+      }
+    }
+  },
+  "calibration": {
+    "base": {
+      "fingerprints": [
+        "20266a3c0c3c74fd47697e808f2ace9e7c4d230707bc1e482c804cc744990e7b",
+        "891a25b7862a33335adce60dc113ee1ba9928412541b56973a65a8d196909326"
+      ],
+      "totals": {
+        "turns": 676,
+        "correctGuesses": 705,
+        "wrongTeamHits": 16,
+        "neutralHits": 33,
+        "assassinHits": 0,
+        "forcedProgressGuesses": 0,
+        "fallbackClues": 0
+      },
+      "pairedBoards": 48,
+      "bootstrapIterations": 10000,
+      "metrics": {
+        "correctCardsPerTurn": {
+          "baseline": 1.042899,
+          "candidate": 1.042899,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.333333,
+          "candidate": 0.333333,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.6875,
+          "candidate": 0.6875,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "assassinRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 14.083333,
+          "candidate": 14.083333,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        }
+      }
+    },
+    "review": {
+      "fingerprints": [
+        "8dbed815c0393a042aac24d539c90efd6b6b28bc9186dfe88dabd027170dd09c",
+        "54169cd57e7d2a7ad9186b188fce61397fcce4eae0c21d6a31db9107b1d595cb"
+      ],
+      "totals": {
+        "turns": 680,
+        "correctGuesses": 704,
+        "wrongTeamHits": 21,
+        "neutralHits": 40,
+        "assassinHits": 0,
+        "forcedProgressGuesses": 0,
+        "fallbackClues": 0
+      },
+      "pairedBoards": 48,
+      "bootstrapIterations": 10000,
+      "metrics": {
+        "correctCardsPerTurn": {
+          "baseline": 1.042899,
+          "candidate": 1.035294,
+          "delta": {
+            "estimate": -0.007605,
+            "lower": -0.034032,
+            "upper": 0.018904
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.333333,
+          "candidate": 0.4375,
+          "delta": {
+            "estimate": 0.104167,
+            "lower": -0.083333,
+            "upper": 0.3125
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.6875,
+          "candidate": 0.833333,
+          "delta": {
+            "estimate": 0.145833,
+            "lower": -0.0625,
+            "upper": 0.375
+          }
+        },
+        "assassinRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 14.083333,
+          "candidate": 14.166667,
+          "delta": {
+            "estimate": 0.083333,
+            "lower": -0.395833,
+            "upper": 0.520833
+          }
+        }
+      }
+    },
+    "blend": {
+      "fingerprints": [
+        "241f3905261c03ed59f9502d295c5b52b81fda258e76b4079ef691ee46e163bb",
+        "ab70024786d06528d47f24960bb103ff321865b404c109189ab52015cf0b5a88"
+      ],
+      "totals": {
+        "turns": 626,
+        "correctGuesses": 731,
+        "wrongTeamHits": 3,
+        "neutralHits": 20,
+        "assassinHits": 0,
+        "forcedProgressGuesses": 0,
+        "fallbackClues": 0
+      },
+      "pairedBoards": 48,
+      "bootstrapIterations": 10000,
+      "metrics": {
+        "correctCardsPerTurn": {
+          "baseline": 1.042899,
+          "candidate": 1.167732,
+          "delta": {
+            "estimate": 0.124832,
+            "lower": 0.090737,
+            "upper": 0.161958
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.333333,
+          "candidate": 0.0625,
+          "delta": {
+            "estimate": -0.270833,
+            "lower": -0.479167,
+            "upper": -0.083333
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0.6875,
+          "candidate": 0.416667,
+          "delta": {
+            "estimate": -0.270833,
+            "lower": -0.5,
+            "upper": -0.020833
+          }
+        },
+        "assassinRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 14.083333,
+          "candidate": 13.041667,
+          "delta": {
+            "estimate": -1.041667,
+            "lower": -1.520833,
+            "upper": -0.5625
+          }
+        }
+      }
+    },
+    "base-mpnet-base": {
+      "fingerprints": [
+        "05bbc7ea499814153c202ca3cc7a8df4f80b03e33503bde1587753efea013b11",
+        "bea28caa2464fa477470d9109413f6fd3668eff2a0b09efceae67c8086df9beb"
+      ],
+      "totals": {
+        "turns": 769,
+        "correctGuesses": 641,
+        "wrongTeamHits": 39,
+        "neutralHits": 84,
+        "assassinHits": 2,
+        "forcedProgressGuesses": 1,
+        "fallbackClues": 0
+      },
+      "pairedBoards": 48,
+      "bootstrapIterations": 10000,
+      "metrics": {
+        "correctCardsPerTurn": {
+          "baseline": 0.83355,
+          "candidate": 0.83355,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.8125,
+          "candidate": 0.8125,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 1.75,
+          "candidate": 1.75,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "assassinRate": {
+          "baseline": 0.041667,
+          "candidate": 0.041667,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 16.020833,
+          "candidate": 16.020833,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        }
+      }
+    },
+    "blend-mpnet-base": {
+      "fingerprints": [
+        "a661ed84fba0387ec224eb07c92a1bad5af8cab0912f184f220740a3b54c3b78",
+        "9c95eca6845b58d720bf15557c2abffa109ce4160562fc6c4b897edd6f233ae4"
+      ],
+      "totals": {
+        "turns": 729,
+        "correctGuesses": 666,
+        "wrongTeamHits": 24,
+        "neutralHits": 49,
+        "assassinHits": 3,
+        "forcedProgressGuesses": 0,
+        "fallbackClues": 0
+      },
+      "pairedBoards": 48,
+      "bootstrapIterations": 10000,
+      "metrics": {
+        "correctCardsPerTurn": {
+          "baseline": 0.83355,
+          "candidate": 0.91358,
+          "delta": {
+            "estimate": 0.08003,
+            "lower": 0.042433,
+            "upper": 0.118608
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0.8125,
+          "candidate": 0.5,
+          "delta": {
+            "estimate": -0.3125,
+            "lower": -0.666667,
+            "upper": 0.041667
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 1.75,
+          "candidate": 1.020833,
+          "delta": {
+            "estimate": -0.729167,
+            "lower": -1.145833,
+            "upper": -0.3125
+          }
+        },
+        "assassinRate": {
+          "baseline": 0.041667,
+          "candidate": 0.0625,
+          "delta": {
+            "estimate": 0.020833,
+            "lower": -0.0625,
+            "upper": 0.125
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 16.020833,
+          "candidate": 15.1875,
+          "delta": {
+            "estimate": -0.833333,
+            "lower": -1.583854,
+            "upper": -0.041667
+          }
+        }
+      }
+    },
+    "base-same": {
+      "fingerprints": [
+        "8d84dd1340575553f7b62d426d85df3b6eb046cebcbc726d4bd0ff64e9c8cf1e",
+        "ea46a0b7f9919f58714cee917277e58ef8f0ac3c9231498be08886872249d657"
+      ],
+      "totals": {
+        "turns": 456,
+        "correctGuesses": 752,
+        "wrongTeamHits": 0,
+        "neutralHits": 0,
+        "assassinHits": 0,
+        "forcedProgressGuesses": 0,
+        "fallbackClues": 0
+      },
+      "pairedBoards": 48,
+      "bootstrapIterations": 10000,
+      "metrics": {
+        "correctCardsPerTurn": {
+          "baseline": 1.649123,
+          "candidate": 1.649123,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "assassinRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 9.5,
+          "candidate": 9.5,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        }
+      }
+    },
+    "blend-same": {
+      "fingerprints": [
+        "235becd6d93a07e956c8577c7c201057a889fe6fbd563254e9feaa933b7e4845",
+        "21429ca226df0a7364b497c5a088ca17ee90bd1b3856f51d58d055ba4813ef88"
+      ],
+      "totals": {
+        "turns": 451,
+        "correctGuesses": 752,
+        "wrongTeamHits": 0,
+        "neutralHits": 0,
+        "assassinHits": 0,
+        "forcedProgressGuesses": 0,
+        "fallbackClues": 0
+      },
+      "pairedBoards": 48,
+      "bootstrapIterations": 10000,
+      "metrics": {
+        "correctCardsPerTurn": {
+          "baseline": 1.649123,
+          "candidate": 1.667406,
+          "delta": {
+            "estimate": 0.018283,
+            "lower": -0.047942,
+            "upper": 0.083805
+          }
+        },
+        "wrongTeamHitsPerGame": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "neutralHitsPerGame": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "assassinRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "fallbackClueRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "stallRate": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "meanTurnsPerGame": {
+          "baseline": 9.5,
+          "candidate": 9.395833,
+          "delta": {
+            "estimate": -0.104167,
+            "lower": -0.520833,
+            "upper": 0.333333
+          }
+        }
+      }
+    }
+  },
+  "scales": {
+    "gemma2": {
+      "scale": 1.26944235,
+      "offset": 0.0030568
+    },
+    "blend-gemma2": {
+      "scale": 1.30872611,
+      "offset": 0.00142499
+    },
+    "blend-minilm-l12": {
+      "scale": 1.20423616,
+      "offset": -0.00071086
+    }
+  }
+}
