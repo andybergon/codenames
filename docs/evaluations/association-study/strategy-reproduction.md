@@ -120,17 +120,92 @@ The first command runs with each Owner on both sides. The duel uses the candidat
 
 ### 3a. Sensitivity checks after independent review
 
+Use the adapter and configuration from `de744b6` for the simulations in this section. The aggregation scripts from the latest study can read stored game files from all stages. Preserve the private cache when moving between study revisions. The initial protocol versions intentionally differ, so a newer adapter will fail the old fingerprint check.
+
 The [second protocol](sensitivity-protocol.json) pins the code and banks for fresh comparisons. The optional `--partner-policy` switch activates a fixed English Core BGE table for BGE turns. Its native mode must match normal gameplay exactly. Matched mode adjusts the cross-model guesser's scores using the same sample and scale calculation as the calibration utility. Compulsory mode takes the highest remaining score until the declared number, first error or game end. The experiment runner verifies the frozen hashes before and after each run. Each batch is private and can be resumed.
 
 ```bash
 node scripts/scoring-bounds-smoke.mjs
 node scripts/benchmark-statistics-smoke.mjs
 node "$S/fixed-speed.mjs"
+ALLOW_REMOTE_MODELS=0 node scripts/benchmark-play-policy.mjs --comparison-only --split custom \
+  --board-offset 7600 --boards 8 --operative-model mpnet-base --output "$D/parity-live.json"
 "$PY" "$S/sensitivity.py" preflight
 "$PY" "$S/sensitivity.py" pace transfer duel
+node "$S/summarize-sensitivity.mjs" preflight screen
+"$PY" "$S/sensitivity.py" paceConfirmation
+node "$S/summarize-sensitivity.mjs" transfer duel confirmation
 ```
 
-The timing run requires the saved first 128 original openings and the byte table. It compares all four selectors on every board, verifies the original opening choices against the game records, and checks full BGE suggestions on 16 partial boards with prior clues. Its load timings exclude the common BGE index and board embeddings. Run without simultaneous simulation work.
+The timing run requires the saved first 128 original openings and the byte table. It compares all four selectors on every board, verifies the original opening choices against the game records, and checks full BGE suggestions on 16 partial boards with prior clues. Its load timings exclude the common BGE index and board embeddings. Run without simultaneous simulation work. The summarizer is available starting at `c95c91f`. For an isolated reproduction on the preceding revision, copy `scripts/association-study/summarize-{sensitivity,strategies}.mjs` from that commit into the disposable study checkout before running these commands.
+
+### 3b. Known-partner strategy
+
+Use `c95c91f` for the [BGE protocol](partner-protocol.json) and its private table. Keep the 30k control and its original manifest present for the vocabulary stage. The first run compares five candidates on both native cached BGE and fresh Node embeddings. The screen selects exactly one by the frozen criteria. The other modes evaluate standard variation and a different embedding family.
+
+```bash
+node "$S/partner-table.mjs"
+node "$S/partner-smoke.mjs" --private
+"$PY" "$S/sensitivity.py" --known preflight screen
+node "$S/summarize-partner.mjs" screen
+"$PY" "$S/sensitivity.py" --known confirmation duel stress
+node "$S/summarize-partner.mjs" final
+```
+
+### 3c. Five vocabulary sizes
+
+Use the [pinned adapters](vocabulary-protocol.json) from `c17711a` with the latest reporting scripts. The table builder checks all 12 million entries in the existing 30k control against the corresponding part of the 100k table. It leaves the control untouched. The other sizes have separate private tables. The ordinary 100k control scores live. Its first harness run incorrectly described it as precomputed. The metadata was corrected and all preflights were rerun before the main games. Where present, the earlier local preflight files are checked for identical outcomes.
+
+```bash
+node "$S/partner-table.mjs" --tiers
+for size in 3000 10000 20000 30000 100000; do
+  "$PY" "$S/sensitivity.py" --tier "$size" preflight
+done
+node "$S/summarize-vocabulary.mjs" preflight
+for size in 3000 10000 20000 30000 100000; do
+  "$PY" "$S/sensitivity.py" --tier "$size" --workers 4 confirmation
+done
+node "$S/summarize-vocabulary.mjs" confirmation
+```
+
+### 3d. Portable clue interpretation
+
+Return to the latest study scripts. The directional runs use a cached local Qwen3 checkpoint and fixed English prompts. The per-word model scores and the graph inputs stay in the private cache. The independent grade screen failed its threshold. Only the preflight and development rows were scored for that screen.
+
+```bash
+export HF_HUB_OFFLINE=1
+"$MLX" "$S/association-tokens.py" --prompt free --preflight
+"$MLX" "$S/association-tokens.py" --prompt free --batch 96
+"$MLX" "$S/association-tokens.py" --prompt link --batch 96 --preflight
+"$MLX" "$S/association-tokens.py" --prompt link --batch 96
+"$PY" "$S/mobile_associations.py"
+"$PY" "$S/mobile-pack.py"
+"$PY" "$S/unknown-clues.py"
+"$MLX" "$S/grade-pair.py" preflight
+"$MLX" "$S/grade-pair.py" development
+"$PY" "$S/grade-evaluate.py"
+node "$S/interpret-openings.mjs"
+"$PY" "$S/interpret-openings.py"
+```
+
+The last pair of commands needs the vocabulary stage's 30k results. It applies the four-model search to the same 512 boards and tests all four policies against a guesser fit on other first picks. The public ranker receives only a clue and the remaining words.
+
+### 3e. Try the methods offline
+
+The private exercises embed their own inputs. The first uses compiled score tables. The second runs the live BGE algorithm and two planners in a worker. It keeps only one hand's prepared rows. Browser tests reject remote requests. They cover Chromium and WebKit with five viewport sizes and simulated touch. Run the Node timing script separately on an otherwise idle machine.
+
+```bash
+node "$S/build-mobile.mjs"
+node "$S/mobile-smoke.mjs"
+node "$S/build-practice.mjs"
+node "$S/practice-smoke.mjs"
+node "$S/practice-speed.mjs"
+node "$S/vocabulary-speed.mjs"
+node "$S/strategy-chart.mjs"
+node "$S/chart-smoke.mjs"
+```
+
+Open `.cache/strategy-study/mobile/compare.html` to test a clue or `.cache/strategy-study/partner/compare.html` to edit the Owner's hand. Keep them private. The comparison pages contain real indexes or fitted orders, require no server and never change the game settings.
 
 ## 4. Offline pilot
 

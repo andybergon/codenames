@@ -1,0 +1,182 @@
+{
+  "node": "v26.15.1",
+  "cpu": "Apple M5 Pro",
+  "boards": 128,
+  "warmups": 8,
+  "owners": [
+    "bge-small",
+    "plan-greedy",
+    "plan-wide"
+  ],
+  "matches": 1920,
+  "protocol": "aa1afc9668b0d305bfcd34cb54ffca9b760b6f8ad15b35e167914c35842d9ad2",
+  "manifest": "9c80d500e5bc79ee17a63c8bf68c249ba0a4f29c696cd58479fdb3eaf06176c8",
+  "results": {
+    "3000": {
+      "current": {
+        "samples": 120,
+        "medianMs": 23.816,
+        "p95Ms": 32.094
+      },
+      "prepare": {
+        "samples": 120,
+        "medianMs": 13.626,
+        "p95Ms": 13.802
+      },
+      "greedy": {
+        "samples": 120,
+        "medianMs": 13.879,
+        "p95Ms": 14.273
+      },
+      "planner": {
+        "samples": 120,
+        "medianMs": 13.845,
+        "p95Ms": 14.215
+      },
+      "greedySelection": {
+        "samples": 120,
+        "medianMs": 0.252,
+        "p95Ms": 0.318
+      },
+      "plannerSelection": {
+        "samples": 120,
+        "medianMs": 0.213,
+        "p95Ms": 0.268
+      }
+    },
+    "10000": {
+      "current": {
+        "samples": 120,
+        "medianMs": 64.916,
+        "p95Ms": 73.135
+      },
+      "prepare": {
+        "samples": 120,
+        "medianMs": 45.431,
+        "p95Ms": 46.079
+      },
+      "greedy": {
+        "samples": 120,
+        "medianMs": 46.273,
+        "p95Ms": 48.234
+      },
+      "planner": {
+        "samples": 120,
+        "medianMs": 46.154,
+        "p95Ms": 46.956
+      },
+      "greedySelection": {
+        "samples": 120,
+        "medianMs": 0.827,
+        "p95Ms": 0.953
+      },
+      "plannerSelection": {
+        "samples": 120,
+        "medianMs": 0.703,
+        "p95Ms": 0.913
+      }
+    },
+    "20000": {
+      "current": {
+        "samples": 120,
+        "medianMs": 122.94,
+        "p95Ms": 138.758
+      },
+      "prepare": {
+        "samples": 120,
+        "medianMs": 90.813,
+        "p95Ms": 92.194
+      },
+      "greedy": {
+        "samples": 120,
+        "medianMs": 92.468,
+        "p95Ms": 96.623
+      },
+      "planner": {
+        "samples": 120,
+        "medianMs": 92.279,
+        "p95Ms": 94.03
+      },
+      "greedySelection": {
+        "samples": 120,
+        "medianMs": 1.583,
+        "p95Ms": 3.668
+      },
+      "plannerSelection": {
+        "samples": 120,
+        "medianMs": 1.384,
+        "p95Ms": 1.934
+      }
+    },
+    "30000": {
+      "current": {
+        "samples": 120,
+        "medianMs": 176.911,
+        "p95Ms": 187.819
+      },
+      "prepare": {
+        "samples": 120,
+        "medianMs": 136.082,
+        "p95Ms": 139.293
+      },
+      "greedy": {
+        "samples": 120,
+        "medianMs": 138.602,
+        "p95Ms": 141.738
+      },
+      "planner": {
+        "samples": 120,
+        "medianMs": 138.313,
+        "p95Ms": 141.327
+      },
+      "greedySelection": {
+        "samples": 120,
+        "medianMs": 2.422,
+        "p95Ms": 2.878
+      },
+      "plannerSelection": {
+        "samples": 120,
+        "medianMs": 2.149,
+        "p95Ms": 2.634
+      }
+    },
+    "100000": {
+      "current": {
+        "samples": 120,
+        "medianMs": 597.54,
+        "p95Ms": 629.797
+      },
+      "prepare": {
+        "samples": 120,
+        "medianMs": 453.915,
+        "p95Ms": 460.634
+      },
+      "greedy": {
+        "samples": 120,
+        "medianMs": 462.791,
+        "p95Ms": 470.574
+      },
+      "planner": {
+        "samples": 120,
+        "medianMs": 461.189,
+        "p95Ms": 467.514
+      },
+      "greedySelection": {
+        "samples": 120,
+        "medianMs": 7.999,
+        "p95Ms": 15.941
+      },
+      "plannerSelection": {
+        "samples": 120,
+        "medianMs": 7.158,
+        "p95Ms": 8.294
+      }
+    }
+  },
+  "scripts": {
+    "practice-engine.mjs": "1cf973150f58a90f2409cc2a0b1569d63894d1c3027cb4be5cd74282ee6911cb",
+    "vocabulary-speed.mjs": "41c6918e3d2eea583e94390f74b9863cd5a6c51ae9dc0bd9e868a95a958b3325",
+    "partner-plan.mjs": "6b07212ad7497c15e11dd0416fa491f50d07b60fe2f32e80c318a5cda37eb65f"
+  },
+  "note": "Rotate sizes on 128 matched Core openings. Each trial starts with the embeddings ready and an empty hand cache. Current runs first, followed by one preparation used by both alternatives. Greedy and planner timings each include the full preparation. Matches cover clue, number and ordered intended words. No load, continuation, network or rendering time. Local Node. No physical phone."
+}

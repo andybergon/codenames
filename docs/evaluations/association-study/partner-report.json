@@ -1,0 +1,707 @@
+{
+  "artifacts": [
+    {
+      "kind": "Frozen rule",
+      "path": "docs/evaluations/association-study/partner-protocol.json"
+    },
+    {
+      "kind": "Candidate selection",
+      "path": "docs/evaluations/association-study/partner-screen.json"
+    },
+    {
+      "kind": "Matched, stress and direct competition",
+      "path": "docs/evaluations/association-study/partner-games.json"
+    },
+    {
+      "kind": "Timing and parity",
+      "path": "docs/evaluations/association-study/practice-speed.json"
+    }
+  ],
+  "baselineReuse": null,
+  "budget": {
+    "actualCostUsd": 0.0,
+    "approvedEstimateUsd": null,
+    "approvedMaxSpendUsd": null,
+    "approvedScopeSha256": null,
+    "estimateCorrection": null,
+    "estimateReconfirmationRequired": false,
+    "estimatedCostUsd": 0.0,
+    "maxSpendUsd": null,
+    "paidAuthorizationPricingEligible": false,
+    "paidCallsMade": false,
+    "paidCallsPlanned": false,
+    "pricingSnapshots": [],
+    "reconfirmationThresholdMultiplier": 2.0,
+    "requiredSpendCeilingUsd": null,
+    "spendCapOverrun": null
+  },
+  "comparison": {
+    "allowedDifferences": [
+      "model"
+    ],
+    "baselineLabel": "Current BGE",
+    "candidateLabel": "Plan remaining groups",
+    "factor": "Owner planning policy",
+    "observedDifferences": [
+      "model.clueReranker",
+      "model.clueScoring.hybrid",
+      "model.id",
+      "model.resultsPerTargetSize"
+    ]
+  },
+  "configuration": {
+    "baseline": {
+      "model": {
+        "clueReranker": null,
+        "clueScoring": {
+          "current": "current-v1",
+          "hybrid": "hybrid-v1"
+        },
+        "id": "bge-small",
+        "resultsPerTargetSize": 6
+      }
+    },
+    "candidate": {
+      "model": {
+        "clueReranker": {
+          "adapter": "189a3d5a4094b33c2b93ae436ab3e6ba6dfe9142933f0ff1517eeace921a2228",
+          "config": {
+            "maxCount": 6,
+            "models": [
+              "bge"
+            ],
+            "plan": true,
+            "separation": 0.02,
+            "shortlist": 126,
+            "slack": 0.015
+          },
+          "implementation": "8aa548fe11ca26416820af9de05d3b3eee9dfa0fd46d5a0d8a17370736a328bf",
+          "manifest": "457cf14854cbb5769d7d62b32cc5a1dbd1b32fdbf28cf33eb246fdc2dd9ba56d",
+          "search": "known-partner-prefix-v1",
+          "selector": "plan-wide",
+          "side": "both",
+          "transport": "local"
+        },
+        "clueScoring": {
+          "current": "current-v1",
+          "hybrid": "known-partner-prefix-v1"
+        },
+        "id": "plan-wide",
+        "resultsPerTargetSize": 126
+      }
+    },
+    "test": {
+      "context": {
+        "locale": "en",
+        "mode": "fresh",
+        "noise": "none",
+        "partner": "same",
+        "protocol": "93b3c201e6cbfd842e95bbad52a7966afe6dc16576c6385820b0faeea2db5fae",
+        "provider": null,
+        "retries": 0,
+        "roles": [
+          "Owner",
+          "Pet"
+        ],
+        "simulator": {
+          "board": {
+            "cardCount": 25,
+            "generationSeed": {
+              "deterministic": true,
+              "firstBoardIndex": 10400,
+              "lastBoardIndex": 10911,
+              "scheme": "Eight bytes: ASCII CODE followed by a big-endian 1-based board index."
+            },
+            "language": "en",
+            "order": "random",
+            "wordContentSha256": "b2bdf45505d9a23da8f127923c62a33be570d9fc1646400ad8038a18e78ab9a2",
+            "wordCount": 400,
+            "wordReuseHistoryBoards": 0,
+            "wordReusePolicy": "fully-random",
+            "wordSet": "official"
+          },
+          "evidence": {
+            "boardCount": 512,
+            "boardOffset": 10400,
+            "heldOutProtocol": null,
+            "split": "custom",
+            "splitRole": "unspecified"
+          },
+          "game": {
+            "fallbackClue": {
+              "enabled": true,
+              "number": 1,
+              "selection": "nearest-legal-indexed-clue-to-one-friendly-card"
+            },
+            "forcedProgressAfterConsecutivePasses": 2,
+            "forcedProgressChoice": "highest-ranked-available-guess",
+            "maxActionsPerGame": 100,
+            "simulatedHumanSeat": {
+              "role": "spymaster",
+              "side": "blue"
+            },
+            "simulationContractVersion": 1,
+            "startingSide": "blue"
+          },
+          "implementation": {
+            "contentSha256": "0d60fd03326808f18dc791714ea72174c41de8158137181227f5c1b16d652faa",
+            "files": [
+              {
+                "file": "src/board-share.js",
+                "sha256": "c5760a235e45c17296f801e8b15d2562ed64ef1b87d18d63f8bcd7e1f6f9aaf7"
+              },
+              {
+                "file": "src/clue-index.js",
+                "sha256": "296a0739d438a75dc40aabdfbdc50aed87a85cfd0dabd8a0c3734d562dd2fccc"
+              },
+              {
+                "file": "src/embeddings.js",
+                "sha256": "9a1ed10d867ccde86802fb645b2ef9667c422536b82fc6f3871b84a4cde5058f"
+              },
+              {
+                "file": "src/model.js",
+                "sha256": "8a6a5e0085e51208add5a1f604e6db653d098c4b2f1e017fde5cad35816c6f0a"
+              },
+              {
+                "file": "src/play/bots.js",
+                "sha256": "832c6a9b89f7c8749973edd7a45e5d05bdcb1d8e69b83e2ed42b21ef28a56736"
+              },
+              {
+                "file": "src/play/concept-ranking.js",
+                "sha256": "2d065d9c75c61ad9aea69070312766977a27b41f354b975a041c5c40c42cb8c9"
+              },
+              {
+                "file": "src/play/game-state.js",
+                "sha256": "c65ffa69648aeb6e95948323f7f381268a1c11f696e57661920d42f87be4995a"
+              },
+              {
+                "file": "src/play/settings.js",
+                "sha256": "b2b8263fee9ed2778a2e5ac63f0471edb392d3e15c543ca2c2fe479e0f122e70"
+              },
+              {
+                "file": "src/word-data.js",
+                "sha256": "154154502bbbc69414a9f99f77e0bc403a514399aca027084c532ab33fd70133"
+              }
+            ]
+          },
+          "operative": {
+            "additionalAggressionVariants": [
+              "dynamic"
+            ],
+            "aggression": "dynamic",
+            "conceptBridges": {
+              "asset": {
+                "contentSha256": "d23c4a06d0dfb491b512349659e2a95bf05b9b8cb15a8a52bc648fbb45c77c01",
+                "directory": "public/data/concepts",
+                "fileCount": 258,
+                "shardStrategy": {
+                  "algorithm": "fnv1a-32",
+                  "buckets": 256
+                },
+                "source": {
+                  "archiveSha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+                  "license": "WordNet 3.0",
+                  "name": "Princeton WordNet 3.0"
+                },
+                "version": 2
+              },
+              "playSetting": "guarded",
+              "requested": "concept",
+              "resolved": "guarded-wordnet"
+            },
+            "extraGuessPolicy": "pass",
+            "guessVariation": "none",
+            "guessVariationRange": {
+              "maximum": 0,
+              "minimum": 0
+            },
+            "modelIndex": {
+              "auxiliaryAssets": [],
+              "centeringMethod": "30000-clue-corpus-mean",
+              "dimensions": 384,
+              "directory": "public/data/model-lab/bge-small",
+              "embeddingRuntime": "transformers",
+              "id": "same",
+              "manifestSha256": "df9997658cb028aac476db5291b03d2fb88a7923304036c651da7206968da8fb",
+              "model": "Xenova/bge-small-en-v1.5",
+              "provider": "local",
+              "quantization": {
+                "scale": 127,
+                "type": "symmetric-int8"
+              },
+              "resolvedModelId": "bge-small",
+              "revision": null,
+              "selectedShards": [
+                {
+                  "bytes": 1578554,
+                  "end": 3000,
+                  "file": "clues-0-3000.json",
+                  "sha256": "e1b5ada2077983a8a544e1542cfda072639904896c958f7223619ac09fae5fe9",
+                  "start": 0
+                },
+                {
+                  "bytes": 3689892,
+                  "end": 10000,
+                  "file": "clues-3000-10000.json",
+                  "sha256": "bcbb4440dbd82efcc22093348f4238b5998a783e0c4de8c35a4bacf19d497766",
+                  "start": 3000
+                },
+                {
+                  "bytes": 10552271,
+                  "end": 30000,
+                  "file": "clues-10000-30000.json",
+                  "sha256": "d10f3a629c61b33a0524b6d866125220c51d75ca5c9af983226cff4680767d82",
+                  "start": 10000
+                }
+              ],
+              "taskPrefix": null
+            },
+            "partnerPolicy": {
+              "adapter": "189a3d5a4094b33c2b93ae436ab3e6ba6dfe9142933f0ff1517eeace921a2228",
+              "fixedEnglishBge": true,
+              "mode": "fresh"
+            },
+            "reranker": null
+          },
+          "randomness": {
+            "boardSeed": "board-index",
+            "clueSelectionRandomized": false,
+            "decisionSeed": "game-seed, turn-number, and event-history-length",
+            "deterministic": true,
+            "operativeVariationSeed": "decision-seed"
+          },
+          "schemaVersion": 2,
+          "scoring": {
+            "similarityCalibration": {
+              "offset": 0,
+              "scale": 1
+            }
+          },
+          "spymaster": {
+            "cluePolicyVariants": [
+              "hybrid"
+            ],
+            "clueRandomShortlistSize": null,
+            "clueRepeatPolicy": "never",
+            "clueSelection": "tempo",
+            "comparisonPolicy": "hybrid",
+            "missedTargetTiming": "late",
+            "modelIndex": {
+              "auxiliaryAssets": [],
+              "centeringMethod": "30000-clue-corpus-mean",
+              "dimensions": 384,
+              "directory": "public/data/model-lab/bge-small",
+              "embeddingRuntime": "transformers",
+              "id": "bge-small",
+              "manifestSha256": "df9997658cb028aac476db5291b03d2fb88a7923304036c651da7206968da8fb",
+              "model": "Xenova/bge-small-en-v1.5",
+              "provider": "local",
+              "quantization": {
+                "scale": 127,
+                "type": "symmetric-int8"
+              },
+              "revision": null,
+              "selectedShards": [
+                {
+                  "bytes": 1578554,
+                  "end": 3000,
+                  "file": "clues-0-3000.json",
+                  "sha256": "e1b5ada2077983a8a544e1542cfda072639904896c958f7223619ac09fae5fe9",
+                  "start": 0
+                },
+                {
+                  "bytes": 3689892,
+                  "end": 10000,
+                  "file": "clues-3000-10000.json",
+                  "sha256": "bcbb4440dbd82efcc22093348f4238b5998a783e0c4de8c35a4bacf19d497766",
+                  "start": 3000
+                },
+                {
+                  "bytes": 10552271,
+                  "end": 30000,
+                  "file": "clues-10000-30000.json",
+                  "sha256": "d10f3a629c61b33a0524b6d866125220c51d75ca5c9af983226cff4680767d82",
+                  "start": 10000
+                }
+              ],
+              "taskPrefix": null
+            },
+            "multiClueTolerance": 10,
+            "vocabularySize": 30000
+          }
+        },
+        "tokenLimits": null,
+        "transport": "Node and precomputed local tables"
+      },
+      "domain": "Treats English research",
+      "fixtures": {
+        "identity": "CODE 10401 through 10912. Same boards and guesser in both arms.",
+        "split": "custom-confirmation"
+      },
+      "outcomeContract": "Local replay and simulation only. No human promotion evidence.",
+      "requiredContextDimensions": [
+        "transport",
+        "roles",
+        "partner",
+        "mode",
+        "simulator",
+        "protocol",
+        "retries",
+        "provider",
+        "tokenLimits",
+        "locale",
+        "noise"
+      ],
+      "scoring": {
+        "contract": "Correct guesses per turn is a ratio of totals. Paired whole-board resampling with 10000 draws and seed treats-20261219-owners. Both sides use one policy for each comparison. Direct competition is a separate experiment."
+      }
+    }
+  },
+  "fingerprints": {
+    "baselineConfigurationSha256": "d77142767e4bea590f4e72367785140f10c5c37de4a651e2884922650572c171",
+    "budgetApprovalScopeSha256": "9fd59cea8b3e2ce01063d7aeb20b3b596e8eb159430d3a5bae80dbab2790575c",
+    "candidateConfigurationSha256": "edd514fafdcf89c640269b689ebdbea5658c4f60b15a63cf5afce010fdfe32e8",
+    "comparisonControlSha256": "431d61e9109d682e8bda5712f11cb744f135a87cec390425a952b75cca0a0623",
+    "testConfigurationSha256": "d63ae2183606935baebe91a92faaeb72a694db62edae401224df5a0653097ff4"
+  },
+  "levelPlans": [
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0.0,
+      "escalationCondition": "The harness is valid and the candidate could matter",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 1,
+      "providerCallCount": 0,
+      "runPlan": "Static contract, fixture, fingerprint, and estimate validation",
+      "stageTotalUsd": 0.0,
+      "stopCondition": "Invalid contract, implausible mechanism, or excessive estimate",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0.0,
+          "label": "Provider calls"
+        }
+      ]
+    },
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "A useful positive signal could change a decision",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 2,
+      "providerCallCount": 0,
+      "runPlan": "Compare five specialists on 96 development boards with native and fresh BGE clues.",
+      "stageTotalUsd": 0,
+      "stopCondition": "Neutral primary signal, reliability regression, or incomplete pairs",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation"
+        }
+      ]
+    },
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "Evidence supports a high-consequence promotion check",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 3,
+      "providerCallCount": 0,
+      "runPlan": "Confirm on 512 paired games per arm. Replay with noisy guesses, a different partner and swapped sides.",
+      "stageTotalUsd": 0,
+      "stopCondition": "A required interval or gate fails, or instability persists",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation"
+        }
+      ]
+    },
+    {
+      "actionability": "actionable",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": null,
+      "escalationCondition": "No automatic escalation",
+      "estimateKind": "unavailable",
+      "largeRelativeToScreen": false,
+      "level": 4,
+      "providerCallCount": null,
+      "runPlan": "Prospective blinded human play would require an independently reviewed protocol. No new human responses or publishing permission.",
+      "stageTotalUsd": null,
+      "stopCondition": "The promotion decision is resolved or any hard gate fails",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": null,
+          "label": "Incremental promotion evidence"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "baseline": 0,
+      "benefitDirection": "lower",
+      "candidate": 0,
+      "definition": "No paid requests in this stage. Previously cached artifacts retain their original costs.",
+      "delta": 0,
+      "family": "cost",
+      "label": "New paid inference",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "USD"
+    },
+    {
+      "baseline": 1.625051,
+      "benefitDirection": "higher",
+      "candidate": 2.146102,
+      "definition": "Ratio of summed friendly guesses to number of turns.",
+      "delta": 0.521051,
+      "family": "gameplay",
+      "interval95": [
+        0.500575,
+        0.541639
+      ],
+      "label": "correctCardsPerTurn",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 9.621094,
+      "benefitDirection": "neutral",
+      "candidate": 6.964844,
+      "definition": "Turns in a complete game. Early endings can reflect mistakes.",
+      "delta": -2.65625,
+      "family": "gameplay",
+      "interval95": [
+        -2.773486,
+        -2.541016
+      ],
+      "label": "meanTurnsPerGame",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.001953,
+      "benefitDirection": "lower",
+      "candidate": 0.003906,
+      "definition": "Opponent cards revealed per game.",
+      "delta": 0.001953,
+      "family": "gameplay",
+      "interval95": [
+        -0.003906,
+        0.009766
+      ],
+      "label": "wrongTeamHitsPerGame",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.005859,
+      "benefitDirection": "lower",
+      "candidate": 0.005859,
+      "definition": "Neutral cards revealed per game.",
+      "delta": 0,
+      "family": "gameplay",
+      "interval95": [
+        -0.009766,
+        0.009766
+      ],
+      "label": "neutralHitsPerGame",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "lower",
+      "candidate": 0.0,
+      "definition": "Fraction of games lost on the Vet.",
+      "delta": 0,
+      "family": "gameplay",
+      "interval95": [
+        0,
+        0
+      ],
+      "label": "assassinRate",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "lower",
+      "candidate": 0.0,
+      "definition": "Fraction of games without a valid ending.",
+      "delta": 0,
+      "family": "gameplay",
+      "interval95": [
+        0,
+        0
+      ],
+      "label": "stallRate",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "lower",
+      "candidate": 0.0,
+      "definition": "Fallback clues as a share of all clues.",
+      "delta": 0,
+      "family": "gameplay",
+      "interval95": [
+        0,
+        0
+      ],
+      "label": "fallbackClueRate",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.656516,
+      "benefitDirection": "neutral",
+      "candidate": 0.925967,
+      "definition": "Share of clues with number two or greater.",
+      "delta": 0.269451,
+      "family": "gameplay",
+      "label": "Multi-card clues",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 96.5906,
+      "benefitDirection": "higher",
+      "candidate": 90.6738,
+      "definition": "Existing project heuristic. An ideal game lasts 8 to 12 turns. No player ratings.",
+      "delta": -5.9168,
+      "family": "gameplay",
+      "label": "Fun Index",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 100,
+      "benefitDirection": "higher",
+      "candidate": 100,
+      "definition": "Boards reaching an ending before the action limit.",
+      "delta": 0,
+      "family": "reliability",
+      "label": "Completed games",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "%"
+    },
+    {
+      "baseline": 100,
+      "benefitDirection": "higher",
+      "candidate": 100,
+      "definition": "Two independent paths matched simulator clues, counts and ordered targets on 128 openings.",
+      "delta": 0,
+      "family": "generation_stability",
+      "label": "Opening replay",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "%"
+    },
+    {
+      "baseline": 173.599,
+      "benefitDirection": "lower",
+      "candidate": 138.128,
+      "definition": "Warm Node selector with vectors available. The planner includes preparing all 25 similarity rows.",
+      "delta": -35.471,
+      "family": "latency",
+      "label": "Fresh board medianMs",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": 31.539,
+      "benefitDirection": "lower",
+      "candidate": 1.942,
+      "definition": "Opening selection with both score tables in memory. Excludes their preparation.",
+      "delta": -29.597,
+      "family": "latency",
+      "label": "Fixed table medianMs",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": 190.732,
+      "benefitDirection": "lower",
+      "candidate": 139.693,
+      "definition": "Warm Node selector with vectors available. The planner includes preparing all 25 similarity rows.",
+      "delta": -51.039,
+      "family": "latency",
+      "label": "Fresh board p95Ms",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": 36.926,
+      "benefitDirection": "lower",
+      "candidate": 2.131,
+      "definition": "Opening selection with both score tables in memory. Excludes their preparation.",
+      "delta": -34.795,
+      "family": "latency",
+      "label": "Fixed table p95Ms",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": null,
+      "benefitDirection": "neutral",
+      "candidate": null,
+      "definition": "Blinded human judgments recorded with their evidence split and eligibility.",
+      "delta": null,
+      "family": "human_alignment",
+      "label": "Human alignment",
+      "measuredAtLevel": null,
+      "requiredFromLevel": 4,
+      "status": "unavailable",
+      "unit": null
+    }
+  ],
+  "recommendations": [],
+  "run": {
+    "evidenceLevel": 3,
+    "id": "2026-12-19-treats-partner",
+    "measuredAt": "2026-12-19",
+    "recommendation": "Restrict this to practice with a known BGE bot. The existing duration heuristic favors longer games. The greedy method offers an intermediate option.",
+    "status": "complete",
+    "summary": "The grouping plan shortened BGE games and won 958 of 1,024 side-swapped games. The same plan increased fatal mistakes with Cohere.",
+    "title": "Planning around a known BGE bot"
+  },
+  "schemaVersion": 1
+}

@@ -1,5 +1,7 @@
 # Treats association study · 2026-12-19
 
+Start with the [partner-specific results](strategy-followup.md) and [interactive vocabulary, speed and accuracy charts](strategy-results.html).
+
 **The [follow-up strategy study](strategies.md) supersedes this initial screen.** It compares the blend with a search that predicts several different guessers. It also reruns retrieval with all visible words. The Cultural Codes target metrics below use a historical restricted pool that omitted untargeted goal cards. The first-guess measures already used all remaining words.
 
 This earlier screen kept the Play defaults and identified a 50/50 BGE-small and MiniLM-L12 clue giver for further study. Google's [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) was the strongest local model here for interpreting a human clue. No new human responses were collected.

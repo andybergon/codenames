@@ -1,0 +1,375 @@
+{
+  "inputs": "18c40793b12bef0498eaa320581241c92e7d3ce99893a42419952282020142f2",
+  "code": "fd5aed927116eb92beacbd6af3be2310b59e23f576d42406b430a134f86a493b",
+  "interpretation": "Rank only. Original family-split fitted model. The curves use direct lowercase BGE on misses and below the retained prefix. Same-model fallback uses raw Gemini or Gemma on misses. Neither simulates passing.",
+  "clues": 30000,
+  "cards": 400,
+  "bytesPerRow": 450,
+  "bits": 9,
+  "evaluations": {
+    "mobile": {
+      "confirmation": {
+        "turns": 1414,
+        "supported": 1229,
+        "plain": {
+          "recall": 0.705504,
+          "multi": 0.606912,
+          "firstAgreement": 0.658571,
+          "avoid": 0.057284
+        },
+        "fallback": {
+          "recall": 0.545203,
+          "multi": 0.472545,
+          "firstAgreement": 0.517857,
+          "avoid": 0.089816
+        },
+        "cachedOnly": {
+          "plain": {
+            "recall": 0.694399,
+            "multi": 0.603535,
+            "firstAgreement": 0.644737,
+            "avoid": 0.058584
+          },
+          "table": {
+            "recall": 0.731421,
+            "multi": 0.64899,
+            "firstAgreement": 0.682566,
+            "avoid": 0.045566
+          }
+        },
+        "curves": {
+          "8": {
+            "bytes": 270000,
+            "recall": 0.67256,
+            "multi": 0.577519,
+            "firstAgreement": 0.638571,
+            "avoid": 0.059406
+          },
+          "16": {
+            "bytes": 540000,
+            "recall": 0.693482,
+            "multi": 0.614664,
+            "firstAgreement": 0.652857,
+            "avoid": 0.053748
+          },
+          "32": {
+            "bytes": 1080000,
+            "recall": 0.696193,
+            "multi": 0.625646,
+            "firstAgreement": 0.652143,
+            "avoid": 0.052334
+          },
+          "64": {
+            "bytes": 2160000,
+            "recall": 0.699022,
+            "multi": 0.625646,
+            "firstAgreement": 0.653571,
+            "avoid": 0.050919
+          },
+          "128": {
+            "bytes": 4320000,
+            "recall": 0.699965,
+            "multi": 0.626938,
+            "firstAgreement": 0.654286,
+            "avoid": 0.052334
+          },
+          "256": {
+            "bytes": 8640000,
+            "recall": 0.699965,
+            "multi": 0.626938,
+            "firstAgreement": 0.654286,
+            "avoid": 0.052334
+          },
+          "400": {
+            "bytes": 13500000,
+            "recall": 0.699965,
+            "multi": 0.626938,
+            "firstAgreement": 0.654286,
+            "avoid": 0.052334
+          }
+        },
+        "fullVsPlain": {
+          "n": 1414,
+          "groups": 416,
+          "delta": -0.00554,
+          "interval": [
+            -0.031622,
+            0.020048
+          ]
+        },
+        "sameModelFallback": {
+          "recall": 0.737683,
+          "multi": 0.64761,
+          "firstAgreement": 0.691429,
+          "avoid": 0.045969
+        }
+      },
+      "strategy": {
+        "turns": 400,
+        "supported": 377,
+        "plain": {
+          "recall": 0.744167,
+          "multi": 0.744167
+        },
+        "fallback": {
+          "recall": 0.624167,
+          "multi": 0.624167
+        },
+        "cachedOnly": {
+          "plain": {
+            "recall": 0.745358,
+            "multi": 0.745358
+          },
+          "table": {
+            "recall": 0.756852,
+            "multi": 0.756852
+          }
+        },
+        "curves": {
+          "8": {
+            "bytes": 270000,
+            "recall": 0.6475,
+            "multi": 0.6475
+          },
+          "16": {
+            "bytes": 540000,
+            "recall": 0.675,
+            "multi": 0.675
+          },
+          "32": {
+            "bytes": 1080000,
+            "recall": 0.709167,
+            "multi": 0.709167
+          },
+          "64": {
+            "bytes": 2160000,
+            "recall": 0.734167,
+            "multi": 0.734167
+          },
+          "128": {
+            "bytes": 4320000,
+            "recall": 0.746667,
+            "multi": 0.746667
+          },
+          "256": {
+            "bytes": 8640000,
+            "recall": 0.743333,
+            "multi": 0.743333
+          },
+          "400": {
+            "bytes": 13500000,
+            "recall": 0.743333,
+            "multi": 0.743333
+          }
+        },
+        "fullVsPlain": {
+          "n": 400,
+          "groups": 264,
+          "delta": -0.000833,
+          "interval": [
+            -0.021667,
+            0.021536
+          ]
+        },
+        "sameModelFallback": {
+          "recall": 0.755,
+          "multi": 0.755
+        }
+      }
+    },
+    "local": {
+      "confirmation": {
+        "turns": 1414,
+        "supported": 1229,
+        "plain": {
+          "recall": 0.671381,
+          "multi": 0.582687,
+          "firstAgreement": 0.63,
+          "avoid": 0.061528
+        },
+        "fallback": {
+          "recall": 0.545203,
+          "multi": 0.472545,
+          "firstAgreement": 0.517857,
+          "avoid": 0.089816
+        },
+        "cachedOnly": {
+          "plain": {
+            "recall": 0.667752,
+            "multi": 0.587302,
+            "firstAgreement": 0.620888,
+            "avoid": 0.065907
+          },
+          "table": {
+            "recall": 0.714605,
+            "multi": 0.637446,
+            "firstAgreement": 0.659539,
+            "avoid": 0.047193
+          }
+        },
+        "curves": {
+          "8": {
+            "bytes": 270000,
+            "recall": 0.667197,
+            "multi": 0.571382,
+            "firstAgreement": 0.630714,
+            "avoid": 0.060113
+          },
+          "16": {
+            "bytes": 540000,
+            "recall": 0.681047,
+            "multi": 0.596899,
+            "firstAgreement": 0.635714,
+            "avoid": 0.054455
+          },
+          "32": {
+            "bytes": 1080000,
+            "recall": 0.685585,
+            "multi": 0.614018,
+            "firstAgreement": 0.636429,
+            "avoid": 0.053748
+          },
+          "64": {
+            "bytes": 2160000,
+            "recall": 0.685113,
+            "multi": 0.61531,
+            "firstAgreement": 0.634286,
+            "avoid": 0.052334
+          },
+          "128": {
+            "bytes": 4320000,
+            "recall": 0.685349,
+            "multi": 0.616602,
+            "firstAgreement": 0.634286,
+            "avoid": 0.053748
+          },
+          "256": {
+            "bytes": 8640000,
+            "recall": 0.685349,
+            "multi": 0.616602,
+            "firstAgreement": 0.634286,
+            "avoid": 0.053748
+          },
+          "400": {
+            "bytes": 13500000,
+            "recall": 0.685349,
+            "multi": 0.616602,
+            "firstAgreement": 0.634286,
+            "avoid": 0.053748
+          }
+        },
+        "fullVsPlain": {
+          "n": 1414,
+          "groups": 416,
+          "delta": 0.013967,
+          "interval": [
+            -0.016525,
+            0.0447
+          ]
+        },
+        "sameModelFallback": {
+          "recall": 0.712105,
+          "multi": 0.627584,
+          "firstAgreement": 0.663571,
+          "avoid": 0.045262
+        }
+      },
+      "strategy": {
+        "turns": 400,
+        "supported": 377,
+        "plain": {
+          "recall": 0.730833,
+          "multi": 0.730833
+        },
+        "fallback": {
+          "recall": 0.624167,
+          "multi": 0.624167
+        },
+        "cachedOnly": {
+          "plain": {
+            "recall": 0.730327,
+            "multi": 0.730327
+          },
+          "table": {
+            "recall": 0.746242,
+            "multi": 0.746242
+          }
+        },
+        "curves": {
+          "8": {
+            "bytes": 270000,
+            "recall": 0.645,
+            "multi": 0.645
+          },
+          "16": {
+            "bytes": 540000,
+            "recall": 0.669167,
+            "multi": 0.669167
+          },
+          "32": {
+            "bytes": 1080000,
+            "recall": 0.704167,
+            "multi": 0.704167
+          },
+          "64": {
+            "bytes": 2160000,
+            "recall": 0.729167,
+            "multi": 0.729167
+          },
+          "128": {
+            "bytes": 4320000,
+            "recall": 0.7325,
+            "multi": 0.7325
+          },
+          "256": {
+            "bytes": 8640000,
+            "recall": 0.733333,
+            "multi": 0.733333
+          },
+          "400": {
+            "bytes": 13500000,
+            "recall": 0.733333,
+            "multi": 0.733333
+          }
+        },
+        "fullVsPlain": {
+          "n": 400,
+          "groups": 264,
+          "delta": 0.0025,
+          "interval": [
+            -0.018719,
+            0.025439
+          ]
+        },
+        "sameModelFallback": {
+          "recall": 0.745833,
+          "multi": 0.745833
+        }
+      }
+    }
+  },
+  "files": {
+    "lookup": {
+      "size": 317936,
+      "hash": "095397db3efba4b107963edaa14d5593f2b4388fedf71eaf1741eb52cf4ac41b"
+    },
+    "direct": {
+      "size": 13500000,
+      "hash": "413546eb3977a30d1df1d12741928aaec0d5a325c904bec16e3b85ead5ebae5c",
+      "prefixesCompared": 7474,
+      "otherRankChanges": 0
+    },
+    "mobile": {
+      "size": 13500000,
+      "hash": "f8a0f69598bce6e1c9576980c8fbf29320d72da9464fce542c4348752734036f",
+      "prefixesCompared": 7474,
+      "otherRankChanges": 0
+    },
+    "local": {
+      "size": 13500000,
+      "hash": "3fe00390f8d6d964e9f07d7edc6a5868013a7113c3873f55f77c2a42d38fdc98",
+      "prefixesCompared": 7474,
+      "otherRankChanges": 0
+    }
+  }
+}

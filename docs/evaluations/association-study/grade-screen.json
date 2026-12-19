@@ -1,0 +1,221 @@
+{
+  "code": "7440172cb680780a22f965e0b0f30ded962ececec839e61afe633b3330a3a661",
+  "inputs": "18c40793b12bef0498eaa320581241c92e7d3ce99893a42419952282020142f2",
+  "run": {
+    "meanDigitMass": 0.999168,
+    "p10DigitMass": 0.998175,
+    "common": 114,
+    "maxProbeGradeError": 0.02385697430045397,
+    "probes": 4,
+    "model": "mlx-community/Qwen3-8B-4bit",
+    "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+    "code": "26ce0889cef225e253b5ea626a6ca1cf0165395a87de6b6f91c325068a8177cf",
+    "public": "2ae7ef50204da1d7c0a24a65da71f2ecea7a2463c740a8d20cf2f6eacbb8dd94",
+    "inputs": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+    "pairs": 14753,
+    "turns": 1381,
+    "prompt": "In a word association game, a teammate wants you to pick certain cards by giving one clue. How likely is a typical English speaker to make the connection between the clue and the candidate card? Consider familiar phrases, compounds, other senses, cultural references, and objects encountered together. A clever explanation that few people would think of counts as weak. Give a rating from 0 to 5. 0 unrelated, 1 remote, 2 weak, 3 plausible, 4 strong, 5 obvious. Reply with a single digit.\nClue: ",
+    "batch": 80,
+    "phase": "development",
+    "hash": "a1a6ac566c87875fadd341d0e2edea13ced239712b4a0c21da9cc5e33901ae1c",
+    "seconds": 181.77,
+    "peakGB": 6.787
+  },
+  "results": {
+    "models": {
+      "gemini": {
+        "recall": 0.702945,
+        "multi": 0.64156,
+        "firstAgreement": 0.64594,
+        "avoid": 0.062998
+      },
+      "grade": {
+        "recall": 0.499022,
+        "multi": 0.541064,
+        "firstAgreement": 0.450622,
+        "avoid": 0.090514
+      },
+      "mobile": {
+        "recall": 0.760089,
+        "multi": 0.670993,
+        "firstAgreement": 0.705925,
+        "avoid": 0.051412
+      },
+      "mixed": {
+        "recall": 0.764012,
+        "multi": 0.689787,
+        "firstAgreement": 0.707388,
+        "avoid": 0.049964
+      }
+    },
+    "n": 1381,
+    "contrasts": {
+      "mixed vs mobile": {
+        "recall": {
+          "byFamily": {
+            "n": 1381,
+            "groups": 317,
+            "delta": 0.003922,
+            "interval": [
+              -0.005662,
+              0.013695
+            ]
+          },
+          "byBoard": {
+            "n": 1381,
+            "groups": 641,
+            "delta": 0.003922,
+            "interval": [
+              -0.003669,
+              0.011837
+            ]
+          }
+        },
+        "multi": {
+          "byFamily": {
+            "n": 235,
+            "groups": 118,
+            "delta": 0.018794,
+            "interval": [
+              0.001961,
+              0.038522
+            ]
+          },
+          "byBoard": {
+            "n": 235,
+            "groups": 180,
+            "delta": 0.018794,
+            "interval": [
+              0.001455,
+              0.037975
+            ]
+          }
+        },
+        "firstAgreement": {
+          "byFamily": {
+            "n": 1367,
+            "groups": 314,
+            "delta": 0.001463,
+            "interval": [
+              -0.007639,
+              0.011188
+            ]
+          },
+          "byBoard": {
+            "n": 1367,
+            "groups": 636,
+            "delta": 0.001463,
+            "interval": [
+              -0.006397,
+              0.009482
+            ]
+          }
+        },
+        "avoid": {
+          "byFamily": {
+            "n": 1381,
+            "groups": 317,
+            "delta": -0.001448,
+            "interval": [
+              -0.007283,
+              0.003991
+            ]
+          },
+          "byBoard": {
+            "n": 1381,
+            "groups": 641,
+            "delta": -0.001448,
+            "interval": [
+              -0.009078,
+              0.006531
+            ]
+          }
+        }
+      },
+      "grade vs gemini": {
+        "recall": {
+          "byFamily": {
+            "n": 1381,
+            "groups": 317,
+            "delta": -0.203922,
+            "interval": [
+              -0.271934,
+              -0.138382
+            ]
+          },
+          "byBoard": {
+            "n": 1381,
+            "groups": 641,
+            "delta": -0.203922,
+            "interval": [
+              -0.234093,
+              -0.175505
+            ]
+          }
+        },
+        "multi": {
+          "byFamily": {
+            "n": 235,
+            "groups": 118,
+            "delta": -0.100496,
+            "interval": [
+              -0.152748,
+              -0.053944
+            ]
+          },
+          "byBoard": {
+            "n": 235,
+            "groups": 180,
+            "delta": -0.100496,
+            "interval": [
+              -0.148801,
+              -0.052645
+            ]
+          }
+        },
+        "firstAgreement": {
+          "byFamily": {
+            "n": 1367,
+            "groups": 314,
+            "delta": -0.195318,
+            "interval": [
+              -0.262547,
+              -0.132561
+            ]
+          },
+          "byBoard": {
+            "n": 1367,
+            "groups": 636,
+            "delta": -0.195318,
+            "interval": [
+              -0.225291,
+              -0.166036
+            ]
+          }
+        },
+        "avoid": {
+          "byFamily": {
+            "n": 1381,
+            "groups": 317,
+            "delta": 0.027516,
+            "interval": [
+              0.009472,
+              0.046145
+            ]
+          },
+          "byBoard": {
+            "n": 1381,
+            "groups": 641,
+            "delta": 0.027516,
+            "interval": [
+              0.009708,
+              0.045847
+            ]
+          }
+        }
+      }
+    }
+  },
+  "passed": false,
+  "selection": "Continue if mean probability of the six digits exceeds 98% and adding the grade raises recall by at least 0.5 percentage points on development. The original base is fixed and only the four-variable combination is cross-fitted here."
+}

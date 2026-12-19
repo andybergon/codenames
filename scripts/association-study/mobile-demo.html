@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Treats · Compare guesses</title>
+<style>
+:root{color-scheme:light dark;--paper:#f8f6f1;--ink:#172e31;--sub:#4e6267;--line:#cdd7d4;--card:#fff;--tone:#006457;--wash:#dff3ea;--focus:#aa410f;--shadow:#233c3508}
+@media(prefers-color-scheme:dark){:root{--paper:#161d20;--ink:#edf5f2;--sub:#b1c6c6;--line:#435459;--card:#232e33;--tone:#8de7cf;--wash:#193e38;--focus:#f8b689;--shadow:transparent}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,sans-serif}
+main{width:min(100%,760px);margin:auto;padding:clamp(12px,4vw,36px)}
+header,.line,.samples,.resultTitle,.badge,.actions{display:flex;align-items:center;gap:8px}
+header,.line,.resultTitle,.actions{justify-content:space-between}
+header{margin-bottom:20px;font-size:17px;font-weight:800;letter-spacing:-.3px}
+.brand{display:flex;align-items:center;gap:8px}
+.mark{display:grid;grid-template-columns:repeat(2,8px);gap:3px;transform:rotate(-10deg)}
+.mark i{background:var(--tone);height:8px;border-radius:3px}
+.mark i:last-child{opacity:.42}
+.badge{color:var(--sub);font-size:13px;font-weight:550;letter-spacing:0}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tone)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,6.45vw,32px);line-height:1.16;letter-spacing:-.8px}
+h2{font-size:17px;line-height:1.3}
+.samples{gap:6px;flex-wrap:wrap;margin:15px 0}
+button,input,textarea,select{font:inherit;color:inherit;background:var(--card);border-radius:11px;border:1px solid var(--line);min-height:46px}
+input,textarea,select{padding:10px 12px;width:100%;min-width:0}
+button,summary,select{cursor:pointer;touch-action:manipulation}
+button{padding:8px 14px;font-weight:650;font-size:14px}
+button:active{transform:translateY(1px)}
+button:hover{border-color:var(--tone)}
+button[aria-pressed=true]{color:var(--tone);border-color:var(--tone);background:var(--wash)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.samples button{flex:1;padding:8px 7px;font-size:14px}
+fieldset{border:0;padding:0;min-width:0;margin:0}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:10px;margin-bottom:12px}
+label,.label,summary{font-size:14px;font-weight:650}
+label{display:block}
+label input,label select{display:block;font-weight:500;font-size:16px;margin-top:5px}
+select{appearance:none;-webkit-appearance:none;height:46px;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 18px) 52%,calc(100% - 12px) 52%;background-repeat:no-repeat}
+#counter,small{font-size:13px;color:var(--sub)}
+textarea{display:block;margin:5px 0 0;resize:vertical;min-height:78px;line-height:1.42}
+#hint{font-size:13px;margin:6px 0 11px;color:var(--sub)}
+.actions{gap:10px}
+#compare{background:var(--tone);color:var(--paper);border-color:var(--tone);flex:1}
+#compare:hover{filter:brightness(.92)}
+#result{margin-top:22px}
+#note{margin:0 0 12px;color:var(--sub);font-size:14px}
+#resultTitle{text-transform:capitalize;overflow-wrap:anywhere}
+.resultTitle{margin-bottom:4px;flex-wrap:wrap}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+.panel{padding:13px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px var(--shadow)}
+.panel.new{background:var(--wash);border-color:transparent}
+.panel h2{font-size:14px}
+.panel.new h2,.panel.new li b{color:var(--tone)}
+ol{margin:8px 0 0;padding:0;list-style:none}
+li{display:flex;align-items:baseline;gap:7px;padding:8px 0 6px;border-top:1px solid var(--line);font-size:15px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+li b{font:500 12px/1.2 ui-monospace,monospace;color:var(--sub);min-width:1ch}
+details{margin-top:16px;color:var(--sub);font-size:14px}
+details p{margin:7px 0}
+summary{min-height:44px;padding:10px 0}
+#error{color:var(--focus);font-size:15px;font-weight:600;overflow-wrap:anywhere;margin-top:12px}
+#error:empty{display:none}
+@media(max-width:380px){header{margin-bottom:12px}.samples button{font-size:13px}.panel{padding:10px}.panel h2{font-size:13px}li{font-size:14px;gap:5px}main{padding:12px}.fields{grid-template-columns:1fr 72px}button{padding-inline:10px}}
+</style>
+<main>
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Treats</div><span class="badge">Offline experiment</span></header>
+<h1>Compare guesses</h1>
+<div class="samples" aria-label="Example boards" role="group">
+<button type="button" data-sample="apple">Apple</button><button type="button" data-sample="orbit">Orbit</button><button type="button" data-sample="bat">Bat</button><button type="button" data-sample="royal">Royal</button>
+</div>
+<form autocomplete="off">
+<div class="fields">
+<label>Clue<input id="cue" autocapitalize="off" spellcheck="false" maxlength="64"></label>
+<label>Count<select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+</div>
+<div class="line"><label for="words">Visible cards</label><span id="counter"></span></div>
+<textarea id="words" rows="2" spellcheck="false" maxlength="600" aria-describedby="hint"></textarea>
+<p id="hint">Separate English Core cards with commas or new lines.</p>
+<div class="actions"><button id="shuffle" type="button">New board</button><button id="compare" type="submit">Compare</button></div>
+<p role="alert" id="error"></p>
+</form>
+<section id="result" aria-live="polite">
+<div class="resultTitle"><h2 id="resultTitle"></h2><small id="matching"></small></div>
+<p id="note">Cards appear in guess order.</p>
+<div class="columns">
+<section class="panel"><h2>Gemini alone</h2><ol id="directList"></ol></section>
+<section class="panel new"><h2>With associations</h2><ol id="mobileList"></ol></section>
+</div>
+</section>
+<details><summary>How this works</summary>
+<p>Gemini alone ranks each word by its embedding. The second method also uses Gemma, word associations, Qwen predictions and a small learned adjustment.</p>
+<p>Both rankings were calculated in advance. The file contains two lookup tables for 30,000 clues and 400 Core cards. No model loads here and nothing leaves the device.</p>
+<p>Only the words matter. This comparison has no team key or intended answer. It always shows the requested number of guesses, so it cannot evaluate a decision to pass. The examples illustrate behavior and do not measure accuracy.</p>
+</details>
+</main>
+<!-- private tables -->
+<script>
+"use strict";
+/* public ranking */
+const dictionary=/* private dictionary */;
+const chunkSize=/* page length */;
+const el=id=>document.getElementById(id);
+const samples={
+  apple:["MAPLE","PIE","ORANGE","BERRY","KIWI","ROBOT","MOON","SHARK","KING"],
+  orbit:["MOON","STAR","RING","CIRCLE","ALIEN","SATELLITE","SHIP","MERCURY","SPIDER","WATCH"],
+  bat:["BALL","CLUB","BUG","STADIUM","FLY","WITCH","GLOVE","NIGHT","PITCH","STICK"],
+  royal:["CAPITAL","LONDON","SHIP","KING","PRINCESS","FRANCE","QUEEN","KNIGHT","PLANE","RING","STAR","CROWN"]
+};
+function open(key){
+  return createMobileReader(dictionary,i=>{
+    const block=el(key+"-"+Math.floor(i/chunkSize));
+    const offset=i%chunkSize*600;
+    return Uint8Array.from(atob(block.textContent.slice(offset,offset+600)),c=>c.charCodeAt(0));
+  });
+}
+const direct=open("direct"), mobile=open("mobile");
+const words=()=>el("words").value.split(/[,\n]+/u).map(w=>w.trim().replace(/\s+/gu," ").toUpperCase()).filter(Boolean);
+function show(id,order,board,count){
+  const list=order.slice(0,count).map((j,i)=>{
+    const row=document.createElement("li"),index=document.createElement("b");
+    index.textContent=String(i+1);
+    row.append(index,document.createTextNode(board[j]));
+    return row;
+  });
+  el(id).replaceChildren(...list);
+}
+function compare(){
+  const req={clue:el("cue").value.trim(),words:words()};
+  const n=Number(el("count").value);
+  el("error").textContent="";
+  el("result").hidden=true;
+  try {
+    if (n>req.words.length) throw Error("Enter at least as many cards as guesses.");
+    const a=direct(req), b=mobile(req);
+    show("directList",a,req.words,n);
+    show("mobileList",b,req.words,n);
+    const matches=a.slice(0,n).filter(i=>b.slice(0,n).includes(i)).length;
+    el("matching").textContent=matches+" of "+n+" in common";
+    el("resultTitle").textContent=req.clue.toLowerCase()+" · "+n;
+    el("result").hidden=false;
+  } catch(e) { el("error").textContent=e.message; }
+}
+function changed(sample){
+  el("counter").textContent=words().length+" / 25";
+  el("error").textContent="";
+  el("result").hidden=true;
+  for(const key of document.querySelectorAll("[data-sample]")) key.setAttribute("aria-pressed",String(key.dataset.sample===sample));
+}
+function select(name){
+  el("cue").value=name;
+  el("count").value="2";
+  el("words").value=samples[name].join(", ");
+  changed(name);
+  compare();
+}
+el("shuffle").onclick=()=>{
+  const keys=dictionary.cards.slice().filter(w=>w!==el("cue").value.trim().toLowerCase());
+  for(let i=0;i<25;i++){
+    const j=i+Math.floor(Math.random()*(keys.length-i));
+    [keys[i],keys[j]]=[keys[j],keys[i]];
+  }
+  el("words").value=keys.slice(0,25).join(", ").toUpperCase();
+  changed();
+  compare();
+};
+for(const btn of document.querySelectorAll("[data-sample]")) btn.onclick=()=>select(btn.dataset.sample);
+for(const id of ["cue","words","count"]) el(id).oninput=()=>changed();
+document.querySelector("form").onsubmit=e=>{e.preventDefault();compare();};
+select("apple");
+</script></html>

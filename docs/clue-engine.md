@@ -42,7 +42,7 @@ Each pair computes the board's forbidden forms once per language and applies eac
 
 ## Research on public observations
 
-The [English association study](evaluations/association-study/strategies.md) evaluates a separate 30k Owner search and an int8 guesser with external word associations. Its [offline commands](evaluations/association-study/strategy-reproduction.md) use private artifacts. Neither approach changes the browser, private host or cloud defaults. Use every visible word for retrieval and apply target and danger labels only after sorting.
+The [English association study](evaluations/association-study/strategy-followup.md) evaluates separate Owner policies for known BGE bot pairs and unfamiliar partners. It also compares private precomputed card orders and a small int8 fallback projection for the guesser. Its [offline exercises](evaluations/association-study/strategy-reproduction.md) use local files. The browser, private host and cloud defaults stay unchanged. Use every visible word for retrieval and apply target and danger labels only after sorting.
 
 ## Cloud server play
 

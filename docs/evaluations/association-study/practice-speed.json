@@ -1,0 +1,74 @@
+{
+  "node": "v26.15.1",
+  "cpu": "Apple M5 Pro",
+  "initMs": {
+    "current": 9845.545,
+    "greedy": 74.1,
+    "planner": 74.438
+  },
+  "boards": 128,
+  "warmups": 8,
+  "profiles": [
+    "current",
+    "greedy",
+    "planner"
+  ],
+  "results": {
+    "demo-current": {
+      "samples": 120,
+      "medianMs": 173.599,
+      "p95Ms": 190.732
+    },
+    "demo-prepare": {
+      "samples": 120,
+      "medianMs": 135.885,
+      "p95Ms": 137.411
+    },
+    "demo-greedy": {
+      "samples": 120,
+      "medianMs": 2.395,
+      "p95Ms": 2.678
+    },
+    "demo-plan": {
+      "samples": 120,
+      "medianMs": 2.205,
+      "p95Ms": 2.459
+    },
+    "demo-plannerWithPrep": {
+      "samples": 120,
+      "medianMs": 138.128,
+      "p95Ms": 139.693
+    },
+    "demo-greedyWithPrep": {
+      "samples": 120,
+      "medianMs": 138.318,
+      "p95Ms": 140.469
+    },
+    "fixed-planner": {
+      "samples": 120,
+      "medianMs": 1.942,
+      "p95Ms": 2.131
+    },
+    "fixed-current": {
+      "samples": 120,
+      "medianMs": 31.539,
+      "p95Ms": 36.926
+    },
+    "fixed-greedy": {
+      "samples": 120,
+      "medianMs": 1.987,
+      "p95Ms": 2.151
+    }
+  },
+  "offlineHtmlBytes": 16725619,
+  "scripts": {
+    "practice-engine.mjs": "1cf973150f58a90f2409cc2a0b1569d63894d1c3027cb4be5cd74282ee6911cb",
+    "practice-speed.mjs": "959735f9a5d55b8d9da64a94a5c537a91e1a333f68c96759d950174ec6a83675",
+    "partner-plan.mjs": "6b07212ad7497c15e11dd0416fa491f50d07b60fe2f32e80c318a5cda37eb65f",
+    "build-practice.mjs": "7055aac7a1a925ff5f3615e76ef339ab87a7905aa9f915e5604a3e6c070bbb11",
+    "practice-demo.html": "5d0644cf9fceff87272564d7be9a1addd2aa516e605be3ec5c0851d906deeceb"
+  },
+  "protocol": "93b3c201e6cbfd842e95bbad52a7966afe6dc16576c6385820b0faeea2db5fae",
+  "bank": "457cf14854cbb5769d7d62b32cc5a1dbd1b32fdbf28cf33eb246fdc2dd9ba56d",
+  "note": "128 identical Core boards, 30k clues. Both paths matched the clue, count and ordered intended words from each stored opening. Fixed timings rotate the order and exclude table setup. Demo timings cover the current live path and a fresh 25-row preparation for the new selectors. Full multi-turn illustrations and UI are excluded. All timings in Node with vectors already available. No network or physical mobile device."
+}

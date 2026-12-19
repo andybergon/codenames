@@ -1,0 +1,812 @@
+{
+  "code": "865f4fc0322340549c963e9e1121ae88dbefe4951905dba942ae94f545978da0",
+  "input": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+  "hash": "19e1afdb252c7a914dda88e6b18313fbb73e9a55e3b90310265fe3f2857bd48a",
+  "sizes": {
+    "q8": 155200,
+    "words": 400,
+    "dimensions": 384
+  },
+  "design": "Compare raw BGE on clues outside the bank with a linear projection of 30k teacher scores into the BGE basis. Primary is mixed-q8. Local uses only Gemma. Neither projection uses game labels. NearestEight uses BGE to retrieve eight bank cues and average their mixed teacher scores.",
+  "limits": "Core only. Float32 BGE input replay. The guesser still has to embed the clue. No conclusions about human games or clues found in the table.",
+  "results": {
+    "allCC": {
+      "turns": 606,
+      "distinct": 378,
+      "comparisons": {
+        "bge": {
+          "metrics": {
+            "recall": 0.434543,
+            "multi": 0.391586,
+            "firstAgreement": 0.412752,
+            "avoid": 0.115512
+          },
+          "family": {
+            "n": 606,
+            "groups": 364,
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "board": {
+            "n": 606,
+            "groups": 393,
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "gemma": {
+          "metrics": {
+            "recall": 0.620737,
+            "multi": 0.545307,
+            "firstAgreement": 0.590604,
+            "avoid": 0.066007
+          },
+          "family": {
+            "n": 606,
+            "groups": 364,
+            "delta": 0.186194,
+            "interval": [
+              0.134336,
+              0.238953
+            ]
+          },
+          "board": {
+            "n": 606,
+            "groups": 393,
+            "delta": 0.186194,
+            "interval": [
+              0.146038,
+              0.225284
+            ]
+          }
+        },
+        "gemini": {
+          "metrics": {
+            "recall": 0.688944,
+            "multi": 0.597087,
+            "firstAgreement": 0.649329,
+            "avoid": 0.067657
+          },
+          "family": {
+            "n": 606,
+            "groups": 364,
+            "delta": 0.2544,
+            "interval": [
+              0.202135,
+              0.307191
+            ]
+          },
+          "board": {
+            "n": 606,
+            "groups": 393,
+            "delta": 0.2544,
+            "interval": [
+              0.213609,
+              0.296553
+            ]
+          }
+        },
+        "local-linear": {
+          "metrics": {
+            "recall": 0.432893,
+            "multi": 0.411003,
+            "firstAgreement": 0.409396,
+            "avoid": 0.09901
+          },
+          "family": {
+            "n": 606,
+            "groups": 364,
+            "delta": -0.00165,
+            "interval": [
+              -0.039349,
+              0.035901
+            ]
+          },
+          "board": {
+            "n": 606,
+            "groups": 393,
+            "delta": -0.00165,
+            "interval": [
+              -0.035536,
+              0.032136
+            ]
+          }
+        },
+        "local-regularized": {
+          "metrics": {
+            "recall": 0.458608,
+            "multi": 0.455502,
+            "firstAgreement": 0.431208,
+            "avoid": 0.110561
+          },
+          "family": {
+            "n": 606,
+            "groups": 364,
+            "delta": 0.024065,
+            "interval": [
+              -0.001949,
+              0.050101
+            ]
+          },
+          "board": {
+            "n": 606,
+            "groups": 393,
+            "delta": 0.024065,
+            "interval": [
+              -0.002443,
+              0.052226
+            ]
+          }
+        },
+        "local-q8": {
+          "metrics": {
+            "recall": 0.458608,
+            "multi": 0.455502,
+            "firstAgreement": 0.432886,
+            "avoid": 0.110561
+          },
+          "family": {
+            "n": 606,
+            "groups": 364,
+            "delta": 0.024065,
+            "interval": [
+              -0.001949,
+              0.050101
+            ]
+          },
+          "board": {
+            "n": 606,
+            "groups": 393,
+            "delta": 0.024065,
+            "interval": [
+              -0.002443,
+              0.052226
+            ]
+          }
+        },
+        "mixed-linear": {
+          "metrics": {
+            "recall": 0.447745,
+            "multi": 0.440129,
+            "firstAgreement": 0.424497,
+            "avoid": 0.107261
+          },
+          "family": {
+            "n": 606,
+            "groups": 364,
+            "delta": 0.013201,
+            "interval": [
+              -0.024365,
+              0.052689
+            ]
+          },
+          "board": {
+            "n": 606,
+            "groups": 393,
+            "delta": 0.013201,
+            "interval": [
+              -0.021925,
+              0.048254
+            ]
+          }
+        },
+        "mixed-regularized": {
+          "metrics": {
+            "recall": 0.468784,
+            "multi": 0.447411,
+            "firstAgreement": 0.447987,
+            "avoid": 0.107261
+          },
+          "family": {
+            "n": 606,
+            "groups": 364,
+            "delta": 0.034241,
+            "interval": [
+              0.006684,
+              0.06163
+            ]
+          },
+          "board": {
+            "n": 606,
+            "groups": 393,
+            "delta": 0.034241,
+            "interval": [
+              0.007347,
+              0.061715
+            ]
+          }
+        },
+        "mixed-q8": {
+          "metrics": {
+            "recall": 0.472085,
+            "multi": 0.447411,
+            "firstAgreement": 0.45302,
+            "avoid": 0.107261
+          },
+          "family": {
+            "n": 606,
+            "groups": 364,
+            "delta": 0.037541,
+            "interval": [
+              0.008028,
+              0.067154
+            ]
+          },
+          "board": {
+            "n": 606,
+            "groups": 393,
+            "delta": 0.037541,
+            "interval": [
+              0.011437,
+              0.064277
+            ]
+          }
+        },
+        "nearestEight": {
+          "metrics": {
+            "recall": 0.485011,
+            "multi": 0.436084,
+            "firstAgreement": 0.447987,
+            "avoid": 0.074257
+          },
+          "family": {
+            "n": 606,
+            "groups": 364,
+            "delta": 0.050468,
+            "interval": [
+              0.009339,
+              0.092426
+            ]
+          },
+          "board": {
+            "n": 606,
+            "groups": 393,
+            "delta": 0.050468,
+            "interval": [
+              0.011576,
+              0.089626
+            ]
+          }
+        }
+      }
+    },
+    "development": {
+      "turns": 94,
+      "distinct": 64,
+      "comparisons": {
+        "bge": {
+          "metrics": {
+            "recall": 0.393617,
+            "multi": 0.4375,
+            "firstAgreement": 0.408602,
+            "avoid": 0.095745
+          },
+          "family": {
+            "n": 94,
+            "groups": 63,
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "board": {
+            "n": 94,
+            "groups": 88,
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "gemma": {
+          "metrics": {
+            "recall": 0.58156,
+            "multi": 0.666667,
+            "firstAgreement": 0.526882,
+            "avoid": 0.074468
+          },
+          "family": {
+            "n": 94,
+            "groups": 63,
+            "delta": 0.187943,
+            "interval": [
+              0.095238,
+              0.285048
+            ]
+          },
+          "board": {
+            "n": 94,
+            "groups": 88,
+            "delta": 0.187943,
+            "interval": [
+              0.111702,
+              0.269101
+            ]
+          }
+        },
+        "gemini": {
+          "metrics": {
+            "recall": 0.657801,
+            "multi": 0.677083,
+            "firstAgreement": 0.591398,
+            "avoid": 0.06383
+          },
+          "family": {
+            "n": 94,
+            "groups": 63,
+            "delta": 0.264184,
+            "interval": [
+              0.136696,
+              0.388889
+            ]
+          },
+          "board": {
+            "n": 94,
+            "groups": 88,
+            "delta": 0.264184,
+            "interval": [
+              0.164948,
+              0.364598
+            ]
+          }
+        },
+        "local-linear": {
+          "metrics": {
+            "recall": 0.409574,
+            "multi": 0.53125,
+            "firstAgreement": 0.344086,
+            "avoid": 0.117021
+          },
+          "family": {
+            "n": 94,
+            "groups": 63,
+            "delta": 0.015957,
+            "interval": [
+              -0.086031,
+              0.111608
+            ]
+          },
+          "board": {
+            "n": 94,
+            "groups": 88,
+            "delta": 0.015957,
+            "interval": [
+              -0.059783,
+              0.093407
+            ]
+          }
+        },
+        "local-regularized": {
+          "metrics": {
+            "recall": 0.434397,
+            "multi": 0.614583,
+            "firstAgreement": 0.387097,
+            "avoid": 0.12766
+          },
+          "family": {
+            "n": 94,
+            "groups": 63,
+            "delta": 0.04078,
+            "interval": [
+              -0.035,
+              0.113335
+            ]
+          },
+          "board": {
+            "n": 94,
+            "groups": 88,
+            "delta": 0.04078,
+            "interval": [
+              -0.018116,
+              0.099638
+            ]
+          }
+        },
+        "local-q8": {
+          "metrics": {
+            "recall": 0.434397,
+            "multi": 0.614583,
+            "firstAgreement": 0.387097,
+            "avoid": 0.12766
+          },
+          "family": {
+            "n": 94,
+            "groups": 63,
+            "delta": 0.04078,
+            "interval": [
+              -0.035,
+              0.113335
+            ]
+          },
+          "board": {
+            "n": 94,
+            "groups": 88,
+            "delta": 0.04078,
+            "interval": [
+              -0.018116,
+              0.099638
+            ]
+          }
+        },
+        "mixed-linear": {
+          "metrics": {
+            "recall": 0.407801,
+            "multi": 0.520833,
+            "firstAgreement": 0.344086,
+            "avoid": 0.117021
+          },
+          "family": {
+            "n": 94,
+            "groups": 63,
+            "delta": 0.014184,
+            "interval": [
+              -0.08935,
+              0.110043
+            ]
+          },
+          "board": {
+            "n": 94,
+            "groups": 88,
+            "delta": 0.014184,
+            "interval": [
+              -0.064526,
+              0.092396
+            ]
+          }
+        },
+        "mixed-regularized": {
+          "metrics": {
+            "recall": 0.409574,
+            "multi": 0.53125,
+            "firstAgreement": 0.376344,
+            "avoid": 0.12766
+          },
+          "family": {
+            "n": 94,
+            "groups": 63,
+            "delta": 0.015957,
+            "interval": [
+              -0.029412,
+              0.061798
+            ]
+          },
+          "board": {
+            "n": 94,
+            "groups": 88,
+            "delta": 0.015957,
+            "interval": [
+              -0.027819,
+              0.061114
+            ]
+          }
+        },
+        "mixed-q8": {
+          "metrics": {
+            "recall": 0.409574,
+            "multi": 0.53125,
+            "firstAgreement": 0.376344,
+            "avoid": 0.12766
+          },
+          "family": {
+            "n": 94,
+            "groups": 63,
+            "delta": 0.015957,
+            "interval": [
+              -0.029412,
+              0.061798
+            ]
+          },
+          "board": {
+            "n": 94,
+            "groups": 88,
+            "delta": 0.015957,
+            "interval": [
+              -0.027819,
+              0.061114
+            ]
+          }
+        },
+        "nearestEight": {
+          "metrics": {
+            "recall": 0.446809,
+            "multi": 0.375,
+            "firstAgreement": 0.387097,
+            "avoid": 0.106383
+          },
+          "family": {
+            "n": 94,
+            "groups": 63,
+            "delta": 0.053191,
+            "interval": [
+              -0.005682,
+              0.117021
+            ]
+          },
+          "board": {
+            "n": 94,
+            "groups": 88,
+            "delta": 0.053191,
+            "interval": [
+              -0.010989,
+              0.126316
+            ]
+          }
+        }
+      }
+    },
+    "confirmation": {
+      "turns": 185,
+      "distinct": 86,
+      "comparisons": {
+        "bge": {
+          "metrics": {
+            "recall": 0.490991,
+            "multi": 0.438272,
+            "firstAgreement": 0.467391,
+            "avoid": 0.097297
+          },
+          "family": {
+            "n": 185,
+            "groups": 80,
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "board": {
+            "n": 185,
+            "groups": 161,
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "gemma": {
+          "metrics": {
+            "recall": 0.695495,
+            "multi": 0.54321,
+            "firstAgreement": 0.690217,
+            "avoid": 0.032432
+          },
+          "family": {
+            "n": 185,
+            "groups": 80,
+            "delta": 0.204505,
+            "interval": [
+              0.112923,
+              0.299732
+            ]
+          },
+          "board": {
+            "n": 185,
+            "groups": 161,
+            "delta": 0.204505,
+            "interval": [
+              0.135471,
+              0.275136
+            ]
+          }
+        },
+        "gemini": {
+          "metrics": {
+            "recall": 0.779279,
+            "multi": 0.635802,
+            "firstAgreement": 0.75,
+            "avoid": 0.048649
+          },
+          "family": {
+            "n": 185,
+            "groups": 80,
+            "delta": 0.288288,
+            "interval": [
+              0.203169,
+              0.388572
+            ]
+          },
+          "board": {
+            "n": 185,
+            "groups": 161,
+            "delta": 0.288288,
+            "interval": [
+              0.215201,
+              0.361115
+            ]
+          }
+        },
+        "local-linear": {
+          "metrics": {
+            "recall": 0.50991,
+            "multi": 0.45679,
+            "firstAgreement": 0.494565,
+            "avoid": 0.07027
+          },
+          "family": {
+            "n": 185,
+            "groups": 80,
+            "delta": 0.018919,
+            "interval": [
+              -0.06038,
+              0.116676
+            ]
+          },
+          "board": {
+            "n": 185,
+            "groups": 161,
+            "delta": 0.018919,
+            "interval": [
+              -0.053408,
+              0.090168
+            ]
+          }
+        },
+        "local-regularized": {
+          "metrics": {
+            "recall": 0.526126,
+            "multi": 0.493827,
+            "firstAgreement": 0.521739,
+            "avoid": 0.091892
+          },
+          "family": {
+            "n": 185,
+            "groups": 80,
+            "delta": 0.035135,
+            "interval": [
+              -0.019284,
+              0.083878
+            ]
+          },
+          "board": {
+            "n": 185,
+            "groups": 161,
+            "delta": 0.035135,
+            "interval": [
+              -0.016484,
+              0.088599
+            ]
+          }
+        },
+        "local-q8": {
+          "metrics": {
+            "recall": 0.526126,
+            "multi": 0.493827,
+            "firstAgreement": 0.527174,
+            "avoid": 0.091892
+          },
+          "family": {
+            "n": 185,
+            "groups": 80,
+            "delta": 0.035135,
+            "interval": [
+              -0.019284,
+              0.083878
+            ]
+          },
+          "board": {
+            "n": 185,
+            "groups": 161,
+            "delta": 0.035135,
+            "interval": [
+              -0.016484,
+              0.088599
+            ]
+          }
+        },
+        "mixed-linear": {
+          "metrics": {
+            "recall": 0.536036,
+            "multi": 0.487654,
+            "firstAgreement": 0.532609,
+            "avoid": 0.07027
+          },
+          "family": {
+            "n": 185,
+            "groups": 80,
+            "delta": 0.045045,
+            "interval": [
+              -0.02851,
+              0.145837
+            ]
+          },
+          "board": {
+            "n": 185,
+            "groups": 161,
+            "delta": 0.045045,
+            "interval": [
+              -0.027027,
+              0.118797
+            ]
+          }
+        },
+        "mixed-regularized": {
+          "metrics": {
+            "recall": 0.55045,
+            "multi": 0.512346,
+            "firstAgreement": 0.548913,
+            "avoid": 0.075676
+          },
+          "family": {
+            "n": 185,
+            "groups": 80,
+            "delta": 0.059459,
+            "interval": [
+              0.000943,
+              0.126329
+            ]
+          },
+          "board": {
+            "n": 185,
+            "groups": 161,
+            "delta": 0.059459,
+            "interval": [
+              0.004706,
+              0.117427
+            ]
+          }
+        },
+        "mixed-q8": {
+          "metrics": {
+            "recall": 0.561261,
+            "multi": 0.512346,
+            "firstAgreement": 0.565217,
+            "avoid": 0.075676
+          },
+          "family": {
+            "n": 185,
+            "groups": 80,
+            "delta": 0.07027,
+            "interval": [
+              0.003234,
+              0.132505
+            ]
+          },
+          "board": {
+            "n": 185,
+            "groups": 161,
+            "delta": 0.07027,
+            "interval": [
+              0.021505,
+              0.124295
+            ]
+          }
+        },
+        "nearestEight": {
+          "metrics": {
+            "recall": 0.543243,
+            "multi": 0.574074,
+            "firstAgreement": 0.51087,
+            "avoid": 0.054054
+          },
+          "family": {
+            "n": 185,
+            "groups": 80,
+            "delta": 0.052252,
+            "interval": [
+              -0.027211,
+              0.132961
+            ]
+          },
+          "board": {
+            "n": 185,
+            "groups": 161,
+            "delta": 0.052252,
+            "interval": [
+              -0.025,
+              0.127027
+            ]
+          }
+        }
+      }
+    }
+  }
+}

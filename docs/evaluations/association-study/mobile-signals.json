@@ -1,0 +1,2563 @@
+{
+  "scripts": {
+    "association-tokens.py": "866979501e9ba2edb21eda3caaebe13afe4e61479f51aedb1ad6c1cf4c6cfc00",
+    "mobile_associations.py": "86c63d095782c2315646a8ef8af6793ce527bd9f2146e5a5902b8966c8ecce44",
+    "interpretation.py": "526c50ab23a811f8a65b93584a141efa51dc9b713cb7717f7c7da21c5bc8f89b",
+    "residual.py": "c9030b2ba4c2191ae7a5a88c740a11fccd6dafcbe3b71cdbe5b4799e72a6328b",
+    "public_features.py": "9f6e4a71dde2d6da5a5ef586f951842715e54dcb084719e562671a9045a38d6b"
+  },
+  "inputs": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+  "recipes": {
+    "links16": [
+      [
+        "gemini_cos",
+        "conceptnet",
+        "conceptnetShared",
+        "edinburgh",
+        "reverse",
+        "edinburghShared",
+        "compound"
+      ],
+      "gemini"
+    ],
+    "fullWords": [
+      [
+        "gemini_cos",
+        "conceptnet",
+        "conceptnetShared",
+        "edinburgh",
+        "reverse",
+        "edinburghShared",
+        "compound",
+        "florida",
+        "floridaReverse",
+        "floridaShared",
+        "lmForward",
+        "lmReverse",
+        "lmPrior",
+        "lmNormalized",
+        "lmReverseNormalized"
+      ],
+      "gemini"
+    ],
+    "localLinks16": [
+      [
+        "gemma_cos",
+        "conceptnet",
+        "conceptnetShared",
+        "edinburgh",
+        "reverse",
+        "edinburghShared",
+        "compound"
+      ],
+      "gemma"
+    ],
+    "twoModels": [
+      [
+        "gemini_cos",
+        "gemma_cos",
+        "conceptnet",
+        "conceptnetShared",
+        "edinburgh",
+        "reverse",
+        "edinburghShared",
+        "compound",
+        "florida",
+        "floridaReverse",
+        "floridaShared"
+      ],
+      "gemini"
+    ],
+    "tokenOnly": [
+      [
+        "conceptnet",
+        "conceptnetShared",
+        "edinburgh",
+        "reverse",
+        "edinburghShared",
+        "compound",
+        "florida",
+        "floridaReverse",
+        "floridaShared",
+        "freeForward",
+        "freePrior",
+        "freeReverse",
+        "linkForward",
+        "linkPrior",
+        "linkReverse",
+        "freeOverlap",
+        "linkOverlap"
+      ],
+      null
+    ],
+    "nextToken": [
+      [
+        "gemini_cos",
+        "gemma_cos",
+        "conceptnet",
+        "conceptnetShared",
+        "edinburgh",
+        "reverse",
+        "edinburghShared",
+        "compound",
+        "florida",
+        "floridaReverse",
+        "floridaShared",
+        "freeForward",
+        "freePrior",
+        "freeReverse",
+        "linkForward",
+        "linkPrior",
+        "linkReverse"
+      ],
+      "gemini"
+    ],
+    "mobile": [
+      [
+        "gemini_cos",
+        "gemma_cos",
+        "conceptnet",
+        "conceptnetShared",
+        "edinburgh",
+        "reverse",
+        "edinburghShared",
+        "compound",
+        "florida",
+        "floridaReverse",
+        "floridaShared",
+        "freeForward",
+        "freePrior",
+        "freeReverse",
+        "linkForward",
+        "linkPrior",
+        "linkReverse",
+        "freeOverlap",
+        "linkOverlap"
+      ],
+      "gemini"
+    ],
+    "local": [
+      [
+        "gemma_cos",
+        "conceptnet",
+        "conceptnetShared",
+        "edinburgh",
+        "reverse",
+        "edinburghShared",
+        "compound",
+        "florida",
+        "floridaReverse",
+        "floridaShared",
+        "freeForward",
+        "freePrior",
+        "freeReverse",
+        "linkForward",
+        "linkPrior",
+        "linkReverse",
+        "freeOverlap",
+        "linkOverlap"
+      ],
+      "gemma"
+    ]
+  },
+  "promptRuns": {
+    "free": {
+      "inputs": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+      "checkpoint": "545dc4251c05440727734bcd94334791f6ab0192",
+      "code": "866979501e9ba2edb21eda3caaebe13afe4e61479f51aedb1ad6c1cf4c6cfc00",
+      "cueCount": 30475,
+      "cardCount": 738,
+      "topK": 256,
+      "question": "Play a free association game. I give you a cue. Respond with the first single English word that comes to mind. Consider familiar phrases, objects and cultural associations. Use lowercase.\nCue: ",
+      "answer": "Associated word:",
+      "batch": 96,
+      "common": 42,
+      "singleTokenVocabulary": 16554,
+      "seconds": 278.914,
+      "peakGB": 6.185,
+      "maxProbeError": null,
+      "hash": "2e3f74c0f4d364d252e68edb0a2b73c004b74049941ba29c383a1621cb4cfa4e"
+    },
+    "link": {
+      "inputs": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+      "checkpoint": "545dc4251c05440727734bcd94334791f6ab0192",
+      "code": "866979501e9ba2edb21eda3caaebe13afe4e61479f51aedb1ad6c1cf4c6cfc00",
+      "cueCount": 30475,
+      "cardCount": 738,
+      "topK": 256,
+      "question": "In a word guessing game, a teammate gave the following clue. Name a likely target noun. Think of idioms, compounds, cultural references, and everyday contexts. Give just the one lowercase word.\nClue: ",
+      "answer": "Target:",
+      "batch": 96,
+      "common": 46,
+      "singleTokenVocabulary": 16554,
+      "seconds": 262.904,
+      "peakGB": 6.221,
+      "maxProbeError": null,
+      "hash": "056fb7d05e9645c6d614b637e3ab1d570bb1f97119d125597433d28429d39f89"
+    }
+  },
+  "firstToken": "The first subword can conflate words. Its probability is different from the probability of the whole word.",
+  "overlap": "Square root of cosine between weighted top 256 one-token completions within a fixed bank. Exclude self.",
+  "primary": "Mobile minus links16 on crossed family and opening partitions. Reused data. Intervals per contrast are nominal.",
+  "labelCheck": "Inverting all labels outside the training partition left the mobile, local and next-token scores unchanged.",
+  "results": {
+    "confirmation": {
+      "turns": 1414,
+      "models": {
+        "gemini": {
+          "recall": 0.705504,
+          "multi": 0.606912,
+          "firstAgreement": 0.658571,
+          "avoid": 0.057284
+        },
+        "gemma": {
+          "recall": 0.671381,
+          "multi": 0.582687,
+          "firstAgreement": 0.63,
+          "avoid": 0.061528
+        },
+        "links16": {
+          "recall": 0.73786,
+          "multi": 0.640827,
+          "firstAgreement": 0.692857,
+          "avoid": 0.045262
+        },
+        "fullWords": {
+          "recall": 0.737506,
+          "multi": 0.646641,
+          "firstAgreement": 0.683571,
+          "avoid": 0.04314
+        },
+        "localLinks16": {
+          "recall": 0.72071,
+          "multi": 0.62823,
+          "firstAgreement": 0.673571,
+          "avoid": 0.048091
+        },
+        "twoModels": {
+          "recall": 0.740924,
+          "multi": 0.634367,
+          "firstAgreement": 0.694286,
+          "avoid": 0.048798
+        },
+        "tokenOnly": {
+          "recall": 0.681047,
+          "multi": 0.604651,
+          "firstAgreement": 0.629286,
+          "avoid": 0.054455
+        },
+        "nextToken": {
+          "recall": 0.741101,
+          "multi": 0.646964,
+          "firstAgreement": 0.694286,
+          "avoid": 0.045969
+        },
+        "mobile": {
+          "recall": 0.737801,
+          "multi": 0.648256,
+          "firstAgreement": 0.693571,
+          "avoid": 0.048091
+        },
+        "local": {
+          "recall": 0.719059,
+          "multi": 0.638566,
+          "firstAgreement": 0.668571,
+          "avoid": 0.046676
+        }
+      },
+      "contrasts": {
+        "mobile vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.032296,
+              "interval": [
+                0.015559,
+                0.051804
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": 0.032296,
+              "interval": [
+                0.018197,
+                0.046849
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 258,
+              "groups": 143,
+              "delta": 0.041344,
+              "interval": [
+                0.015216,
+                0.072292
+              ]
+            },
+            "byBoard": {
+              "n": 258,
+              "groups": 252,
+              "delta": 0.041344,
+              "interval": [
+                0.015006,
+                0.068423
+              ]
+            }
+          },
+          "firstAgreement": {
+            "byFamily": {
+              "n": 1400,
+              "groups": 412,
+              "delta": 0.035,
+              "interval": [
+                0.016772,
+                0.055118
+              ]
+            },
+            "byBoard": {
+              "n": 1400,
+              "groups": 1375,
+              "delta": 0.035,
+              "interval": [
+                0.020014,
+                0.050751
+              ]
+            }
+          },
+          "avoid": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.009194,
+              "interval": [
+                -0.019941,
+                0.000666
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": -0.009194,
+              "interval": [
+                -0.019691,
+                0.001411
+              ]
+            }
+          }
+        },
+        "mobile vs links16": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -5.9e-05,
+              "interval": [
+                -0.018512,
+                0.015241
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": -5.9e-05,
+              "interval": [
+                -0.011281,
+                0.011653
+              ]
+            }
+          }
+        },
+        "mobile vs twoModels": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.003124,
+              "interval": [
+                -0.021081,
+                0.011551
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": -0.003124,
+              "interval": [
+                -0.013929,
+                0.007662
+              ]
+            }
+          }
+        },
+        "mobile vs nextToken": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.0033,
+              "interval": [
+                -0.014273,
+                0.004917
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": -0.0033,
+              "interval": [
+                -0.009181,
+                0.002482
+              ]
+            }
+          }
+        },
+        "mobile vs fullWords": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.000295,
+              "interval": [
+                -0.012137,
+                0.011062
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": 0.000295,
+              "interval": [
+                -0.008263,
+                0.008815
+              ]
+            }
+          }
+        },
+        "nextToken vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.035596,
+              "interval": [
+                0.016335,
+                0.058787
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": 0.035596,
+              "interval": [
+                0.021111,
+                0.050237
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 258,
+              "groups": 143,
+              "delta": 0.040052,
+              "interval": [
+                0.014974,
+                0.070177
+              ]
+            },
+            "byBoard": {
+              "n": 258,
+              "groups": 252,
+              "delta": 0.040052,
+              "interval": [
+                0.014686,
+                0.066731
+              ]
+            }
+          },
+          "firstAgreement": {
+            "byFamily": {
+              "n": 1400,
+              "groups": 412,
+              "delta": 0.035714,
+              "interval": [
+                0.015103,
+                0.058959
+              ]
+            },
+            "byBoard": {
+              "n": 1400,
+              "groups": 1375,
+              "delta": 0.035714,
+              "interval": [
+                0.020057,
+                0.05143
+              ]
+            }
+          },
+          "avoid": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.011315,
+              "interval": [
+                -0.022333,
+                -0.001393
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": -0.011315,
+              "interval": [
+                -0.021307,
+                -0.00141
+              ]
+            }
+          }
+        },
+        "nextToken vs links16": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.003241,
+              "interval": [
+                -0.008968,
+                0.015523
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": 0.003241,
+              "interval": [
+                -0.007393,
+                0.014205
+              ]
+            }
+          }
+        },
+        "nextToken vs twoModels": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.000177,
+              "interval": [
+                -0.010769,
+                0.011099
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": 0.000177,
+              "interval": [
+                -0.009894,
+                0.010402
+              ]
+            }
+          }
+        },
+        "nextToken vs fullWords": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.003595,
+              "interval": [
+                -0.003841,
+                0.010988
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": 0.003595,
+              "interval": [
+                -0.003355,
+                0.010719
+              ]
+            }
+          }
+        },
+        "local vs gemma": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.047678,
+              "interval": [
+                0.023561,
+                0.074045
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": 0.047678,
+              "interval": [
+                0.030955,
+                0.064513
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 258,
+              "groups": 143,
+              "delta": 0.055879,
+              "interval": [
+                0.027425,
+                0.085471
+              ]
+            },
+            "byBoard": {
+              "n": 258,
+              "groups": 252,
+              "delta": 0.055879,
+              "interval": [
+                0.02682,
+                0.084961
+              ]
+            }
+          },
+          "firstAgreement": {
+            "byFamily": {
+              "n": 1400,
+              "groups": 412,
+              "delta": 0.038571,
+              "interval": [
+                0.013502,
+                0.0658
+              ]
+            },
+            "byBoard": {
+              "n": 1400,
+              "groups": 1375,
+              "delta": 0.038571,
+              "interval": [
+                0.020833,
+                0.05643
+              ]
+            }
+          },
+          "avoid": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.014851,
+              "interval": [
+                -0.027007,
+                -0.003472
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": -0.014851,
+              "interval": [
+                -0.026969,
+                -0.002857
+              ]
+            }
+          }
+        },
+        "local vs localLinks16": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.00165,
+              "interval": [
+                -0.021537,
+                0.016469
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": -0.00165,
+              "interval": [
+                -0.014851,
+                0.011316
+              ]
+            }
+          }
+        },
+        "local vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.013555,
+              "interval": [
+                -0.006195,
+                0.035524
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": 0.013555,
+              "interval": [
+                -0.003013,
+                0.029953
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 258,
+              "groups": 143,
+              "delta": 0.031654,
+              "interval": [
+                0.003561,
+                0.063879
+              ]
+            },
+            "byBoard": {
+              "n": 258,
+              "groups": 252,
+              "delta": 0.031654,
+              "interval": [
+                -0.0,
+                0.063556
+              ]
+            }
+          },
+          "firstAgreement": {
+            "byFamily": {
+              "n": 1400,
+              "groups": 412,
+              "delta": 0.01,
+              "interval": [
+                -0.011723,
+                0.032953
+              ]
+            },
+            "byBoard": {
+              "n": 1400,
+              "groups": 1375,
+              "delta": 0.01,
+              "interval": [
+                -0.007168,
+                0.02724
+              ]
+            }
+          },
+          "avoid": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.010608,
+              "interval": [
+                -0.023913,
+                0.001561
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": -0.010608,
+              "interval": [
+                -0.023322,
+                0.002122
+              ]
+            }
+          }
+        },
+        "tokenOnly vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.024458,
+              "interval": [
+                -0.061778,
+                0.014383
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": -0.024458,
+              "interval": [
+                -0.044761,
+                -0.003825
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 258,
+              "groups": 143,
+              "delta": -0.002261,
+              "interval": [
+                -0.036164,
+                0.034906
+              ]
+            },
+            "byBoard": {
+              "n": 258,
+              "groups": 252,
+              "delta": -0.002261,
+              "interval": [
+                -0.037402,
+                0.032302
+              ]
+            }
+          },
+          "firstAgreement": {
+            "byFamily": {
+              "n": 1400,
+              "groups": 412,
+              "delta": -0.029286,
+              "interval": [
+                -0.071175,
+                0.011722
+              ]
+            },
+            "byBoard": {
+              "n": 1400,
+              "groups": 1375,
+              "delta": -0.029286,
+              "interval": [
+                -0.051848,
+                -0.007818
+              ]
+            }
+          },
+          "avoid": {
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.002829,
+              "interval": [
+                -0.019318,
+                0.012961
+              ]
+            },
+            "byBoard": {
+              "n": 1414,
+              "groups": 1387,
+              "delta": -0.002829,
+              "interval": [
+                -0.016961,
+                0.011316
+              ]
+            }
+          }
+        }
+      }
+    },
+    "connector": {
+      "turns": 2250,
+      "models": {
+        "gemini": {
+          "recall": 0.647556,
+          "multi": 0.647556
+        },
+        "gemma": {
+          "recall": 0.626,
+          "multi": 0.626
+        },
+        "links16": {
+          "recall": 0.645333,
+          "multi": 0.645333
+        },
+        "fullWords": {
+          "recall": 0.652444,
+          "multi": 0.652444
+        },
+        "localLinks16": {
+          "recall": 0.648444,
+          "multi": 0.648444
+        },
+        "twoModels": {
+          "recall": 0.646667,
+          "multi": 0.646667
+        },
+        "tokenOnly": {
+          "recall": 0.639333,
+          "multi": 0.639333
+        },
+        "nextToken": {
+          "recall": 0.662444,
+          "multi": 0.662444
+        },
+        "mobile": {
+          "recall": 0.662667,
+          "multi": 0.662667
+        },
+        "local": {
+          "recall": 0.663333,
+          "multi": 0.663333
+        }
+      },
+      "contrasts": {
+        "mobile vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.015111,
+              "interval": [
+                -0.004185,
+                0.033209
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.015111,
+              "interval": [
+                -0.007012,
+                0.038862
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.015111,
+              "interval": [
+                -0.004185,
+                0.033209
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.015111,
+              "interval": [
+                -0.007012,
+                0.038862
+              ]
+            }
+          }
+        },
+        "mobile vs links16": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.017333,
+              "interval": [
+                -0.000908,
+                0.034668
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.017333,
+              "interval": [
+                -0.003007,
+                0.037063
+              ]
+            }
+          }
+        },
+        "mobile vs twoModels": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.016,
+              "interval": [
+                -0.002128,
+                0.032915
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.016,
+              "interval": [
+                -0.004015,
+                0.033756
+              ]
+            }
+          }
+        },
+        "mobile vs nextToken": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.000222,
+              "interval": [
+                -0.003177,
+                0.0039
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.000222,
+              "interval": [
+                -0.003111,
+                0.003516
+              ]
+            }
+          }
+        },
+        "mobile vs fullWords": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.010222,
+              "interval": [
+                -0.005042,
+                0.023456
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.010222,
+              "interval": [
+                -0.006443,
+                0.024423
+              ]
+            }
+          }
+        },
+        "nextToken vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.014889,
+              "interval": [
+                -0.004502,
+                0.032965
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.014889,
+              "interval": [
+                -0.008001,
+                0.03909
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.014889,
+              "interval": [
+                -0.004502,
+                0.032965
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.014889,
+              "interval": [
+                -0.008001,
+                0.03909
+              ]
+            }
+          }
+        },
+        "nextToken vs links16": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.017111,
+              "interval": [
+                -0.000856,
+                0.034076
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.017111,
+              "interval": [
+                -0.004511,
+                0.037753
+              ]
+            }
+          }
+        },
+        "nextToken vs twoModels": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.015778,
+              "interval": [
+                -0.002019,
+                0.032524
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.015778,
+              "interval": [
+                -0.005065,
+                0.034514
+              ]
+            }
+          }
+        },
+        "nextToken vs fullWords": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.01,
+              "interval": [
+                -0.004775,
+                0.023037
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.01,
+              "interval": [
+                -0.008031,
+                0.024862
+              ]
+            }
+          }
+        },
+        "local vs gemma": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.037333,
+              "interval": [
+                0.016446,
+                0.057279
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.037333,
+              "interval": [
+                0.015946,
+                0.059493
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.037333,
+              "interval": [
+                0.016446,
+                0.057279
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.037333,
+              "interval": [
+                0.015946,
+                0.059493
+              ]
+            }
+          }
+        },
+        "local vs localLinks16": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.014889,
+              "interval": [
+                -0.002757,
+                0.029981
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.014889,
+              "interval": [
+                -0.005071,
+                0.030498
+              ]
+            }
+          }
+        },
+        "local vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.015778,
+              "interval": [
+                -0.003592,
+                0.033538
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.015778,
+              "interval": [
+                -0.004669,
+                0.037063
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.015778,
+              "interval": [
+                -0.003592,
+                0.033538
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.015778,
+              "interval": [
+                -0.004669,
+                0.037063
+              ]
+            }
+          }
+        },
+        "tokenOnly vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": -0.008222,
+              "interval": [
+                -0.032454,
+                0.015048
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": -0.008222,
+              "interval": [
+                -0.038008,
+                0.021937
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 2250,
+              "groups": 904,
+              "delta": -0.008222,
+              "interval": [
+                -0.032454,
+                0.015048
+              ]
+            },
+            "byBoard": {
+              "n": 2250,
+              "groups": 20,
+              "delta": -0.008222,
+              "interval": [
+                -0.038008,
+                0.021937
+              ]
+            }
+          }
+        }
+      }
+    },
+    "strategy": {
+      "turns": 400,
+      "models": {
+        "gemini": {
+          "recall": 0.744167,
+          "multi": 0.744167
+        },
+        "gemma": {
+          "recall": 0.730833,
+          "multi": 0.730833
+        },
+        "links16": {
+          "recall": 0.749167,
+          "multi": 0.749167
+        },
+        "fullWords": {
+          "recall": 0.7675,
+          "multi": 0.7675
+        },
+        "localLinks16": {
+          "recall": 0.741667,
+          "multi": 0.741667
+        },
+        "twoModels": {
+          "recall": 0.76,
+          "multi": 0.76
+        },
+        "tokenOnly": {
+          "recall": 0.680833,
+          "multi": 0.680833
+        },
+        "nextToken": {
+          "recall": 0.7625,
+          "multi": 0.7625
+        },
+        "mobile": {
+          "recall": 0.758333,
+          "multi": 0.758333
+        },
+        "local": {
+          "recall": 0.745,
+          "multi": 0.745
+        }
+      },
+      "contrasts": {
+        "mobile vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.014167,
+              "interval": [
+                -0.005597,
+                0.035944
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.014167,
+              "interval": [
+                -0.004167,
+                0.0325
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.014167,
+              "interval": [
+                -0.005597,
+                0.035944
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.014167,
+              "interval": [
+                -0.004167,
+                0.0325
+              ]
+            }
+          }
+        },
+        "mobile vs links16": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.009167,
+              "interval": [
+                -0.009616,
+                0.029664
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.009167,
+              "interval": [
+                -0.0075,
+                0.026667
+              ]
+            }
+          }
+        },
+        "mobile vs twoModels": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": -0.001667,
+              "interval": [
+                -0.019609,
+                0.017594
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": -0.001667,
+              "interval": [
+                -0.0175,
+                0.015
+              ]
+            }
+          }
+        },
+        "mobile vs nextToken": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": -0.004167,
+              "interval": [
+                -0.01,
+                0.000864
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": -0.004167,
+              "interval": [
+                -0.01,
+                0.000833
+              ]
+            }
+          }
+        },
+        "mobile vs fullWords": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": -0.009167,
+              "interval": [
+                -0.018568,
+                0.000798
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": -0.009167,
+              "interval": [
+                -0.019167,
+                0.000833
+              ]
+            }
+          }
+        },
+        "nextToken vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.018333,
+              "interval": [
+                -0.000907,
+                0.040346
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.018333,
+              "interval": [
+                0.0,
+                0.036667
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.018333,
+              "interval": [
+                -0.000907,
+                0.040346
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.018333,
+              "interval": [
+                0.0,
+                0.036667
+              ]
+            }
+          }
+        },
+        "nextToken vs links16": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.013333,
+              "interval": [
+                -0.005013,
+                0.033943
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.013333,
+              "interval": [
+                -0.004167,
+                0.031667
+              ]
+            }
+          }
+        },
+        "nextToken vs twoModels": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.0025,
+              "interval": [
+                -0.01531,
+                0.021919
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.0025,
+              "interval": [
+                -0.013333,
+                0.019167
+              ]
+            }
+          }
+        },
+        "nextToken vs fullWords": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": -0.005,
+              "interval": [
+                -0.013622,
+                0.003969
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": -0.005,
+              "interval": [
+                -0.015,
+                0.005
+              ]
+            }
+          }
+        },
+        "local vs gemma": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.014167,
+              "interval": [
+                -0.00509,
+                0.035813
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.014167,
+              "interval": [
+                -0.006667,
+                0.034167
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.014167,
+              "interval": [
+                -0.00509,
+                0.035813
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.014167,
+              "interval": [
+                -0.006667,
+                0.034167
+              ]
+            }
+          }
+        },
+        "local vs localLinks16": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.003333,
+              "interval": [
+                -0.014346,
+                0.02192
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.003333,
+              "interval": [
+                -0.015,
+                0.020854
+              ]
+            }
+          }
+        },
+        "local vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.000833,
+              "interval": [
+                -0.021199,
+                0.023408
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.000833,
+              "interval": [
+                -0.02,
+                0.021667
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.000833,
+              "interval": [
+                -0.021199,
+                0.023408
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.000833,
+              "interval": [
+                -0.02,
+                0.021667
+              ]
+            }
+          }
+        },
+        "tokenOnly vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": -0.063333,
+              "interval": [
+                -0.092908,
+                -0.030212
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": -0.063333,
+              "interval": [
+                -0.090833,
+                -0.0375
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 400,
+              "groups": 264,
+              "delta": -0.063333,
+              "interval": [
+                -0.092908,
+                -0.030212
+              ]
+            },
+            "byBoard": {
+              "n": 400,
+              "groups": 400,
+              "delta": -0.063333,
+              "interval": [
+                -0.090833,
+                -0.0375
+              ]
+            }
+          }
+        }
+      }
+    },
+    "openings": {
+      "turns": 7703,
+      "models": {
+        "gemini": {
+          "recall": 0.702495,
+          "multi": 0.622613,
+          "firstAgreement": 0.648656,
+          "avoid": 0.054784
+        },
+        "gemma": {
+          "recall": 0.682208,
+          "multi": 0.596948,
+          "firstAgreement": 0.635541,
+          "avoid": 0.056212
+        },
+        "links16": {
+          "recall": 0.737375,
+          "multi": 0.65057,
+          "firstAgreement": 0.678951,
+          "avoid": 0.047254
+        },
+        "fullWords": {
+          "recall": 0.746393,
+          "multi": 0.660273,
+          "firstAgreement": 0.687213,
+          "avoid": 0.045307
+        },
+        "localLinks16": {
+          "recall": 0.722134,
+          "multi": 0.632864,
+          "firstAgreement": 0.670164,
+          "avoid": 0.05063
+        },
+        "twoModels": {
+          "recall": 0.741172,
+          "multi": 0.650067,
+          "firstAgreement": 0.683934,
+          "avoid": 0.049202
+        },
+        "tokenOnly": {
+          "recall": 0.708006,
+          "multi": 0.61822,
+          "firstAgreement": 0.65482,
+          "avoid": 0.054135
+        },
+        "nextToken": {
+          "recall": 0.748323,
+          "multi": 0.662195,
+          "firstAgreement": 0.69259,
+          "avoid": 0.045956
+        },
+        "mobile": {
+          "recall": 0.747094,
+          "multi": 0.65987,
+          "firstAgreement": 0.692852,
+          "avoid": 0.046995
+        },
+        "local": {
+          "recall": 0.739519,
+          "multi": 0.656953,
+          "firstAgreement": 0.683803,
+          "avoid": 0.047254
+        }
+      },
+      "contrasts": {
+        "mobile vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.0446,
+              "interval": [
+                0.035128,
+                0.054799
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.0446,
+              "interval": [
+                0.038107,
+                0.050997
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 1491,
+              "groups": 748,
+              "delta": 0.037257,
+              "interval": [
+                0.025945,
+                0.049329
+              ]
+            },
+            "byBoard": {
+              "n": 1491,
+              "groups": 423,
+              "delta": 0.037257,
+              "interval": [
+                0.026287,
+                0.048729
+              ]
+            }
+          },
+          "firstAgreement": {
+            "byFamily": {
+              "n": 7625,
+              "groups": 1935,
+              "delta": 0.044197,
+              "interval": [
+                0.034524,
+                0.05431
+              ]
+            },
+            "byBoard": {
+              "n": 7625,
+              "groups": 793,
+              "delta": 0.044197,
+              "interval": [
+                0.037255,
+                0.051016
+              ]
+            }
+          },
+          "avoid": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.007789,
+              "interval": [
+                -0.012326,
+                -0.003655
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.007789,
+              "interval": [
+                -0.012137,
+                -0.003476
+              ]
+            }
+          }
+        },
+        "mobile vs links16": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.009719,
+              "interval": [
+                0.003514,
+                0.015975
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.009719,
+              "interval": [
+                0.004576,
+                0.014971
+              ]
+            }
+          }
+        },
+        "mobile vs twoModels": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.005922,
+              "interval": [
+                -0.00027,
+                0.012143
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.005922,
+              "interval": [
+                0.000936,
+                0.011198
+              ]
+            }
+          }
+        },
+        "mobile vs nextToken": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.001229,
+              "interval": [
+                -0.004011,
+                0.00186
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.001229,
+              "interval": [
+                -0.003279,
+                0.000895
+              ]
+            }
+          }
+        },
+        "mobile vs fullWords": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.000701,
+              "interval": [
+                -0.003103,
+                0.004873
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.000701,
+              "interval": [
+                -0.002376,
+                0.003737
+              ]
+            }
+          }
+        },
+        "nextToken vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.045828,
+              "interval": [
+                0.03628,
+                0.055953
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.045828,
+              "interval": [
+                0.039321,
+                0.05207
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 1491,
+              "groups": 748,
+              "delta": 0.039582,
+              "interval": [
+                0.028398,
+                0.051548
+              ]
+            },
+            "byBoard": {
+              "n": 1491,
+              "groups": 423,
+              "delta": 0.039582,
+              "interval": [
+                0.028779,
+                0.051227
+              ]
+            }
+          },
+          "firstAgreement": {
+            "byFamily": {
+              "n": 7625,
+              "groups": 1935,
+              "delta": 0.043934,
+              "interval": [
+                0.034391,
+                0.053731
+              ]
+            },
+            "byBoard": {
+              "n": 7625,
+              "groups": 793,
+              "delta": 0.043934,
+              "interval": [
+                0.03694,
+                0.0507
+              ]
+            }
+          },
+          "avoid": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.008828,
+              "interval": [
+                -0.01328,
+                -0.004671
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.008828,
+              "interval": [
+                -0.013275,
+                -0.004406
+              ]
+            }
+          }
+        },
+        "nextToken vs links16": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.010948,
+              "interval": [
+                0.00521,
+                0.016764
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.010948,
+              "interval": [
+                0.005952,
+                0.016176
+              ]
+            }
+          }
+        },
+        "nextToken vs twoModels": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.007151,
+              "interval": [
+                0.001376,
+                0.012985
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.007151,
+              "interval": [
+                0.002018,
+                0.012429
+              ]
+            }
+          }
+        },
+        "nextToken vs fullWords": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.00193,
+              "interval": [
+                -0.001004,
+                0.005055
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.00193,
+              "interval": [
+                -0.000988,
+                0.004908
+              ]
+            }
+          }
+        },
+        "local vs gemma": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.057311,
+              "interval": [
+                0.046899,
+                0.068596
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.057311,
+              "interval": [
+                0.049989,
+                0.064587
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 1491,
+              "groups": 748,
+              "delta": 0.060004,
+              "interval": [
+                0.046752,
+                0.073374
+              ]
+            },
+            "byBoard": {
+              "n": 1491,
+              "groups": 423,
+              "delta": 0.060004,
+              "interval": [
+                0.04826,
+                0.072284
+              ]
+            }
+          },
+          "firstAgreement": {
+            "byFamily": {
+              "n": 7625,
+              "groups": 1935,
+              "delta": 0.048262,
+              "interval": [
+                0.03764,
+                0.059452
+              ]
+            },
+            "byBoard": {
+              "n": 7625,
+              "groups": 793,
+              "delta": 0.048262,
+              "interval": [
+                0.040604,
+                0.055913
+              ]
+            }
+          },
+          "avoid": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.008958,
+              "interval": [
+                -0.013517,
+                -0.004577
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.008958,
+              "interval": [
+                -0.013898,
+                -0.004277
+              ]
+            }
+          }
+        },
+        "local vs localLinks16": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.017385,
+              "interval": [
+                0.010448,
+                0.024316
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.017385,
+              "interval": [
+                0.012014,
+                0.022711
+              ]
+            }
+          }
+        },
+        "local vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.037025,
+              "interval": [
+                0.026841,
+                0.047733
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.037025,
+              "interval": [
+                0.029946,
+                0.04394
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 1491,
+              "groups": 748,
+              "delta": 0.034339,
+              "interval": [
+                0.02224,
+                0.047458
+              ]
+            },
+            "byBoard": {
+              "n": 1491,
+              "groups": 423,
+              "delta": 0.034339,
+              "interval": [
+                0.022848,
+                0.046963
+              ]
+            }
+          },
+          "firstAgreement": {
+            "byFamily": {
+              "n": 7625,
+              "groups": 1935,
+              "delta": 0.035148,
+              "interval": [
+                0.024229,
+                0.04632
+              ]
+            },
+            "byBoard": {
+              "n": 7625,
+              "groups": 793,
+              "delta": 0.035148,
+              "interval": [
+                0.027385,
+                0.042763
+              ]
+            }
+          },
+          "avoid": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.00753,
+              "interval": [
+                -0.012584,
+                -0.002803
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.00753,
+              "interval": [
+                -0.012638,
+                -0.00253
+              ]
+            }
+          }
+        },
+        "tokenOnly vs gemini": {
+          "recall": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.005511,
+              "interval": [
+                -0.008964,
+                0.019944
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.005511,
+              "interval": [
+                -0.002762,
+                0.013781
+              ]
+            }
+          },
+          "multi": {
+            "byFamily": {
+              "n": 1491,
+              "groups": 748,
+              "delta": -0.004393,
+              "interval": [
+                -0.019645,
+                0.011256
+              ]
+            },
+            "byBoard": {
+              "n": 1491,
+              "groups": 423,
+              "delta": -0.004393,
+              "interval": [
+                -0.018629,
+                0.01099
+              ]
+            }
+          },
+          "firstAgreement": {
+            "byFamily": {
+              "n": 7625,
+              "groups": 1935,
+              "delta": 0.006164,
+              "interval": [
+                -0.009264,
+                0.020795
+              ]
+            },
+            "byBoard": {
+              "n": 7625,
+              "groups": 793,
+              "delta": 0.006164,
+              "interval": [
+                -0.002761,
+                0.015015
+              ]
+            }
+          },
+          "avoid": {
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.000649,
+              "interval": [
+                -0.006927,
+                0.005363
+              ]
+            },
+            "byBoard": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.000649,
+              "interval": [
+                -0.006582,
+                0.005278
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "serving": {
+    "mobile with bge": {
+      "turns": 7703,
+      "hits": 7097,
+      "fallback": 606,
+      "reference": {
+        "recall": 0.558921,
+        "exact": 0.498507,
+        "multi": 0.486497,
+        "firstHit": 0.588342,
+        "firstAgreement": 0.524197,
+        "avoid": 0.077372
+      },
+      "table": {
+        "recall": 0.724095,
+        "exact": 0.666623,
+        "multi": 0.640979,
+        "firstHit": 0.757887,
+        "firstAgreement": 0.671607,
+        "avoid": 0.051149
+      },
+      "byFamily": {
+        "n": 7703,
+        "groups": 1949,
+        "delta": 0.165174,
+        "interval": [
+          0.145288,
+          0.18624
+        ]
+      },
+      "onHits": {
+        "recall": 0.748819,
+        "exact": 0.690573,
+        "multi": 0.659486,
+        "firstHit": 0.783007,
+        "firstAgreement": 0.693555,
+        "avoid": 0.045653
+      },
+      "onMisses": {
+        "recall": 0.434543,
+        "exact": 0.386139,
+        "multi": 0.391586,
+        "firstHit": 0.463696,
+        "firstAgreement": 0.412752,
+        "avoid": 0.115512
+      }
+    },
+    "mobile with gemini": {
+      "turns": 7703,
+      "hits": 7097,
+      "fallback": 606,
+      "reference": {
+        "recall": 0.702495,
+        "exact": 0.642737,
+        "multi": 0.622613,
+        "firstHit": 0.734389,
+        "firstAgreement": 0.648656,
+        "avoid": 0.054784
+      },
+      "table": {
+        "recall": 0.744108,
+        "exact": 0.686616,
+        "multi": 0.655175,
+        "firstHit": 0.778528,
+        "firstAgreement": 0.690098,
+        "avoid": 0.047384
+      },
+      "byFamily": {
+        "n": 7703,
+        "groups": 1949,
+        "delta": 0.041614,
+        "interval": [
+          0.032135,
+          0.051633
+        ]
+      },
+      "onHits": {
+        "recall": 0.748819,
+        "exact": 0.690573,
+        "multi": 0.659486,
+        "firstHit": 0.783007,
+        "firstAgreement": 0.693555,
+        "avoid": 0.045653
+      },
+      "onMisses": {
+        "recall": 0.688944,
+        "exact": 0.640264,
+        "multi": 0.597087,
+        "firstHit": 0.726073,
+        "firstAgreement": 0.649329,
+        "avoid": 0.067657
+      }
+    },
+    "local with bge": {
+      "turns": 7703,
+      "hits": 7097,
+      "fallback": 606,
+      "reference": {
+        "recall": 0.558921,
+        "exact": 0.498507,
+        "multi": 0.486497,
+        "firstHit": 0.588342,
+        "firstAgreement": 0.524197,
+        "avoid": 0.077372
+      },
+      "table": {
+        "recall": 0.719408,
+        "exact": 0.66169,
+        "multi": 0.640241,
+        "firstHit": 0.752694,
+        "firstAgreement": 0.665443,
+        "avoid": 0.051928
+      },
+      "byFamily": {
+        "n": 7703,
+        "groups": 1949,
+        "delta": 0.160487,
+        "interval": [
+          0.140692,
+          0.181631
+        ]
+      },
+      "onHits": {
+        "recall": 0.743732,
+        "exact": 0.685219,
+        "multi": 0.658694,
+        "firstHit": 0.777371,
+        "firstAgreement": 0.686869,
+        "avoid": 0.046499
+      },
+      "onMisses": {
+        "recall": 0.434543,
+        "exact": 0.386139,
+        "multi": 0.391586,
+        "firstHit": 0.463696,
+        "firstAgreement": 0.412752,
+        "avoid": 0.115512
+      }
+    },
+    "local with gemma": {
+      "turns": 7703,
+      "hits": 7097,
+      "fallback": 606,
+      "reference": {
+        "recall": 0.682208,
+        "exact": 0.621187,
+        "multi": 0.596948,
+        "firstHit": 0.714008,
+        "firstAgreement": 0.635541,
+        "avoid": 0.056212
+      },
+      "table": {
+        "recall": 0.734056,
+        "exact": 0.67597,
+        "multi": 0.650861,
+        "firstHit": 0.767493,
+        "firstAgreement": 0.679344,
+        "avoid": 0.048033
+      },
+      "byFamily": {
+        "n": 7703,
+        "groups": 1949,
+        "delta": 0.051848,
+        "interval": [
+          0.041412,
+          0.062811
+        ]
+      },
+      "onHits": {
+        "recall": 0.743732,
+        "exact": 0.685219,
+        "multi": 0.658694,
+        "firstHit": 0.777371,
+        "firstAgreement": 0.686869,
+        "avoid": 0.046499
+      },
+      "onMisses": {
+        "recall": 0.620737,
+        "exact": 0.567657,
+        "multi": 0.545307,
+        "firstHit": 0.651815,
+        "firstAgreement": 0.590604,
+        "avoid": 0.066007
+      }
+    }
+  }
+}

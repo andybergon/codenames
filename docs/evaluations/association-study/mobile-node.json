@@ -1,0 +1,34 @@
+{
+  "node": "v26.15.1",
+  "queries": 7474,
+  "methods": [
+    "direct",
+    "mobile",
+    "local"
+  ],
+  "checks": "All ordered top-N choices agree with Python. Each full public order is invariant to reversing the displayed cards. No hidden fields accepted.",
+  "bytesInTwoTableDemo": 36391506,
+  "timings": {
+    "direct": {
+      "medianUs": 3.5,
+      "p95Us": 5.583,
+      "calls": 7410
+    },
+    "mobile": {
+      "medianUs": 3.5,
+      "p95Us": 5.042,
+      "calls": 7410
+    },
+    "local": {
+      "medianUs": 3.292,
+      "p95Us": 4.667,
+      "calls": 7410
+    }
+  },
+  "scope": "Node lookup with tables in memory. Excludes parsing, network, decompression and rendering. First 64 calls omitted per method.",
+  "scripts": {
+    "build-mobile.mjs": "e97b47ac98372bd8eb0daab96801f3703d7542572c958e65ffd059e51d38bfb6",
+    "mobile-demo.html": "541bffead41995eb3ea232950adc7cd18975c609c31d36bf447f16aa44d9a5c3",
+    "mobile-reader.mjs": "e34fe09735d1c56632ca8e653af7efee62eb379ef370cd250d5784f7d304ca04"
+  }
+}

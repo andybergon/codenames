@@ -1,6 +1,6 @@
 // Pair every setting by board. Fail on any unplanned change to the comparison.
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { stableFingerprint } from "../benchmark-configuration.mjs";
 import { batch, check, contrast } from "./summarize-strategies.mjs";
 
@@ -24,9 +24,10 @@ function load(size, owner) {
     delete run.profile.meanWorstVet;
     delete run.profile.maxWorstVet;
   }
-  if (stage==="preflight") {
-    const old = read(".cache/strategy-study/partner/prefreeze/"+size+"/"+owner+
-      "__same+fresh__12150-2.json");
+  // The initial harness check predates the 100k provenance correction.
+  // Fresh checkouts only have the experiments specified by the protocol.
+  if (stage==="preflight" && existsSync(".cache/strategy-study/partner/prefreeze/protocol.json")) {
+    const old = read(".cache/strategy-study/partner/prefreeze/"+size+"/"+owner+"__same+fresh__12150-2.json");
     assert.deepEqual(old.policies.hybrid.gameResults,run.games);
   }
   return run;

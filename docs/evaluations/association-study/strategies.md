@@ -1,6 +1,6 @@
 # Which associations actually help in Treats?
 
-**2026-12-19 · English research.** Keep the 30,000 clues. Test external word links when interpreting clues, predict several possible guessers when giving clues to people, and keep BGE-small for the bot pair. No production settings, model assets or hosted services changed. All new inference used local files, including cached outputs from the earlier paid runs.
+**2026-12-19 · English research.** Keep the 30,000 clues. The [follow-up experiments](strategy-followup.md) found a strong planner for BGE pairs, confirmed transfer of the four-model search with a new guesser and reduced guesser storage to 13.5 MB. No production settings, model assets or hosted services changed. All new inference used local files, including cached outputs from the earlier paid runs.
 
 | ID | Decision | Evidence |
 |---|---|---|

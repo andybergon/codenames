@@ -1,0 +1,262 @@
+{
+  "method": "Train one public-word ranking on first human choices, excluding generated clue families and visible boards from the underlying training split. Hold out 1414 recorded turns to gauge first-choice agreement. Its only features are Qwen and word associations. Rank every card in the same 512 openings per policy and stop at first miss or declared number. No pass or game history.",
+  "guard": "These are model predictions on synthetic openings. They do not measure people's guesses or replace full-game evidence. The same boards appear in the 30k vocabulary comparison.",
+  "source": "9825322b98996bd7b379a2d91a05a9ccb227bdd283cd17d2420b1765b7893c4b",
+  "code": "c0f303162504b607787b673a47720cc57395e20904b6696a7b57e259f0860286",
+  "generator": "dcb792778071f8efd7059e9bb7fe33a9665c8533e8eeb6320a3ce473612fca45",
+  "inputs": "18c40793b12bef0498eaa320581241c92e7d3ce99893a42419952282020142f2",
+  "fields": [
+    "conceptnet",
+    "conceptnetShared",
+    "edinburgh",
+    "reverse",
+    "edinburghShared",
+    "compound",
+    "florida",
+    "floridaReverse",
+    "floridaShared",
+    "freeForward",
+    "freePrior",
+    "freeReverse",
+    "linkForward",
+    "linkPrior",
+    "linkReverse",
+    "freeOverlap",
+    "linkOverlap"
+  ],
+  "boards": 512,
+  "range": [
+    12201,
+    12712
+  ],
+  "trainingTurns": 3256,
+  "trainingWithPick": 3222,
+  "validationTurns": 1414,
+  "recorded": {
+    "firstChoiceFit": {
+      "recall": 0.683993,
+      "exact": 0.627298,
+      "multi": 0.601421,
+      "firstHit": 0.719236,
+      "firstAgreement": 0.637857,
+      "avoid": 0.055163
+    },
+    "bge": {
+      "recall": 0.545203,
+      "exact": 0.489392,
+      "multi": 0.472545,
+      "firstHit": 0.575672,
+      "firstAgreement": 0.517857,
+      "avoid": 0.089816
+    },
+    "gemma": {
+      "recall": 0.671381,
+      "exact": 0.610325,
+      "multi": 0.582687,
+      "firstHit": 0.707921,
+      "firstAgreement": 0.63,
+      "avoid": 0.061528
+    },
+    "gemini": {
+      "recall": 0.705504,
+      "exact": 0.648515,
+      "multi": 0.606912,
+      "firstHit": 0.739038,
+      "firstAgreement": 0.658571,
+      "avoid": 0.057284
+    }
+  },
+  "openings": {
+    "bge-small": {
+      "number": 2.246094,
+      "correct": 1.40625,
+      "full": 0.453125,
+      "enemy": 0.265625,
+      "neutral": 0.253906,
+      "vet": 0.027344,
+      "intended": 0.558268,
+      "rankedTargetFraction": 0.601888,
+      "firstVet": 0.018208,
+      "firstFriendly": 0.669716
+    },
+    "plan-greedy": {
+      "number": 2.585938,
+      "correct": 1.445312,
+      "full": 0.361328,
+      "enemy": 0.314453,
+      "neutral": 0.275391,
+      "vet": 0.048828,
+      "intended": 0.510254,
+      "rankedTargetFraction": 0.573079,
+      "firstVet": 0.023092,
+      "firstFriendly": 0.667649
+    },
+    "plan-wide": {
+      "number": 2.466797,
+      "correct": 1.324219,
+      "full": 0.332031,
+      "enemy": 0.330078,
+      "neutral": 0.292969,
+      "vet": 0.044922,
+      "intended": 0.456217,
+      "rankedTargetFraction": 0.517741,
+      "firstVet": 0.026119,
+      "firstFriendly": 0.615995
+    },
+    "four": {
+      "number": 2.3125,
+      "correct": 1.845703,
+      "full": 0.654297,
+      "enemy": 0.158203,
+      "neutral": 0.171875,
+      "vet": 0.015625,
+      "intended": 0.745443,
+      "rankedTargetFraction": 0.76888,
+      "firstVet": 0.012083,
+      "firstFriendly": 0.771162
+    }
+  },
+  "vsCurrent": {
+    "plan-greedy": {
+      "correct": {
+        "n": 512,
+        "groups": 512,
+        "delta": 0.039062,
+        "interval": [
+          -0.046875,
+          0.123047
+        ]
+      },
+      "vet": {
+        "n": 512,
+        "groups": 512,
+        "delta": 0.021484,
+        "interval": [
+          0.001953,
+          0.041016
+        ]
+      },
+      "intended": {
+        "n": 512,
+        "groups": 512,
+        "delta": -0.048014,
+        "interval": [
+          -0.082194,
+          -0.014648
+        ]
+      },
+      "firstFriendly": {
+        "n": 512,
+        "groups": 512,
+        "delta": -0.002067,
+        "interval": [
+          -0.023961,
+          0.019797
+        ]
+      },
+      "firstVet": {
+        "n": 512,
+        "groups": 512,
+        "delta": 0.004884,
+        "interval": [
+          0.000921,
+          0.0096
+        ]
+      }
+    },
+    "plan-wide": {
+      "correct": {
+        "n": 512,
+        "groups": 512,
+        "delta": -0.082031,
+        "interval": [
+          -0.179688,
+          0.011719
+        ]
+      },
+      "vet": {
+        "n": 512,
+        "groups": 512,
+        "delta": 0.017578,
+        "interval": [
+          -0.001953,
+          0.037109
+        ]
+      },
+      "intended": {
+        "n": 512,
+        "groups": 512,
+        "delta": -0.102051,
+        "interval": [
+          -0.141602,
+          -0.063147
+        ]
+      },
+      "firstFriendly": {
+        "n": 512,
+        "groups": 512,
+        "delta": -0.05372,
+        "interval": [
+          -0.079073,
+          -0.028779
+        ]
+      },
+      "firstVet": {
+        "n": 512,
+        "groups": 512,
+        "delta": 0.00791,
+        "interval": [
+          0.003776,
+          0.01241
+        ]
+      }
+    },
+    "four": {
+      "correct": {
+        "n": 512,
+        "groups": 512,
+        "delta": 0.439453,
+        "interval": [
+          0.357422,
+          0.521484
+        ]
+      },
+      "vet": {
+        "n": 512,
+        "groups": 512,
+        "delta": -0.011719,
+        "interval": [
+          -0.029297,
+          0.005859
+        ]
+      },
+      "intended": {
+        "n": 512,
+        "groups": 512,
+        "delta": 0.187174,
+        "interval": [
+          0.152014,
+          0.222819
+        ]
+      },
+      "firstFriendly": {
+        "n": 512,
+        "groups": 512,
+        "delta": 0.101446,
+        "interval": [
+          0.080195,
+          0.122714
+        ]
+      },
+      "firstVet": {
+        "n": 512,
+        "groups": 512,
+        "delta": -0.006125,
+        "interval": [
+          -0.008566,
+          -0.003826
+        ]
+      }
+    }
+  }
+}

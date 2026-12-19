@@ -3,7 +3,7 @@
 | 📅 Date | 🧾 Run | 🧪 Level | 🔬 Factor | 🚦 Status | 💵 Estimate | 💳 Actual | 🔐 Control | 📦 Artifacts |
 |---|---|---|---|---|---:|---:|---|---|
 <!-- llm-benchmark:2026-12-19-treats-transfer:start -->
-| 2026-12-19 | 2026-12-19-treats-transfer | 2 · Screen | Owner embedding index with matched score calibration | complete | $0 | $0 | `ebb0e24db141` | [JSON](transfer.json) · [Markdown](transfer.md) · [HTML](transfer.html) |
+| 2026-12-19 | 2026-12-19-treats-transfer | 3 · Deep | Owner decision algorithm | complete | $0 | $0 | `d9f6e701e337` | [JSON](transfer-report.json) · [Markdown](transfer-report.md) · [HTML](transfer-report.html) |
 <!-- llm-benchmark:2026-12-19-treats-transfer:end -->
 <!-- llm-benchmark:2026-12-19-bekko:start -->
 | 2026-12-19 | 2026-12-19-bekko | 2 · Screen | Embedding model with its tokenizer and ONNX weights | complete | $0 | $0 | `286573237286` | [JSON](bekko-transfer.json) · [Markdown](bekko-transfer.md) · [HTML](bekko-transfer.html) |
@@ -23,3 +23,12 @@
 <!-- llm-benchmark:2026-12-19-treats-owners:start -->
 | 2026-12-19 | 2026-12-19-treats-owners | 3 · Deep | Owner decision algorithm | complete | $0 | $0 | `24a15f7c8181` | [JSON](owners-report.json) · [Markdown](owners-report.md) · [HTML](owners-report.html) |
 <!-- llm-benchmark:2026-12-19-treats-owners:end -->
+<!-- llm-benchmark:2026-12-19-treats-mobile:start -->
+| 2026-12-19 | 2026-12-19-treats-mobile | 3 · Deep | Interpretation pipeline | complete | $0 | $0 | `c5f0b2979da0` | [JSON](mobile-report.json) · [Markdown](mobile-report.md) · [HTML](mobile-report.html) |
+<!-- llm-benchmark:2026-12-19-treats-mobile:end -->
+<!-- llm-benchmark:2026-12-19-treats-partner:start -->
+| 2026-12-19 | 2026-12-19-treats-partner | 3 · Deep | Owner planning policy | complete | $0 | $0 | `431d61e9109d` | [JSON](partner-report.json) · [Markdown](partner-report.md) · [HTML](partner-report.html) |
+<!-- llm-benchmark:2026-12-19-treats-partner:end -->
+<!-- llm-benchmark:2026-12-19-treats-vocabulary:start -->
+| 2026-12-19 | 2026-12-19-treats-vocabulary | 3 · Deep | Candidate vocabulary | complete | $0 | $0 | `5b12ecd41734` | [JSON](vocabulary-report.json) · [Markdown](vocabulary-report.md) · [HTML](vocabulary-report.html) |
+<!-- llm-benchmark:2026-12-19-treats-vocabulary:end -->
