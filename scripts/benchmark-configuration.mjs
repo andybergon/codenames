@@ -1,6 +1,13 @@
 import { createHash } from "node:crypto";
 
 export const BENCHMARK_CONFIGURATION_SCHEMA_VERSION = 2;
+// Cross-encoder transfer and historical runs use the common 30k bank.
+// The vocabulary sweep isolates fresh BGE partners on a separate board range.
+export function isResearchBank(size, mode, boardOffset, selector) {
+  return size === 30000 ||
+    (mode === "fresh" && boardOffset >= 12150 && [3000, 10000, 20000, 100000].includes(size) &&
+      (!selector || selector.startsWith("plan-")));
+}
 const REQUIRED_CONFIGURATION_PATHS = Object.freeze([
   "evidence.split",
   "evidence.splitRole",
@@ -63,12 +70,12 @@ const REQUIRED_CONFIGURATION_PATHS = Object.freeze([
 
 // Match the existing derive-similarity-calibration transform. The sample is
 // fixed before games and uses neither roles nor evaluation outcomes.
-export function partnerPolicyEvidence(mode, reference, partner, adapter) {
+export function partnerPolicyEvidence(mode, reference, partner, adapter, vocabularySize = 30000) {
   if (!["native", "matched", "compulsory", "fresh", "noisy"].includes(mode) ||
       typeof adapter !== "string" || !/^[0-9a-f]{64}$/u.test(adapter)) {
     throw new Error("Invalid research partner policy");
   }
-  const evidence = { mode, adapter, fixedEnglishBge: true };
+  const evidence = { mode, adapter, fixedEnglishBge: vocabularySize <= 30000 };
   if (mode !== "matched") return evidence;
   for (const sample of [reference, partner]) {
     if (sample?.pairSamples !== 128 * 128 || !Number.isFinite(sample.mean) ||
@@ -254,11 +261,12 @@ export function validateCanonicalConfiguration(
   const { partnerPolicy } = configuration.operative;
   if (partnerPolicy !== undefined) {
     const expected = partnerPolicyEvidence(partnerPolicy?.mode, partnerPolicy?.reference,
-      partnerPolicy?.partner, partnerPolicy?.adapter);
+      partnerPolicy?.partner, partnerPolicy?.adapter, configuration.spymaster.vocabularySize);
     if (configuration.evidence.split !== "custom" || configuration.evidence.boardOffset < 7600 ||
         configuration.board.language !== "en" || configuration.board.wordSet !== "official" ||
         configuration.spymaster.modelIndex.id !== "bge-small" ||
-        configuration.spymaster.vocabularySize !== 30000 ||
+        !isResearchBank(configuration.spymaster.vocabularySize, partnerPolicy.mode,
+          configuration.evidence.boardOffset, clueReranker?.selector) ||
         configuration.operative.guessVariation !== (partnerPolicy.mode==="noisy" ? "standard" : "none") ||
         (["fresh","noisy"].includes(partnerPolicy.mode) &&
           (configuration.operative.modelIndex.id!=="same" || configuration.evidence.boardOffset<10000)) ||

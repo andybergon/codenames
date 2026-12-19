@@ -53,8 +53,8 @@ The reviewer traced the public-word ranking boundary, label-masking checks and s
 ### 🛠️ Claude findings and current dispositions
 
 - 🟠 High ✅ Fixed: H1. Report turns per game and multi-card frequency beside correct cards and safety. Rates improved mainly through fewer mistakes. Games only shortened modestly.
-- 🟠 High ⬜ Accepted, pending: H2. Cross-model thresholds may conflate scoring scale with better decisions. The first run used native scores. Repeat with matched scales and compulsory guessing.
-- 🟠 High ⬜ Accepted, pending: H3. MPNet and Voyage influenced selection. The label is now `nonInputDevelopmentPartner`. The two are distinct from inputs, with no assertion of training independence. Add a third partner outside selection.
+- 🟠 High ✅ Fixed: H2. [Scale and pass controls](sensitivity-games.json) agree across three partners. Requiring all guesses up to a mistake or the declared count kept a +0.215 card per turn gain for Cohere. Matching its scale to BGE kept +0.240.
+- 🟠 High ✅ Fixed: H3. MPNet and Voyage influenced selection. The label is now `nonInputDevelopmentPartner`. Cohere was outside search and selection. Its opening diagnostic was seen before the new [full games](sensitivity-games.json) and [duels](cohere-duels.json). No inference about shared training data is needed.
 - 🟠 High ✅ Fixed: H4. Keep the known BGE pair. In the added BGE duel the proposed search won only 115 of 1,024 games.
 - 🟡 Medium ✅ Fixed: M1. The preliminary artifact omitted the historical blend and duel evidence. The [final aggregation](strategy-games.json) checks both, including the reason each game ended.
 - 🟡 Medium ✅ Fixed: M2. Lead with links. Retain the card-word stress test, label reused folds and document that the prepared dataset lacks player IDs.
@@ -62,14 +62,14 @@ The reviewer traced the public-word ranking boundary, label-masking checks and s
 - 🟡 Medium ✅ Fixed: M4. Remove fitted scores from the partially trained all-turn buckets. Keep the explicitly cross-fitted comparisons in separate files.
 - 🟡 Medium ✅ Fixed: M5. Report no clear external gain on Connector or Strategy for the Gemini links and rank-16 candidates, plus the separate Gemma and Qwen results.
 - 🟡 Medium ✅ Fixed: M6. The development-selected confidence adjustment exceeded its neutral-hit control on confirmation. Record the failure. Keep the conservative ranking experiment separate and do not select a new confidence weight on confirmation.
-- 🟡 Medium ⬜ Accepted, pending: M7. Separate the 192 MB precomputed lookup from live dot-product work. Compare against precomputed BGE, report loading cost and avoid reading a server wrapper timing as a direct speed win.
-- 🟢 Low ⬜ Accepted, pending: L1. The first search truncated before checking legality. This could discard legal candidates. Evaluate an earlier filter as a distinct variant.
+- 🟡 Medium ✅ Fixed: M7. The [controlled timing](fixed-speed.json) compares live and precomputed BGE, four precomputed models and four compressed tables. It separates setup and warm selection, with no network in any timing.
+- 🟢 Low ✅ Fixed: L1. The original truncated before checking legality. The [earlier filter](sensitivity-games.json) agreed on 510 of 512 opening decisions. Use it for future studies. The original numbers remain attached to their original rule.
 - 🟢 Low ✅ Fixed: L2. Preserve the protocol with source hashes and the exact protocol code in Git before the next confirmation.
 - 🟢 Low ✅ Fixed: L3. Replace the matched-disagreement draft pilot with separate boards, singletons, later situations and natural clue counts. It remains a small tuning exercise.
 
 ### 📌 Still open
 
-The two-tier speed and calibration comparisons require follow-up runs. Fresh human evidence remains unavailable. All post-review changes were locally verified by the author. The reviewers have not endorsed the changes.
+No new human players have guessed from the generated clues. The follow-up computer simulations and local device-size checks cannot resolve this. The experiment author verified the revisions. The reviewers did not assess the later results.
 
 ## 2b. Gemini Neon post-implementation second opinion
 
@@ -77,11 +77,11 @@ The two-tier speed and calibration comparisons require follow-up runs. Fresh hum
 
 | ID | Finding | Author's disposition and evidence |
 |---|---|---|
-| 2b1 | High. The preliminary report lacked several promised cells. | Verify the completed game and pressure artifacts rather than relying on the preliminary printout. |
-| 2b2 | High. Two partners influenced selection. | Name the dependency, avoid claims about unrelated model training and test a different partner. |
+| 2b1 | High. The preliminary report lacked several promised cells. | The [complete games](strategy-games.json) and [compulsory openings](pressure.json) now include the promised controls. |
+| 2b2 | High. Two partners influenced selection. | Labeled both development partners. A [Cohere duel](cohere-duels.json) used a third partner outside selection. |
 | 2b3 | High. The projection may fit the 100-word Cultural Codes deck. | The additional effect shrank on held-out card words, with fewer training examples. This suggests deck dependence. It does not establish memorization. Show the original opening overlap, uncertainty on both other sources, and the 0/2,250 complete Connector boards supported by the actual binary. |
-| 2b4 | High. Thresholds, count preferences, shortlist size, game state and casing differ. | Report the whole policy as the treatment. Include the Fun index and full count distribution, casing and BGE failure. Separate scale and pass controls are warranted. |
-| 2b5 | Medium. Precomputation, late filtering and ordered recursion. | Separate storage from search speed. The recursion is exact. Its cost is bounded at four picks and nine friendly cards in Core. A subset implementation is a performance hypothesis. |
+| 2b4 | High. Thresholds, count preferences, shortlist size, game state and casing differ. | Report the whole policy. The [scale, pass and count controls](sensitivity-games.json) include the Fun Index and clue count distribution. The main report describes casing and the BGE regression. |
+| 2b5 | Medium. Precomputation, late filtering and ordered recursion. | [Measured precomputation and storage](fixed-speed.json) separately. Tested earlier filtering. The exact recursion covers up to four picks and nine friendly cards. |
 | 2b6 | Medium. The compact replay omits score pressure and originally clustered only by opening. | The code defaults to dynamic aggression and no noise. There are no matching per-team scores. Keep this a replay, report the failed neutral constraint and add family intervals. |
 | 2b7 | Low to medium. Small validation and split issues. | The pressure replay sorts numeric chunks and separates stopped intended hits from ranked recall. Reject ambiguous duel fallback counts. The revised forms avoid confirmation boards. Strict relation grouping changed recall by at most 0.065 points. |
 

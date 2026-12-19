@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-19T17:43:57.156Z",
+  "purpose": "Measure how well planning and vocabulary transfer to another 512 boards. This descriptive comparison does not select policies or authorize production changes.",
+  "source": "93b3c201e6cbfd842e95bbad52a7966afe6dc16576c6385820b0faeea2db5fae",
+  "main": "plan-wide",
+  "reference": "bge-small",
+  "sizes": [
+    3000,
+    10000,
+    20000,
+    30000,
+    100000
+  ],
+  "owners": [
+    "bge-small",
+    "plan-greedy",
+    "plan-wide"
+  ],
+  "common": {
+    "knownPartner": true,
+    "prior": "3fdbb4381a4aa628b136605d36beacdbc3249c9a47f6df6a97b3ad35b7687758",
+    "indexes": {
+      "same": "df9997658cb028aac476db5291b03d2fb88a7923304036c651da7206968da8fb"
+    },
+    "chunk": 128,
+    "ranges": {
+      "preflight": [
+        12151,
+        12152
+      ],
+      "confirmation": [
+        12201,
+        12712
+      ]
+    },
+    "cells": {
+      "preflight": [
+        [
+          [
+            "bge-small",
+            "plan-greedy",
+            "plan-wide"
+          ],
+          [
+            "same"
+          ],
+          [
+            "fresh"
+          ]
+        ]
+      ],
+      "confirmation": [
+        [
+          [
+            "bge-small",
+            "plan-greedy",
+            "plan-wide"
+          ],
+          [
+            "same"
+          ],
+          [
+            "fresh"
+          ]
+        ]
+      ]
+    },
+    "candidates": {
+      "plan-greedy": {
+        "models": [
+          "bge"
+        ],
+        "shortlist": 126,
+        "maxCount": 4,
+        "plan": false,
+        "slack": 0.015,
+        "separation": 0.02
+      },
+      "plan-wide": {
+        "models": [
+          "bge"
+        ],
+        "shortlist": 126,
+        "maxCount": 6,
+        "plan": true,
+        "slack": 0.015,
+        "separation": 0.02
+      }
+    },
+    "paths": {
+      "adapter": "scripts/benchmark-play-policy.mjs",
+      "implementation": "scripts/association-study/partner-plan.mjs",
+      "model": "src/model.js",
+      "configuration": "scripts/benchmark-configuration.mjs",
+      "builder": "scripts/association-study/partner-table.mjs",
+      "bot": "src/play/bots.js",
+      "embed": "src/embeddings.js",
+      "core": "public/data/model-lab/bge-small/manifest.json",
+      "runner": "scripts/association-study/sensitivity.py"
+    },
+    "hashes": {
+      "adapter": "235c749a11660bb8cd2023290275fa4cf40b7313260f744a74aa7f61dbb6b176",
+      "implementation": "6b07212ad7497c15e11dd0416fa491f50d07b60fe2f32e80c318a5cda37eb65f",
+      "model": "8a6a5e0085e51208add5a1f604e6db653d098c4b2f1e017fde5cad35816c6f0a",
+      "configuration": "77ee0759c460f7c26161fc667c8cd87b6baa352fb80a1166b01b12ec2264b619",
+      "builder": "1314c23fdea3b22740c543c02ca8dc78a63685850224ad5bd0d9f6d9e010109c",
+      "bot": "832c6a9b89f7c8749973edd7a45e5d05bdcb1d8e69b83e2ed42b21ef28a56736",
+      "embed": "9a1ed10d867ccde86802fb645b2ef9667c422536b82fc6f3871b84a4cde5058f",
+      "core": "df9997658cb028aac476db5291b03d2fb88a7923304036c651da7206968da8fb",
+      "runner": "2bbf320f5df8e4ad41bd8e6ed115280cc309461640dbe95bd710a42d6c4b28cd"
+    }
+  },
+  "tables": {
+    "3000": {
+      "paths": {
+        "table": ".cache/strategy-study/partner/3000/similarity.f32",
+        "manifest": ".cache/strategy-study/partner/3000/manifest.json"
+      },
+      "hashes": {
+        "table": "5ab584b98ccde7420e66775dae7e4891b1a0696138088ea1376e602de4d74ad7",
+        "manifest": "f02a1a3eadb0937610c55a03a481e94cd8a2070e8dafdb59a56d3eaa90514514"
+      }
+    },
+    "10000": {
+      "paths": {
+        "table": ".cache/strategy-study/partner/10000/similarity.f32",
+        "manifest": ".cache/strategy-study/partner/10000/manifest.json"
+      },
+      "hashes": {
+        "table": "073e15d5e231386cf09ed2176057119969175442d835d59eeebe164dce1b4c59",
+        "manifest": "7b34d0472b82106e14c5ac8d0e6d7f458a8a56ebd6fcecbcc1bc32dfdfc32adc"
+      }
+    },
+    "20000": {
+      "paths": {
+        "table": ".cache/strategy-study/partner/20000/similarity.f32",
+        "manifest": ".cache/strategy-study/partner/20000/manifest.json"
+      },
+      "hashes": {
+        "table": "0507bdbc8499152176ddcade2738eeaa27cd87f73309acca52325dde622dd317",
+        "manifest": "1c8006479a480f699fe63ab0e87e4bc97e77648fee89d716566d74f2b67c2855"
+      }
+    },
+    "30000": {
+      "paths": {
+        "table": ".cache/strategy-study/partner/similarity.f32",
+        "manifest": ".cache/strategy-study/partner/manifest.json"
+      },
+      "hashes": {
+        "table": "50b04c55bcc63ba61cde9514d92f1f3adb8bdafd7bfb6c7ea8c97773b1ece45e",
+        "manifest": "457cf14854cbb5769d7d62b32cc5a1dbd1b32fdbf28cf33eb246fdc2dd9ba56d"
+      }
+    },
+    "100000": {
+      "paths": {
+        "table": ".cache/strategy-study/partner/100000/similarity.f32",
+        "manifest": ".cache/strategy-study/partner/100000/manifest.json"
+      },
+      "hashes": {
+        "table": "130a9043cd7cdea780ce7ecbd8c7af7ba0543a4e1f3fb0de04d0de8780bb5ce9",
+        "manifest": "9c80d500e5bc79ee17a63c8bf68c249ba0a4f29c696cd58479fdb3eaf06176c8"
+      }
+    }
+  },
+  "controls": "Use exactly the same fresh BGE guesser and 30k centering, 400 Core cards and declared-number limit. Every clue tier is a prefix of one bank. Validate all prefix scores and ordered clues. The 100k control uses live dot products, others use an equivalent fixed table. All planning arms use fixed tables.",
+  "comparisons": "Compare plan-wide with BGE within each size. Within each Owner compare 30k to other sizes on exactly paired boards. Report ratios of total correct guesses to total turns and 95% intervals using 10000 whole-board draws. No multiple comparison adjustment.",
+  "secondary": "Compare the faster planning path with greedy and track duration, wrong, neutral, fatal and fallback counts. The Fun Index is a preset heuristic with an ideal duration of 8 to 12 turns. No human play."
+}

@@ -26,7 +26,8 @@ const spec = board => {
 
 function get(owner, listener, offset, n, frozen, settings) {
   const {plan, mode} = settings;
-  const dir = plan?.knownPartner ? "partner/games/" : "sensitivity/";
+  const dir = plan?.vocabulary ? "partner/tiers/"+plan.vocabulary+"/" :
+    plan?.knownPartner ? "partner/games/" : "sensitivity/";
   const tag = plan ? dir+owner+"__"+listener+"+"+mode : owner+"__"+listener;
   const name = `${tag}__${offset}-${n}.json`;
   const r = read(cache+name);
@@ -39,7 +40,7 @@ function get(owner, listener, offset, n, frozen, settings) {
   assert.equal(c.board.generationSeed.firstBoardIndex,offset);
   assert.equal(c.board.generationSeed.lastBoardIndex,offset+n-1);
   assert.equal(c.operative.modelIndex.id,listener);
-  assert.equal(c.spymaster.vocabularySize,30000);
+  assert.equal(c.spymaster.vocabularySize,plan?.vocabulary ?? 30000);
   assert.equal(c.spymaster.clueSelection,"tempo");
   assert.equal(c.spymaster.multiClueTolerance,plan && owner==="bge-zero" ? 0 : 10);
   if (plan) {

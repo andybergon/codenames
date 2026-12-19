@@ -138,19 +138,21 @@ export function search(input, excluded, clues, lookup, config) {
 
 export async function loadSearch(root, name, clues) {
   if (!Object.hasOwn(PLANS,name)) throw Error("Unknown known-partner plan");
-  const dir=resolve(root,".cache/strategy-study/partner");
+  const size=clues.length;
+  if (![3000,10000,20000,30000,100000].includes(size)) throw Error("Unexpected clue bank size");
+  const dir=resolve(root,".cache/strategy-study/partner",size===30000 ? "." : String(size));
   const bytes=await readFile(resolve(dir,"manifest.json"));
   const info=JSON.parse(bytes);
   const file=await readFile(resolve(dir,"similarity.f32"));
-  if (sha(JSON.stringify(clues))!==info.clues || clues.length!==30000 ||
+  if (sha(JSON.stringify(clues))!==info.clues ||
       info.words.length!==400 || new Set(info.words).size!==400 ||
-      file.length!==400*30000*4 || sha(file)!==info.table) {
+      file.length!==400*size*4 || sha(file)!==info.table) {
     throw Error("Unexpected known-partner table");
   }
   const table=new Float32Array(file.buffer,file.byteOffset,file.length/4);
   if (!table.every(Number.isFinite)) throw Error("Invalid BGE score");
   const lookup=new Map(info.words.map((word,i)=>[word,{
-    conflicts:info.conflicts[i],values:table.subarray(i*30000,i*30000+30000)}]));
+    conflicts:info.conflicts[i],values:table.subarray(i*size,(i+1)*size)}]));
   const config=PLANS[name];
   const identity={selector:name,transport:"local",search:"known-partner-prefix-v1",config,
     manifest:sha(bytes),implementation:sha(await readFile(new URL(import.meta.url)))};

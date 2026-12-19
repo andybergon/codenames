@@ -22,7 +22,7 @@ def verify_inputs():
 def arms(stage):
     if PLAN.get("knownPartner"):
         choice = None
-        if stage in ("confirmation","duel","stress"):
+        if stage in ("confirmation","duel","stress") and not PLAN.get("vocabulary"):
             result = json.loads((DOCS / "partner-screen.json").read_text())
             choice = result["choice"]
             if not choice or choice not in PLAN["candidates"]:
@@ -63,6 +63,7 @@ def validate(job, path):
     assert c["operative"]["modelIndex"]["manifestSha256"] == PLAN["indexes"][listener]
     assert behavior["mode"] == mode and behavior["adapter"] == PLAN["hashes"]["adapter"]
     assert c["spymaster"]["multiClueTolerance"] == (0 if owner == "bge-zero" else 10)
+    assert c["spymaster"]["vocabularySize"] == PLAN.get("vocabulary",30000)
     r = c["spymaster"]["clueReranker"]
     if owner.startswith("bge-"):
         assert not r
@@ -99,6 +100,8 @@ def run(job):
     args = ["node", PLAN["paths"]["adapter"], "--comparison-only", "--split", "custom",
             "--board-offset", str(start), "--boards", str(n), "--output", str(pending),
             "--operative-model", listener, "--partner-policy", mode]
+    if "vocabulary" in PLAN:
+        args += ["--candidates",str(PLAN["vocabulary"])]
     if mode == "noisy":
         args += ["--operative-noise","standard"]
     if owner == "bge-zero":
@@ -123,12 +126,20 @@ def main():
     global PLAN, CACHE
     parser = argparse.ArgumentParser()
     parser.add_argument("stages", nargs="+")
-    parser.add_argument("--known", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--known", action="store_true")
+    group.add_argument("--tier", choices=["3000","10000","20000","30000","100000"])
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=6)
     args = parser.parse_args()
     if args.known:
         PLAN = json.loads((DOCS / "partner-protocol.json").read_text())
         CACHE = Path(".cache/strategy-study/partner/games")
+    elif args.tier:
+        schedule = json.loads((DOCS / "vocabulary-protocol.json").read_text())
+        PLAN = {**schedule["common"],"vocabulary":int(args.tier)}
+        for field in ("paths","hashes"):
+            PLAN[field] = {**PLAN[field],**schedule["tables"][args.tier][field]}
+        CACHE = Path(".cache/strategy-study/partner/tiers") / args.tier
     if not set(args.stages).issubset(PLAN["ranges"]):
         parser.error("Use a stage defined in the selected protocol")
     verify_inputs()

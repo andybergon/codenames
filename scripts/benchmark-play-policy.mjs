@@ -75,6 +75,7 @@ import { PLAY_FUN_OBJECTIVE, scorePlayFun } from "./play-fun-score.mjs";
 import { writePlayPolicySummary } from "./play-policy-summary.mjs";
 import {
   createBenchmarkConfiguration,
+  isResearchBank,
   partnerPolicyEvidence,
   stableFingerprint,
 } from "./benchmark-configuration.mjs";
@@ -276,9 +277,10 @@ const operativeContext = await loadOperativeContext({
 });
 const partnerPolicy = options.partnerPolicy
   ? partnerPolicyEvidence(options.partnerPolicy, similarityGeometry, operativeContext.geometry,
-      sha256(await readFile(new URL(import.meta.url))))
+      sha256(await readFile(new URL(import.meta.url))), options.candidates)
   : null;
-const fixedBge = partnerPolicy && (!listenerSearch || options.listenerSide !== "both")
+const fixedBge = partnerPolicy?.fixedEnglishBge &&
+    (!listenerSearch || options.listenerSide !== "both")
   ? createFixedEnglishAnalyzer(boardWords, centeredBoardWords, clueIndex)
   : null;
 const conceptRankingEnabled =
@@ -1613,6 +1615,8 @@ function parseOptions(args) {
       (!values.partnerPolicy || values.boardOffset<10000)) {
     throw new Error("Known-partner comparisons require --partner-policy at an offset of 10000 or higher.");
   }
+  const allowedBank = isResearchBank(values.candidates, values.partnerPolicy,
+    values.boardOffset, values.listenerSearch);
   if (values.partnerPolicy && (
       !["native", "matched", "compulsory", "fresh", "noisy"].includes(values.partnerPolicy) ||
       !["mpnet-base", "voyage-4-large", "cohere-v4", "same"].includes(values.operativeModel) ||
@@ -1620,14 +1624,14 @@ function parseOptions(args) {
       (values.operativeModel !== "same" && ["fresh","noisy"].includes(values.partnerPolicy)) ||
       !values.comparisonOnly || values.gemmaReview || values.subscriptionCliModel ||
       values.language !== LANGUAGE.ENGLISH || values.modelId !== "bge-small" ||
-      values.wordSet !== WORD_SET.OFFICIAL || values.indexDir || values.candidates !== 30000 ||
+      values.wordSet !== WORD_SET.OFFICIAL || values.indexDir || !allowedBank ||
       values.clueSelection !== "tempo" || values.cluePolicy !== PLAY_CLUE_POLICY.HYBRID ||
       values.similarityScale !== 1 || values.similarityOffset !== 0 ||
       values.operativeNoise !== (values.partnerPolicy === "noisy" ? "standard" : "none") ||
       values.bonusGuesses !== "pass" ||
       values.operativeAggression !== "dynamic" || values.operativeRanking !== "concept" ||
       values.split !== "custom" || values.boardOffset < 7600 || values.output === DEFAULT_OUTPUT)) {
-    throw new Error("--partner-policy requires a custom English Core 30k research comparison at offset 7600 or higher.");
+    throw new Error("--partner-policy requires a custom English Core research comparison with a supported vocabulary and offset.");
   }
   if (args.includes("--listener-side") && (!values.listenerSearch ||
         !["both", SIDE.BLUE, SIDE.RED].includes(values.listenerSide))) {
@@ -1636,11 +1640,11 @@ function parseOptions(args) {
   if (values.listenerSearch && (
       !values.comparisonOnly || values.gemmaReview || values.subscriptionCliModel ||
       values.language !== LANGUAGE.ENGLISH || values.modelId !== "bge-small" ||
-      values.wordSet !== WORD_SET.OFFICIAL || values.indexDir || values.candidates !== 30000 ||
+      values.wordSet !== WORD_SET.OFFICIAL || values.indexDir || !allowedBank ||
       values.clueSelection !== "tempo" || values.cluePolicy !== PLAY_CLUE_POLICY.HYBRID ||
       values.similarityScale !== 1 || values.similarityOffset !== 0 ||
       values.split !== "custom" || values.boardOffset < 5200 || values.output === DEFAULT_OUTPUT)) {
-    throw new Error("--listener-search requires a custom research comparison at offset 5200 or higher with English Core BGE 30k hybrid tempo and explicit output.");
+    throw new Error("--listener-search requires a custom research comparison with English Core BGE hybrid tempo, an allowed board range, vocabulary and explicit output.");
   }
   if (values.gemmaReview && (!values.comparisonOnly || values.subscriptionCliModel ||
       values.language !== LANGUAGE.ENGLISH || values.modelId !== "bge-small" ||
