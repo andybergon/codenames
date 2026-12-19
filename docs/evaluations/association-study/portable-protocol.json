@@ -1,0 +1,18 @@
+{
+  "frozen": "2026-12-19",
+  "scope": "Offline sensitivity study after inspecting the full-precision SWOW results. No public artifacts or changes to Play. Use only English Core and the same 30,000 clues.",
+  "guesser": "Repeat decision-protocol.json with exactly the three R123 fields added to the combined model. Use the same 25 outer and 100 inner fits, one-byte rounding, matching rule and fallback. Compare to current Gemini and to the earlier byte mixture on identical turns. Also write one 12 MB file with the 4,450-turn fit and use development for the two cutoffs. Report the two results separately.",
+  "interpretation": "Require positive lower limits by both family and board for friendly cards per turn, no point increase in neutral and black hits and at most one percentage point more immediate passes. The previous binary result missed this. The additional graph cannot graduate from an aggregate ranking gain alone.",
+  "owner": "Cheap test of transferring grouping to an unfamiliar partner. Re-rank only legal clues accepted by the four-model search with its risk veto intact. Test a future-turn estimate, a fifth opinion from the new human-clue ranker, and both together. Compare with the exact same four-model shortlist without either change. Retain the existing ten-point preference for multi-card clues. Examine all 512 fresh openings before considering a new game test.",
+  "range": [
+    13001,
+    13512
+  ],
+  "evaluators": [
+    "mpnet-base",
+    "voyage-4-large-1024-expanded",
+    "cohere/embed-v4.0"
+  ],
+  "measure": "Each evaluator has only the clue and 25 visible words. Force the declared number, stopping at the first non-friendly. Require at least 0.04 more correct cards per opening averaged across the three partners with paired 95% lower bound above zero, positive on all three, and no increase in pooled Vet, opponent or neutral hit rates. Average partners within a board before resampling. These partners informed previous experiments, and the simulator is not evidence of human play.",
+  "followup": "Passing is a screen for a prospective game comparison only. Reject the entire extension if no method clears it. Do not retry with other bonus amounts or different boards."
+}

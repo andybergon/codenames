@@ -221,6 +221,24 @@ node "$S/decision-smoke.mjs"
 
 Open `.cache/strategy-study/mobile/decide.html` for the private exercise. Only the serving simulation replays uncached embeddings. The standalone file has no fallback outside its vocabulary or the Core deck.
 
+### 3g. Test the frozen methods on more human clues
+
+Use the [pinned research archive](https://github.com/hawkrobe/lexical-search-and-pragmatics/tree/8d824794d623adf4dd19cbff13d987d539b19c5e) and the [fixed protocol](transfer-clues-protocol.json). Only the first command needs public network access. It verifies source blob hashes, keeps word lists and counts in the private cache, and drops participant fields. Keep source records, SWOW strengths, model parameters and their derivatives private. The remaining steps reuse Gemma, Qwen, the original training features and the original local dictionary and graphs. Never request additional hosted rows.
+
+```bash
+umask 077
+"$PY" "$S/transfer_inputs.py"
+"$PY" "$S/transfer-extend.py" graphs
+"$PY" "$S/transfer-extend.py" gemma
+"$MLX" "$S/transfer-extend.py" qwen
+"$PY" "$S/transfer_models.py"
+"$PY" "$S/transfer-clues.py"
+```
+
+Gemma adds 40 queries. Qwen uses the expanded inventory of 31,334 words and 388 potential cards with the original 30k completion vocabulary. The script rechecks the old graph features on shared pairs and scores the two experiments a second time with reversed board and row order. The original methods must reproduce published recall on all three earlier fixtures. The 25 crossed fits and original one-fit trial differ in their training data. All model fits use Cultural Codes only.
+
+The source analysis excludes listeners below 10% exact pairs. One person scored exactly 24/240. Keeping them gives 32 listeners, while the comment in the analysis lists 31. Both first-agreement figures are reported. Eight prompts could not be matched by exact normalized clue and pair. We keep them for target scoring only. No person, demographic field, raw prompt or answer log enters the aggregate output.
+
 ## 4. Offline pilot
 
 After building the tables and the benchmark board-vector cache, run these from the root.

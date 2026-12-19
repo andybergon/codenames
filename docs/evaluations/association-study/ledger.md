@@ -35,3 +35,6 @@
 <!-- llm-benchmark:2026-12-19-treats-stopping:start -->
 | 2026-12-19 | 2026-12-19-treats-stopping | 3 · Deep | Guesser ranking and stopping | complete | $0 | $0 | `e1ae8d18d277` | [JSON](stopping-report.json) · [Markdown](stopping-report.md) · [HTML](stopping-report.html) |
 <!-- llm-benchmark:2026-12-19-treats-stopping:end -->
+<!-- llm-benchmark:2026-12-19-treats-external:start -->
+| 2026-12-19 | 2026-12-19-treats-external | 3 · Deep | Association ranker | complete | $0 | $0 | `2a209f0910c6` | [JSON](external-report.json) · [Markdown](external-report.md) · [HTML](external-report.html) |
+<!-- llm-benchmark:2026-12-19-treats-external:end -->

@@ -9,6 +9,11 @@ const speed = read("vocabulary-speed");
 const openings = read("pressure");
 const mobile = read("mobile-signals");
 const whole = mobile.results.openings;
+const norms = read("extra-associations").results.openings;
+const stops = read("decisions").crossed;
+assert.equal(stops.turns,whole.turns);
+assert.equal(norms.n,whole.turns);
+assert.equal(norms.means.mobile.recall,whole.models.mobile.recall);
 const links = read("combination").results.openings;
 const earlier = read("strategy-games").duel;
 const fresh = read("cohere-duels").competition.matched;
@@ -46,10 +51,13 @@ const data = {
   people:[
     ["Gemma",whole.models.gemma],["Gemini",whole.models.gemini],
     ["Gemini + links",links.models["Cloud links"]],["Gemini + links + rank 16",whole.models.links16],
-    ["Local mix",whole.models.local],["Combined mix",whole.models.mobile],
+    ["Local mix",whole.models.local],["Local + SWOW",norms.means.localNorms],
+    ["Combined mix",whole.models.mobile],["Combined + SWOW",norms.means.mobileNorms],
   ],
+  policies:[["Current",stops.methods.v1.means],["New order",stops.methods.sameAttempts.means],
+    ["Order + stopping",stops.methods.matched.means],["Try every pick",stops.methods.allDeclared.means]],
   fallback:mobile.serving["mobile with gemini"].table.recall,
-  paired:whole.contrasts["mobile vs gemini"].recall.byFamily,
+  paired:norms.paired["mobileNorms vs gemini"].recall.family,
   count:whole.contrasts["mobile vs gemini"].firstAgreement.byFamily.n,
 };
 
@@ -132,10 +140,10 @@ function render(d) {
     $("humanAxis").innerHTML=scale(min,max);
     $("people").innerHTML=d.people.map(([name,model],i)=>{
       const v=model[key],position=(v-min)/(max-min)*100;
-      return '<div class="row"><span>'+name+'</span><div class="track"><i class="point" style="left:'+position+'%;background:'+colors[i===5?2:i<2?0:1]+'"></i></div><b>'+pct(v)+'</b></div>';
+      return '<div class="row"><span>'+name+'</span><div class="track"><i class="point" style="left:'+position+'%;background:'+colors[i===d.people.length-1?2:i<2?0:1]+'"></i></div><b>'+pct(v)+'</b></div>';
     }).join("");
     $("peopleNote").textContent=fmt(size)+" recorded turns. "+({
-      recall:"Mean fraction of intended cards found at the intended count. The combined method gained "+(100*d.paired.delta).toFixed(2)+" points over Gemini (95% interval "+d.paired.interval.map(v=>(v*100).toFixed(2)).join(" to ")+").",
+      recall:"Mean fraction of intended cards found at the intended count. Combined + SWOW gained "+(100*d.paired.delta).toFixed(2)+" points over Gemini (95% interval "+d.paired.interval.map(v=>(v*100).toFixed(2)).join(" to ")+").",
       multi:"Only clues intended for multiple cards. Each turn counts equally.",
       firstAgreement:"The top prediction matched the first recorded guess. This measures agreement, including human mistakes.",
       avoid:"Lower is better. The ranked guesses include a black card. This is exposure before applying any stop rule.",
@@ -144,6 +152,23 @@ function render(d) {
   function scale(low,high){
     return '<span></span><span class="scale"><span>'+pct(low,0)+'</span><span>'+pct((low+high)/2,1).replace(".0%","%")+'</span><span>'+pct(high,0)+'</span></span>';
   }
+  function actions(){
+    const key=$("stopMetric").value;
+    const [max,note]={
+      goals:[1,"Friendly cards found before the turn ended. Untargeted friendly cards count too."],
+      neutral:[.22,"Turns ending on a neutral card. Lower is better."],
+      black:[.05,"Turns ending on a black card. Lower is better."],
+      planned:[1.3,"Mean guesses planned per turn, before stopping on a mistake."],
+    }[key];
+    $("stops").innerHTML=d.policies.map(([name,model],i)=>{
+      const v=model[key],color=colors[[0,1,2,0][i]];
+      const format=key==="goals"||key==="planned"?v.toFixed(3):pct(v);
+      return '<div class="row"><span>'+name+'</span><div class="track"><span class="bar" style="background:'+color+';width:'+pct(v/max)+'"></span></div><b>'+format+'</b></div>';
+    }).join("");
+    $("stopNote").textContent=note+" The new order keeps each original guess count. The stopping rule reallocates attempts across turns.";
+  }
+  $("stopMetric").onchange=actions;
+  actions();
   $("winAxis").innerHTML=scale(0,1);
   $("peopleMetric").onchange=people;
   people();
@@ -188,6 +213,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:28px;background-ima
 .row{display:grid;align-items:center;grid-template-columns:minmax(104px,31%) 1fr 60px;column-gap:9px;font-size:12px}
 .row b{text-align:right;font-size:13px}
 .track{height:3px;border-radius:4px;position:relative;background:var(--hair)}
+#stops .track{height:8px}.bar{display:block;height:100%;border-radius:4px}
 .scale{display:flex;justify-content:space-between;font-size:10px;color:var(--dim)}
 #winAxis,#humanAxis{margin:12px 0 -7px}
 .contest{grid-template-columns:minmax(104px,23%) 1fr 60px 110px}
@@ -225,8 +251,15 @@ const html = `<!doctype html>
 <select id="peopleMetric" aria-label="Human replay metric"><option value="recall">Target recall</option><option value="multi">Multi-target recall</option><option value="firstAgreement">First guess agreement</option><option value="avoid">Black card in top picks</option></select></header>
 <div id="humanAxis" class="row"></div><div id="people" class="rows" aria-live="polite"></div>
 <p id="peopleNote"></p>
-<p>Every visible card competed. Fits held out the opening board and clue family. The local mix uses Gemma, word links, Qwen and a learned correction. The combined method adds Gemini.</p>
-<p>At 30k clues with direct Gemini fallback for the 606 misses, simulated target recall was <b id="fallback"></b>. Gains on two other datasets were inconclusive for the combined method.</p>
+<p>Every visible card competed. Fits held out the opening board and clue family. The local mix uses Gemma, word links, Qwen and a learned correction. The combined mix adds Gemini. SWOW adds human responses from Small World of Words.</p>
+<p>The original combined mix with a 30k cache and direct Gemini fallback on 606 misses reached <b id="fallback"></b>.</p>
+</section>
+<section id="decisions">
+<header><h2>4 · When to guess again</h2>
+<select id="stopMetric" aria-label="Stopping policy metric"><option value="goals">Friendly cards per turn</option><option value="neutral">Neutral hits</option><option value="black">Black hits</option><option value="planned">Planned guesses</option></select></header>
+<p class="intro">The new order and stopping rule found 4.7% more friendly cards than the current policy with nearly the same number of planned guesses.</p>
+<div id="stops" class="rows" aria-live="polite"></div><p id="stopNote"></p>
+<p>7,703 cooperative turns. The byte table uses the combined mix without SWOW. All policies kept the original guesses on misses. The 1,414-turn test of one offline file had a smaller, uncertain gain.</p>
 </section>
 </main><script>(${render.toString()})(${JSON.stringify(data).replaceAll("<","\\u003c")});</script></body></html>\n`;
 writeFileSync(new URL("strategy-results.html",directory),html);

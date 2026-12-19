@@ -47,12 +47,17 @@ for (const engine of [chromium,webkit]) {
       for (const metric of ["firstAgreement","multi","avoid","recall"]) {
         await p.selectOption("#peopleMetric",metric);
         await fits();
-        assert.equal(await p.locator("#people .row").count(),6);
+        assert.equal(await p.locator("#people .row").count(),8);
       }
-      assert.equal(await p.locator("#people .row b").last().innerText(),"74.71%");
+      assert.equal(await p.locator("#people .row b").last().innerText(),"75.14%");
+      for (const [metric,value] of Object.entries({goals:"0.855",neutral:"13.58%",black:"2.95%",planned:"1.024"})) {
+        await p.selectOption("#stopMetric",metric);
+        await fits();
+        assert.equal(await p.locator("#stops .row b").nth(2).innerText(),value);
+      }
       assert.equal(await p.locator("#duels .row").count(),5);
       assert.deepEqual(errors,[]);
-      console.log(engine.name(),width,"7 metrics, all tiers, 4 human measures OK");
+      console.log(engine.name(),width,"7 metrics, all tiers, 4 human and 4 decision measures OK");
       await ctx.close();
     }
   } finally {await b.close();}

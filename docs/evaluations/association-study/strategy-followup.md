@@ -8,6 +8,7 @@
 | [2](#2-an-unfamiliar-partner) | An unfamiliar partner guesses | Test clues that several models agree on. Favor this method in a blinded player trial. |
 | [3](#3-understanding-a-persons-clue) | A person gives the clue | Add human associations and phrases. Score likely responses in both directions. |
 | [3c](#3c-guess-or-pass) | Deciding whether to pick another card | Use the same overall number of attempts more selectively. The compact prototype still needs game tests. |
+| [3d](#3d-new-associations-and-new-clues) | How well the method travels | Adding responses from Small World of Words helped recover pairs. Matching the first word a person picked is still difficult. |
 | [4](#4-practical-size-and-speed) | A phone has to rank cards | Precompute the order of the 400 Core words per clue. Use a separate fallback on misses. |
 | [5](#5-what-vocabulary-buys) | Choosing a vocabulary | Keep 30k. Planning adds over ten times the gain of expanding from 30k to 100k. |
 
@@ -152,6 +153,32 @@ Most of the gain came from ranking. Reallocating guesses added another 0.006 fri
 The 30k × 400 table is **12,000,000 bytes** plus the dictionary. Across 7,097 cached turns, score rounding shifted target recall by +0.065 points [−0.040, 0.169] compared with full precision. Node and Python matched every top-N order and attempt count with the single file. Reversing the words left each decision unchanged. Median in-memory lookup and decision time was 4.0 µs in Node. The private 16.35 MB HTML includes the encoded table and runs offline. It explains when to stop and rejects uncached clues. The model's confidence is a decision score, separate from a measured probability of winning.
 
 [Frozen rule](decision-protocol.json) · [Activity and safety](decisions.json) · [JavaScript parity](decision-node.json) · [Benchmark record](stopping-report.md)
+
+### 3d. New associations and new clues
+
+The [next test](transfer-clues-protocol.json) added three signals from [Small World of Words](https://smallworldofwords.org/en/project/research) (SWOW). They measure how often one word prompted the other in either direction and how strongly both words prompted the same less common responses. The comparison used the R123 matrix from the [Connector research files](https://github.com/hawkrobe/lexical-search-and-pragmatics/tree/8d824794d623adf4dd19cbff13d987d539b19c5e/data). We retained the other features, regularization and 16-dimensional correction.
+
+On Cultural Codes, the all-local method with SWOW gained **6.16 points** [5.05, 7.33] over Gemma. The combined method gained **4.89 points** [3.88, 5.99] over Gemini. Of that combined gain, the new graph contributed **0.43 points** [0.07, 0.79]. Multi-target recall reached 66.48%, first-guess agreement 69.42%, and black-card exposure 4.69%. The intervals group by clue family. These are crossed estimates on reused data. All provider embeddings were already cached.
+
+| Human clue source | Clues | Gemma | Local mix | Local + SWOW | Gemini | Combined mix | Combined + SWOW |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Cultural Codes | 7,703 | 68.22% | 73.95% | 74.38% | 70.25% | 74.71% | **75.14%** |
+| Connector 1 | 2,250 | 62.60% | 66.33% | **67.64%** | 64.76% | 66.27% | 67.60% |
+| Strategy | 400 | 73.08% | 74.50% | 75.83% | 74.42% | 75.83% | **77.17%** |
+| Connector 2, every clue | 240 | 57.71% | 61.67% | **63.33%** | n/a | n/a | n/a |
+| Connector 2, shared coverage | 239 | 57.74% | 61.72% | 63.39% | 60.25% | 62.13% | **63.60%** |
+| Connector 4, every clue | 1,444 | 63.64% | 65.62% | **67.62%** | n/a | n/a | n/a |
+| Connector 4, shared coverage | 1,400 | 64.14% | 66.04% | 68.11% | 65.29% | 66.46% | **68.18%** |
+
+Each cell is mean target recall. All methods on one row saw identical boards. Local means Gemma, the existing associative features, Qwen and the learned correction. Combined also uses Gemini. Only Cultural Codes contributes training labels. The remaining rows used a single 4,450-turn fit. The external test includes all 20 cards, uses two targets and needs no role information. It tests full scoring outside the 400-card Core table.
+
+**The primary transfer test was inconclusive.** On Connector 4, before adding SWOW, local minus Gemma was +1.97 points by clue family [−0.83, 4.52] and by board [0.03, 4.30]. The frozen criterion required both lower limits above zero. The separate graph test added **2.01 points** over local alone [0.60, 3.58] by family and [0.98, 3.04] by board. Exact pairs rose from 37.26% with Gemma to 37.47% with local and 40.65% with the extra graph. On the 1,400 shared clues, combined plus SWOW gained 2.89 points [0.74, 5.15] over Gemini.
+
+**Only six boards per experiment were absent from the earlier fixtures.** On those 919 Connector 4 clues, Gemma, local and local plus SWOW recovered 65.61%, 66.16% and 68.28%. The last difference versus Gemma just touched zero by family. The extra graph over local alone gained 2.12 points [0.05, 4.48]. On 72 Connector 2 clues with different boards, the same methods reached 59.03%, 60.42% and 61.81%. That difference was inconclusive. The two additional experiments share nine boards overall, including five of the six new boards. Only 30 target pairs appear in experiment 4. Association norms informed the experiment design, which may favor a norm-based method. No claim rests on treating all clues or all responses as independent.
+
+**Predicting people's choices is a different task.** We matched 232 of 240 experiment 2 clues by exact normalized clue and pair. The 32 eligible listeners gave 7,424 complete two-word responses. Their own target recall was 48.53%, with 20.43% exact pairs. Matching an individual's first guess was 46.47% for Gemma, 46.98% for local plus SWOW, 47.91% for Gemini and 47.44% for combined plus SWOW. Neither first-choice difference was conclusive. The local method with SWOW raised overlap with both guesses from 50.59% to 52.73% [gain 0.77, 3.53 points by family]. A stricter reading of the accuracy filter retained 31 listeners and left the first-choice conclusion unchanged. Intervals describe variation across prompts and boards, without modeling participant effects. Nobody in these records guessed from our generated clues.
+
+[Crossed results](extra-associations.json) · [Additional experiments, exact pairs and all intervals](transfer-clues.json) · [Frozen test](transfer-clues-protocol.json) · [Benchmark record](external-report.md)
 
 ## 4. Practical size and speed
 

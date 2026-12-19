@@ -1,0 +1,789 @@
+{
+  "protocol": "00a4ddbad716dac5a0ae1444d723fa8bd78c108fcd04661ecdaa198ef1824d55",
+  "inputs": "3520efc800734dd1f24213c554b8b783ebe94f4b",
+  "weights": "bff412f3b3f1ed5faada2ae937cd7158fdd19d8ff7d144587abd690c1bc202fa",
+  "sparse": "697564a4889bb7710ea4525e9bfdcbae8e6aaf49d3f5799f5fbc57f09f45fe22",
+  "edges": 949540,
+  "source": "18c40793b12bef0498eaa320581241c92e7d3ce99893a42419952282020142f2",
+  "fields": [
+    "r123",
+    "r123Reverse",
+    "r123Shared"
+  ],
+  "scripts": {
+    "transfer_models.py": "4e2bbd00ff41ea933cba3f62cb2152354d78eb3cbdc9b666c79dfcde354a47f7",
+    "transfer_inputs.py": "f19ee2be3af39d6b5421ec31ccab6413fe1fc0d49c7abd6fbd1f73125dbfdc4f"
+  },
+  "scope": "Three new associations from the R123 matrix. Public-board pair scores only. Prior fixtures and crossed splits are reused. The graph helped design Connector, so its gains there need separate validation.",
+  "results": {
+    "openings": {
+      "n": 7703,
+      "means": {
+        "gemma": {
+          "recall": 0.682208,
+          "multi": 0.596948,
+          "firstAgreement": 0.635541,
+          "avoid": 0.056212
+        },
+        "gemini": {
+          "recall": 0.702495,
+          "multi": 0.622613,
+          "firstAgreement": 0.648656,
+          "avoid": 0.054784
+        },
+        "local": {
+          "recall": 0.739519,
+          "multi": 0.656953,
+          "firstAgreement": 0.683803,
+          "avoid": 0.047254
+        },
+        "localNorms": {
+          "recall": 0.74379,
+          "multi": 0.662922,
+          "firstAgreement": 0.686295,
+          "avoid": 0.046865
+        },
+        "mobile": {
+          "recall": 0.747094,
+          "multi": 0.65987,
+          "firstAgreement": 0.692852,
+          "avoid": 0.046995
+        },
+        "mobileNorms": {
+          "recall": 0.751415,
+          "multi": 0.664755,
+          "firstAgreement": 0.694164,
+          "avoid": 0.046865
+        }
+      },
+      "paired": {
+        "localNorms vs local": {
+          "recall": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.004271,
+              "interval": [
+                0.000187,
+                0.00827
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.004271,
+              "interval": [
+                0.001045,
+                0.00752
+              ]
+            }
+          },
+          "multi": {
+            "family": {
+              "n": 1491,
+              "groups": 748,
+              "delta": 0.005969,
+              "interval": [
+                0.00087,
+                0.011247
+              ]
+            },
+            "board": {
+              "n": 1491,
+              "groups": 423,
+              "delta": 0.005969,
+              "interval": [
+                0.001226,
+                0.010955
+              ]
+            }
+          },
+          "firstAgreement": {
+            "family": {
+              "n": 7625,
+              "groups": 1935,
+              "delta": 0.002492,
+              "interval": [
+                -0.002367,
+                0.006854
+              ]
+            },
+            "board": {
+              "n": 7625,
+              "groups": 793,
+              "delta": 0.002492,
+              "interval": [
+                -0.000926,
+                0.005831
+              ]
+            }
+          },
+          "avoid": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.000389,
+              "interval": [
+                -0.002723,
+                0.001942
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.000389,
+              "interval": [
+                -0.002635,
+                0.001832
+              ]
+            }
+          }
+        },
+        "mobileNorms vs mobile": {
+          "recall": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.004321,
+              "interval": [
+                0.000709,
+                0.007896
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.004321,
+              "interval": [
+                0.001458,
+                0.007185
+              ]
+            }
+          },
+          "multi": {
+            "family": {
+              "n": 1491,
+              "groups": 748,
+              "delta": 0.004885,
+              "interval": [
+                -1.1e-05,
+                0.009734
+              ]
+            },
+            "board": {
+              "n": 1491,
+              "groups": 423,
+              "delta": 0.004885,
+              "interval": [
+                -0.000111,
+                0.009865
+              ]
+            }
+          },
+          "firstAgreement": {
+            "family": {
+              "n": 7625,
+              "groups": 1935,
+              "delta": 0.001311,
+              "interval": [
+                -0.002668,
+                0.005036
+              ]
+            },
+            "board": {
+              "n": 7625,
+              "groups": 793,
+              "delta": 0.001311,
+              "interval": [
+                -0.001851,
+                0.004438
+              ]
+            }
+          },
+          "avoid": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.00013,
+              "interval": [
+                -0.002308,
+                0.00205
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.00013,
+              "interval": [
+                -0.002199,
+                0.001955
+              ]
+            }
+          }
+        },
+        "localNorms vs gemma": {
+          "recall": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.061582,
+              "interval": [
+                0.050522,
+                0.073319
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.061582,
+              "interval": [
+                0.054336,
+                0.069054
+              ]
+            }
+          },
+          "multi": {
+            "family": {
+              "n": 1491,
+              "groups": 748,
+              "delta": 0.065974,
+              "interval": [
+                0.052357,
+                0.079904
+              ]
+            },
+            "board": {
+              "n": 1491,
+              "groups": 423,
+              "delta": 0.065974,
+              "interval": [
+                0.053998,
+                0.078379
+              ]
+            }
+          },
+          "firstAgreement": {
+            "family": {
+              "n": 7625,
+              "groups": 1935,
+              "delta": 0.050754,
+              "interval": [
+                0.039433,
+                0.062764
+              ]
+            },
+            "board": {
+              "n": 7625,
+              "groups": 793,
+              "delta": 0.050754,
+              "interval": [
+                0.042885,
+                0.058786
+              ]
+            }
+          },
+          "avoid": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.009347,
+              "interval": [
+                -0.014055,
+                -0.004783
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.009347,
+              "interval": [
+                -0.0143,
+                -0.004621
+              ]
+            }
+          }
+        },
+        "mobileNorms vs gemini": {
+          "recall": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.04892,
+              "interval": [
+                0.038846,
+                0.059904
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.04892,
+              "interval": [
+                0.042224,
+                0.055393
+              ]
+            }
+          },
+          "multi": {
+            "family": {
+              "n": 1491,
+              "groups": 748,
+              "delta": 0.042142,
+              "interval": [
+                0.031135,
+                0.053943
+              ]
+            },
+            "board": {
+              "n": 1491,
+              "groups": 423,
+              "delta": 0.042142,
+              "interval": [
+                0.031513,
+                0.053535
+              ]
+            }
+          },
+          "firstAgreement": {
+            "family": {
+              "n": 7625,
+              "groups": 1935,
+              "delta": 0.045508,
+              "interval": [
+                0.034907,
+                0.056386
+              ]
+            },
+            "board": {
+              "n": 7625,
+              "groups": 793,
+              "delta": 0.045508,
+              "interval": [
+                0.038442,
+                0.052526
+              ]
+            }
+          },
+          "avoid": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.007919,
+              "interval": [
+                -0.012469,
+                -0.003637
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.007919,
+              "interval": [
+                -0.012308,
+                -0.003588
+              ]
+            }
+          }
+        }
+      }
+    },
+    "connector": {
+      "n": 2250,
+      "means": {
+        "gemma": {
+          "recall": 0.626,
+          "multi": 0.626
+        },
+        "gemini": {
+          "recall": 0.647556,
+          "multi": 0.647556
+        },
+        "local": {
+          "recall": 0.663333,
+          "multi": 0.663333
+        },
+        "localNorms": {
+          "recall": 0.676444,
+          "multi": 0.676444
+        },
+        "mobile": {
+          "recall": 0.662667,
+          "multi": 0.662667
+        },
+        "mobileNorms": {
+          "recall": 0.676,
+          "multi": 0.676
+        }
+      },
+      "paired": {
+        "localNorms vs local": {
+          "recall": {
+            "family": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.013111,
+              "interval": [
+                0.000738,
+                0.028316
+              ]
+            },
+            "board": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.013111,
+              "interval": [
+                -0.000482,
+                0.030529
+              ]
+            }
+          },
+          "multi": {
+            "family": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.013111,
+              "interval": [
+                0.000738,
+                0.028316
+              ]
+            },
+            "board": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.013111,
+              "interval": [
+                -0.000482,
+                0.030529
+              ]
+            }
+          }
+        },
+        "mobileNorms vs mobile": {
+          "recall": {
+            "family": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.013333,
+              "interval": [
+                0.001645,
+                0.028065
+              ]
+            },
+            "board": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.013333,
+              "interval": [
+                0.001718,
+                0.027224
+              ]
+            }
+          },
+          "multi": {
+            "family": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.013333,
+              "interval": [
+                0.001645,
+                0.028065
+              ]
+            },
+            "board": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.013333,
+              "interval": [
+                0.001718,
+                0.027224
+              ]
+            }
+          }
+        },
+        "localNorms vs gemma": {
+          "recall": {
+            "family": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.050444,
+              "interval": [
+                0.032171,
+                0.069427
+              ]
+            },
+            "board": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.050444,
+              "interval": [
+                0.029005,
+                0.07499
+              ]
+            }
+          },
+          "multi": {
+            "family": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.050444,
+              "interval": [
+                0.032171,
+                0.069427
+              ]
+            },
+            "board": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.050444,
+              "interval": [
+                0.029005,
+                0.07499
+              ]
+            }
+          }
+        },
+        "mobileNorms vs gemini": {
+          "recall": {
+            "family": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.028444,
+              "interval": [
+                0.013197,
+                0.044828
+              ]
+            },
+            "board": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.028444,
+              "interval": [
+                0.008376,
+                0.04993
+              ]
+            }
+          },
+          "multi": {
+            "family": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.028444,
+              "interval": [
+                0.013197,
+                0.044828
+              ]
+            },
+            "board": {
+              "n": 2250,
+              "groups": 20,
+              "delta": 0.028444,
+              "interval": [
+                0.008376,
+                0.04993
+              ]
+            }
+          }
+        }
+      }
+    },
+    "strategy": {
+      "n": 400,
+      "means": {
+        "gemma": {
+          "recall": 0.730833,
+          "multi": 0.730833
+        },
+        "gemini": {
+          "recall": 0.744167,
+          "multi": 0.744167
+        },
+        "local": {
+          "recall": 0.745,
+          "multi": 0.745
+        },
+        "localNorms": {
+          "recall": 0.758333,
+          "multi": 0.758333
+        },
+        "mobile": {
+          "recall": 0.758333,
+          "multi": 0.758333
+        },
+        "mobileNorms": {
+          "recall": 0.771667,
+          "multi": 0.771667
+        }
+      },
+      "paired": {
+        "localNorms vs local": {
+          "recall": {
+            "family": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.013333,
+              "interval": [
+                0.004397,
+                0.022932
+              ]
+            },
+            "board": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.013333,
+              "interval": [
+                0.004167,
+                0.0225
+              ]
+            }
+          },
+          "multi": {
+            "family": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.013333,
+              "interval": [
+                0.004397,
+                0.022932
+              ]
+            },
+            "board": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.013333,
+              "interval": [
+                0.004167,
+                0.0225
+              ]
+            }
+          }
+        },
+        "mobileNorms vs mobile": {
+          "recall": {
+            "family": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.013333,
+              "interval": [
+                0.005733,
+                0.02122
+              ]
+            },
+            "board": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.013333,
+              "interval": [
+                0.005,
+                0.021667
+              ]
+            }
+          },
+          "multi": {
+            "family": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.013333,
+              "interval": [
+                0.005733,
+                0.02122
+              ]
+            },
+            "board": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.013333,
+              "interval": [
+                0.005,
+                0.021667
+              ]
+            }
+          }
+        },
+        "localNorms vs gemma": {
+          "recall": {
+            "family": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.0275,
+              "interval": [
+                0.007751,
+                0.050479
+              ]
+            },
+            "board": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.0275,
+              "interval": [
+                0.006667,
+                0.0475
+              ]
+            }
+          },
+          "multi": {
+            "family": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.0275,
+              "interval": [
+                0.007751,
+                0.050479
+              ]
+            },
+            "board": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.0275,
+              "interval": [
+                0.006667,
+                0.0475
+              ]
+            }
+          }
+        },
+        "mobileNorms vs gemini": {
+          "recall": {
+            "family": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.0275,
+              "interval": [
+                0.008163,
+                0.048373
+              ]
+            },
+            "board": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.0275,
+              "interval": [
+                0.009167,
+                0.045833
+              ]
+            }
+          },
+          "multi": {
+            "family": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.0275,
+              "interval": [
+                0.008163,
+                0.048373
+              ]
+            },
+            "board": {
+              "n": 400,
+              "groups": 400,
+              "delta": 0.0275,
+              "interval": [
+                0.009167,
+                0.045833
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
