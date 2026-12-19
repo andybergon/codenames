@@ -13,7 +13,9 @@ The seeds were the Base64URL encoding of the four ASCII bytes `CODE` followed by
 | Median, both teams | 459.6 ms | 186.2 ms |
 | Slowest measured board | 586.6 ms | 232.1 ms |
 
-The [picker benchmark](../../../scripts/generated/model-picker-benchmark.json) uses synthetic vectors, separate warmups and seven measurements per cell. Its BGE-small 30k median was 193.5 ms. The candidate coverage check reproduced the prior 93.89% Cultural Codes and 85.70% Connector vocabulary coverage. Neither percentage measures clue quality.
+The [picker benchmark](../../../scripts/generated/model-picker-benchmark.json) uses synthetic vectors, separate warmups and seven measurements per cell. Its BGE-small 30k median was 193.5 ms.
+
+Across Cultural Codes and Connector combined, the [30k vocabulary](../../../scripts/generated/candidate-coverage.json) covered 9,262 of 9,865 recorded single-word clue uses (93.89%) and 2,296 of 2,679 distinct clues (85.70%). A cache containing only these 30,000 clue vectors would miss 603 uses across 383 distinct clues in this sample. Actual cache hit rates depend on player vocabulary. Neither percentage measures clue quality.
 
 ## 2. Guesser selection
 
