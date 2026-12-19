@@ -51,3 +51,43 @@ test("private server is opt-in and shared games require fresh consent", async ({
   expect(calls[2]).toEqual(calls[0]);
   expect(modelRequests).toEqual([]);
 });
+
+test("cloud consent names the provider and cannot transfer between hosts", async ({ page }) => {
+  let host = "bge-gemini-google-v1";
+  const calls = [];
+  await page.route("**/*", async route => {
+    const request = route.request();
+    if (request.resourceType() === "document") {
+      const response = await route.fetch();
+      const body = (await response.text()).replace("<head>",
+        `<head><meta name="treats-inference" content="${host}">`);
+      return route.fulfill({ response, body });
+    }
+    if (!request.url().endsWith("/api/play-inference")) return route.continue();
+    calls.push(request.headers()["x-treats-model"]);
+    return route.fulfill({ json: { blue: { suggestions: [] }, red: { suggestions: [] } } });
+  });
+  for (const width of [360, 768, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await page.locator('[data-play-seat="blue:spymaster"]').click();
+    await page.locator(".play-settings summary").click();
+    const mode = page.locator("#play-inference");
+    await expect(mode).toHaveValue("local");
+    await mode.selectOption("server");
+    await expect(page.locator("#play-inference-note")).toContainText("Google");
+    await expect(mode.locator("option:checked")).toContainText("Gemini");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    if (width === 360) await page.locator("#play-inference").locator("xpath=ancestor::fieldset[1]").screenshot({ path: ".cache/cloud-eval/mobile.png" });
+  }
+  expect(calls).toEqual([]);
+  await page.locator("#start-play-game").click();
+  await expect.poll(() => calls).toEqual([host]);
+  const code = encodePlayGame(await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("codenames-play-session-v1"))));
+  host = "bge-gemma-cloudflare-v1";
+  await page.goto("/?mode=play&g=" + code);
+  await expect(page.locator("#play-server-allow")).toBeHidden();
+  await expect(page.getByText(/original inference server/)).toBeVisible();
+  expect(calls).toHaveLength(1);
+});

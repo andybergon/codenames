@@ -40,6 +40,10 @@ Scoring preflights at most 511 target groups and 51,100,000 group/candidate visi
 
 Each pair computes the board's forbidden forms once per language and applies each team's exclusions separately. The similarity loop feeds each quantized clue component into four independent card accumulators in dimension order. Each target has a bit per legal candidate at the existing 0.04 minimum. Intersecting those bits eliminates exactly the candidates that would fail the weakest-target check. The remaining candidates enter the top 40 in original order, including ties. Overrides build their own masks. See the [matched 30k measurements](evaluations/association-study/scoring.md).
 
+## Cloud server play
+
+[Cloud Play](cloud-play.md) uses the same English settings and browser transport as the private Mac host. A Vercel function scores a private 30k pack and sends only human clue misses plus a fixed public control word to the configured provider.
+
 ## Private server play
 
 The private preview is a separate, optional host for English Play. Install dependencies and prepare the [local Gemma checkpoint, Python environment, centering manifest and BGE cache](evaluations/association-study/reproduce.md#1-prepare-and-validate-the-term-list). Use the pinned Gemma revision and the 30k corpus. Run `npm run build` then `npm run serve:gemma` from the repository root. The host binds to loopback on port 3535 by default. Set `PORT` to change it. For a trusted private HTTPS reverse proxy, set `TREATS_HOST` to its exact hostname. Keep this unauthenticated host off the public internet. It serves the compiled app and the inference endpoint only. Paid explanations, analytics ingestion and calibration sync require the normal backend and are unavailable on this host.
@@ -50,7 +54,7 @@ The same-origin Owner request includes words, roles, reveal flags, layout IDs an
 
 ## Public resource budgets
 
-`server/resource-admission.js` enforces shared PostgreSQL admission for public semantic explanations and analytics ingestion. See [resource admission](resource-admission.md) for budgets, failure behavior, testing, and rollout requirements. Public guest access does not require an account.
+`server/resource-admission.js` enforces shared PostgreSQL admission for public semantic explanations, cloud Play and analytics ingestion. See [resource admission](resource-admission.md) for budgets, failure behavior, testing, and rollout requirements. Public guest access does not require an account.
 
 ## ⚖️ Candidate legality
 

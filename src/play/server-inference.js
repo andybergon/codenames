@@ -1,9 +1,10 @@
 // Send an explicit projection. In particular, never attach the shared-game URL,
 // hidden teams, intended targets or Owner recommendations to a guess.
 async function request(body) {
+  const model = globalThis.document?.querySelector('meta[name="treats-inference"]')?.content;
   const response = await fetch("/api/play-inference", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "X-Treats-Model": model ?? "" },
     body: JSON.stringify(body),
     referrerPolicy: "no-referrer",
     credentials: "omit",

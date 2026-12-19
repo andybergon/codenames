@@ -1,3 +1,4 @@
+import { isServerModel } from "./inference-models.js";
 import {
   BOARD_ORDER,
   decodeBoardParam,
@@ -21,7 +22,6 @@ import {
   PLAY_CONCEPT_RANKING,
   PLAY_CLUE_REPEAT_POLICY,
   PLAY_OPERATIVE_NOISE,
-  SERVER_MODEL_ID,
 } from "./settings.js";
 import { PLAY_WORD_REUSE_POLICY } from "./word-reuse.js";
 
@@ -165,7 +165,7 @@ export function encodePlayGame(
   const payload = [
     SHARE_VERSION,
     rulesVersion,
-    settings.modelId === SERVER_MODEL_ID ? SERVER_SETTINGS_VERSION : SETTINGS_VERSION,
+    isServerModel(settings.modelId) ? SERVER_SETTINGS_VERSION : SETTINGS_VERSION,
     gameId,
     board,
     validated.seed,
@@ -273,7 +273,7 @@ function decodeParsedCompletedGame(parsed) {
     rawSettings,
     parsed.settingsVersion,
   );
-  if (botSettings?.modelId === SERVER_MODEL_ID && board.language !== "en") {
+  if (isServerModel(botSettings?.modelId) && board.language !== "en") {
     throw new Error("Play game contains unsupported settings.");
   }
   const actions = rawActions.map((action) =>
@@ -541,9 +541,9 @@ function validLegacyPayloadShape(payload) {
 
 function decodeSettings(rawSettings, settingsVersion) {
   if (settingsVersion === SERVER_SETTINGS_VERSION) {
-    if (rawSettings[0] !== SERVER_MODEL_ID || rawSettings[1] !== 30_000 ||
+    if (!isServerModel(rawSettings[0]) || rawSettings[1] !== 30_000 ||
         rawSettings[9] !== PLAY_CONCEPT_RANKING.DIRECT) return null;
-  } else if (rawSettings[0] === SERVER_MODEL_ID) {
+  } else if (isServerModel(rawSettings[0])) {
     return null;
   }
   const currentSettings =

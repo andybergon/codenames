@@ -1,3 +1,4 @@
+import { isServerModel } from "./inference-models.js";
 import {
   CANDIDATE_OPTIONS,
   ITALIAN_CANDIDATE_OPTIONS,
@@ -57,8 +58,8 @@ export const DEFAULT_PLAY_BOT_SETTINGS = Object.freeze({
   bonusGuesses: PLAY_BONUS_POLICY.PASS,
 });
 
-export const SERVER_MODEL_ID = "bge-gemma-v1";
-const MODEL_IDS = new Set([...PICKER_MODEL_OPTIONS.map(({ id }) => id), SERVER_MODEL_ID]);
+export { SERVER_MODEL_ID } from "./inference-models.js";
+const MODEL_IDS = new Set([...PICKER_MODEL_OPTIONS.map(({ id }) => id)]);
 const CANDIDATE_COUNTS = new Set(CANDIDATE_OPTIONS.map(({ count }) => count));
 const ITALIAN_CANDIDATE_COUNTS = new Set(
   ITALIAN_CANDIDATE_OPTIONS.map(({ count }) => count),
@@ -87,7 +88,7 @@ export function normalizePlayBotSettings(
   language = LANGUAGE.ENGLISH,
 ) {
   const italian = language === LANGUAGE.ITALIAN;
-  const server = !italian && value.modelId === SERVER_MODEL_ID;
+  const server = !italian && isServerModel(value.modelId);
   const defaultModelId = italian
     ? ITALIAN_MODEL_ID
     : DEFAULT_PLAY_BOT_SETTINGS.modelId;
@@ -101,7 +102,7 @@ export function normalizePlayBotSettings(
   const candidateCount = Number(value.candidateCount);
   const multiTolerance = Number(value.multiTolerance);
   return {
-    modelId: modelIds.has(value.modelId)
+    modelId: server || modelIds.has(value.modelId)
       ? value.modelId
       : defaultModelId,
     candidateCount: !server && candidateCounts.has(candidateCount)

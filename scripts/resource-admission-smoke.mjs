@@ -54,6 +54,12 @@ try {
   const stores = clients.map((client) => createAdmissionStore(async (sql, params) => (await client.query(sql, params)).rows));
   const reset = () => clients[0].query("TRUNCATE resource_admission");
 
+  const play = await Promise.all(stores.map(store => store.acquire("play_inference")));
+  assert.equal(play.filter(Boolean).length, 6);
+  assert.ok(await stores[0].acquire("semantic", 3), "cloud Play has a separate budget");
+  await Promise.all(play.filter(Boolean).map(lease => lease.release()));
+  await reset();
+
   const leases = await Promise.all(stores.map((store) => store.acquire("semantic", 3)));
   assert.equal(leases.filter(Boolean).length, 2, "12 independent connections admit exactly six provider slots");
   await Promise.all(leases.filter(Boolean).map((lease) => lease.release()));

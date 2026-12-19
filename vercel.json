@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/play-inference.js": {
+      "includeFiles": "server/assets/**",
+      "maxDuration": 30
+    }
+  }
+}

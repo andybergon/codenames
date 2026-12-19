@@ -1,3 +1,4 @@
+import { stagePlayPack } from "./scripts/stage-play-pack.mjs";
 import { defineConfig, loadEnv } from "vite";
 import {
   handleCalibrationSyncRequest,
@@ -6,10 +7,18 @@ import {
 import { handlePlayAnalyticsRequest } from "./server/play-analytics-service.js";
 import { handleRecommendationExplanationRequest } from "./server/recommendation-explanation-service.js";
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(async ({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), "");
+  const modelId = command === "build" ? await stagePlayPack(env) : null;
   return {
+    server: { fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/server/assets/**", "**/.cache/**"] } },
     plugins: [
+      modelId && {
+        name: "play-inference",
+        transformIndexHtml() {
+          return [{ tag: "meta", attrs: { name: "treats-inference", content: modelId }, injectTo: "head" }];
+        },
+      },
       semanticExplanationApi(env.OPENAI_API_KEY, env.DATABASE_URL),
       calibrationSyncApi({
         databaseUrl: env.DATABASE_URL,

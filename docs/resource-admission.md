@@ -3,12 +3,13 @@
 Public explanations and anonymous analytics retain their existing guest policy.
 Before paid calls or analytics replay, `server/resource-admission.js` atomically
 claims capacity in the configured `DATABASE_URL` database. All aliases and
-workers sharing that database share the same three server-owned budget rows.
+workers sharing that database share the same four server-owned budget rows.
 No IP address, new browser identifier, clue, or feedback content is stored here.
 
 The conservative source defaults are:
 
 - Semantic: 30 provider chunks/minute, 120/hour, 1,000/day, six concurrent chunks.
+- Cloud Play (`play_inference`) allows 60 requests per minute, 600 per hour, 3,000 per day and six concurrent. Each validated request costs one unit before pack loading or scoring. Only a human guess request may make a provider call, at most one batch per request.
 - Analytics snapshots: 120 requests/minute, 1,000/hour, 10,000/day, eight concurrent requests.
 - Player feedback: 20 requests/minute, 100/hour, 500/day, four concurrent requests.
 

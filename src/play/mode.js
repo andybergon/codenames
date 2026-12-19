@@ -1,3 +1,4 @@
+import { CLOUD_MODELS, isServerModel } from "./inference-models.js";
 import { MessageCircle, Share2, createIcons } from "lucide";
 import { createRandomSeed } from "../board-share.js";
 import {
@@ -91,7 +92,6 @@ import {
   PLAY_MISSED_TARGET_TIMING,
   PLAY_OPERATIVE_AGGRESSION,
   PLAY_OPERATIVE_NOISE,
-  SERVER_MODEL_ID,
   normalizePlayBotSettings,
 } from "./settings.js";
 import {
@@ -528,12 +528,16 @@ export function createPlayMode(options = {}) {
   const analyticsSync =
     options.analyticsSync ?? createPlayAnalyticsSync();
   let selectedLanguage = initialLanguage;
-  const serverAvailable = document.querySelector('meta[name="treats-inference"]')?.content === SERVER_MODEL_ID;
+  const hostModel = document.querySelector('meta[name="treats-inference"]')?.content;
+  const serverAvailable = isServerModel(hostModel);
+  const privacyKey = hostModel === CLOUD_MODELS.google ? "googlePrivacy"
+    : hostModel === CLOUD_MODELS.cloudflare ? "cloudflarePrivacy" : "serverPrivacy";
   let serverAllowed = false;
   let serverFailed = false;
   let guessTurn = createTurnGuesser();
   let localSettings = null;
-  const serverGame = () => game?.botSettings.modelId === SERVER_MODEL_ID;
+  const serverGame = () => isServerModel(game?.botSettings.modelId);
+  const canServeGame = () => serverAvailable && game?.botSettings.modelId === hostModel;
   let savedGame = loadPlaySession();
   let selectedHumanSeat = savedGame
     ? { ...savedGame.humanSeat }
@@ -736,7 +740,7 @@ export function createPlayMode(options = {}) {
   elements.inference.addEventListener("change", () => {
     if (elements.inference.value === "server" && serverAvailable) {
       localSettings = selectedBotSettings;
-      selectedBotSettings = normalizePlayBotSettings({ ...localSettings, modelId: SERVER_MODEL_ID });
+      selectedBotSettings = normalizePlayBotSettings({ ...localSettings, modelId: hostModel });
     } else {
       selectedBotSettings = normalizePlayBotSettings({
         ...selectedBotSettings,
@@ -748,7 +752,7 @@ export function createPlayMode(options = {}) {
     renderSetup();
   });
   elements.serverAllow.addEventListener("click", () => {
-    if (!serverAvailable || !serverGame()) return;
+    if (!canServeGame()) return;
     serverAllowed = true;
     serverFailed = false;
     statusMessageIsError = false;
@@ -1092,6 +1096,7 @@ export function createPlayMode(options = {}) {
     if (reviewedGame.reviewCompatibility === "history-only") {
       reviewedGame.shareMetadata.sourceCode = code;
     }
+    serverAllowed = false;
     game = reviewedGame;
     selectedLanguage = reviewedGame.language ?? LANGUAGE.ENGLISH;
     onLanguageChange(selectedLanguage);
@@ -1116,7 +1121,10 @@ export function createPlayMode(options = {}) {
   }
 
   function renderModelSettings() {
-    const server = selectedBotSettings.modelId === SERVER_MODEL_ID;
+    const server = isServerModel(selectedBotSettings.modelId);
+    elements.inferenceNote.textContent = translate(selectedLanguage, privacyKey);
+    elements.inference.querySelector('[value="server"]').textContent =
+      translate(selectedLanguage, hostModel === CLOUD_MODELS.google ? "geminiBots" : "serverBots");
     elements.inferenceSetting.hidden = !serverAvailable || selectedLanguage !== LANGUAGE.ENGLISH;
     elements.inference.value = server ? "server" : "local";
     elements.inferenceNote.hidden = !server;
@@ -1155,7 +1163,7 @@ export function createPlayMode(options = {}) {
   }
 
   function startNewGame() {
-    serverAllowed = serverAvailable && selectedBotSettings.modelId === SERVER_MODEL_ID;
+    serverAllowed = serverAvailable && selectedBotSettings.modelId === hostModel;
     window.clearTimeout(botTimer);
     clearSharedGameUrl();
     const seed = createRandomSeed();
@@ -1199,6 +1207,7 @@ export function createPlayMode(options = {}) {
       return;
     }
     window.clearTimeout(botTimer);
+    serverAllowed = false;
     game = structuredClone(savedGame);
     selectedLanguage = game.language ?? LANGUAGE.ENGLISH;
     onLanguageChange(selectedLanguage);
@@ -1219,8 +1228,8 @@ export function createPlayMode(options = {}) {
   function resetRuntimeState(message) {
     guessTurn = createTurnGuesser();
     serverFailed = false;
-    if (!serverGame()) serverAllowed = false;
-    if (serverGame() && !serverAvailable) selectedBotSettings = normalizePlayBotSettings();
+    if (!canServeGame()) serverAllowed = false;
+    if (serverGame() && !canServeGame()) selectedBotSettings = normalizePlayBotSettings();
     analysisRun += 1;
     clearBotWaitDetail();
     analysis = { [SIDE.BLUE]: null, [SIDE.RED]: null };
@@ -1257,7 +1266,7 @@ export function createPlayMode(options = {}) {
   function showSetup() {
     serverAllowed = false;
     elements.serverAccess.hidden = true;
-    if (!serverAvailable && serverGame()) selectedBotSettings = normalizePlayBotSettings();
+    if (!canServeGame() && serverGame()) selectedBotSettings = normalizePlayBotSettings();
     window.clearTimeout(botTimer);
     clearBotWaitDetail();
     botBusy = false;
@@ -1499,7 +1508,7 @@ export function createPlayMode(options = {}) {
       const { modelId, candidateCount } = gameAtStart.botSettings;
       const language = gameAtStart.language ?? LANGUAGE.ENGLISH;
       const cards = gameAtStart.cards.map((card) => ({ ...card }));
-      if (modelId === SERVER_MODEL_ID) {
+      if (isServerModel(modelId)) {
         const excluded = (side) => botClueExclusions(
           cluesForSide(gameAtStart, side), gameAtStart.botSettings.clueRepeatPolicy,
         );
@@ -2167,8 +2176,8 @@ export function createPlayMode(options = {}) {
     elements.serverAccess.hidden = !serverGame() || (serverAllowed && !serverFailed);
     if (!elements.serverAccess.hidden) {
       elements.serverMessage.textContent = translate(gameLanguage(),
-        serverAvailable && !serverFailed ? "serverPrivacy" : "serverUnavailable");
-      elements.serverAllow.hidden = !serverAvailable;
+        canServeGame() ? (serverFailed ? "serverFailed" : privacyKey) : "serverUnavailable");
+      elements.serverAllow.hidden = !canServeGame();
       elements.serverAllow.textContent = translate(gameLanguage(), serverFailed ? "serverRetry" : "serverAllow");
     }
     if (serverGame()) elements.clueInput.maxLength = 80;
@@ -3854,8 +3863,8 @@ function settingsLabel(
   settings,
   language,
 ) {
-  const model = settings.modelId === SERVER_MODEL_ID
-    ? { label: translate(language, "serverBots") }
+  const model = isServerModel(settings.modelId)
+    ? { label: translate(language, settings.modelId === CLOUD_MODELS.google ? "geminiBots" : "serverBots") }
     : modelOption(settings.modelId);
   const style = translate(
     language,

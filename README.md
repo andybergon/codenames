@@ -9,6 +9,7 @@ A local-first word-association trainer and one-human game. Cat Owners give clues
 - 🎮 **Modes** · Play is the default · Train keeps the complete analysis workflow at `?mode=train`
 - 🌍 **Languages** · English remains the default · Italian Extended is available as a Train and Play beta
 - 🤖 **Play bots** · configurable model, vocabulary, clue policy, missed-target timing, pet confidence, local concept bridges, guess variation, and bonus guesses
+- ☁️ **[Cloud Play](docs/cloud-play.md)** · optional Vercel scoring with a private 30k index and Google or Cloudflare for uncached human clues. [Comparison and measurements](docs/evaluations/association-study/cloud.md).
 - 🖥️ **Private server** · optional [English Play host](docs/clue-engine.md#private-server-play) with 30k BGE clues and EmbeddingGemma 2 for human clues. Browser inference remains the default.
 - 🧠 **Train model** · MiniLM-L6 for English · Multilingual E5 small for Italian · browser-local inference
 - 📚 **Clue index** · selectable 3k, 10k, 30k, and experimental 100k tiers

@@ -4,6 +4,7 @@ import { neon } from "@neondatabase/serverless";
 // Global budgets cover all public aliases and do not rely on client identities.
 export const RESOURCE_LIMITS = Object.freeze({
   semantic: { minute: 30, hour: 120, day: 1000, concurrent: 6 },
+  play_inference: { minute: 60, hour: 600, day: 3000, concurrent: 6 },
   analytics_snapshot: { minute: 120, hour: 1000, day: 10000, concurrent: 8 },
   analytics_feedback: { minute: 20, hour: 100, day: 500, concurrent: 4 },
 });
