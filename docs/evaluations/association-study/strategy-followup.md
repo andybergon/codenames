@@ -9,7 +9,8 @@
 | [3](#3-understanding-a-persons-clue) | A person gives the clue | Add human associations and phrases. Score likely responses in both directions. |
 | [3c](#3c-guess-or-pass) | Deciding whether to pick another card | Use the same overall number of attempts more selectively. The compact prototype still needs game tests. |
 | [3d](#3d-new-associations-and-new-clues) | How well the method travels | Adding responses from Small World of Words helped recover pairs. Matching the first word a person picked is still difficult. |
-| [4](#4-practical-size-and-speed) | A phone has to rank cards | Precompute the order of the 400 Core words per clue. Use a separate fallback on misses. |
+| [3e](#3e-the-12-mb-trial) | A person gives a clue on the phone | Try the 12 MB score table. It decides when to pass and works offline within the Core bank. |
+| [4](#4-practical-size-and-speed) | Memory, startup and timing | Compare the cost of the different tables, including the first load. |
 | [5](#5-what-vocabulary-buys) | Choosing a vocabulary | Keep 30k. Planning adds over ten times the gain of expanding from 30k to 100k. |
 
 [Interactive results](strategy-results.html) · [Initial study and failed ideas](strategies.md) · [Reproduction](strategy-reproduction.md) · [Review findings](strategy-reviews.md) · [Benchmark ledger](ledger.md)
@@ -93,6 +94,21 @@ The four-model gain was +0.439 [0.357, 0.521] correct cards on the opening. The 
 * **Taking more risks when behind.** A score-aware bonus restored multi-card clues to 64% to 66% but failed the neutral-hit criterion for every partner. MPNet neutral hits rose from 159 to 298, Voyage from 99 to 171, and Cohere from 78 to 164 per 512 games. Leave it out.
 
 [Scale and passing protocol](sensitivity-protocol.json) · [All controls](sensitivity-games.json) · [Cohere duels](cohere-duels.json) · [Association proxy](association-openings.json) · [Pace screen](pace-screen.json) · [Pace confirmation](pace-confirmation.json) · [Full benchmark](transfer-report.html)
+
+### 2d. Does a better guesser make a better clue giver?
+
+**Keep the four-model search for the human trial.** On 512 new openings, neither a future grouping estimate nor a fifth opinion from the association guesser in [3e](#3e-the-12-mb-trial) helped. All three alternatives reduced the mean number of correct cards in each of the three evaluation models. None met the [frozen requirement](portable-protocol.json) for a full game experiment.
+
+| Clue selection | Changed choices out of 512 | Correct/turn ↑ | Change and 95% interval | Wrong | Neutral | Vet |
+|---|---:|---:|---:|---:|---:|---:|
+| Four models | 0 | **2.073** | reference | 130 | 147 | 3 |
+| Preserve future groups | 121 | 1.954 | −0.118 [−0.151, −0.089] | 103 | 113 | 4 |
+| Add the association guesser | 149 | 2.040 | −0.033 [−0.063, −0.004] | 118 | 142 | 5 |
+| Both changes | 194 | 1.936 | −0.137 [−0.175, −0.102] | 95 | 117 | 5 |
+
+These are forced opening turns. Error counts sum over 1,536 decisions per method. Average the three results on each board before resampling. MPNet, Voyage and Cohere do not enter the search, but all informed earlier experiments. This screen can reject a proposed opening tradeoff. It cannot measure later benefits from saving a pair. The small number of Vet hits cannot establish a change in fatal risk.
+
+[Opening comparisons and every criterion](portable-openings.json)
 
 ## 3. Understanding a person's clue
 
@@ -179,6 +195,25 @@ Each cell is mean target recall. All methods on one row saw identical boards. Lo
 **Predicting people's choices is a different task.** We matched 232 of 240 experiment 2 clues by exact normalized clue and pair. The 32 eligible listeners gave 7,424 complete two-word responses. Their own target recall was 48.53%, with 20.43% exact pairs. Matching an individual's first guess was 46.47% for Gemma, 46.98% for local plus SWOW, 47.91% for Gemini and 47.44% for combined plus SWOW. Neither first-choice difference was conclusive. The local method with SWOW raised overlap with both guesses from 50.59% to 52.73% [gain 0.77, 3.53 points by family]. A stricter reading of the accuracy filter retained 31 listeners and left the first-choice conclusion unchanged. Intervals describe variation across prompts and boards, without modeling participant effects. Nobody in these records guessed from our generated clues.
 
 [Crossed results](extra-associations.json) · [Additional experiments, exact pairs and all intervals](transfer-clues.json) · [Frozen test](transfer-clues-protocol.json) · [Benchmark record](external-report.md)
+
+### 3e. The 12 MB trial
+
+**This is the version to try offline.** The extra associations in [3d](#3d-new-associations-and-new-clues) fit the same 12,000,000-byte format as the first pass experiment. Refit both thresholds inside the training folds using the same planned-activity rule. Every cache miss kept the original Gemini ranking and attempt count in the replay. The actual standalone exercise accepts only known clues and Core cards.
+
+| Comparison | Target recall before stopping | Friendly/turn ↑ | Neutral ↓ | Black ↓ | Attempts planned |
+|---|---:|---:|---:|---:|---:|
+| Current Gemini, 7,703 turns | 70.25% | 0.817 | 16.37% | 3.70% | 1.023 |
+| Crossed predictions, 7,703 turns | **74.82%** | **0.858** | **13.22%** | **2.91%** | 1.024 |
+| Current Gemini, 1,414 turns | 70.55% | 0.818 | 15.42% | 3.68% | 1.015 |
+| One file with fallback, 1,414 turns | **74.59%** | **0.844** | **13.93%** | **2.26%** | 1.006 |
+
+The crossed estimate gained **5.1%** friendly cards/turn, +0.0415 [0.0309, 0.0528] by family and [0.0342, 0.0489] by opening. Keeping the original planned counts on every turn reached 0.851. Moving guesses between turns gained another 0.0073 [0.0023, 0.0125]. Immediate passes stayed at 1.51%. On multi-card turns the gain was 0.944 to 1.005. Forcing all declared guesses on hits reached 0.933 but raised neutral hits to 19.51% and black hits to 4.26%.
+
+The one-file test gained **3.1%**, +0.0255 [0.0059, 0.0481] by family and [0.0097, 0.0412] by opening. The neutral hit difference was inconclusive [−3.14, +0.20 points]. Both evaluations cleared the frozen criteria, which checked the direction of hazard rates. Relative to the earlier byte table, SWOW added 0.0035 [0.0003, 0.0069] friendly cards/turn on crossed fits and 0.0092 [0.0007, 0.0198] in the one-file test. These are sensitivity analyses on reused data. The smaller split still shares openings with training.
+
+The 7,097 cached predictions gave 75.33% recall, +0.02 points [−0.12, +0.16] over full-precision scores on those turns. That rounding is a different test from quantizing the 768-dimensional vectors themselves. The other 606 turns needed Gemini. Node matched Python on all in-bank prefixes and stopping decisions for the single file in both board orders. In-memory lookup took about 4 µs at the median in Node. The 16.35 MB HTML includes the dictionary, base64 encoding and interface. Offline Chromium and WebKit checks cover viewport widths from 320 to 1,280 pixels. No physical phone performance was measured.
+
+[Decision results](portable-decisions.json) · [Reader checks](portable-node.json) · [Benchmark record](portable-report.md) · [Build the exercise](strategy-reproduction.md#3h-try-the-12-mb-table)
 
 ## 4. Practical size and speed
 

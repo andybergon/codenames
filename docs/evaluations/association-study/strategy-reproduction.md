@@ -239,6 +239,23 @@ Gemma adds 40 queries. Qwen uses the expanded inventory of 31,334 words and 388 
 
 The source analysis excludes listeners below 10% exact pairs. One person scored exactly 24/240. Keeping them gives 32 listeners, while the comment in the analysis lists 31. Both first-agreement figures are reported. Eight prompts could not be matched by exact normalized clue and pair. We keep them for target scoring only. No person, demographic field, raw prompt or answer log enters the aggregate output.
 
+### 3h. Try the 12 MB table
+
+Use the [frozen follow-up test](portable-protocol.json) after sections 3f and 3g. It leaves the original files intact. The scorer reconstructs the original replay, including the original ordering on cache misses, and requires identical aggregate results before comparing the two strategies.
+
+```bash
+"$PY" "$S/portable_score.py"
+"$PY" "$S/evaluate-portable.py"
+node "$S/build-decisions.mjs" --norms
+node "$S/decision-smoke.mjs" --norms
+node "$S/portable-owner.mjs"
+"$PY" "$S/portable-openings.py"
+node "$S/strategy-chart.mjs"
+node "$S/chart-smoke.mjs"
+```
+
+Open `.cache/strategy-study/mobile/norms/decide.html` to try the strongest compact guesser. It has no network access. The Owner screen uses board IDs 13001 to 13512, the legality-first four-model control and the same shortlist in every comparison. The fifth opinion uses the new byte scores with one fifth of the utility weight and the same Vet veto. The future-turn estimate values disjoint target groups, discounting the remaining savings by 0.65. The exported JSON contains aggregates only. The [screen](portable-openings.json) rejected all three alternatives.
+
 ## 4. Offline pilot
 
 After building the tables and the benchmark board-vector cache, run these from the root.

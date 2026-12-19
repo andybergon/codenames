@@ -10,8 +10,12 @@ const openings = read("pressure");
 const mobile = read("mobile-signals");
 const whole = mobile.results.openings;
 const norms = read("extra-associations").results.openings;
-const stops = read("decisions").crossed;
+const portable = read("portable-decisions");
+const stops = portable.crossed;
+const transfer = read("transfer-clues").results;
+const priorStops = read("decisions").crossed;
 assert.equal(stops.turns,whole.turns);
+assert.deepEqual(stops.methods.v1.means,priorStops.methods.v1.means);
 assert.equal(norms.n,whole.turns);
 assert.equal(norms.means.mobile.recall,whole.models.mobile.recall);
 const links = read("combination").results.openings;
@@ -54,9 +58,12 @@ const data = {
     ["Local mix",whole.models.local],["Local + SWOW",norms.means.localNorms],
     ["Combined mix",whole.models.mobile],["Combined + SWOW",norms.means.mobileNorms],
   ],
-  policies:[["Current",stops.methods.v1.means],["New order",stops.methods.sameAttempts.means],
+  policies:[["Current",stops.methods.v1.means],["Order only",stops.methods.sameAttempts.means],
     ["Order + stopping",stops.methods.matched.means],["Try every pick",stops.methods.allDeclared.means]],
-  fallback:mobile.serving["mobile with gemini"].table.recall,
+  fallback:stops.servingRecall.combined,
+  extra:[["Experiment 2",transfer.experiment2.all],["Experiment 4",transfer.experiment4.all],
+    ["Exp. 4, new boards",transfer.experiment4.differentBoards]].map(([label,group])=>({
+      label,n:group.n,scores:["gemma","local","localNorms"].map(id=>group.means[id].recall)})),
   paired:norms.paired["mobileNorms vs gemini"].recall.family,
   count:whole.contrasts["mobile vs gemini"].firstAgreement.byFamily.n,
 };
@@ -165,10 +172,12 @@ function render(d) {
       const format=key==="goals"||key==="planned"?v.toFixed(3):pct(v);
       return '<div class="row"><span>'+name+'</span><div class="track"><span class="bar" style="background:'+color+';width:'+pct(v/max)+'"></span></div><b>'+format+'</b></div>';
     }).join("");
-    $("stopNote").textContent=note+" The new order keeps each original guess count. The stopping rule reallocates attempts across turns.";
+    $("stopNote").textContent=note+" Order only keeps each original guess count. The stopping rule reallocates attempts across turns.";
   }
   $("stopMetric").onchange=actions;
   actions();
+  $("transfer").innerHTML=d.extra.map(({label,n,scores})=>'<tr><th scope="row">'+label+'<small>'+fmt(n)+' clues</small></th>'+
+    scores.map((value,i)=>'<td style="color:'+(i===2?"var(--best)":"inherit")+'">'+pct(value,1)+'</td>').join("")+'</tr>').join("");
   $("winAxis").innerHTML=scale(0,1);
   $("peopleMetric").onchange=people;
   people();
@@ -214,6 +223,10 @@ select{appearance:none;-webkit-appearance:none;padding-right:28px;background-ima
 .row b{text-align:right;font-size:13px}
 .track{height:3px;border-radius:4px;position:relative;background:var(--hair)}
 #stops .track{height:8px}.bar{display:block;height:100%;border-radius:4px}
+table{width:100%;font-size:12px;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0}
+th,td{text-align:right;font-weight:550;padding:6px 3px;border-bottom:1px solid var(--hair)}
+th:first-child{text-align:left;padding-left:0}td:last-child{font-weight:750}
+thead th,tbody small{color:var(--dim);font-size:11px}tbody small{display:block;font-weight:450;margin:0}
 .scale{display:flex;justify-content:space-between;font-size:10px;color:var(--dim)}
 #winAxis,#humanAxis{margin:12px 0 -7px}
 .contest{grid-template-columns:minmax(104px,23%) 1fr 60px 110px}
@@ -252,14 +265,20 @@ const html = `<!doctype html>
 <div id="humanAxis" class="row"></div><div id="people" class="rows" aria-live="polite"></div>
 <p id="peopleNote"></p>
 <p>Every visible card competed. Fits held out the opening board and clue family. The local mix uses Gemma, word links, Qwen and a learned correction. The combined mix adds Gemini. SWOW adds human responses from Small World of Words.</p>
-<p>The original combined mix with a 30k cache and direct Gemini fallback on 606 misses reached <b id="fallback"></b>.</p>
+<p>With the one-byte scores, 30k clues and direct Gemini fallback on 606 misses, combined + SWOW reached <b id="fallback"></b>.</p>
 </section>
 <section id="decisions">
 <header><h2>4 · When to guess again</h2>
 <select id="stopMetric" aria-label="Stopping policy metric"><option value="goals">Friendly cards per turn</option><option value="neutral">Neutral hits</option><option value="black">Black hits</option><option value="planned">Planned guesses</option></select></header>
-<p class="intro">The new order and stopping rule found 4.7% more friendly cards than the current policy with nearly the same number of planned guesses.</p>
+<p class="intro">The new order and stopping rule found 5.1% more friendly cards than the current policy with nearly the same number of planned guesses.</p>
 <div id="stops" class="rows" aria-live="polite"></div><p id="stopNote"></p>
-<p>7,703 cooperative turns. The byte table uses the combined mix without SWOW. All policies kept the original guesses on misses. The 1,414-turn test of one offline file had a smaller, uncertain gain.</p>
+<p>7,703 cooperative turns. All policies kept the original guesses on misses. On a smaller, overlapping 1,414-turn split the single offline file with fallback gained 3.1%.</p>
+</section>
+<section>
+<h2>5 · Two more sets of human clues</h2>
+<p class="intro">Target recall across all 20 cards. The same local model ran with and without the extra human associations.</p>
+<table aria-label="Connector target recovery"><thead><tr><th>Connector</th><th>Gemma</th><th>Local mix</th><th>Local + SWOW</th></tr></thead><tbody id="transfer"></tbody></table>
+<p>Experiment 4 used only ten boards. Six were absent from the earlier fixtures. The gain for the local mix alone was uncertain. SWOW helped recover pairs, but matching a person's first guess remained inconclusive.</p>
 </section>
 </main><script>(${render.toString()})(${JSON.stringify(data).replaceAll("<","\\u003c")});</script></body></html>\n`;
 writeFileSync(new URL("strategy-results.html",directory),html);

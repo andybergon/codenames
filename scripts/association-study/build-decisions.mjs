@@ -5,8 +5,10 @@ import { readFileSync,writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { createDecisionReader } from "./decision-reader.mjs";
 
-const dir=".cache/strategy-study/mobile/";
+const norms=process.argv.includes("--norms");
+const dir=".cache/strategy-study/mobile/"+(norms?"norms/":"");
 const out="docs/evaluations/association-study/";
+const input=out+(norms?"portable-decisions.json":"decisions.json");
 const sha=b=>createHash("sha256").update(b).digest("hex");
 const source=k=>readFileSync(new URL(k,import.meta.url),"utf8");
 const check=(file,hash)=>{
@@ -14,10 +16,11 @@ const check=(file,hash)=>{
   assert.equal(sha(raw),hash);
   return raw;
 };
-const report=JSON.parse(readFileSync(out+"decisions.json"));
+const report=JSON.parse(readFileSync(input));
 const {files}=report;
 const header=JSON.parse(check("decision.json",files.thresholds));
 assert.equal(header.version,1);
+assert.equal(header.model,norms?"mobileNorms":"mobile");
 const dictionary=JSON.parse(check("lookup.json",header.lookup));
 const bank=check("decision.bin",files.bank);
 const cases=JSON.parse(check("decision-replay.json",files.publicReplay));
@@ -63,6 +66,7 @@ for(let i=0;i<dictionary.clues.length;i+=rows){
 }
 const style=source("mobile-demo.html").match(/<style>([\s\S]*?)<\/style>/u)[1];
 const html=source("decision-demo.html")
+  .replace("Qwen and word associations",norms?"Qwen and word associations including Small World of Words":"Qwen and word associations")
   .replace("/* common styles */",()=>style)
   .replace("/* public decision */",()=>source("decision-reader.mjs").replace("export function","function"))
   .replace("/* private dictionary */",()=>JSON.stringify(dictionary).replaceAll("<","\\u003c"))
@@ -73,10 +77,10 @@ const page=dir+"decide.html";
 writeFileSync(page,html,{mode:0o600});
 const record={node:process.version,queries:cases.length,thresholds:header.thresholds,
   checks:"All top-N cards and attempt counts matched Python. Reversing the board preserved scores, attempts and ordered words. Reject hidden fields and unknown words.",
-  maxProbabilityDifference:maxError,source:sha(readFileSync(out+"decisions.json")),
+  maxProbabilityDifference:maxError,source:sha(readFileSync(input)),model:header.model,
   bytes:Buffer.byteLength(html),timing:{medianUs:pct(.5),p95Us:pct(.95),calls:timed.length},
   scope:"Node with rows in memory, first 64 queries skipped. Excludes parsing the HTML, loading data and rendering.",
   scripts:Object.fromEntries(["build-decisions.mjs","decision-demo.html","mobile-demo.html",
     "decision-reader.mjs"].map(k=>[k,sha(source(k))]))};
-writeFileSync(out+"decision-node.json",JSON.stringify(record,null,2)+"\n");
+writeFileSync(out+(norms?"portable-node.json":"decision-node.json"),JSON.stringify(record,null,2)+"\n");
 console.log(page,record.queries,record.timing,record.maxProbabilityDifference);

@@ -1,0 +1,490 @@
+{
+  "artifacts": [
+    {
+      "kind": "Frozen comparison",
+      "path": "docs/evaluations/association-study/portable-protocol.json"
+    },
+    {
+      "kind": "Paired outcomes and intervals",
+      "path": "docs/evaluations/association-study/portable-decisions.json"
+    },
+    {
+      "kind": "JavaScript parity",
+      "path": "docs/evaluations/association-study/portable-node.json"
+    },
+    {
+      "kind": "Rejected reuse as Owner re-ranker",
+      "path": "docs/evaluations/association-study/portable-openings.json"
+    }
+  ],
+  "baselineReuse": null,
+  "budget": {
+    "actualCostUsd": 0.0,
+    "approvedEstimateUsd": null,
+    "approvedMaxSpendUsd": null,
+    "approvedScopeSha256": null,
+    "estimateCorrection": null,
+    "estimateReconfirmationRequired": false,
+    "estimatedCostUsd": 0.0,
+    "maxSpendUsd": null,
+    "paidAuthorizationPricingEligible": false,
+    "paidCallsMade": false,
+    "paidCallsPlanned": false,
+    "pricingSnapshots": [],
+    "reconfirmationThresholdMultiplier": 2.0,
+    "requiredSpendCeilingUsd": null,
+    "spendCapOverrun": null
+  },
+  "comparison": {
+    "allowedDifferences": [
+      "model"
+    ],
+    "baselineLabel": "Combined byte mixture",
+    "candidateLabel": "Combined byte mixture with SWOW",
+    "factor": "Additional SWOW associations",
+    "observedDifferences": [
+      "model.id",
+      "model.terms"
+    ]
+  },
+  "configuration": {
+    "baseline": {
+      "model": {
+        "id": "mobile",
+        "terms": []
+      }
+    },
+    "candidate": {
+      "model": {
+        "id": "mobileNorms",
+        "terms": [
+          "r123",
+          "r123Reverse",
+          "r123Shared"
+        ]
+      }
+    },
+    "test": {
+      "context": {
+        "bits": 8,
+        "cacheMiss": "Direct Gemini v1",
+        "centering": 30000,
+        "code": {
+          "decision_policy.py": "84cdf62aaf17f91fc005bfa4ced28f1b8193ff5f0a033350d25bc50b603cae89",
+          "evaluate-decisions.py": "40edce112d962e70a27d4128fc711a057101f7a5c826f1ea4288f6b35461a7c8",
+          "evaluate-portable.py": "b5ab2028c248e950b655c52d8d24128268336fb24448a59236fa89b6806b0396",
+          "generalization.py": "5c9348e73d20360c129213a131ef9f38379ef56fc20006029e10bcbafe57a9a7",
+          "mobile-pack.py": "6c81ed4cd3146fc1a54236c6c7879cf9cd6dfd61b0b8ca2a57613a917b87e76c",
+          "mobile_associations.py": "86c63d095782c2315646a8ef8af6793ce527bd9f2146e5a5902b8966c8ecce44",
+          "portable_score.py": "42d7cb1c60dbb9667b0f2b7d069e2895edab3767c6977b4ffcaade565ceb23e0",
+          "transfer_models.py": "4e2bbd00ff41ea933cba3f62cb2152354d78eb3cbdc9b666c79dfcde354a47f7"
+        },
+        "locale": "en",
+        "model": "mobile",
+        "noise": "none",
+        "plannedActivity": 1.0,
+        "protocol": "513f23e08df9329f9c0be07a25211a966e6a8c5e3b1107df91ef8b634f01c2a1",
+        "provider": null,
+        "residual": 16,
+        "retries": 0,
+        "roles": [
+          "human clue giver",
+          "bot guesser"
+        ],
+        "source": "77a63d30ca3f3a2b24b1ac30c2f57c933f062a7088219f78749d1b556c5a6278",
+        "step": 0.05,
+        "tokenLimits": null,
+        "transport": "Node and offline tables"
+      },
+      "domain": "Treats English research",
+      "fixtures": {
+        "identity": "4668e0acf65fa053973657816d110a21bc894ab8750c7aca705b0ddca8ec26b4",
+        "split": "crossed-confirmation",
+        "turns": 7703,
+        "visible": "All public remaining words, clue and intended count only."
+      },
+      "outcomeContract": "Local replay and simulation only. No human promotion evidence.",
+      "requiredContextDimensions": [
+        "transport",
+        "roles",
+        "source",
+        "protocol",
+        "code",
+        "cacheMiss",
+        "centering",
+        "bits",
+        "model",
+        "step",
+        "residual",
+        "plannedActivity",
+        "retries",
+        "provider",
+        "tokenLimits",
+        "locale",
+        "noise"
+      ],
+      "scoring": {
+        "contract": "Stop on a neutral or black hit or pass. No bonus or score pressure. Intervals use 5,000 clue-family resamples and the source also reports intervals by board."
+      }
+    }
+  },
+  "fingerprints": {
+    "baselineConfigurationSha256": "75adfe0709b242fe8965340c97e5704bfef3c3e6f2e5527779ae8b03a1d9dad1",
+    "budgetApprovalScopeSha256": "a1fb0f7da73a41c481f0491a2813260f977421a295736ff66bcbfd804e3ecc7b",
+    "candidateConfigurationSha256": "1801a9e28461036170dac262eee881eacb099d246a11002f1999b045cfcfac28",
+    "comparisonControlSha256": "8c045834e14359e9c11724def7c2a12894b0ee170662adee9dfa02fa00e9634a",
+    "testConfigurationSha256": "ad2c9a03769e51ede53c600c1b943f016e0fdc2ae0aeace2b74fe3835cbf6f1a"
+  },
+  "levelPlans": [
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0.0,
+      "escalationCondition": "The harness is valid and the candidate could matter",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 1,
+      "providerCallCount": 0,
+      "runPlan": "Static contract, fixture, fingerprint, and estimate validation",
+      "stageTotalUsd": 0.0,
+      "stopCondition": "Invalid contract, implausible mechanism, or excessive estimate",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0.0,
+          "label": "Provider calls"
+        }
+      ]
+    },
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "A useful positive signal could change a decision",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 2,
+      "providerCallCount": 0,
+      "runPlan": "Verify the old replay on all turns, new projection parity, and table rounding.",
+      "stageTotalUsd": 0,
+      "stopCondition": "Neutral primary signal, reliability regression, or incomplete pairs",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation"
+        }
+      ]
+    },
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "Evidence supports a high-consequence promotion check",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 3,
+      "providerCallCount": 0,
+      "runPlan": "Re-estimate score and decision thresholds with the same exclusions. Repeat the 1,414-turn fixed-file test and the public-order checks.",
+      "stageTotalUsd": 0,
+      "stopCondition": "A required interval or gate fails, or instability persists",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation"
+        }
+      ]
+    },
+    {
+      "actionability": "actionable",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": null,
+      "escalationCondition": "No automatic escalation",
+      "estimateKind": "unavailable",
+      "largeRelativeToScreen": false,
+      "level": 4,
+      "providerCallCount": null,
+      "runPlan": "Prospective blinded human play would require an independently reviewed protocol. No new human responses or publishing permission.",
+      "stageTotalUsd": null,
+      "stopCondition": "The promotion decision is resolved or any hard gate fails",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": null,
+          "label": "Incremental promotion evidence"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "baseline": 0,
+      "benefitDirection": "lower",
+      "candidate": 0,
+      "definition": "No paid requests in this stage. Previously cached artifacts retain their original costs.",
+      "delta": 0,
+      "family": "cost",
+      "label": "New paid inference",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "USD"
+    },
+    {
+      "baseline": 0.854862,
+      "benefitDirection": "higher",
+      "candidate": 0.858367,
+      "definition": "Mean correct cards before the turn ends. Sample of 7703 turns.",
+      "delta": 0.003505,
+      "family": "gameplay",
+      "interval95": [
+        0.000253,
+        0.00686
+      ],
+      "label": "crossed goals",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.803583,
+      "benefitDirection": "higher",
+      "candidate": 0.807737,
+      "definition": "Mean intended words found before the turn ends. Sample of 7703 turns.",
+      "delta": 0.004154,
+      "family": "gameplay",
+      "interval95": [
+        0.000532,
+        0.007904
+      ],
+      "label": "crossed intended",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.029469,
+      "benefitDirection": "lower",
+      "candidate": 0.02908,
+      "definition": "Fraction of turns hitting a black card. Sample of 7703 turns.",
+      "delta": -0.000389,
+      "family": "gameplay",
+      "interval95": [
+        -0.002361,
+        0.001544
+      ],
+      "label": "crossed black",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.135791,
+      "benefitDirection": "lower",
+      "candidate": 0.132156,
+      "definition": "Fraction of turns hitting a neutral card. Sample of 7703 turns.",
+      "delta": -0.003635,
+      "family": "gameplay",
+      "interval95": [
+        -0.006737,
+        -0.000391
+      ],
+      "label": "crossed neutral",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.01428,
+      "benefitDirection": "lower",
+      "candidate": 0.015059,
+      "definition": "Fraction of turns passing before guessing. Sample of 7703 turns.",
+      "delta": 0.000779,
+      "family": "gameplay",
+      "interval95": [
+        -0.000682,
+        0.002285
+      ],
+      "label": "crossed noPick",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.834512,
+      "benefitDirection": "higher",
+      "candidate": 0.843706,
+      "definition": "Mean correct cards before the turn ends. Sample of 1414 turns.",
+      "delta": 0.009194,
+      "family": "gameplay",
+      "interval95": [
+        0.000664,
+        0.019828
+      ],
+      "label": "binary goals",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.781471,
+      "benefitDirection": "higher",
+      "candidate": 0.793494,
+      "definition": "Mean intended words found before the turn ends. Sample of 1414 turns.",
+      "delta": 0.012023,
+      "family": "gameplay",
+      "interval95": [
+        0.000767,
+        0.025785
+      ],
+      "label": "binary intended",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.028289,
+      "benefitDirection": "lower",
+      "candidate": 0.022631,
+      "definition": "Fraction of turns hitting a black card. Sample of 1414 turns.",
+      "delta": -0.005658,
+      "family": "gameplay",
+      "interval95": [
+        -0.010625,
+        -0.001425
+      ],
+      "label": "binary black",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.142857,
+      "benefitDirection": "lower",
+      "candidate": 0.139321,
+      "definition": "Fraction of turns hitting a neutral card. Sample of 1414 turns.",
+      "delta": -0.003536,
+      "family": "gameplay",
+      "interval95": [
+        -0.011705,
+        0.00448
+      ],
+      "label": "binary neutral",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.013437,
+      "benefitDirection": "lower",
+      "candidate": 0.01273,
+      "definition": "Fraction of turns passing before guessing. Sample of 1414 turns.",
+      "delta": -0.000707,
+      "family": "gameplay",
+      "interval95": [
+        -0.00514,
+        0.003157
+      ],
+      "label": "binary noPick",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.749469,
+      "benefitDirection": "higher",
+      "candidate": 0.753309,
+      "definition": "Mean fraction of intended targets at their count on 7,097 in-bank turns.",
+      "delta": 0.00384,
+      "family": "task_quality",
+      "label": "Target recall at N on cache hits",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.921329,
+      "benefitDirection": "higher",
+      "candidate": 0.921329,
+      "definition": "Share of public board turns with a cached row.",
+      "delta": 0.0,
+      "family": "reliability",
+      "label": "In-bank coverage",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 100,
+      "benefitDirection": "higher",
+      "candidate": 100,
+      "definition": "Agreement on top picks and attempt counts in Python and Node.",
+      "delta": 0,
+      "family": "generation_stability",
+      "label": "Ordering replay",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "%"
+    },
+    {
+      "baseline": 3.958,
+      "benefitDirection": "lower",
+      "candidate": 3.958,
+      "definition": "Warmed Node decision lookup only. No parsing or file access.",
+      "delta": 0.0,
+      "family": "latency",
+      "label": "medianUs lookup",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "µs"
+    },
+    {
+      "baseline": 6.416,
+      "benefitDirection": "lower",
+      "candidate": 6.291,
+      "definition": "Warmed Node decision lookup only. No parsing or file access.",
+      "delta": -0.125,
+      "family": "latency",
+      "label": "p95Us lookup",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "µs"
+    },
+    {
+      "baseline": null,
+      "benefitDirection": "neutral",
+      "candidate": null,
+      "definition": "Blinded human judgments recorded with their evidence split and eligibility.",
+      "delta": null,
+      "family": "human_alignment",
+      "label": "Human alignment",
+      "measuredAtLevel": null,
+      "requiredFromLevel": 4,
+      "status": "unavailable",
+      "unit": null
+    }
+  ],
+  "recommendations": [],
+  "run": {
+    "evidenceLevel": 3,
+    "id": "2026-12-19-treats-portable",
+    "measuredAt": "2026-12-19",
+    "recommendation": "Use the new file for a private Core trial. Neither a fifth opinion from this file nor planning improved the four-model Owner on unfamiliar opening turns.",
+    "status": "complete",
+    "summary": "Adding SWOW to the byte scores gained 0.0035 friendly cards per turn over the earlier byte mixture on 7,703 turns. Compared with original Gemini the gain was 5.1%. The fixed one-file result with fallback gained 3.1% over Gemini.",
+    "title": "Portable decisions with additional human associations"
+  },
+  "schemaVersion": 1
+}

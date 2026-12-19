@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 import { chromium,webkit } from "playwright";
 import { createDecisionReader } from "./decision-reader.mjs";
 
-const dir=".cache/strategy-study/mobile/";
+const dir=".cache/strategy-study/mobile/"+(process.argv.includes("--norms")?"norms/":"");
 const read=name=>JSON.parse(readFileSync(dir+name+".json"));
 const dictionary=read("lookup");
 const bank=readFileSync(dir+"decision.bin");

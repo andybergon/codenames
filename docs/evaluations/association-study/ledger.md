@@ -38,3 +38,6 @@
 <!-- llm-benchmark:2026-12-19-treats-external:start -->
 | 2026-12-19 | 2026-12-19-treats-external | 3 · Deep | Association ranker | complete | $0 | $0 | `2a209f0910c6` | [JSON](external-report.json) · [Markdown](external-report.md) · [HTML](external-report.html) |
 <!-- llm-benchmark:2026-12-19-treats-external:end -->
+<!-- llm-benchmark:2026-12-19-treats-portable:start -->
+| 2026-12-19 | 2026-12-19-treats-portable | 3 · Deep | Additional SWOW associations | complete | $0 | $0 | `8c045834e143` | [JSON](portable-report.json) · [Markdown](portable-report.md) · [HTML](portable-report.html) |
+<!-- llm-benchmark:2026-12-19-treats-portable:end -->

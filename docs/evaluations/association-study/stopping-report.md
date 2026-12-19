@@ -38,8 +38,8 @@ Every delta is Byte association scores and calibrated stopping minus Direct Gemi
 | 🎯 Task quality | Planned attempts | L2 | L3 | 1.02 | 1.02 | 0.001 | Unavailable | measured |
 | 🛡️ Reliability | In-bank coverage | L2 | L3 | 0.9213 | 0.9213 | 0 | Unavailable | measured |
 | 🎲 Generation stability | Ordering replay | L2 | L3 | 100.0% | 100.0% | 0% | Unavailable | measured |
-| ⚡ Latency | median lookup | L2 | L3 | 113.5 µs | 4 µs | 🟢 -109.5 µs | Unavailable | measured |
-| ⚡ Latency | p95 lookup | L2 | L3 | 149.6 µs | 6.38 µs | 🟢 -143.2 µs | Unavailable | measured |
+| ⚡ Latency | median lookup | L2 | L3 | 113.5 µs | 3.96 µs | 🟢 -109.5 µs | Unavailable | measured |
+| ⚡ Latency | p95 lookup | L2 | L3 | 149.6 µs | 6.42 µs | 🟢 -143.2 µs | Unavailable | measured |
 | 👥 Human alignment | Human alignment | L4 | Unavailable | Unavailable | Unavailable | Unavailable | Unavailable | unavailable |
 
 ## ℹ️ Metric definitions

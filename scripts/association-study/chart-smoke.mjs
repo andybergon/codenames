@@ -50,11 +50,14 @@ for (const engine of [chromium,webkit]) {
         assert.equal(await p.locator("#people .row").count(),8);
       }
       assert.equal(await p.locator("#people .row b").last().innerText(),"75.14%");
-      for (const [metric,value] of Object.entries({goals:"0.855",neutral:"13.58%",black:"2.95%",planned:"1.024"})) {
+      for (const [metric,value] of Object.entries({goals:"0.858",neutral:"13.22%",black:"2.91%",planned:"1.024"})) {
         await p.selectOption("#stopMetric",metric);
         await fits();
         assert.equal(await p.locator("#stops .row b").nth(2).innerText(),value);
       }
+      assert.equal(await p.locator("#fallback").innerText(),"74.82%");
+      assert.equal(await p.locator("#transfer tr").count(),3);
+      assert.deepEqual(await p.locator("#transfer tr").nth(1).locator("td").allTextContents(),["63.6%","65.6%","67.6%"]);
       assert.equal(await p.locator("#duels .row").count(),5);
       assert.deepEqual(errors,[]);
       console.log(engine.name(),width,"7 metrics, all tiers, 4 human and 4 decision measures OK");

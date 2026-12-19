@@ -1,0 +1,2322 @@
+{
+  "protocol": "513f23e08df9329f9c0be07a25211a966e6a8c5e3b1107df91ef8b634f01c2a1",
+  "preparation": {
+    "inputs": "4668e0acf65fa053973657816d110a21bc894ab8750c7aca705b0ddca8ec26b4",
+    "protocol": "513f23e08df9329f9c0be07a25211a966e6a8c5e3b1107df91ef8b634f01c2a1",
+    "predictionHash": "51dfda43da80535c9b033eee76041b184a8917015c7a98091a6451b8a66660be",
+    "bank": "5a966cbeb4b20dfe7d7a861ce487ce66dc3795d1d925501ec42116235a07d53a",
+    "roundingCells": 2,
+    "matchedCells": 158379,
+    "scripts": {
+      "portable_score.py": "42d7cb1c60dbb9667b0f2b7d069e2895edab3767c6977b4ffcaade565ceb23e0",
+      "mobile-pack.py": "6c81ed4cd3146fc1a54236c6c7879cf9cd6dfd61b0b8ca2a57613a917b87e76c",
+      "decision_policy.py": "84cdf62aaf17f91fc005bfa4ced28f1b8193ff5f0a033350d25bc50b603cae89",
+      "transfer_models.py": "4e2bbd00ff41ea933cba3f62cb2152354d78eb3cbdc9b666c79dfcde354a47f7",
+      "mobile_associations.py": "86c63d095782c2315646a8ef8af6793ce527bd9f2146e5a5902b8966c8ecce44"
+    }
+  },
+  "reference": "77a63d30ca3f3a2b24b1ac30c2f57c933f062a7088219f78749d1b556c5a6278",
+  "scripts": {
+    "portable_score.py": "42d7cb1c60dbb9667b0f2b7d069e2895edab3767c6977b4ffcaade565ceb23e0",
+    "mobile-pack.py": "6c81ed4cd3146fc1a54236c6c7879cf9cd6dfd61b0b8ca2a57613a917b87e76c",
+    "decision_policy.py": "84cdf62aaf17f91fc005bfa4ced28f1b8193ff5f0a033350d25bc50b603cae89",
+    "transfer_models.py": "4e2bbd00ff41ea933cba3f62cb2152354d78eb3cbdc9b666c79dfcde354a47f7",
+    "mobile_associations.py": "86c63d095782c2315646a8ef8af6793ce527bd9f2146e5a5902b8966c8ecce44",
+    "evaluate-decisions.py": "40edce112d962e70a27d4128fc711a057101f7a5c826f1ea4288f6b35461a7c8",
+    "evaluate-portable.py": "b5ab2028c248e950b655c52d8d24128268336fb24448a59236fa89b6806b0396",
+    "generalization.py": "5c9348e73d20360c129213a131ef9f38379ef56fc20006029e10bcbafe57a9a7"
+  },
+  "scope": "Sensitivity to extra R123 terms. Public decisions, matched intended activity. Same 606 Gemini fallback turns. Family and board intervals exclude participant variation.",
+  "crossed": {
+    "turns": 7703,
+    "multi": 1491,
+    "methods": {
+      "v1": {
+        "means": {
+          "goals": 0.816825,
+          "intended": 0.75555,
+          "black": 0.036999,
+          "neutral": 0.163702,
+          "noPick": 0.015059,
+          "planned": 1.023368,
+          "attempts": 1.017526,
+          "multiHit": 0.023757
+        },
+        "multiple": {
+          "goals": 0.943662,
+          "intended": 0.906774,
+          "black": 0.034876,
+          "neutral": 0.181757,
+          "noPick": 0.008048,
+          "planned": 1.190476,
+          "attempts": 1.160295,
+          "multiHit": 0.122736
+        },
+        "paired": {}
+      },
+      "floatSameAttempts": {
+        "means": {
+          "goals": 0.850837,
+          "intended": 0.799818,
+          "black": 0.030767,
+          "neutral": 0.135402,
+          "noPick": 0.015059,
+          "planned": 1.023368,
+          "attempts": 1.017006,
+          "multiHit": 0.022978
+        },
+        "multiple": {
+          "goals": 0.97116,
+          "intended": 0.946345,
+          "black": 0.02884,
+          "neutral": 0.157612,
+          "noPick": 0.008048,
+          "planned": 1.190476,
+          "attempts": 1.157612,
+          "multiHit": 0.118712
+        },
+        "paired": {
+          "goals": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.034013,
+              "interval": [
+                0.024879,
+                0.044173
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.034013,
+              "interval": [
+                0.027506,
+                0.040606
+              ]
+            }
+          },
+          "intended": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.044268,
+              "interval": [
+                0.033642,
+                0.056236
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.044268,
+              "interval": [
+                0.037564,
+                0.050982
+              ]
+            }
+          },
+          "neutral": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.028301,
+              "interval": [
+                -0.03706,
+                -0.020121
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.028301,
+              "interval": [
+                -0.034399,
+                -0.022315
+              ]
+            }
+          },
+          "black": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.006231,
+              "interval": [
+                -0.010131,
+                -0.002505
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.006231,
+              "interval": [
+                -0.00969,
+                -0.002718
+              ]
+            }
+          },
+          "noPick": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "matched": {
+        "means": {
+          "goals": 0.858367,
+          "intended": 0.807737,
+          "black": 0.02908,
+          "neutral": 0.132156,
+          "noPick": 0.015059,
+          "planned": 1.024276,
+          "attempts": 1.019603,
+          "multiHit": 0.028171
+        },
+        "multiple": {
+          "goals": 1.005366,
+          "intended": 0.98055,
+          "black": 0.026157,
+          "neutral": 0.146881,
+          "noPick": 0.000671,
+          "planned": 1.202549,
+          "attempts": 1.178404,
+          "multiHit": 0.14554
+        },
+        "paired": {
+          "goals": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.041542,
+              "interval": [
+                0.030853,
+                0.052833
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.041542,
+              "interval": [
+                0.034233,
+                0.048876
+              ]
+            }
+          },
+          "intended": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.052187,
+              "interval": [
+                0.040676,
+                0.064543
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.052187,
+              "interval": [
+                0.044806,
+                0.05953
+              ]
+            }
+          },
+          "neutral": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.031546,
+              "interval": [
+                -0.040056,
+                -0.023583
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.031546,
+              "interval": [
+                -0.038189,
+                -0.024999
+              ]
+            }
+          },
+          "black": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.007919,
+              "interval": [
+                -0.011755,
+                -0.00427
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.007919,
+              "interval": [
+                -0.011447,
+                -0.004307
+              ]
+            }
+          },
+          "noPick": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.0,
+              "interval": [
+                -0.002927,
+                0.002914
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.0,
+              "interval": [
+                -0.002861,
+                0.002852
+              ]
+            }
+          }
+        }
+      },
+      "cautious": {
+        "means": {
+          "goals": 0.8559,
+          "intended": 0.8054,
+          "black": 0.02882,
+          "neutral": 0.131248,
+          "noPick": 0.015059,
+          "planned": 1.019992,
+          "attempts": 1.015968,
+          "multiHit": 0.025704
+        },
+        "multiple": {
+          "goals": 0.992622,
+          "intended": 0.968478,
+          "black": 0.024816,
+          "neutral": 0.142186,
+          "noPick": 0.000671,
+          "planned": 1.180416,
+          "attempts": 1.159624,
+          "multiHit": 0.132797
+        },
+        "paired": {
+          "goals": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.039076,
+              "interval": [
+                0.028385,
+                0.050147
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.039076,
+              "interval": [
+                0.031824,
+                0.046491
+              ]
+            }
+          },
+          "intended": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.049851,
+              "interval": [
+                0.038362,
+                0.062101
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.049851,
+              "interval": [
+                0.0425,
+                0.05732
+              ]
+            }
+          },
+          "neutral": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.032455,
+              "interval": [
+                -0.041062,
+                -0.024409
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.032455,
+              "interval": [
+                -0.039175,
+                -0.025867
+              ]
+            }
+          },
+          "black": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.008179,
+              "interval": [
+                -0.01201,
+                -0.004556
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.008179,
+              "interval": [
+                -0.011701,
+                -0.004588
+              ]
+            }
+          },
+          "noPick": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.0,
+              "interval": [
+                -0.002927,
+                0.002914
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.0,
+              "interval": [
+                -0.002861,
+                0.002852
+              ]
+            }
+          }
+        }
+      },
+      "ambitious": {
+        "means": {
+          "goals": 0.862132,
+          "intended": 0.811372,
+          "black": 0.02908,
+          "neutral": 0.132935,
+          "noPick": 0.015059,
+          "planned": 1.029599,
+          "attempts": 1.024146,
+          "multiHit": 0.031806
+        },
+        "multiple": {
+          "goals": 1.024816,
+          "intended": 0.999329,
+          "black": 0.026157,
+          "neutral": 0.150905,
+          "noPick": 0.000671,
+          "planned": 1.230047,
+          "attempts": 1.201878,
+          "multiHit": 0.164319
+        },
+        "paired": {
+          "goals": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.045307,
+              "interval": [
+                0.034581,
+                0.056776
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.045307,
+              "interval": [
+                0.037854,
+                0.05277
+              ]
+            }
+          },
+          "intended": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.055822,
+              "interval": [
+                0.044231,
+                0.068367
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.055822,
+              "interval": [
+                0.048315,
+                0.063208
+              ]
+            }
+          },
+          "neutral": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.030767,
+              "interval": [
+                -0.039377,
+                -0.02271
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.030767,
+              "interval": [
+                -0.037434,
+                -0.024299
+              ]
+            }
+          },
+          "black": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.007919,
+              "interval": [
+                -0.011755,
+                -0.00427
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.007919,
+              "interval": [
+                -0.011447,
+                -0.004307
+              ]
+            }
+          },
+          "noPick": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.0,
+              "interval": [
+                -0.002927,
+                0.002914
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.0,
+              "interval": [
+                -0.002861,
+                0.002852
+              ]
+            }
+          }
+        }
+      },
+      "sameAttempts": {
+        "means": {
+          "goals": 0.851097,
+          "intended": 0.799948,
+          "black": 0.030897,
+          "neutral": 0.135142,
+          "noPick": 0.015059,
+          "planned": 1.023368,
+          "attempts": 1.017136,
+          "multiHit": 0.022978
+        },
+        "multiple": {
+          "goals": 0.971831,
+          "intended": 0.947015,
+          "black": 0.028169,
+          "neutral": 0.158283,
+          "noPick": 0.008048,
+          "planned": 1.190476,
+          "attempts": 1.158283,
+          "multiHit": 0.118712
+        },
+        "paired": {
+          "goals": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.034272,
+              "interval": [
+                0.025067,
+                0.044447
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.034272,
+              "interval": [
+                0.027763,
+                0.04096
+              ]
+            }
+          },
+          "intended": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.044398,
+              "interval": [
+                0.033816,
+                0.055899
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.044398,
+              "interval": [
+                0.037677,
+                0.051212
+              ]
+            }
+          },
+          "neutral": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.02856,
+              "interval": [
+                -0.037278,
+                -0.020333
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.02856,
+              "interval": [
+                -0.034729,
+                -0.02246
+              ]
+            }
+          },
+          "black": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.006102,
+              "interval": [
+                -0.009919,
+                -0.002434
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.006102,
+              "interval": [
+                -0.009628,
+                -0.002474
+              ]
+            }
+          },
+          "noPick": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "allDeclared": {
+        "means": {
+          "goals": 0.933273,
+          "intended": 0.868752,
+          "black": 0.042581,
+          "neutral": 0.195119,
+          "noPick": 0.004284,
+          "planned": 1.217058,
+          "attempts": 1.170972,
+          "multiHit": 0.091653
+        },
+        "multiple": {
+          "goals": 1.376258,
+          "intended": 1.286385,
+          "black": 0.085178,
+          "neutral": 0.443327,
+          "noPick": 0.000671,
+          "planned": 2.142857,
+          "attempts": 1.904762,
+          "multiHit": 0.473508
+        },
+        "paired": {
+          "goals": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.116448,
+              "interval": [
+                0.104016,
+                0.130071
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.116448,
+              "interval": [
+                0.105541,
+                0.127763
+              ]
+            }
+          },
+          "intended": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.113203,
+              "interval": [
+                0.100457,
+                0.127361
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.113203,
+              "interval": [
+                0.102912,
+                0.123835
+              ]
+            }
+          },
+          "neutral": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.031416,
+              "interval": [
+                0.021324,
+                0.041555
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.031416,
+              "interval": [
+                0.022416,
+                0.040519
+              ]
+            }
+          },
+          "black": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.005582,
+              "interval": [
+                0.001566,
+                0.009589
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.005582,
+              "interval": [
+                0.00156,
+                0.009699
+              ]
+            }
+          },
+          "noPick": {
+            "family": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": -0.010775,
+              "interval": [
+                -0.013361,
+                -0.008447
+              ]
+            },
+            "board": {
+              "n": 7703,
+              "groups": 793,
+              "delta": -0.010775,
+              "interval": [
+                -0.013238,
+                -0.008455
+              ]
+            }
+          }
+        }
+      }
+    },
+    "gates": {
+      "positiveGoals": true,
+      "noMoreBlack": true,
+      "noMoreNeutral": true,
+      "immediatePass": true
+    },
+    "passed": true,
+    "covered": 7097,
+    "onHits": {
+      "turns": 7097,
+      "byteRecall": 0.753309,
+      "floatRecall": 0.753086,
+      "byteMinusFloat": {
+        "n": 7097,
+        "groups": 1609,
+        "delta": 0.000223,
+        "interval": [
+          -0.001245,
+          0.001622
+        ]
+      }
+    },
+    "thresholds": [
+      {
+        "matched": {
+          "first": 0.1367151249294351,
+          "later": 0.7005950171256348
+        },
+        "cautious": {
+          "first": 0.1367151249294351,
+          "later": 0.7396868657510791
+        },
+        "ambitious": {
+          "first": 0.1367151249294351,
+          "later": 0.6646172346817683
+        }
+      },
+      {
+        "matched": {
+          "first": 0.13604409809719747,
+          "later": 0.6880262241667177
+        },
+        "cautious": {
+          "first": 0.13604409809719747,
+          "later": 0.7282345332467264
+        },
+        "ambitious": {
+          "first": 0.13604409809719747,
+          "later": 0.6529870390954391
+        }
+      },
+      {
+        "matched": {
+          "first": 0.1371342814440747,
+          "later": 0.6987318611589082
+        },
+        "cautious": {
+          "first": 0.1371342814440747,
+          "later": 0.7287585922952992
+        },
+        "ambitious": {
+          "first": 0.1371342814440747,
+          "later": 0.6550582582923913
+        }
+      },
+      {
+        "matched": {
+          "first": 0.12959504024563512,
+          "later": 0.6752192481922725
+        },
+        "cautious": {
+          "first": 0.12959504024563512,
+          "later": 0.7048553743883795
+        },
+        "ambitious": {
+          "first": 0.12959504024563512,
+          "later": 0.6316473317444531
+        }
+      },
+      {
+        "matched": {
+          "first": 0.13732981117681597,
+          "later": 0.6839662886414619
+        },
+        "cautious": {
+          "first": 0.13732981117681597,
+          "later": 0.7258036017427132
+        },
+        "ambitious": {
+          "first": 0.13732981117681597,
+          "later": 0.6455170531138924
+        }
+      },
+      {
+        "matched": {
+          "first": 0.14018629306538768,
+          "later": 0.6643343634052501
+        },
+        "cautious": {
+          "first": 0.14018629306538768,
+          "later": 0.6951755493411798
+        },
+        "ambitious": {
+          "first": 0.14018629306538768,
+          "later": 0.6261472627080472
+        }
+      },
+      {
+        "matched": {
+          "first": 0.1365077127361372,
+          "later": 0.6707120438618013
+        },
+        "cautious": {
+          "first": 0.1365077127361372,
+          "later": 0.695240402040463
+        },
+        "ambitious": {
+          "first": 0.1365077127361372,
+          "later": 0.6230875127522574
+        }
+      },
+      {
+        "matched": {
+          "first": 0.1357070751001206,
+          "later": 0.6573288510973901
+        },
+        "cautious": {
+          "first": 0.1357070751001206,
+          "later": 0.6836305377503247
+        },
+        "ambitious": {
+          "first": 0.1357070751001206,
+          "later": 0.6186573863858655
+        }
+      },
+      {
+        "matched": {
+          "first": 0.13442540150061633,
+          "later": 0.6496128381925701
+        },
+        "cautious": {
+          "first": 0.13442540150061633,
+          "later": 0.6784398374194541
+        },
+        "ambitious": {
+          "first": 0.13442540150061633,
+          "later": 0.599934721933136
+        }
+      },
+      {
+        "matched": {
+          "first": 0.13544834265826683,
+          "later": 0.6613874732470824
+        },
+        "cautious": {
+          "first": 0.13544834265826683,
+          "later": 0.702421278187893
+        },
+        "ambitious": {
+          "first": 0.13544834265826683,
+          "later": 0.6283955194977917
+        }
+      },
+      {
+        "matched": {
+          "first": 0.14175662052184665,
+          "later": 0.6616201776696916
+        },
+        "cautious": {
+          "first": 0.14175662052184665,
+          "later": 0.6958223777409618
+        },
+        "ambitious": {
+          "first": 0.14175662052184665,
+          "later": 0.618550631201582
+        }
+      },
+      {
+        "matched": {
+          "first": 0.13400857343860953,
+          "later": 0.6560243935900414
+        },
+        "cautious": {
+          "first": 0.13400857343860953,
+          "later": 0.6794827387737468
+        },
+        "ambitious": {
+          "first": 0.13400857343860953,
+          "later": 0.6019578510651884
+        }
+      },
+      {
+        "matched": {
+          "first": 0.1392780227691508,
+          "later": 0.6490628686805393
+        },
+        "cautious": {
+          "first": 0.1392780227691508,
+          "later": 0.6739732661843888
+        },
+        "ambitious": {
+          "first": 0.1392780227691508,
+          "later": 0.6155342655819884
+        }
+      },
+      {
+        "matched": {
+          "first": 0.13631790522587436,
+          "later": 0.642575134588856
+        },
+        "cautious": {
+          "first": 0.13631790522587436,
+          "later": 0.6750307260199123
+        },
+        "ambitious": {
+          "first": 0.13631790522587436,
+          "later": 0.5971086146661259
+        }
+      },
+      {
+        "matched": {
+          "first": 0.1417644743210995,
+          "later": 0.6478851643899898
+        },
+        "cautious": {
+          "first": 0.1417644743210995,
+          "later": 0.6949517928159221
+        },
+        "ambitious": {
+          "first": 0.1417644743210995,
+          "later": 0.5978821182392042
+        }
+      },
+      {
+        "matched": {
+          "first": 0.1448362648813867,
+          "later": 0.7133141936117633
+        },
+        "cautious": {
+          "first": 0.1448362648813867,
+          "later": 0.7360632344109208
+        },
+        "ambitious": {
+          "first": 0.1448362648813867,
+          "later": 0.6723672729790017
+        }
+      },
+      {
+        "matched": {
+          "first": 0.13632223584816458,
+          "later": 0.7158963033904675
+        },
+        "cautious": {
+          "first": 0.13632223584816458,
+          "later": 0.7348628102536328
+        },
+        "ambitious": {
+          "first": 0.13632223584816458,
+          "later": 0.6669816554924592
+        }
+      },
+      {
+        "matched": {
+          "first": 0.14305090675886178,
+          "later": 0.7056284189653952
+        },
+        "cautious": {
+          "first": 0.14305090675886178,
+          "later": 0.7391301650018338
+        },
+        "ambitious": {
+          "first": 0.14305090675886178,
+          "later": 0.6649831681029784
+        }
+      },
+      {
+        "matched": {
+          "first": 0.13503585341166005,
+          "later": 0.691858493543576
+        },
+        "cautious": {
+          "first": 0.13503585341166005,
+          "later": 0.7272000411787531
+        },
+        "ambitious": {
+          "first": 0.13503585341166005,
+          "later": 0.6589140323154996
+        }
+      },
+      {
+        "matched": {
+          "first": 0.1393325729005227,
+          "later": 0.7033508380100684
+        },
+        "cautious": {
+          "first": 0.1393325729005227,
+          "later": 0.7384162052882164
+        },
+        "ambitious": {
+          "first": 0.1393325729005227,
+          "later": 0.6658591683621249
+        }
+      },
+      {
+        "matched": {
+          "first": 0.14248993395145643,
+          "later": 0.6937296759704115
+        },
+        "cautious": {
+          "first": 0.14248993395145643,
+          "later": 0.7278119788745696
+        },
+        "ambitious": {
+          "first": 0.14248993395145643,
+          "later": 0.6524076899344773
+        }
+      },
+      {
+        "matched": {
+          "first": 0.13505099055741815,
+          "later": 0.7019832204509496
+        },
+        "cautious": {
+          "first": 0.13505099055741815,
+          "later": 0.7319277864494402
+        },
+        "ambitious": {
+          "first": 0.13505099055741815,
+          "later": 0.6645140297044466
+        }
+      },
+      {
+        "matched": {
+          "first": 0.13846617549441917,
+          "later": 0.6778414645994606
+        },
+        "cautious": {
+          "first": 0.13846617549441917,
+          "later": 0.7019226655910491
+        },
+        "ambitious": {
+          "first": 0.13846617549441917,
+          "later": 0.6481528365216602
+        }
+      },
+      {
+        "matched": {
+          "first": 0.13817992150081873,
+          "later": 0.6877264277207912
+        },
+        "cautious": {
+          "first": 0.13817992150081873,
+          "later": 0.7157150485483714
+        },
+        "ambitious": {
+          "first": 0.13817992150081873,
+          "later": 0.6489651381330146
+        }
+      },
+      {
+        "matched": {
+          "first": 0.1401208374549448,
+          "later": 0.7051918140528646
+        },
+        "cautious": {
+          "first": 0.1401208374549448,
+          "later": 0.7318238137114343
+        },
+        "ambitious": {
+          "first": 0.1401208374549448,
+          "later": 0.6616791624136082
+        }
+      }
+    ],
+    "matchedVsSameAttempts": {
+      "goals": {
+        "n": 7703,
+        "groups": 1949,
+        "delta": 0.00727,
+        "interval": [
+          0.002308,
+          0.01245
+        ]
+      },
+      "neutral": {
+        "n": 7703,
+        "groups": 1949,
+        "delta": -0.002986,
+        "interval": [
+          -0.005824,
+          -0.000127
+        ]
+      },
+      "black": {
+        "n": 7703,
+        "groups": 1949,
+        "delta": -0.001817,
+        "interval": [
+          -0.003204,
+          -0.00053
+        ]
+      },
+      "noPick": {
+        "n": 7703,
+        "groups": 1949,
+        "delta": 0.0,
+        "interval": [
+          -0.002927,
+          0.002914
+        ]
+      }
+    },
+    "servingRecall": {
+      "current": 0.702495,
+      "combined": 0.748245,
+      "misses": 606,
+      "onMiss": 0.688944,
+      "byFamily": {
+        "n": 7703,
+        "groups": 1949,
+        "delta": 0.045751,
+        "interval": [
+          0.03588,
+          0.056144
+        ]
+      },
+      "byOpening": {
+        "n": 7703,
+        "groups": 793,
+        "delta": 0.045751,
+        "interval": [
+          0.039239,
+          0.052135
+        ]
+      }
+    },
+    "newVsOld": {
+      "goals": {
+        "family": {
+          "n": 7703,
+          "groups": 1949,
+          "delta": 0.003505,
+          "interval": [
+            0.000253,
+            0.00686
+          ]
+        },
+        "board": {
+          "n": 7703,
+          "groups": 793,
+          "delta": 0.003505,
+          "interval": [
+            0.000387,
+            0.006723
+          ]
+        }
+      },
+      "intended": {
+        "family": {
+          "n": 7703,
+          "groups": 1949,
+          "delta": 0.004154,
+          "interval": [
+            0.000532,
+            0.007904
+          ]
+        },
+        "board": {
+          "n": 7703,
+          "groups": 793,
+          "delta": 0.004154,
+          "interval": [
+            0.000905,
+            0.007424
+          ]
+        }
+      },
+      "neutral": {
+        "family": {
+          "n": 7703,
+          "groups": 1949,
+          "delta": -0.003635,
+          "interval": [
+            -0.006737,
+            -0.000391
+          ]
+        },
+        "board": {
+          "n": 7703,
+          "groups": 793,
+          "delta": -0.003635,
+          "interval": [
+            -0.006581,
+            -0.000787
+          ]
+        }
+      },
+      "black": {
+        "family": {
+          "n": 7703,
+          "groups": 1949,
+          "delta": -0.000389,
+          "interval": [
+            -0.002361,
+            0.001544
+          ]
+        },
+        "board": {
+          "n": 7703,
+          "groups": 793,
+          "delta": -0.000389,
+          "interval": [
+            -0.002219,
+            0.001433
+          ]
+        }
+      },
+      "noPick": {
+        "family": {
+          "n": 7703,
+          "groups": 1949,
+          "delta": 0.000779,
+          "interval": [
+            -0.000682,
+            0.002285
+          ]
+        },
+        "board": {
+          "n": 7703,
+          "groups": 793,
+          "delta": 0.000779,
+          "interval": [
+            -0.000671,
+            0.00232
+          ]
+        }
+      }
+    }
+  },
+  "binary": {
+    "turns": 1414,
+    "multi": 258,
+    "methods": {
+      "v1": {
+        "means": {
+          "goals": 0.818246,
+          "intended": 0.757426,
+          "black": 0.036775,
+          "neutral": 0.154173,
+          "noPick": 0.019802,
+          "planned": 1.014851,
+          "attempts": 1.009194,
+          "multiHit": 0.019802
+        },
+        "multiple": {
+          "goals": 0.934109,
+          "intended": 0.895349,
+          "black": 0.034884,
+          "neutral": 0.178295,
+          "noPick": 0.011628,
+          "planned": 1.178295,
+          "attempts": 1.147287,
+          "multiHit": 0.108527
+        },
+        "paired": {}
+      },
+      "floatSameAttempts": {
+        "means": {
+          "goals": 0.842291,
+          "intended": 0.792786,
+          "black": 0.024752,
+          "neutral": 0.142857,
+          "noPick": 0.019802,
+          "planned": 1.014851,
+          "attempts": 1.009901,
+          "multiHit": 0.019802
+        },
+        "multiple": {
+          "goals": 0.965116,
+          "intended": 0.94186,
+          "black": 0.027132,
+          "neutral": 0.158915,
+          "noPick": 0.011628,
+          "planned": 1.178295,
+          "attempts": 1.151163,
+          "multiHit": 0.108527
+        },
+        "paired": {
+          "goals": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.024045,
+              "interval": [
+                0.007103,
+                0.043318
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.024045,
+              "interval": [
+                0.009675,
+                0.038733
+              ]
+            }
+          },
+          "intended": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.035361,
+              "interval": [
+                0.017045,
+                0.058284
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.035361,
+              "interval": [
+                0.020908,
+                0.049587
+              ]
+            }
+          },
+          "neutral": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.011315,
+              "interval": [
+                -0.026145,
+                0.003416
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.011315,
+              "interval": [
+                -0.025264,
+                0.002821
+              ]
+            }
+          },
+          "black": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.012023,
+              "interval": [
+                -0.021813,
+                -0.003519
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.012023,
+              "interval": [
+                -0.020266,
+                -0.004204
+              ]
+            }
+          },
+          "noPick": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "matched": {
+        "means": {
+          "goals": 0.843706,
+          "intended": 0.793494,
+          "black": 0.022631,
+          "neutral": 0.139321,
+          "noPick": 0.01273,
+          "planned": 1.006365,
+          "attempts": 1.005658,
+          "multiHit": 0.015559
+        },
+        "multiple": {
+          "goals": 0.949612,
+          "intended": 0.930233,
+          "black": 0.015504,
+          "neutral": 0.135659,
+          "noPick": 0.0,
+          "planned": 1.104651,
+          "attempts": 1.100775,
+          "multiHit": 0.085271
+        },
+        "paired": {
+          "goals": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.02546,
+              "interval": [
+                0.005882,
+                0.048058
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.02546,
+              "interval": [
+                0.009662,
+                0.041231
+              ]
+            }
+          },
+          "intended": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.036068,
+              "interval": [
+                0.016022,
+                0.060757
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.036068,
+              "interval": [
+                0.02064,
+                0.050767
+              ]
+            }
+          },
+          "neutral": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.014851,
+              "interval": [
+                -0.031391,
+                0.002044
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.014851,
+              "interval": [
+                -0.029777,
+                0.0
+              ]
+            }
+          },
+          "black": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.014144,
+              "interval": [
+                -0.023714,
+                -0.005424
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.014144,
+              "interval": [
+                -0.022488,
+                -0.00636
+              ]
+            }
+          },
+          "noPick": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.007072,
+              "interval": [
+                -0.013846,
+                -0.000706
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.007072,
+              "interval": [
+                -0.013669,
+                -0.000718
+              ]
+            }
+          }
+        }
+      },
+      "cautious": {
+        "means": {
+          "goals": 0.842291,
+          "intended": 0.792079,
+          "black": 0.022631,
+          "neutral": 0.137907,
+          "noPick": 0.01273,
+          "planned": 1.003536,
+          "attempts": 1.002829,
+          "multiHit": 0.014144
+        },
+        "multiple": {
+          "goals": 0.94186,
+          "intended": 0.922481,
+          "black": 0.015504,
+          "neutral": 0.127907,
+          "noPick": 0.0,
+          "planned": 1.089147,
+          "attempts": 1.085271,
+          "multiHit": 0.077519
+        },
+        "paired": {
+          "goals": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.024045,
+              "interval": [
+                0.004162,
+                0.047088
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.024045,
+              "interval": [
+                0.008462,
+                0.039711
+              ]
+            }
+          },
+          "intended": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.034653,
+              "interval": [
+                0.014073,
+                0.059629
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.034653,
+              "interval": [
+                0.019175,
+                0.049557
+              ]
+            }
+          },
+          "neutral": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.016266,
+              "interval": [
+                -0.032853,
+                0.000681
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.016266,
+              "interval": [
+                -0.030969,
+                -0.001403
+              ]
+            }
+          },
+          "black": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.014144,
+              "interval": [
+                -0.023714,
+                -0.005424
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.014144,
+              "interval": [
+                -0.022488,
+                -0.00636
+              ]
+            }
+          },
+          "noPick": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.007072,
+              "interval": [
+                -0.013846,
+                -0.000706
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.007072,
+              "interval": [
+                -0.013669,
+                -0.000718
+              ]
+            }
+          }
+        }
+      },
+      "ambitious": {
+        "means": {
+          "goals": 0.84512,
+          "intended": 0.794908,
+          "black": 0.022631,
+          "neutral": 0.140736,
+          "noPick": 0.01273,
+          "planned": 1.009901,
+          "attempts": 1.008487,
+          "multiHit": 0.016973
+        },
+        "multiple": {
+          "goals": 0.957364,
+          "intended": 0.937984,
+          "black": 0.015504,
+          "neutral": 0.143411,
+          "noPick": 0.0,
+          "planned": 1.124031,
+          "attempts": 1.116279,
+          "multiHit": 0.093023
+        },
+        "paired": {
+          "goals": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.026874,
+              "interval": [
+                0.007173,
+                0.049404
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.026874,
+              "interval": [
+                0.011148,
+                0.042827
+              ]
+            }
+          },
+          "intended": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.037482,
+              "interval": [
+                0.01718,
+                0.062099
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.037482,
+              "interval": [
+                0.022079,
+                0.052334
+              ]
+            }
+          },
+          "neutral": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.013437,
+              "interval": [
+                -0.029454,
+                0.002887
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.013437,
+              "interval": [
+                -0.02845,
+                0.001426
+              ]
+            }
+          },
+          "black": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.014144,
+              "interval": [
+                -0.023714,
+                -0.005424
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.014144,
+              "interval": [
+                -0.022488,
+                -0.00636
+              ]
+            }
+          },
+          "noPick": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.007072,
+              "interval": [
+                -0.013846,
+                -0.000706
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.007072,
+              "interval": [
+                -0.013669,
+                -0.000718
+              ]
+            }
+          }
+        }
+      },
+      "sameAttempts": {
+        "means": {
+          "goals": 0.842999,
+          "intended": 0.793494,
+          "black": 0.02546,
+          "neutral": 0.141443,
+          "noPick": 0.019802,
+          "planned": 1.014851,
+          "attempts": 1.009901,
+          "multiHit": 0.019802
+        },
+        "multiple": {
+          "goals": 0.965116,
+          "intended": 0.94186,
+          "black": 0.027132,
+          "neutral": 0.158915,
+          "noPick": 0.011628,
+          "planned": 1.178295,
+          "attempts": 1.151163,
+          "multiHit": 0.108527
+        },
+        "paired": {
+          "goals": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.024752,
+              "interval": [
+                0.007687,
+                0.044071
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.024752,
+              "interval": [
+                0.010614,
+                0.039354
+              ]
+            }
+          },
+          "intended": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.036068,
+              "interval": [
+                0.017691,
+                0.058705
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.036068,
+              "interval": [
+                0.021783,
+                0.050074
+              ]
+            }
+          },
+          "neutral": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.01273,
+              "interval": [
+                -0.027911,
+                0.002131
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.01273,
+              "interval": [
+                -0.02639,
+                0.001388
+              ]
+            }
+          },
+          "black": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.011315,
+              "interval": [
+                -0.02095,
+                -0.002928
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.011315,
+              "interval": [
+                -0.019512,
+                -0.003539
+              ]
+            }
+          },
+          "noPick": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "allDeclared": {
+        "means": {
+          "goals": 0.917963,
+          "intended": 0.859972,
+          "black": 0.037482,
+          "neutral": 0.20297,
+          "noPick": 0.00495,
+          "planned": 1.200141,
+          "attempts": 1.158416,
+          "multiHit": 0.08133
+        },
+        "multiple": {
+          "goals": 1.348837,
+          "intended": 1.286822,
+          "black": 0.093023,
+          "neutral": 0.453488,
+          "noPick": 0.0,
+          "planned": 2.124031,
+          "attempts": 1.895349,
+          "multiHit": 0.445736
+        },
+        "paired": {
+          "goals": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.099717,
+              "interval": [
+                0.074029,
+                0.126904
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.099717,
+              "interval": [
+                0.078404,
+                0.120714
+              ]
+            }
+          },
+          "intended": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.102546,
+              "interval": [
+                0.077762,
+                0.129796
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.102546,
+              "interval": [
+                0.082857,
+                0.122622
+              ]
+            }
+          },
+          "neutral": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.048798,
+              "interval": [
+                0.029051,
+                0.069508
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.048798,
+              "interval": [
+                0.030174,
+                0.068358
+              ]
+            }
+          },
+          "black": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.000707,
+              "interval": [
+                -0.009709,
+                0.010229
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.000707,
+              "interval": [
+                -0.009181,
+                0.010109
+              ]
+            }
+          },
+          "noPick": {
+            "family": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.014851,
+              "interval": [
+                -0.021934,
+                -0.008863
+              ]
+            },
+            "board": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.014851,
+              "interval": [
+                -0.021893,
+                -0.008627
+              ]
+            }
+          }
+        }
+      }
+    },
+    "gates": {
+      "positiveGoals": true,
+      "noMoreBlack": true,
+      "noMoreNeutral": true,
+      "immediatePass": true
+    },
+    "passed": true,
+    "covered": 1229,
+    "onHits": {
+      "turns": 1229,
+      "byteRecall": 0.740846,
+      "floatRecall": 0.740033,
+      "byteMinusFloat": {
+        "n": 1229,
+        "groups": 338,
+        "delta": 0.000814,
+        "interval": [
+          -0.000579,
+          0.002852
+        ]
+      }
+    },
+    "thresholds": [
+      {
+        "matched": {
+          "first": 0.13577854015971774,
+          "later": 0.7336269054092773
+        },
+        "cautious": {
+          "first": 0.13577854015971774,
+          "later": 0.7521086564417915
+        },
+        "ambitious": {
+          "first": 0.13577854015971774,
+          "later": 0.6908076689979714
+        }
+      }
+    ],
+    "matchedVsSameAttempts": {
+      "goals": {
+        "n": 1414,
+        "groups": 416,
+        "delta": 0.000707,
+        "interval": [
+          -0.007719,
+          0.009168
+        ]
+      },
+      "neutral": {
+        "n": 1414,
+        "groups": 416,
+        "delta": -0.002122,
+        "interval": [
+          -0.010402,
+          0.005106
+        ]
+      },
+      "black": {
+        "n": 1414,
+        "groups": 416,
+        "delta": -0.002829,
+        "interval": [
+          -0.00584,
+          -0.000646
+        ]
+      },
+      "noPick": {
+        "n": 1414,
+        "groups": 416,
+        "delta": -0.007072,
+        "interval": [
+          -0.013846,
+          -0.000706
+        ]
+      }
+    },
+    "servingRecall": {
+      "current": 0.705504,
+      "combined": 0.745875,
+      "misses": 185,
+      "onMiss": 0.779279,
+      "byFamily": {
+        "n": 1414,
+        "groups": 416,
+        "delta": 0.04037,
+        "interval": [
+          0.021739,
+          0.06247
+        ]
+      },
+      "byOpening": {
+        "n": 1414,
+        "groups": 671,
+        "delta": 0.04037,
+        "interval": [
+          0.026844,
+          0.054694
+        ]
+      }
+    },
+    "newVsOld": {
+      "goals": {
+        "family": {
+          "n": 1414,
+          "groups": 416,
+          "delta": 0.009194,
+          "interval": [
+            0.000664,
+            0.019828
+          ]
+        },
+        "board": {
+          "n": 1414,
+          "groups": 671,
+          "delta": 0.009194,
+          "interval": [
+            0.001396,
+            0.017289
+          ]
+        }
+      },
+      "intended": {
+        "family": {
+          "n": 1414,
+          "groups": 416,
+          "delta": 0.012023,
+          "interval": [
+            0.000767,
+            0.025785
+          ]
+        },
+        "board": {
+          "n": 1414,
+          "groups": 671,
+          "delta": 0.012023,
+          "interval": [
+            0.003475,
+            0.021262
+          ]
+        }
+      },
+      "neutral": {
+        "family": {
+          "n": 1414,
+          "groups": 416,
+          "delta": -0.003536,
+          "interval": [
+            -0.011705,
+            0.00448
+          ]
+        },
+        "board": {
+          "n": 1414,
+          "groups": 671,
+          "delta": -0.003536,
+          "interval": [
+            -0.011252,
+            0.004244
+          ]
+        }
+      },
+      "black": {
+        "family": {
+          "n": 1414,
+          "groups": 416,
+          "delta": -0.005658,
+          "interval": [
+            -0.010625,
+            -0.001425
+          ]
+        },
+        "board": {
+          "n": 1414,
+          "groups": 671,
+          "delta": -0.005658,
+          "interval": [
+            -0.010309,
+            -0.001429
+          ]
+        }
+      },
+      "noPick": {
+        "family": {
+          "n": 1414,
+          "groups": 416,
+          "delta": -0.000707,
+          "interval": [
+            -0.00514,
+            0.003157
+          ]
+        },
+        "board": {
+          "n": 1414,
+          "groups": 671,
+          "delta": -0.000707,
+          "interval": [
+            -0.004317,
+            0.002874
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "bytes": 12000000,
+    "bank": "5a966cbeb4b20dfe7d7a861ce487ce66dc3795d1d925501ec42116235a07d53a",
+    "thresholds": "7188e63b62fe6b4289fd035903a926ae8821eab414c87c216728b75974820f71",
+    "publicReplay": "83ec92452ae3b8cbbc23df2e23ae5fb01fdef6eea70021d528bcd599274c5935"
+  }
+}

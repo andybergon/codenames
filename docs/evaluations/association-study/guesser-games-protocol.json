@@ -1,0 +1,48 @@
+{
+  "frozen": "2026-12-19",
+  "purpose": "Check the frozen 12 MB human-clue guesser on complete competitive games. Synthetic stress test only. The new guesser and original Gemini are explicitly forced to interpret bot clues for this test. Normal bot clues use BGE.",
+  "preflight": [
+    13801,
+    13804
+  ],
+  "paired": [
+    14001,
+    14512
+  ],
+  "duel": [
+    14601,
+    15112
+  ],
+  "owners": [
+    "bge",
+    "four-legal"
+  ],
+  "symmetric": [
+    "bge",
+    "gemini",
+    "portable"
+  ],
+  "primary": "Same BGE Owner on both sides, with the original cached human-clue Gemini reader or the portable SWOW reader. 512 paired full games. Use the existing safety margins for the change in friendly guesses, opposing, neutral and Vet hits. Fixed 30k English Core, same board state and game rules. Also report the direct BGE server control.",
+  "secondary": "Repeat with the unchanged four-model Owner, which includes both Google encoders. Compare each fixed Owner with each guesser on paired boards. This is correlated with the new guesser. Never use as a human efficacy test.",
+  "competition": "For each Owner, play Gemini against the portable guesser twice per new board, swapping sides. Resample whole boards 10,000 times for both full-game measures and contests. Report wins by completion and by Vet separately.",
+  "rule": "For server guesses use the stored vectors and dynamic thresholds with current remaining counts. For portable guesses use exactly the single-file decisions with no score pressure. No bonuses, no added noise. Follow the two-pass progress rule and 100-action limit from the benchmark. Report all stalls and forced picks. No refitting or use of these results for another selection.",
+  "limits": "A positive result requires both positive lower bound for correct cards per turn and all simulator safety checks. A competitive win additionally needs a lower bound above 50%. Keep human-clue inference and bot-pair paths separate regardless.",
+  "hashes": {
+    "src/model.js": "8a6a5e0085e51208add5a1f604e6db653d098c4b2f1e017fde5cad35816c6f0a",
+    "src/play/bots.js": "832c6a9b89f7c8749973edd7a45e5d05bdcb1d8e69b83e2ed42b21ef28a56736",
+    "src/play/settings.js": "b2b8263fee9ed2778a2e5ac63f0471edb392d3e15c543ca2c2fe479e0f122e70",
+    "src/play/game-state.js": "c65ffa69648aeb6e95948323f7f381268a1c11f696e57661920d42f87be4995a",
+    "src/gameplay.js": "50d579cd2d9196722e0d86621025946b28439ce86a8811599010ea72ee2fb8f1",
+    "src/board-share.js": "c5760a235e45c17296f801e8b15d2562ed64ef1b87d18d63f8bcd7e1f6f9aaf7",
+    "server/cloud-inference.js": "92a9f4b269ff0c76c292083c82676b5d94c9b89fb609da3c5299894990ff7671",
+    "server/play-pack.js": "01d8fbb474bc3dae14f01b222e490eb0053d20ed651a86e6570f8d34f18163a4",
+    "scripts/benchmark-statistics.mjs": "3c2011cdb0e2fbfda31109876394dc3eee18bd4b27bb6fc5c250d3de0f9a320b",
+    "scripts/association-study/listener-search.mjs": "bb06162a2dbf56a3268650360ee981a2a3e84fa8954a60bc7290833a1822b4d4",
+    "scripts/association-study/decision-reader.mjs": "c6a1b2d9511bffcca05650b66dcd1236ce39b5f5bcbaea6739370650efaa4167",
+    ".cache/play-packs/google.bin": "b856c7f65d03fa89fc1900db2659bc230cd0306012719e23f2003db9c791d850",
+    ".cache/strategy-study/owner/manifest.json": "6b1eadfd693dea37870c7e57fa65eb064da32c3e17aa580378db66f04dcfd2f9",
+    ".cache/strategy-study/mobile/norms/decision.bin": "5a966cbeb4b20dfe7d7a861ce487ce66dc3795d1d925501ec42116235a07d53a",
+    ".cache/strategy-study/mobile/norms/lookup.json": "095397db3efba4b107963edaa14d5593f2b4388fedf71eaf1741eb52cf4ac41b",
+    ".cache/strategy-study/mobile/norms/decision.json": "7188e63b62fe6b4289fd035903a926ae8821eab414c87c216728b75974820f71"
+  }
+}

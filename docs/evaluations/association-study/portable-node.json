@@ -1,0 +1,25 @@
+{
+  "node": "v26.15.1",
+  "queries": 7097,
+  "thresholds": {
+    "first": 0.13577854015971774,
+    "later": 0.7336269054092773
+  },
+  "checks": "All top-N cards and attempt counts matched Python. Reversing the board preserved scores, attempts and ordered words. Reject hidden fields and unknown words.",
+  "maxProbabilityDifference": 2.220446049250313e-16,
+  "source": "3c5d4d6ce91ae52508194cf700ec09218ab5ce025b0624327faf3a247fb326c7",
+  "model": "mobileNorms",
+  "bytes": 16352667,
+  "timing": {
+    "medianUs": 3.958,
+    "p95Us": 6.291,
+    "calls": 7033
+  },
+  "scope": "Node with rows in memory, first 64 queries skipped. Excludes parsing the HTML, loading data and rendering.",
+  "scripts": {
+    "build-decisions.mjs": "585ead7106e3a934f6f0af18da09d9ef38e83a3d58f9a11cd9cd8d6d21c3ccb5",
+    "decision-demo.html": "10f6fb30f139cfd9163cccadbe8f194a0f190e3ac00220bd083a834c86ff6f05",
+    "mobile-demo.html": "541bffead41995eb3ea232950adc7cd18975c609c31d36bf447f16aa44d9a5c3",
+    "decision-reader.mjs": "c6a1b2d9511bffcca05650b66dcd1236ce39b5f5bcbaea6739370650efaa4167"
+  }
+}

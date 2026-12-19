@@ -350,9 +350,9 @@
     {
       "baseline": 113.5,
       "benefitDirection": "lower",
-      "candidate": 4,
+      "candidate": 3.958,
       "definition": "Different paths. The original Node engine awaits the server wrapper and returns scores. The new reader returns an order and count in memory. Different warmup lengths. Diagnostic only.",
-      "delta": -109.5,
+      "delta": -109.542,
       "family": "latency",
       "label": "median lookup",
       "measuredAtLevel": 3,
@@ -363,9 +363,9 @@
     {
       "baseline": 149.625,
       "benefitDirection": "lower",
-      "candidate": 6.375,
+      "candidate": 6.416,
       "definition": "Different paths. The original Node engine awaits the server wrapper and returns scores. The new reader returns an order and count in memory. Different warmup lengths. Diagnostic only.",
-      "delta": -143.25,
+      "delta": -143.209,
       "family": "latency",
       "label": "p95 lookup",
       "measuredAtLevel": 3,
