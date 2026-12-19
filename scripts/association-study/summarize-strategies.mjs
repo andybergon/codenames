@@ -24,8 +24,11 @@ const spec = board => {
   return b.toString("base64url");
 };
 
-function get(owner, listener, offset, n, frozen=true) {
-  const name = `${owner}__${listener}__${offset}-${n}.json`;
+function get(owner, listener, offset, n, frozen, settings) {
+  const {plan, mode} = settings;
+  const dir = plan?.knownPartner ? "partner/games/" : "sensitivity/";
+  const tag = plan ? dir+owner+"__"+listener+"+"+mode : owner+"__"+listener;
+  const name = `${tag}__${offset}-${n}.json`;
   const r = read(cache+name);
   const c = r.configuration;
   assert.equal(stableFingerprint(c),r.configurationFingerprint,name);
@@ -38,25 +41,52 @@ function get(owner, listener, offset, n, frozen=true) {
   assert.equal(c.operative.modelIndex.id,listener);
   assert.equal(c.spymaster.vocabularySize,30000);
   assert.equal(c.spymaster.clueSelection,"tempo");
-  assert.equal(c.spymaster.multiClueTolerance,10);
+  assert.equal(c.spymaster.multiClueTolerance,plan && owner==="bge-zero" ? 0 : 10);
+  if (plan) {
+    assert.ok(frozen);
+    assert.equal(c.operative.partnerPolicy.mode,mode);
+    assert.equal(c.operative.partnerPolicy.adapter,plan.hashes.adapter);
+    assert.equal(c.operative.modelIndex.manifestSha256,plan.indexes[listener]);
+    assert.equal(c.operative.conceptBridges.resolved,listener==="same" ? "guarded-wordnet" : "direct");
+    assert.equal(c.operative.guessVariation,mode==="noisy" ? "standard" : "none");
+    assert.equal(c.implementation.files.find(x=>x.file==="src/model.js").sha256,plan.hashes.model);
+  }
   const key = c.spymaster.clueReranker;
   if (key) {
     const side = key.side ?? "both";
     assert.equal(owner, key.selector+(side === "both" ? "" : "-"+side));
     if (frozen) {
-      for (const [k,v] of Object.entries(protocol.hashes)) assert.equal(key[k],v);
-      if (key.selector === protocol.main) assert.deepEqual(key.config,protocol.settings);
+      for (const k of Object.keys(protocol.hashes)) assert.equal(key[k],(plan??protocol).hashes[k]);
+      if (plan) {
+        assert.deepEqual(key.config,plan.candidates[key.selector]);
+        if (key.config.packed) {
+          assert.equal(key.pack,plan.hashes.pack);
+          assert.equal(key.decoder,plan.hashes.decoder);
+        }
+      } else if (key.selector === protocol.main) assert.deepEqual(key.config,protocol.settings);
     }
-  } else assert.equal(c.spymaster.modelIndex.id,owner);
+  } else assert.equal(c.spymaster.modelIndex.id,plan && owner==="bge-zero" ? "bge-small" : owner);
   const data = r.policies.hybrid;
   assert.equal(data.completedGames,n);
   assert.equal(data.gameResults.length,n);
+  if (mode==="compulsory") assert.equal(data.operativeGuessQuality.preDeclaredPasses,0);
   for (const [i,g] of data.gameResults.entries()) {
     assert.equal(g.board,offset+1+i);
     assert.equal(g.seed,spec(g.board));
     assert.equal(g.stalled,false);
     assert.equal(g.calibrationTurns.length,1);
     assert.equal(g.calibrationTurns[0].words.length,25);
+    if (plan) {
+      assert.equal(g.bonusGuesses,0);
+      assert.equal(g.assassinHits,Number(g.endReason==="assassin"));
+      if (mode==="compulsory") assert.equal(g.forcedProgressGuesses,0);
+      if (g.duel) {
+        for (const [field,total] of Object.entries({turns:"turns",correct:"correctGuesses",
+          opponent:"wrongTeamHits",neutral:"neutralHits",vet:"assassinHits",fallbacks:"fallbackClues"})) {
+          assert.equal(g.duel.blue[field]+g.duel.red[field],g[total]);
+        }
+      }
+    }
     if (frozen && key) {
       const expected = g.duel ? g.duel[key.side].turns : g.turns;
       // Older games did not split fallbacks by side. They can only establish
@@ -94,12 +124,13 @@ function playQuality(games) {
   return {distribution,fun};
 }
 
-function batch(owner, listener, range, frozen=true) {
+export function batch(owner, listener, range, frozen=true, settings={}) {
   const [first,end] = range;
   const games = [], parts = [], fingerprints = [];
   let common;
-  for (let offset=first-1; offset<end; offset+=32) {
-    const {c,data} = get(owner,listener,offset,Math.min(32,end-offset),frozen);
+  const chunk = settings.plan?.chunk ?? 32;
+  for (let offset=first-1; offset<end; offset+=chunk) {
+    const {c,data} = get(owner,listener,offset,Math.min(chunk,end-offset),frozen,settings);
     if (frozen) assert.deepEqual(playQuality(data.gameResults).fun,data.fun);
     fingerprints.push(stableFingerprint(c));
     c.evidence = {...c.evidence, boardOffset:first-1, boardCount:end-first+1};
@@ -138,17 +169,18 @@ function batch(owner, listener, range, frozen=true) {
   return {games,profile,common};
 }
 
-function check(a,b,swap=false) {
+export function check(a,b,swap=false) {
   const shared = data => {
     const fixed = structuredClone(data.common);
     delete fixed.spymaster.clueReranker;
     delete fixed.spymaster.resultsPerTargetSize;
     delete fixed.spymaster.clueScoring;
     // The historical blend necessarily changes Owner index and score calibration.
-    if (swap) {
+    if (swap === true) {
       delete fixed.spymaster.modelIndex;
       delete fixed.scoring.similarityCalibration;
     }
+    if (swap === "tolerance") delete fixed.spymaster.multiClueTolerance;
     return fixed;
   };
   assert.deepEqual(shared(a),shared(b));
@@ -170,7 +202,7 @@ function diagnosis(range) {
   return result;
 }
 
-function contrast(a,b,swap) {
+export function contrast(a,b,swap) {
   check(a,b,swap);
   const comparison = comparePairedGameResults(a.games,b.games,{iterations,seed});
   const score = createPromotionAssessment(comparison,b.games);
@@ -179,9 +211,10 @@ function contrast(a,b,swap) {
           gates:Object.fromEntries(Object.entries(score.gates).map(([k,v])=>[k,v.status]))};
 }
 
-function contest(listener) {
+export function contest(listener,settings={}) {
   const colors = ["blue","red"];
-  const matches = colors.map(color=>batch(protocol.main+"-"+color,listener,protocol.ranges.duel));
+  const p = settings.plan ?? protocol;
+  const matches = colors.map(color=>batch((settings.owner??p.main)+"-"+color,listener,p.ranges.duel,true,settings));
   check(...matches);
   const results = [[],[]];
   const endings = {agents:{won:0,lost:0},assassin:{won:0,lost:0}};
@@ -223,38 +256,41 @@ function contest(listener) {
     fallbacks:matches.reduce((v,m)=>v+m.profile.fallback,0)};
 }
 
-if (process.argv.includes("--duel")) {
-  for (const listener of [...protocol.primary,"same"]) console.log(listener,contest(listener));
-} else if (process.argv.includes("--screen")) {
-  const stages = {matrix:diagnosis([5401,5416]),screen:diagnosis([5601,5632]),
-                  development:diagnosis(protocol.ranges.development)};
-  for (const [label,stage] of Object.entries(stages)) {
-    const rows = Object.values(stage).flatMap(Object.values);
-    console.log(label,Object.keys(stage).length,"policies",total(rows,"games"),"games");
-  }
-  writeFileSync(out+"strategy-screens.json",JSON.stringify(stages,null,2)+"\n");
-} else {
-  assert.equal(boards,512);
-  const primaryOnly = process.argv.includes("--primary-only");
-  const report = {protocol:stableFingerprint(protocol),bootstrap:{iterations,seed,duelSeed:19122026},
-    confirmation:{},duel:{}};
-  for (const listener of [...protocol.primary,...protocol.stress]) {
-    const nonInputDevelopmentPartner = protocol.primary.includes(listener);
-    const cases = [production,protocol.main,...(nonInputDevelopmentPartner && !primaryOnly ? [blend,...protocol.extra] : [])];
-    const records = Object.fromEntries(cases.map(owner=>[owner,batch(owner,listener,[start,last])]));
-    const cells = Object.fromEntries(cases.map(o=>[o,records[o].profile]));
-    const result = report.confirmation[listener] = {
-      nonInputDevelopmentPartner, cells, vsCurrent:contrast(records[production],records[protocol.main],false),
-    };
-    if (nonInputDevelopmentPartner && !primaryOnly) {
-      result.vsBlend = contrast(records[blend],records[protocol.main],true);
-      report.duel[listener] = contest(listener);
+if (import.meta.main) main();
+function main() {
+  if (process.argv.includes("--duel")) {
+    for (const listener of [...protocol.primary,"same"]) console.log(listener,contest(listener));
+  } else if (process.argv.includes("--screen")) {
+    const stages = {matrix:diagnosis([5401,5416]),screen:diagnosis([5601,5632]),
+                    development:diagnosis(protocol.ranges.development)};
+    for (const [label,stage] of Object.entries(stages)) {
+      const rows = Object.values(stage).flatMap(Object.values);
+      console.log(label,Object.keys(stage).length,"policies",total(rows,"games"),"games");
     }
-    if (listener==="same" && !primaryOnly) {
-      report.duel[listener] = {...contest(listener),scope:"Post-review BGE stress test. Same paired duel boards."};
+    writeFileSync(out+"strategy-screens.json",JSON.stringify(stages,null,2)+"\n");
+  } else {
+    assert.equal(boards,512);
+    const primaryOnly = process.argv.includes("--primary-only");
+    const report = {protocol:stableFingerprint(protocol),bootstrap:{iterations,seed,duelSeed:19122026},
+      confirmation:{},duel:{}};
+    for (const listener of [...protocol.primary,...protocol.stress]) {
+      const nonInputDevelopmentPartner = protocol.primary.includes(listener);
+      const cases = [production,protocol.main,...(nonInputDevelopmentPartner && !primaryOnly ? [blend,...protocol.extra] : [])];
+      const records = Object.fromEntries(cases.map(owner=>[owner,batch(owner,listener,[start,last])]));
+      const cells = Object.fromEntries(cases.map(o=>[o,records[o].profile]));
+      const result = report.confirmation[listener] = {
+        nonInputDevelopmentPartner, cells, vsCurrent:contrast(records[production],records[protocol.main],false),
+      };
+      if (nonInputDevelopmentPartner && !primaryOnly) {
+        result.vsBlend = contrast(records[blend],records[protocol.main],true);
+        report.duel[listener] = contest(listener);
+      }
+      if (listener==="same" && !primaryOnly) {
+        report.duel[listener] = {...contest(listener),scope:"Post-review BGE stress test. Same paired duel boards."};
+      }
+      console.log(listener,cells[production].rate,cells[protocol.main].rate,
+        result.vsCurrent.metrics.correctCardsPerTurn.delta,report.duel[listener]?.winRate);
     }
-    console.log(listener,cells[production].rate,cells[protocol.main].rate,
-      result.vsCurrent.metrics.correctCardsPerTurn.delta,report.duel[listener]?.winRate);
+    writeFileSync(primaryOnly ? cache+"primary.json" : out+"strategy-games.json",JSON.stringify(report,null,2)+"\n");
   }
-  writeFileSync(primaryOnly ? cache+"primary.json" : out+"strategy-games.json",JSON.stringify(report,null,2)+"\n");
 }

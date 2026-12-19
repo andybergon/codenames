@@ -1,0 +1,106 @@
+{
+  "protocol": "62319e8f2dad60e8a4f901a1b7e9c982458d30e7b9a58562121b44a6e99e9d41",
+  "iterations": 10000,
+  "seed": "treats-20261219-owners",
+  "duelSeed": 19122026,
+  "range": [
+    8401,
+    8912
+  ],
+  "competition": {
+    "native": {
+      "boards": 512,
+      "winsBySide": {
+        "blue": 377,
+        "red": 466
+      },
+      "winRate": 0.823242,
+      "interval": [
+        0.801758,
+        0.844727
+      ],
+      "boardResults": {
+        "lostBoth": 6,
+        "split": 169,
+        "wonBoth": 337
+      },
+      "endings": {
+        "agents": {
+          "won": 786,
+          "lost": 173
+        },
+        "assassin": {
+          "won": 57,
+          "lost": 8
+        }
+      },
+      "candidate": {
+        "turns": 7830,
+        "correct": 7781,
+        "opponent": 55,
+        "neutral": 75,
+        "vet": 8
+      },
+      "current": {
+        "turns": 7563,
+        "correct": 5884,
+        "opponent": 329,
+        "neutral": 599,
+        "vet": 57
+      },
+      "fingerprints": [
+        "1582443bb78e93e123b61d4f5233f284e4c9586c59b6b6524b31e729336ab51d",
+        "7721907a5ef7d0ff194d4e8cd5bfcb6671ce91a196ad1d5b3f99b15bb389e5e1"
+      ],
+      "rescues": 1,
+      "fallbacks": 0
+    },
+    "matched": {
+      "boards": 512,
+      "winsBySide": {
+        "blue": 378,
+        "red": 444
+      },
+      "winRate": 0.802734,
+      "interval": [
+        0.779297,
+        0.825195
+      ],
+      "boardResults": {
+        "lostBoth": 12,
+        "split": 178,
+        "wonBoth": 322
+      },
+      "endings": {
+        "agents": {
+          "won": 745,
+          "lost": 197
+        },
+        "assassin": {
+          "won": 77,
+          "lost": 5
+        }
+      },
+      "candidate": {
+        "turns": 6709,
+        "correct": 7629,
+        "opponent": 91,
+        "neutral": 147,
+        "vet": 5
+      },
+      "current": {
+        "turns": 6484,
+        "correct": 6201,
+        "opponent": 408,
+        "neutral": 809,
+        "vet": 77
+      },
+      "fingerprints": [
+        "897423d213cbc264a73d758eb26930e8ba09cf402237adbd5982d41f9b270e0e",
+        "f4a8ea213f35989de3c0e87599f686bbb05ce2caeab1137ee3341401ad1ab265"
+      ],
+      "rescues": 0,
+      "fallbacks": 0
+    }
+  }
+}

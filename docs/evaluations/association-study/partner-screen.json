@@ -1,0 +1,580 @@
+{
+  "protocol": "46bb45cd22bf8190cf4268d8977c39484d533037214205531ed8f4ddf93f170a",
+  "range": [
+    10101,
+    10196
+  ],
+  "choice": "plan-wide",
+  "scores": {
+    "bge-small": {
+      "qualified": true,
+      "turns": 1836,
+      "rate": 3.259265,
+      "cells": {
+        "native": {
+          "games": 96,
+          "turns": 917,
+          "correct": 1497,
+          "rate": 1.632497,
+          "wrong": 0,
+          "neutral": 0,
+          "vet": 0,
+          "meanTurns": 9.552083,
+          "multi": 0.668484,
+          "firstHalf": 2.072464,
+          "earlyPass": 0.051932,
+          "forced": 0,
+          "fallback": 0,
+          "stalled": 0,
+          "input": "68a262655a101dd4bb7afb067e9a02d13a02269c9b56dd5846e105e2c0029e93",
+          "distribution": {
+            "1": 304,
+            "2": 546,
+            "3": 61,
+            "4": 6
+          },
+          "fun": {
+            "objectiveVersion": 1,
+            "score": 97.0187,
+            "selectionScore": 97.0187,
+            "components": {
+              "ambition": 93.6232,
+              "momentum": 97.3072,
+              "suspense": 98.9583,
+              "flow": 100
+            },
+            "guardrailsPassed": true,
+            "violations": []
+          },
+          "vetInterval": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.038476
+          },
+          "behavior": "3ad71dbb4714bd0eeb8f99592bcd630ae813ee4524baa3ec21527d9eb361584d",
+          "results": "505cf69a61145c7b83ade64a4f979999ccdb95a39a48ecae2251484951354a5e"
+        },
+        "fresh": {
+          "games": 96,
+          "turns": 919,
+          "correct": 1495,
+          "rate": 1.626768,
+          "wrong": 0,
+          "neutral": 2,
+          "vet": 0,
+          "meanTurns": 9.572917,
+          "multi": 0.671382,
+          "firstHalf": 2.07438,
+          "earlyPass": 0.054924,
+          "forced": 0,
+          "fallback": 0,
+          "stalled": 0,
+          "input": "1937c80819546ad13f282e8f6a6845bb4ba3697904d3741243f426d6a45a6c68",
+          "distribution": {
+            "1": 302,
+            "2": 551,
+            "3": 60,
+            "4": 6
+          },
+          "fun": {
+            "objectiveVersion": 1,
+            "score": 96.783,
+            "selectionScore": 96.783,
+            "components": {
+              "ambition": 93.719,
+              "momentum": 96.4258,
+              "suspense": 98.9583,
+              "flow": 100
+            },
+            "guardrailsPassed": true,
+            "violations": []
+          },
+          "vetInterval": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.038476
+          },
+          "behavior": "0f77f90244e2daf3a7e915882eddc609ff4c362512347425ebaa8149d06ea01d",
+          "results": "f476d5427e9334a4f7ba1a40d8642409c821da38360a7622722bdb00adcf780c"
+        }
+      }
+    },
+    "plan-greedy": {
+      "qualified": true,
+      "turns": 1461,
+      "rate": 4.074504,
+      "cells": {
+        "native": {
+          "games": 96,
+          "turns": 721,
+          "correct": 1485,
+          "rate": 2.059639,
+          "wrong": 0,
+          "neutral": 0,
+          "vet": 0,
+          "meanTurns": 7.510417,
+          "multi": 0.879334,
+          "firstHalf": 2.287918,
+          "earlyPass": 0,
+          "forced": 0,
+          "fallback": 0,
+          "stalled": 0,
+          "input": "41b797c39695e2df667d99bac9201e7ab8b7cc2ff9a7353a0a09cd23b898de38",
+          "rescues": 0,
+          "distribution": {
+            "1": 87,
+            "2": 506,
+            "3": 126,
+            "4": 2
+          },
+          "fun": {
+            "objectiveVersion": 1,
+            "score": 93.9844,
+            "selectionScore": 93.9844,
+            "components": {
+              "ambition": 100,
+              "momentum": 100,
+              "suspense": 90.625,
+              "flow": 75.5209
+            },
+            "guardrailsPassed": true,
+            "violations": []
+          },
+          "vetInterval": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.038476
+          },
+          "behavior": "43a43263328eb49a1d83aa0ca1dcebf70e871cca08bc0b8b5ef620b32d939c43",
+          "results": "346cf68ad9b319b290a47d71098c39dcad2823f0885d3477de809eeef62bd53f"
+        },
+        "fresh": {
+          "games": 96,
+          "turns": 740,
+          "correct": 1491,
+          "rate": 2.014865,
+          "wrong": 0,
+          "neutral": 2,
+          "vet": 0,
+          "meanTurns": 7.708333,
+          "multi": 0.881081,
+          "firstHalf": 2.288221,
+          "earlyPass": 0.013219,
+          "forced": 0,
+          "fallback": 0,
+          "stalled": 0,
+          "input": "86c537420cc53c2b4fd80748981c1ad7bf8a521391666e7df91502b5b77a667e",
+          "rescues": 0,
+          "distribution": {
+            "1": 88,
+            "2": 524,
+            "3": 126,
+            "4": 2
+          },
+          "fun": {
+            "objectiveVersion": 1,
+            "score": 95.2083,
+            "selectionScore": 95.2083,
+            "components": {
+              "ambition": 100,
+              "momentum": 100,
+              "suspense": 89.5833,
+              "flow": 85.4166
+            },
+            "guardrailsPassed": true,
+            "violations": []
+          },
+          "vetInterval": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.038476
+          },
+          "behavior": "1ad789aad2676d51053ce92d4e76f765eeff2309eefcad6aa4d3872785de4c1e",
+          "results": "3a8cfa046f9c76a0e9a6128b85dc58409d1de8bfddd2dfc5d4c6ad97d522f208"
+        }
+      }
+    },
+    "plan-cover": {
+      "qualified": true,
+      "turns": 1313,
+      "rate": 4.390778,
+      "cells": {
+        "native": {
+          "games": 96,
+          "turns": 647,
+          "correct": 1439,
+          "rate": 2.224111,
+          "wrong": 0,
+          "neutral": 0,
+          "vet": 0,
+          "meanTurns": 6.739583,
+          "multi": 0.939722,
+          "firstHalf": 2.293785,
+          "earlyPass": 0,
+          "forced": 0,
+          "fallback": 0,
+          "stalled": 0,
+          "input": "f9c8a5cef60ec6085d83bf3188d805d1cb85823aa4e7fb0588d864e3a93652ce",
+          "rescues": 0,
+          "distribution": {
+            "1": 39,
+            "2": 440,
+            "3": 152,
+            "4": 16
+          },
+          "fun": {
+            "objectiveVersion": 1,
+            "score": 87.1615,
+            "selectionScore": 87.1615,
+            "components": {
+              "ambition": 100,
+              "momentum": 100,
+              "suspense": 86.4583,
+              "flow": 36.9791
+            },
+            "guardrailsPassed": true,
+            "violations": []
+          },
+          "vetInterval": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.038476
+          },
+          "behavior": "53df06e13aa2b6ee112f9da9c664c8c241d62765c86a7d641c1ed02deaf6172d",
+          "results": "d474e778fc6bf624f1d54fda75175b41b3365a3968ff9faaebbe4b433f8d7a3a"
+        },
+        "fresh": {
+          "games": 96,
+          "turns": 666,
+          "correct": 1443,
+          "rate": 2.166667,
+          "wrong": 0,
+          "neutral": 2,
+          "vet": 0,
+          "meanTurns": 6.9375,
+          "multi": 0.938438,
+          "firstHalf": 2.296703,
+          "earlyPass": 0.015668,
+          "forced": 0,
+          "fallback": 0,
+          "stalled": 0,
+          "input": "c4ba6fedab6484e406b8275711dd267f3ce90737a5475470eb1081d476d18e87",
+          "rescues": 0,
+          "distribution": {
+            "1": 41,
+            "2": 456,
+            "3": 151,
+            "4": 18
+          },
+          "fun": {
+            "objectiveVersion": 1,
+            "score": 88.3854,
+            "selectionScore": 88.3854,
+            "components": {
+              "ambition": 100,
+              "momentum": 100,
+              "suspense": 85.4167,
+              "flow": 46.875
+            },
+            "guardrailsPassed": true,
+            "violations": []
+          },
+          "vetInterval": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.038476
+          },
+          "behavior": "496dfbcd6bb69a32c8e93d22f623bba6a76aa287b2de1c33c19897e9c37c2bac",
+          "results": "a8bb9b299b9bd4eff3f4492969417dd03a0c4ae52baa6cbf216cdeb292a07dc3"
+        }
+      }
+    },
+    "plan-room": {
+      "qualified": true,
+      "turns": 1523,
+      "rate": 3.8319140000000003,
+      "cells": {
+        "native": {
+          "games": 96,
+          "turns": 761,
+          "correct": 1460,
+          "rate": 1.918528,
+          "wrong": 0,
+          "neutral": 0,
+          "vet": 0,
+          "meanTurns": 7.927083,
+          "multi": 0.814717,
+          "firstHalf": 2.078818,
+          "earlyPass": 0,
+          "forced": 0,
+          "fallback": 0,
+          "stalled": 0,
+          "input": "396caf32d82300f315d86bf04ddb0a7ced403ea5743ba510b36f795c15d00706",
+          "rescues": 0,
+          "distribution": {
+            "1": 141,
+            "2": 546,
+            "3": 69,
+            "4": 5
+          },
+          "fun": {
+            "objectiveVersion": 1,
+            "score": 96.8541,
+            "selectionScore": 96.8541,
+            "components": {
+              "ambition": 93.9409,
+              "momentum": 100,
+              "suspense": 96.875,
+              "flow": 96.3541
+            },
+            "guardrailsPassed": true,
+            "violations": []
+          },
+          "vetInterval": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.038476
+          },
+          "behavior": "ebc06c5ed13ddfa36b717338119e2ec1966674cfe8fb82c8848a72500debf7f3",
+          "results": "6a3111da523cb26236f2bc2a1d357480e9932b31db1f19f24ebd611df8949c10"
+        },
+        "fresh": {
+          "games": 96,
+          "turns": 762,
+          "correct": 1458,
+          "rate": 1.913386,
+          "wrong": 0,
+          "neutral": 0,
+          "vet": 0,
+          "meanTurns": 7.9375,
+          "multi": 0.813648,
+          "firstHalf": 2.078818,
+          "earlyPass": 0.00137,
+          "forced": 0,
+          "fallback": 0,
+          "stalled": 0,
+          "input": "e7e2ca6ca30b606a82f3d2ac8708ece734cbbc449c41cc082d451b692433a3de",
+          "rescues": 0,
+          "distribution": {
+            "1": 142,
+            "2": 547,
+            "3": 67,
+            "4": 6
+          },
+          "fun": {
+            "objectiveVersion": 1,
+            "score": 97.1927,
+            "selectionScore": 97.1927,
+            "components": {
+              "ambition": 93.9409,
+              "momentum": 100,
+              "suspense": 97.9167,
+              "flow": 96.875
+            },
+            "guardrailsPassed": true,
+            "violations": []
+          },
+          "vetInterval": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.038476
+          },
+          "behavior": "beb28fb91b04f1356528b51bbb388c59acdc38dbff487a964c41e8f72d751968",
+          "results": "3bf47e761e0adbb6ac8c90f7cec11a52802a512ac76039ed5f30efe9e4799b6d"
+        }
+      }
+    },
+    "plan-wide": {
+      "qualified": true,
+      "turns": 1311,
+      "rate": 4.397479000000001,
+      "cells": {
+        "native": {
+          "games": 96,
+          "turns": 646,
+          "correct": 1439,
+          "rate": 2.227554,
+          "wrong": 0,
+          "neutral": 0,
+          "vet": 0,
+          "meanTurns": 6.729167,
+          "multi": 0.936533,
+          "firstHalf": 2.291785,
+          "earlyPass": 0,
+          "forced": 0,
+          "fallback": 0,
+          "stalled": 0,
+          "input": "891c9115767801a9a1f53a977c3ec6c5ea9198fd8f2c3a56e2b98629d3b9bec2",
+          "rescues": 0,
+          "distribution": {
+            "1": 41,
+            "2": 437,
+            "3": 150,
+            "4": 16,
+            "5": 2
+          },
+          "fun": {
+            "objectiveVersion": 1,
+            "score": 87.3438,
+            "selectionScore": 87.3438,
+            "components": {
+              "ambition": 100,
+              "momentum": 100,
+              "suspense": 87.5,
+              "flow": 36.4584
+            },
+            "guardrailsPassed": true,
+            "violations": []
+          },
+          "vetInterval": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.038476
+          },
+          "behavior": "eaface88ee12f99633072e033710a2998b3a23e21c4790754c65fd36a3abdd9b",
+          "results": "fa62e2098ce2626b38b65c6b4be050ed4abc8a4a2643bb90ed74932d1d6878f3"
+        },
+        "fresh": {
+          "games": 96,
+          "turns": 665,
+          "correct": 1443,
+          "rate": 2.169925,
+          "wrong": 0,
+          "neutral": 2,
+          "vet": 0,
+          "meanTurns": 6.927083,
+          "multi": 0.935338,
+          "firstHalf": 2.294766,
+          "earlyPass": 0.015668,
+          "forced": 0,
+          "fallback": 0,
+          "stalled": 0,
+          "input": "037a49ff5a6acaef26d12a5c7d91d135c29153e9d7bf07c9960f64c18a2af93e",
+          "rescues": 0,
+          "distribution": {
+            "1": 43,
+            "2": 453,
+            "3": 149,
+            "4": 18,
+            "5": 2
+          },
+          "fun": {
+            "objectiveVersion": 1,
+            "score": 88.5677,
+            "selectionScore": 88.5677,
+            "components": {
+              "ambition": 100,
+              "momentum": 100,
+              "suspense": 86.4583,
+              "flow": 46.3541
+            },
+            "guardrailsPassed": true,
+            "violations": []
+          },
+          "vetInterval": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.038476
+          },
+          "behavior": "398a6d618b8be98c0f6610649bbbd1740d13c39eb30089e4fef8c56f2e02a1bb",
+          "results": "038c92429fd52e8099bf441c05cbd8a500460879d7745b65549fd07494bc0c8e"
+        }
+      }
+    },
+    "plan-loose": {
+      "qualified": false,
+      "turns": 1243,
+      "rate": 4.6040030000000005,
+      "cells": {
+        "native": {
+          "games": 96,
+          "turns": 599,
+          "correct": 1424,
+          "rate": 2.377295,
+          "wrong": 0,
+          "neutral": 0,
+          "vet": 0,
+          "meanTurns": 6.239583,
+          "multi": 0.964942,
+          "firstHalf": 2.475758,
+          "earlyPass": 0,
+          "forced": 0,
+          "fallback": 0,
+          "stalled": 0,
+          "input": "6af702387fa98d24a3b9802201921ab8956f35907219eeff682847098471b200",
+          "rescues": 0,
+          "distribution": {
+            "1": 21,
+            "2": 356,
+            "3": 197,
+            "4": 25
+          },
+          "fun": {
+            "objectiveVersion": 1,
+            "score": 82.7604,
+            "selectionScore": 82.7604,
+            "components": {
+              "ambition": 100,
+              "momentum": 100,
+              "suspense": 83.8542,
+              "flow": 11.9791
+            },
+            "guardrailsPassed": true,
+            "violations": []
+          },
+          "vetInterval": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.038476
+          },
+          "behavior": "52e75e2cf5a8f5d46a4b301a7f5472d355c8e6f1d8e99106bbdf620602cf057e",
+          "results": "8b036575f12ac635679581b52946d5b6fa586296c5b50a0c07794e14b598d3fb"
+        },
+        "fresh": {
+          "games": 96,
+          "turns": 644,
+          "correct": 1434,
+          "rate": 2.226708,
+          "wrong": 4,
+          "neutral": 5,
+          "vet": 1,
+          "meanTurns": 6.708333,
+          "multi": 0.954969,
+          "firstHalf": 2.465909,
+          "earlyPass": 0.037333,
+          "forced": 0,
+          "fallback": 0,
+          "stalled": 0,
+          "input": "a518283c7583b0a4ecf20dd8173d42885faa5ab52e0a954426efac45802eb3c1",
+          "rescues": 0,
+          "distribution": {
+            "1": 29,
+            "2": 385,
+            "3": 203,
+            "4": 27
+          },
+          "fun": {
+            "objectiveVersion": 1,
+            "score": 86.9271,
+            "selectionScore": 86.9271,
+            "components": {
+              "ambition": 100,
+              "momentum": 100,
+              "suspense": 86.4583,
+              "flow": 35.4166
+            },
+            "guardrailsPassed": true,
+            "violations": []
+          },
+          "vetInterval": {
+            "estimate": 0.010417,
+            "lower": 0.001841,
+            "upper": 0.056666
+          },
+          "behavior": "b4974f075ed23e996e5de78a9657432b78415023d87627e2a898701690e2016a",
+          "results": "6fe36b876e1597e950e899d16c5b1580176cdbbe7e0e04a28c6e606675b32e56"
+        }
+      }
+    }
+  }
+}

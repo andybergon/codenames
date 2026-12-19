@@ -193,7 +193,8 @@ const shards = shardArtifacts.map(({ bytes }) =>
 );
 const clueIndex = hydrateClueShards(manifest, shards, options.candidates);
 const listenerSearch = options.listenerSearch
-  ? await (await import("./association-study/listener-search.mjs"))
+  ? await (await import(options.listenerSearch.startsWith("plan-")
+      ? "./association-study/partner-plan.mjs" : "./association-study/listener-search.mjs"))
       .loadSearch(ROOT, options.listenerSearch, clueIndex.clues)
   : null;
 if (listenerSearch) {
@@ -1608,16 +1609,22 @@ function parseOptions(args) {
     }
     index += 1;
   }
+  if ((values.listenerSearch?.startsWith("plan-") || ["fresh","noisy"].includes(values.partnerPolicy)) &&
+      (!values.partnerPolicy || values.boardOffset<10000)) {
+    throw new Error("Known-partner comparisons require --partner-policy at an offset of 10000 or higher.");
+  }
   if (values.partnerPolicy && (
-      !["native", "matched", "compulsory"].includes(values.partnerPolicy) ||
+      !["native", "matched", "compulsory", "fresh", "noisy"].includes(values.partnerPolicy) ||
       !["mpnet-base", "voyage-4-large", "cohere-v4", "same"].includes(values.operativeModel) ||
-      (values.operativeModel === "same" && values.partnerPolicy !== "native") ||
+      (values.operativeModel === "same" && !["native","fresh","noisy"].includes(values.partnerPolicy)) ||
+      (values.operativeModel !== "same" && ["fresh","noisy"].includes(values.partnerPolicy)) ||
       !values.comparisonOnly || values.gemmaReview || values.subscriptionCliModel ||
       values.language !== LANGUAGE.ENGLISH || values.modelId !== "bge-small" ||
       values.wordSet !== WORD_SET.OFFICIAL || values.indexDir || values.candidates !== 30000 ||
       values.clueSelection !== "tempo" || values.cluePolicy !== PLAY_CLUE_POLICY.HYBRID ||
       values.similarityScale !== 1 || values.similarityOffset !== 0 ||
-      values.operativeNoise !== "none" || values.bonusGuesses !== "pass" ||
+      values.operativeNoise !== (values.partnerPolicy === "noisy" ? "standard" : "none") ||
+      values.bonusGuesses !== "pass" ||
       values.operativeAggression !== "dynamic" || values.operativeRanking !== "concept" ||
       values.split !== "custom" || values.boardOffset < 7600 || values.output === DEFAULT_OUTPUT)) {
     throw new Error("--partner-policy requires a custom English Core 30k research comparison at offset 7600 or higher.");
@@ -2024,7 +2031,9 @@ async function loadOperativeContext({
       vectorByWord: new Map(
         words.map((word, index) => [word, spymasterBoardVectors[index]]),
       ),
-      cache: spymasterClueVectors,
+      // Re-embed each distinct clue locally as in the direct client path.
+      // The Owner always retains its published, quantized clue index.
+      cache: options.partnerPolicy === "fresh" ? new Map() : spymasterClueVectors,
       centeringMean: activeClueIndex.centering.mean,
       embeddingOptions: embeddingOptionsForManifest(activeManifest),
       model: activeManifest.model,
@@ -2033,10 +2042,10 @@ async function loadOperativeContext({
   const operativeDirectoryLabel = modelId === "cohere-v4"
     ? ".cache/strategy-study/cohere/index"
     : modelId === "voyage-4-large"
-    ? ".cache/strategy-study/voyage/index"
-    : ["gemma2", "gemini2"].includes(modelId)
-      ? `.cache/embedding-experiments/${modelId}/index`
-      : `public/data/model-lab/${modelId}`;
+      ? ".cache/strategy-study/voyage/index"
+      : ["gemma2", "gemini2"].includes(modelId)
+        ? `.cache/embedding-experiments/${modelId}/index`
+        : `public/data/model-lab/${modelId}`;
   const operativeDirectory = resolve(ROOT, operativeDirectoryLabel);
   const operativeManifestBytes = await readFile(
     resolve(operativeDirectory, "manifest.json"),

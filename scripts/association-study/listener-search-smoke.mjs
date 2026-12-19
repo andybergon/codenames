@@ -27,6 +27,8 @@ for (const [options, message] of [
   [["--listener-search","four","--comparison-only","--board-offset","248"],/custom research comparison/],
   [["--listener-side","blue"],/requires --listener-search/],
   [["--partner-policy","native"],/custom English Core/],
+  [["--listener-search","plan-cover"],/Known-partner comparisons/],
+  [["--partner-policy","fresh","--comparison-only","--board-offset","7600"],/Known-partner comparisons/],
   [["--partner-policy","matched","--comparison-only","--board-offset","248"],/custom English Core/],
   [["--partner-policy","compulsory","--comparison-only","--board-offset","7600",
     "--split","custom","--output",".cache/forbidden.json"],/custom English Core/],

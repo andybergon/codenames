@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from hashlib import sha256
 from itertools import product
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -19,6 +20,17 @@ def verify_inputs():
 
 
 def arms(stage):
+    if PLAN.get("knownPartner"):
+        choice = None
+        if stage in ("confirmation","duel","stress"):
+            result = json.loads((DOCS / "partner-screen.json").read_text())
+            choice = result["choice"]
+            if not choice or choice not in PLAN["candidates"]:
+                raise ValueError("No known-partner alternative qualified")
+        for owners, listeners, modes in PLAN["cells"][stage]:
+            resolved = list(dict.fromkeys(x.replace("CHOICE",choice or "") for x in owners))
+            yield from product(resolved,listeners,modes)
+        return
     main, panel, modes = PLAN["primary"], PLAN["listeners"], PLAN["modes"]
     if stage == "preflight":
         yield from [("bge-small", panel[0], "native"), ("four-byte", main, "matched"),
@@ -87,6 +99,8 @@ def run(job):
     args = ["node", PLAN["paths"]["adapter"], "--comparison-only", "--split", "custom",
             "--board-offset", str(start), "--boards", str(n), "--output", str(pending),
             "--operative-model", listener, "--partner-policy", mode]
+    if mode == "noisy":
+        args += ["--operative-noise","standard"]
     if owner == "bge-zero":
         args += ["--multi-tolerance", "0"]
     elif owner != "bge-small":
@@ -96,7 +110,8 @@ def run(job):
             args += ["--listener-side", owner.rsplit("-", 1)[1]]
     log = stem.with_suffix(".log")
     with log.open("w") as stream:
-        result = subprocess.run(args, stdout=stream, stderr=stream, check=False)
+        result = subprocess.run(args, stdout=stream, stderr=stream, check=False,
+            env={**os.environ,"ALLOW_REMOTE_MODELS":"0"})
     if result.returncode:
         raise RuntimeError(f"{stem.name}: inspect {log}")
     validate(job, pending)
@@ -105,10 +120,17 @@ def run(job):
 
 
 def main():
+    global PLAN, CACHE
     parser = argparse.ArgumentParser()
-    parser.add_argument("stages", nargs="+", choices=list(PLAN["ranges"]))
+    parser.add_argument("stages", nargs="+")
+    parser.add_argument("--known", action="store_true")
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=6)
     args = parser.parse_args()
+    if args.known:
+        PLAN = json.loads((DOCS / "partner-protocol.json").read_text())
+        CACHE = Path(".cache/strategy-study/partner/games")
+    if not set(args.stages).issubset(PLAN["ranges"]):
+        parser.error("Use a stage defined in the selected protocol")
     verify_inputs()
     CACHE.mkdir(parents=True, exist_ok=True)
     jobs = []

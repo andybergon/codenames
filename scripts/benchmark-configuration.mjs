@@ -64,7 +64,7 @@ const REQUIRED_CONFIGURATION_PATHS = Object.freeze([
 // Match the existing derive-similarity-calibration transform. The sample is
 // fixed before games and uses neither roles nor evaluation outcomes.
 export function partnerPolicyEvidence(mode, reference, partner, adapter) {
-  if (!["native", "matched", "compulsory"].includes(mode) ||
+  if (!["native", "matched", "compulsory", "fresh", "noisy"].includes(mode) ||
       typeof adapter !== "string" || !/^[0-9a-f]{64}$/u.test(adapter)) {
     throw new Error("Invalid research partner policy");
   }
@@ -259,15 +259,21 @@ export function validateCanonicalConfiguration(
         configuration.board.language !== "en" || configuration.board.wordSet !== "official" ||
         configuration.spymaster.modelIndex.id !== "bge-small" ||
         configuration.spymaster.vocabularySize !== 30000 ||
-        configuration.operative.guessVariation !== "none" ||
+        configuration.operative.guessVariation !== (partnerPolicy.mode==="noisy" ? "standard" : "none") ||
+        (["fresh","noisy"].includes(partnerPolicy.mode) &&
+          (configuration.operative.modelIndex.id!=="same" || configuration.evidence.boardOffset<10000)) ||
         configuration.operative.extraGuessPolicy !== "pass" ||
         (clueReranker && partnerPolicy.adapter !== clueReranker.adapter) ||
         stableFingerprint(expected) !== stableFingerprint(partnerPolicy)) {
       throw new Error(`${label} has inconsistent research partner evidence.`);
     }
   }
-  if (clueScoring.hybrid === "expected-friendly-prefix-v1" || clueReranker?.search) {
-    if (clueScoring.hybrid !== "expected-friendly-prefix-v1" ||
+  const searchIds = ["expected-friendly-prefix-v1","known-partner-prefix-v1"];
+  if (searchIds.includes(clueScoring.hybrid) || clueReranker?.search) {
+    if (!searchIds.includes(clueScoring.hybrid) ||
+        (clueScoring.hybrid==="known-partner-prefix-v1" &&
+          (!partnerPolicy || configuration.evidence.boardOffset<10000 ||
+           !clueReranker?.selector?.startsWith("plan-") || clueReranker.config?.models?.[0]!=="bge")) ||
         clueReranker?.search !== clueScoring.hybrid || clueReranker.transport !== "local" ||
         !clueReranker.selector || !clueReranker.config?.models?.length ||
         !Number.isInteger(resultsPerTargetSize) || resultsPerTargetSize < 1 ||

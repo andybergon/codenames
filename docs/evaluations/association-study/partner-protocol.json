@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-19T17:29:01.350Z",
+  "knownPartner": true,
+  "prior": "3fdbb4381a4aa628b136605d36beacdbc3249c9a47f6df6a97b3ad35b7687758",
+  "purpose": "Test whether predicting one known BGE bot and preserving groups for future turns improves whole games. A specialized simulation, not human evidence.",
+  "roles": "Only the Owner evaluates consequences against the key. It uses precomputed similarities for BGE, the public score and the unchanged guess thresholds. The actual guesser is the unmodified public-card bot. No visits to hidden candidate results while selecting.",
+  "limits": "Future-turn estimates keep hazards fixed and allow a more permissive final group. The quantities called vet and success on a known-partner suggestion are deterministic predictions, not calibrated safety estimates. Use actual events.",
+  "selection": "On 96 development seeds require no stalls or fallback, at most 1 Vet game and 5 combined enemy or neutral hits per mode, and at least 65% multi clues for each BGE mode. Of those, minimize the sum of mean turns on native and fresh. Break ties by higher combined rate, then by name. If none pass, stop at screening.",
+  "primary": "Use 512 fresh, paired boards with a BGE guesser that embeds distinct clues on the host. Require paired lower bound above zero for friendly cards per turn, negative upper bound for turn count, and all repository safety gates. Compare to BGE with the same clue embedding path. Bootstrap by board with 10000 draws.",
+  "secondary": "Repeat with the benchmark's quantized clue vectors and compare against greedy and cover variants. On separate boards play both color assignments directly against the original Owner. Stress with standard noise on the stored clues and a different model at matched scale. These cannot select a winner.",
+  "practice": "32 opening checks on 10001 through 10032, distinct from all following games.",
+  "ranges": {
+    "preflight": [
+      10051,
+      10054
+    ],
+    "screen": [
+      10101,
+      10196
+    ],
+    "confirmation": [
+      10401,
+      10912
+    ],
+    "duel": [
+      11001,
+      11512
+    ],
+    "stress": [
+      11601,
+      12112
+    ]
+  },
+  "chunk": 128,
+  "listeners": [
+    "same",
+    "cohere-v4"
+  ],
+  "modes": [
+    "native",
+    "fresh"
+  ],
+  "main": "CHOICE",
+  "cells": {
+    "preflight": [
+      [
+        [
+          "plan-cover"
+        ],
+        [
+          "same"
+        ],
+        [
+          "fresh",
+          "native",
+          "noisy"
+        ]
+      ],
+      [
+        [
+          "plan-greedy"
+        ],
+        [
+          "cohere-v4"
+        ],
+        [
+          "matched"
+        ]
+      ]
+    ],
+    "screen": [
+      [
+        [
+          "bge-small",
+          "plan-greedy",
+          "plan-cover",
+          "plan-room",
+          "plan-wide",
+          "plan-loose"
+        ],
+        [
+          "same"
+        ],
+        [
+          "native",
+          "fresh"
+        ]
+      ]
+    ],
+    "confirmation": [
+      [
+        [
+          "bge-small",
+          "CHOICE",
+          "plan-greedy",
+          "plan-cover"
+        ],
+        [
+          "same"
+        ],
+        [
+          "native",
+          "fresh"
+        ]
+      ]
+    ],
+    "duel": [
+      [
+        [
+          "CHOICE-red",
+          "CHOICE-blue"
+        ],
+        [
+          "same"
+        ],
+        [
+          "fresh"
+        ]
+      ]
+    ],
+    "stress": [
+      [
+        [
+          "bge-small",
+          "CHOICE"
+        ],
+        [
+          "same"
+        ],
+        [
+          "noisy"
+        ]
+      ],
+      [
+        [
+          "bge-small",
+          "CHOICE"
+        ],
+        [
+          "cohere-v4"
+        ],
+        [
+          "matched"
+        ]
+      ]
+    ]
+  },
+  "candidates": {
+    "plan-greedy": {
+      "models": [
+        "bge"
+      ],
+      "shortlist": 126,
+      "maxCount": 4,
+      "plan": false,
+      "slack": 0.015,
+      "separation": 0.02
+    },
+    "plan-cover": {
+      "models": [
+        "bge"
+      ],
+      "shortlist": 126,
+      "maxCount": 4,
+      "plan": true,
+      "slack": 0.015,
+      "separation": 0.02
+    },
+    "plan-room": {
+      "models": [
+        "bge"
+      ],
+      "shortlist": 126,
+      "maxCount": 4,
+      "plan": true,
+      "slack": 0.035,
+      "separation": 0.055
+    },
+    "plan-wide": {
+      "models": [
+        "bge"
+      ],
+      "shortlist": 126,
+      "maxCount": 6,
+      "plan": true,
+      "slack": 0.015,
+      "separation": 0.02
+    },
+    "plan-loose": {
+      "models": [
+        "bge"
+      ],
+      "shortlist": 126,
+      "maxCount": 4,
+      "plan": true,
+      "slack": 0.002,
+      "separation": 0.009
+    }
+  },
+  "paths": {
+    "adapter": "scripts/benchmark-play-policy.mjs",
+    "implementation": "scripts/association-study/partner-plan.mjs",
+    "model": "src/model.js",
+    "configuration": "scripts/benchmark-configuration.mjs",
+    "manifest": ".cache/strategy-study/partner/manifest.json",
+    "table": ".cache/strategy-study/partner/similarity.f32",
+    "builder": "scripts/association-study/partner-table.mjs",
+    "bot": "src/play/bots.js",
+    "embed": "src/embeddings.js",
+    "core": "public/data/model-lab/bge-small/manifest.json"
+  },
+  "hashes": {
+    "adapter": "189a3d5a4094b33c2b93ae436ab3e6ba6dfe9142933f0ff1517eeace921a2228",
+    "implementation": "8aa548fe11ca26416820af9de05d3b3eee9dfa0fd46d5a0d8a17370736a328bf",
+    "model": "8a6a5e0085e51208add5a1f604e6db653d098c4b2f1e017fde5cad35816c6f0a",
+    "configuration": "6833ce1dec0be0ee003e7b5ab21d490e06462fbb1fc0129c2774806b8d08aeb8",
+    "manifest": "457cf14854cbb5769d7d62b32cc5a1dbd1b32fdbf28cf33eb246fdc2dd9ba56d",
+    "table": "50b04c55bcc63ba61cde9514d92f1f3adb8bdafd7bfb6c7ea8c97773b1ece45e",
+    "builder": "fc3f3a99f0ad5c360bbeab56203e885856da87d1e9bb8534b4d82e3bc5c946ba",
+    "bot": "832c6a9b89f7c8749973edd7a45e5d05bdcb1d8e69b83e2ed42b21ef28a56736",
+    "embed": "9a1ed10d867ccde86802fb645b2ef9667c422536b82fc6f3871b84a4cde5058f",
+    "core": "df9997658cb028aac476db5291b03d2fb88a7923304036c651da7206968da8fb"
+  },
+  "indexes": {
+    "same": "df9997658cb028aac476db5291b03d2fb88a7923304036c651da7206968da8fb",
+    "cohere-v4": "2ec0633b8f11a3b9a7d44d7904470b9acc3c2d15bba9c4afaf52d2f192477033"
+  }
+}

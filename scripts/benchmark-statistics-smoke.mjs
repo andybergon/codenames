@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import "./association-study/reviewer-smoke.mjs";
 import "./association-study/listener-search-smoke.mjs";
+import "./association-study/partner-smoke.mjs";
 import {
   classifyMetricChanges,
   comparePairedGameResults,
@@ -208,6 +209,17 @@ assert.throws(() => validateCanonicalConfiguration(packed), /listener search evi
 packed.spymaster.clueReranker.pack = "d".repeat(64);
 packed.spymaster.clueReranker.decoder = "e".repeat(64);
 validateCanonicalConfiguration(packed);
+const specialist = structuredClone(forced);
+specialist.spymaster.clueScoring.hybrid = "known-partner-prefix-v1";
+specialist.spymaster.clueReranker.search = "known-partner-prefix-v1";
+specialist.spymaster.clueReranker.selector = "plan-cover";
+specialist.spymaster.clueReranker.config.models = ["bge"];
+specialist.operative.partnerPolicy = partnerPolicyEvidence("native",null,null,adapter);
+assert.throws(()=>validateCanonicalConfiguration(specialist),/listener search evidence/u);
+specialist.evidence.boardOffset = 10000;
+validateCanonicalConfiguration(specialist);
+specialist.operative.partnerPolicy = partnerPolicyEvidence("noisy",null,null,adapter);
+assert.throws(()=>validateCanonicalConfiguration(specialist),/partner evidence/u);
 assert.equal(canonical.configuration.spymaster.multiClueTolerance, 5);
 assert.equal(canonical.configuration.spymaster.clueRepeatPolicy, "never");
 assert.equal(canonical.configuration.spymaster.missedTargetTiming, "late");
