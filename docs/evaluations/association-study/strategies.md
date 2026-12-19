@@ -161,6 +161,8 @@ The [byte table](owner-pack.json) stores four 400 × 30,000 score banks in 48,01
 
 ## 4. Test with players
 
-The [offline pilot](strategy-reproduction.md#4-offline-pilot) has two complementary forms. Each player sees one clue on each of 16 fresh boards, eight per method. The alternate form swaps methods on every board. It includes entire boards and synthetic smaller boards, retaining natural clue numbers and singletons. Earlier drafts used only matching multi-card disagreements and were discarded before any player responses.
+To compare how bots interpret your words, [give a clue to both guessers](strategy-followup.md#3g-try-your-own-clues). Choose your intended cards before inspecting the answers. Each guesser receives the same public input.
+
+To compare how bots give clues, the [guessing pilot](strategy-reproduction.md#4b-guess-from-two-clue-givers) has two complementary forms. Each player sees one clue on each of 16 fresh boards, eight per method. The alternate form swaps methods on every board. It includes entire boards and synthetic smaller boards, retaining natural clue numbers and singletons. Earlier drafts used only matching multi-card disagreements and were discarded before any player responses.
 
 The key stays separate. Only ordered public words, clue, number and opaque identifiers go in the form. It can save a local JSON response with passes and ordered picks. The scorer stops credit at the first incorrect pick. No participant has been contacted. The pilot cannot estimate human win rate or enjoyment. A promotion decision requires a separately approved, blinded round on fresh material with uncertainty by player and board.

@@ -11,6 +11,7 @@
 | [3d](#3d-new-associations-and-new-clues) | How well the method travels | Adding responses from Small World of Words helped recover pairs. Matching the first word a person picked is still difficult. |
 | [3e](#3e-the-12-mb-trial) | A person gives a clue on the phone | Try the 12 MB score table. It decides when to pass and works offline within the Core bank. |
 | [3f](#3f-when-a-bot-gives-the-clue) | A bot gives the clue | Keep the BGE teammate. The compact guesser lost both full-game contests against direct Gemini. |
+| [3g](#3g-try-your-own-clues) | Compare both guessers on your own words | Choose the cards you meant before you see any guesses. Finish after one clue or try all 12 boards. |
 | [4](#4-practical-size-and-speed) | Memory, startup and timing | Compare the cost of the different tables, including the first load. |
 | [5](#5-what-vocabulary-buys) | Choosing a vocabulary | Keep 30k. Planning adds over ten times the gain of expanding from 30k to 100k. |
 
@@ -242,6 +243,14 @@ The [interactive comparison](strategy-results.html#decisions) lets you pick a ca
 
 [Full game counts, intervals and checks](guesser-games.json) · [Benchmark record](games-report.md) · [Reproduction](strategy-reproduction.md#3i-stress-test-guessers-in-competitive-games)
 
+### 3g. Try your own clues
+
+Open `.cache/strategy-study/clue-trial/compare.html` in a browser. Select any of your nine cards, enter a word, then choose **Next board**. **Finish and score** reveals both bots' picks for all saved clues. It also works after a single clue. Both methods see the same visible cards, clue and count. The person writing the clue can see the key.
+
+The file compares direct Gemini with the 12 MB strategy using the same score and pass rules as [3f](#3f-when-a-bot-gives-the-clue). It covers 12 fixed, previously unused English Core openings. The results list intended cards found before the turn ended, all friendly hits, mistakes and passes. The separate target-recall row ignores stopping. The file indicates when a word is missing. Keeping the original missing word records a coverage failure for both bots. Skipped boards and missing words never enter the performance denominators.
+
+This is a private exercise. The optional JSON download includes your clues and target words. Nothing uploads them. The file contains precomputed answers for those boards, so keep it private. See the [build and scoring instructions](strategy-reproduction.md#4a-write-clues-for-both-bots) for verification. A personal session can uncover examples and failures. Repeated attempts on the same boards do not provide independent validation.
+
 ## 4. Practical size and speed
 
 ### 4a. Guesser lookup
@@ -310,4 +319,4 @@ All comparisons are local. The Google, Voyage and Cohere vectors came from exist
 
 For simulated games, each interval resamples 512 entire boards with replacement 10,000 times, preserving both color assignments in duels. For recorded targets, the main check uses 25 crossed fits with both initial board and approximate clue family held out. The 7,703 turns contain 793 openings and only 100 card words. Intervals use 5,000 paired family resamples. The reports also include board intervals. First-pick agreement has 7,625 observed turns. The recorded human prefix recovered 83.10% under different stopping conditions.
 
-These are reused research fixtures, with exploratory methods and nominal intervals per comparison. The prepared Cultural Codes turns lack player IDs. The separate Connector panel check in [3d](#3d-new-associations-and-new-clues) applied the eligibility rule per participant. The aggregate report retains no identities. Development observations informed which methods to test. No user has guessed from the generated clues. The [blinded forms](strategy-reproduction.md#4-offline-pilot) provide a small prospective test, with separate scoring keys and no communication to participants.
+These are reused research fixtures, with exploratory methods and nominal intervals per comparison. The prepared Cultural Codes turns lack player IDs. The separate Connector panel check in [3d](#3d-new-associations-and-new-clues) applied the eligibility rule per participant. The aggregate report retains no identities. Development observations informed which methods to test. No user has guessed from the generated clues. The [blinded forms](strategy-reproduction.md#4b-guess-from-two-clue-givers) provide a small prospective test, with separate scoring keys and no communication to participants.

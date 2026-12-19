@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import "./association-study/reviewer-smoke.mjs";
 import "./association-study/listener-search-smoke.mjs";
 import "./association-study/partner-smoke.mjs";
+import "./association-study/clue-trial-state-smoke.mjs";
 import {
   classifyMetricChanges,
   comparePairedGameResults,

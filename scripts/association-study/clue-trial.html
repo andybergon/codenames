@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Treats · Test your own clues</title>
+<style>
+/* styles */
+[hidden]{display:none!important}
+main{width:min(100%,690px);padding:clamp(12px,3vw,26px)}
+header{margin-bottom:10px}
+#progress{display:flex;gap:4px;margin-bottom:18px}
+#progress i{height:5px;border-radius:4px;background:var(--line);flex:1}
+#progress .done{background:var(--tone)}
+#progress .here{background:var(--sub)}
+#intro,#hint,#totals,.explain,#privacy,#subhead{color:var(--sub);font-size:14px}
+#intro,#subhead{margin-top:5px}
+#trial h2{font-size:14px}
+#trial .line{margin:18px 0 7px}
+#picked{font-size:13px;font-weight:650;color:var(--tone)}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#grid button{font-size:clamp(12px,3.55vw,16px);min-height:54px;padding:8px 3px;overflow-wrap:anywhere;letter-spacing:-.25px}
+#grid button.long{font-size:clamp(11px,3.08vw,14px)}
+#grid button[aria-pressed=true]{background:var(--tone);color:var(--paper);box-shadow:inset 0 0 0 2px var(--tone),inset 0 0 0 3px var(--paper)}
+#avoid{border-top:1px solid var(--line);padding:6px 0;margin-top:12px}
+#avoid div{display:grid;grid-template-columns:76px 1fr;gap:6px;align-items:baseline;font-size:14px;line-height:1.55;margin-top:5px}
+#avoid b{font-size:12px;color:var(--sub)}
+#avoid .fatal,#avoid .fatal b,.negative{color:var(--focus);font-weight:680}
+#avoid span{overflow-wrap:anywhere;font-weight:510}
+#form{margin-top:14px}
+#entry{display:flex;align-items:center;margin-top:5px;gap:6px;padding-right:2px}
+#entry input{margin:0;flex:1}
+#number{display:grid;place-items:center;min-height:46px;min-width:52px;color:var(--tone);font-size:21px;font-weight:700;border-radius:10px;background:var(--wash)}
+button:disabled{opacity:.42;cursor:default}
+.primary{color:var(--paper);background:var(--tone);border-color:transparent;flex:1}
+#nav{display:flex;align-items:center;justify-content:space-between;margin:2px 0 0}
+#nav button{background:transparent;border-color:transparent;font-size:13px;color:var(--sub);padding-inline:3px;min-width:48px}
+#hint{font-size:13px;margin:6px 0 10px}
+#privacy{font-size:12px;margin:8px 0 0}
+#error{font-size:14px;margin:0 0 10px}
+#stats{margin:18px 0 6px}
+table{width:100%;border-collapse:collapse;line-height:1.3;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-size:14px;padding:10px 6px;vertical-align:middle;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;padding-left:0}
+thead th{font-size:13px;color:var(--sub);vertical-align:bottom}
+tbody th{font-weight:530}
+tbody tr:first-child td{font-weight:730;font-size:19px}
+#recap{display:grid;gap:10px;margin:14px 0}
+#recap .line{flex-wrap:wrap}
+#recap h2{overflow-wrap:anywhere}
+#recap p{font-size:13px;margin-top:5px}
+#recap details{margin-bottom:-7px}
+#recap summary{font-size:13px;line-height:24px}
+#recap details p{margin:0 0 8px}
+#recap .turn{display:grid;grid-template-columns:92px 1fr;gap:5px;padding-top:8px;margin-top:9px;border-top:1px solid var(--line);font-size:14px}
+.turn b{font-size:12px;line-height:20px}
+.turn span{overflow-wrap:anywhere}
+.turn small{grid-column:2}
+#results .actions{margin-top:16px;flex-wrap:wrap}
+#results details,#trial details{margin-top:0}
+#reset{margin-top:10px}
+@media(max-width:390px){#avoid div{font-size:13px;grid-template-columns:70px 1fr}#grid{gap:5px}#grid button{min-height:46px}.actions{gap:7px}th,td{font-size:13px;padding:9px 5px}#recap .turn{grid-template-columns:81px 1fr}.turn b{font-size:11.5px}#trial .line{margin-top:13px}#progress{margin-bottom:12px}}
+@media(max-height:700px){#avoid div{margin-top:3px}#form{margin-top:8px}#grid button{min-height:44px}#intro{font-size:13px}#progress{margin-bottom:10px}}
+</style>
+<main>
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Treats</div><span class="badge" id="counter" aria-live="polite"></span></header>
+<div id="progress" aria-hidden="true"></div>
+<section id="trial">
+<h1 id="title" tabindex="-1">Which bot gets your clue?</h1>
+<p id="intro">Pick the cards you want both bots to find. Give one word that links them. Try one board or all 12.</p>
+<div class="line"><h2 id="yours">Your cards</h2><span id="picked" aria-live="polite"></span></div>
+<div id="grid" role="group" aria-labelledby="yours"></div>
+<div id="avoid">
+<div class="fatal"><b>Vet</b><span id="assassin"></span></div>
+<div><b>Opponent</b><span id="enemy"></span></div>
+<div><b>Neutral</b><span id="neutral"></span></div>
+</div>
+<form autocomplete="off" id="form">
+<label for="cue">Your clue</label>
+<div id="entry"><input type="text" id="cue" placeholder="One English word" autocomplete="off" autocapitalize="off" maxlength="48" spellcheck="false" aria-describedby="hint error"><output id="number" aria-label="Clue number"></output></div>
+<p id="hint">The number follows your selection. Avoid words on the board and their related forms.</p>
+<p id="error" role="alert"></p>
+<div class="actions">
+<button type="submit" class="primary" id="next">Next board</button>
+<button type="button" id="score">Finish and score</button>
+</div>
+</form>
+<div id="nav"><button id="back">Back</button><button id="skip">Skip board</button></div>
+<details><summary>How scoring works</summary>
+<p>Finish after one clue or try all 12 boards. Finish and score includes your current clue and ends the session. No bot answers appear before you finish.</p>
+<p>Both bots read only the visible words, your clue and the count. The opening score is always 9 to 8. Picks stop on the first mistake, a pass or your count. A friendly pick can help even if it was outside your targets.</p>
+<p>Only clues in the 30,000-word bank can be scored offline. You can keep other clues to see how often that happens. Skips and uncovered clues do not affect either bot’s score.</p>
+</details>
+</section>
+<section id="results" hidden>
+<h1 tabindex="-1" id="done">How the bots played</h1>
+<p id="subhead"></p>
+<div id="stats">
+<table aria-label="Paired performance on the same clues">
+<thead><tr><th scope="col">On your clues</th><th scope="col">Gemini</th><th scope="col">With links</th></tr></thead>
+<tbody id="measures"></tbody></table>
+</div>
+<p class="explain" id="totals"></p>
+<div class="actions"><button id="download" class="primary">Save my clues</button><button id="resetStart">Start over</button></div>
+<div id="reset" hidden><p class="explain">This clears your results and reuses the same 12 boards.</p><div class="actions"><button id="cancel">Keep results</button><button id="restart">Clear and retry</button></div></div>
+<div id="recap"></div>
+<details><summary>What the comparison means</summary>
+<p>Gemini uses the cached 768-dimensional vectors and the game’s score-aware pass rule. The second bot combines Gemini, Gemma, Qwen and word associations, including recorded human responses. It uses a different stopping rule.</p>
+<p>Top picks show the ranking before a pass or a miss. Target recall averages the fraction of your intended words in that ranking, giving every clue equal weight. Actual picks stop when the turn ends.</p>
+<p>These results describe your session only. Repeating the same boards can change your choices. The saved file contains your clues, target words, skips and the exercise version. It contains no account or contact information.</p>
+</details>
+</section>
+<p id="privacy">Private exercise · No upload.</p>
+</main>
+<!-- predictions -->
+<script>
+"use strict";
+/* scoring */
+const {version,boards,clues}=/* exercise */;
+const trial=createClueTrial();
+const $=id=>document.getElementById(id);
+const index=new Map(clues.map((s,i)=>[s,i]));
+const key="treats-private-clue-pilot-"+version;
+let answers=[],current=0,finished=false;
+const selected=new Set();
+const drafts=new Map();
+let pendingMiss=null;
+function node(tag,text,cls){
+  const element=document.createElement(tag);
+  if(text!==undefined) element.textContent=text;
+  if(cls) element.className=cls;
+  return element;
+}
+function persist(){
+  try{
+    sessionStorage.setItem(key,JSON.stringify({answers,current,finished}));
+    $("privacy").textContent="Saved in this tab · No upload.";
+  }catch{ $("privacy").textContent="Keep this tab open · No upload."; }
+}
+function restore(){
+  try{
+    const state=JSON.parse(sessionStorage.getItem(key));
+    if(!state || !Array.isArray(state.answers) || state.answers.length>boards.length ||
+       typeof state.finished!=="boolean" || !Number.isInteger(state.current) || state.current<0 ||
+       state.current>=boards.length || state.current>state.answers.length ||
+       (state.finished && !state.answers.length)) return;
+    state.answers.forEach((v,i)=>{
+      trial.validate(boards[i],v);
+      if(v && illegal(i,v.clue)) throw Error("Invalid saved clue");
+    });
+    ({answers,current,finished}=state);
+  }catch{}
+}
+function bytes(i,clue){
+  if(!index.has(clue)) return null;
+  const offset=index.get(clue)*24;
+  const s=$("board-"+i).textContent.slice(offset,offset+24);
+  return Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+}
+function illegal(i,clue){ return bytes(i,clue)?.[0]===255; }
+function lookup(i,clue,number){
+  const pair=bytes(i,clue);
+  if(!pair) return null;
+  return {gemini:trial.unpack(pair.subarray(0,9),number),portable:trial.unpack(pair.subarray(9),number)};
+}
+function update(){
+  pendingMiss=null;
+  $("number").textContent=String(selected.size);
+  $("picked").textContent=selected.size+" of 9 selected";
+  for(const button of $("grid").children) button.setAttribute("aria-pressed",selected.has(button.textContent));
+  $("error").textContent="";
+  const last=current===boards.length-1;
+  const empty=!selected.size && !$("cue").value.trim();
+  const ready=!!(selected.size && $("cue").value.trim());
+  $("next").textContent=last?"Finish and score":"Next board";
+  $("next").disabled=!ready;
+  $("score").hidden=last;
+  $("score").disabled=!ready && !(empty && answers.some(Boolean));
+  $("skip").textContent=empty?(last?"Skip and finish":"Skip board"):"Clear";
+}
+function draw(){
+  $("trial").hidden=false;
+  $("results").hidden=true;
+  $("counter").textContent="Board "+(current+1)+" of "+boards.length;
+  $("progress").replaceChildren(...boards.map((_,i)=>node("i",undefined,i===current?"here":i<current?"done":"")));
+  const board=boards[current], last=drafts.get(current)??answers[current];
+  selected.clear();
+  if(last) for(const w of last.targets) selected.add(w);
+  $("cue").value=last?.clue??"";
+  const words=t=>board.filter(c=>c.team===t).map(c=>c.word);
+  $("grid").replaceChildren(...words("friendly").map(w=>{
+    const button=node("button",w,w.length>9?"long":"");
+    button.onclick=()=>{ if(selected.has(w)) selected.delete(w); else selected.add(w); update(); };
+    return button;
+  }));
+  for(const t of ["enemy","neutral","assassin"]) $(t).textContent=words(t).join(" · ");
+  $("back").disabled=current===0;
+  update();
+}
+function navigate(){
+  window.scrollTo(0,0);
+  (finished?$("done"):$("title")).focus({preventScroll:true});
+}
+function finish(){
+  finished=true;
+  persist();
+  results();
+  navigate();
+}
+function save(response,end){
+  drafts.delete(current);
+  answers[current]=response;
+  if(end || current===boards.length-1){
+    finish();
+    return;
+  }
+  current++;
+  persist();
+  draw();
+  navigate();
+}
+function enter(end){
+  const clue=$("cue").value.trim().toLowerCase();
+  const response={clue,targets:[...selected]};
+  if(end && !clue && !selected.size && answers.length){
+    if(current<answers.length) answers[current]=null;
+    finish();
+    return;
+  }
+  try{
+    trial.validate(boards[current],response);
+    if(illegal(current,clue)) throw Error("That word overlaps a card or a related form. Try another clue.");
+  }catch(e){ $("error").textContent=e.message; return; }
+  if(!index.has(clue) && pendingMiss!==end){
+    pendingMiss=end;
+    $("error").textContent="Outside the 30,000 clues. Change the word or tap the same button again to keep it unscored.";
+    return;
+  }
+  save(response,end);
+}
+const endings={count:"Count reached",pass:"Passed",enemy:"Opponent hit",neutral:"Neutral hit",assassin:"Vet hit"};
+function results(){
+  const stats=trial.report(boards,answers,lookup);
+  $("trial").hidden=true;
+  $("results").hidden=false;
+  $("reset").hidden=true;
+  $("counter").textContent=answers.length+" of "+boards.length+" boards";
+  $("progress").replaceChildren(...boards.map((_,i)=>node("i",undefined,i<answers.length?"done":"")));
+  $("subhead").textContent=stats.covered+" scored · "+(stats.answered-stats.covered)+" outside the bank · "+stats.skipped+" skipped";
+  $("stats").hidden=!stats.covered;
+  const fmt=v=>(100*v).toFixed(1)+"%";
+  const measures=[
+    ["Targets found",p=>p.found+" / "+stats.targets],
+    ["All friendly picks",p=>p.friendly],
+    ["Opponent hits",p=>p.enemy],
+    ["Neutral hits",p=>p.neutral],
+    ["Vet hits",p=>p.assassin],
+    ["Stopped by passing",p=>p.pass],
+    ["Target recall before stopping",p=>fmt(p.recall)]
+  ];
+  $("measures").replaceChildren(...measures.map(([title,value])=>{
+    const tr=node("tr"),th=node("th",title);
+    th.scope="row";tr.append(th,node("td",value(stats.gemini)),node("td",value(stats.portable)));return tr;
+  }));
+  $("totals").textContent=stats.covered?"Targets are the cards you meant that a bot found before a pass or mistake. Friendly picks also include your other cards.":"No scored clues yet. Try again with a word in the offline bank.";
+  $("recap").replaceChildren(...stats.rows.map(r=>{
+    const section=node("section",undefined,"panel");
+    const header=node("div",undefined,"line");
+    const board=boards[r.number-1];
+    const {response:x}=r;
+    header.append(node("h2",x?x.clue.toUpperCase()+" · "+x.targets.length:"Skipped"),node("small","Board "+r.number));
+    section.append(header);
+    if(!x) return section;
+    section.append(node("p","You meant "+x.targets.join(" · ")));
+    if(!r.gemini){section.append(node("p","Outside the offline bank","negative"));return section;}
+    for(const [k,name] of [["gemini","Gemini"],["portable","With links"]]){
+      const o=r[k],line=node("div",undefined,"turn");
+      const miss=["neutral","enemy","assassin"].includes(o.stop);
+      const prefix=o.picked.length?o.picked.join(" → ")+" · ":"";
+      line.append(node("b",name),node("span",prefix+endings[o.stop],miss?"negative":""));
+      line.append(node("small",o.found+" of "+x.targets.length+" targets found"+(o.friendly>o.found?" · "+(o.friendly-o.found)+" other friendly":"")));
+      if(o.picked.length<o.top.length) line.append(node("small","Top picks · "+o.top.join(" → ")));
+      section.append(line);
+    }
+    const context=node("details");
+    context.append(node("summary","See the board"));
+    for(const [role,label] of [["friendly","Yours"],["assassin","Vet"],["enemy","Opponent"],["neutral","Neutral"]]){
+      const row=node("p");
+      row.append(node("b",label+"  "),board.filter(c=>c.team===role).map(c=>c.word).join(" · "));
+      context.append(row);
+    }
+    section.append(context);
+    return section;
+  }));
+}
+$("cue").oninput=update;
+$("form").onsubmit=e=>{e.preventDefault();enter(false);};
+$("score").onclick=()=>enter(true);
+$("skip").onclick=()=>{
+  if(!selected.size && !$("cue").value.trim()) return save(null,false);
+  selected.clear();
+  $("cue").value="";
+  update();
+};
+$("back").onclick=()=>{
+  drafts.set(current,{clue:$("cue").value,targets:[...selected]});
+  current--;persist();draw();navigate();
+};
+$("download").onclick=()=>{
+  const link=node("a");
+  link.download="treats-my-clues.json";
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({version,answers},null,2)],{type:"application/json"}));
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+$("resetStart").onclick=()=>{ $("reset").hidden=false;$("cancel").focus(); };
+$("cancel").onclick=()=>{ $("reset").hidden=true;$("resetStart").focus(); };
+$("restart").onclick=()=>{
+  current=0;answers=[];drafts.clear();finished=false;persist();draw();navigate();
+};
+restore();
+if(finished) results(); else draw();
+</script>
+</html>

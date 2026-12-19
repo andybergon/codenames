@@ -8,7 +8,7 @@ Use the [original term preparation](reproduce.md#1-prepare-and-validate-the-term
 
 * Node 26.15.1, Python 3.12.13, NumPy 2.5.5 and SciPy 1.18.1. Raw Cultural Codes, Connector, Strategy and Structure, and CodeNamesAgent revisions come from [the pinned loader](../../../scripts/human-embedding-benchmark.mjs). No demographic columns are used. Player IDs are absent from the prepared turn records.
 * The 31,294 shared terms must match the [term and model hashes](public-boards.json). The first 30,000 are the ordered clue bank. Inputs include the local BGE-small, MPNet and MiniLM vectors, EmbeddingGemma 2, Gemini Embedding 2 at 768 and 3,072 dimensions, cached Voyage 4 Large 1,024 expanded and Cohere Embed v4 1,536. Cohere covers the common bank and uppercase Core forms, with older partial fixture coverage. Never fill a missing similarity with a different model.
-* The [Google pack preparation](../../cloud-play.md) supplies the original private `.cache/play-packs/google.bin`. It is only needed for the binary comparison. The word association features use the project's pinned `.cache/nltk_data/corpora/wordnet.zip`.
+* The [Google pack preparation](../../cloud-play.md) supplies the original private `.cache/play-packs/google.bin` for direct Gemini decisions, the binary comparison and the paired exercise. The word association features use the project's pinned `.cache/nltk_data/corpora/wordnet.zip`.
 * Place [ConceptNet 5.7](https://s3.amazonaws.com/conceptnet/downloads/2019/edges/conceptnet-assertions-5.7.0.csv.gz) at `$D/conceptnet.gz`, the [Edinburgh JSON](https://raw.githubusercontent.com/dariusk/ea-thesaurus/36c4bb066ba270a2b207c1938b24be3b7348722b/ea-thesaurus.json) at `$D/edinburgh.json`, and the [USF norms](https://raw.githubusercontent.com/teonbrooks/free_association/ae69057740258e9514f7fac9681976151b601e41/free/free_association.txt) at `$D/usf.txt`. The loader checks SHA-256 before building sparse rows. The USF file uses Latin-1. Confirm upstream terms before redistributing any derivatives.
 * For the local language experiments use [the pinned MLX Qwen3 8B 4-bit checkpoint](https://huggingface.co/mlx-community/Qwen3-8B-4bit/tree/545dc4251c05440727734bcd94334791f6ab0192) in the default Hugging Face cache. The Apple silicon environment at `$D/mlx` used mlx-lm 0.32.2, mlx 0.33.0, transformers 5.27.1, numpy 2.5.5 and scipy 1.18.1. The board prompts use two opposite word orders. Directional likelihoods use an empty-cue prior and teacher forcing. The [screen](language-screen.json) keeps only aggregate scores.
 
@@ -281,6 +281,30 @@ echo '{"clue":"apple","number":2,"words":["MAPLE","PIE","ORANGE","BERRY","KIWI",
 ```
 
 ## 4. Offline pilot
+
+### 4a. Write clues for both bots
+
+After building the table in section 3h, use the same local pack and pinned code as in 3i. The preparation step builds a versioned set of private predictions. The rendering step creates the standalone file. Neither step needs a server.
+
+```bash
+node "$S/build-clue-trial.mjs" --prepare
+node "$S/build-clue-trial.mjs" --render
+node "$S/clue-trial-smoke.mjs"
+```
+
+Open `.cache/strategy-study/clue-trial/compare.html`. The 8.99 MB file supports one to nine intended targets on 12 fixed English Core opening boards. The seeds run from 15201 to 15212 in order, without checking the output of either bot to select boards. Each side starts from the same public 9-to-8 score. All 25 words compete, sorted independently of roles. Each model sees only the words, count and clue. The opening scores inform Gemini's threshold. The compact guesser uses its original fixed thresholds. No bonus or forced guesses. After the user finishes, the file applies both decisions to the key and stops at the first incorrect pick, a pass or the declared number.
+
+For each legal board and clue pair, each method uses nine bytes to store its nine highest words and how many picks it planned at every possible count. The builder checks every count against the original reader, including order and passing, and samples reversed public inputs on each board. It verified 6,456,492 decisions over 358,694 legal pairs. These are storage and implementation checks, excluded from game and human evidence totals. The regular English Play legality filter blocks in-bank conflicts. A clue outside the bank can be recorded as uncovered, without a legality or accuracy judgment. Only scored clues contribute to target recall and hit counts.
+
+**Save my clues** exports just the file version and ordered responses. The optional local check below validates the targets, version and clues and recomputes both bots' decisions from the original sources. It rejects altered fields and invalid targets. It cannot verify who wrote the clues or whether the participant had seen a board before.
+
+```bash
+node "$S/build-clue-trial.mjs" --score /path/to/treats-my-clues.json
+```
+
+The smoke test writes only synthetic exports under the ignored cache. At 320×568, 360×800, 390×844, 768×1024 and 1280×820, Chromium and WebKit covered early finish, 12 boards, invalid and missing words, skips, backtracking, keyboard focus, touch input, clearing, reload and rescoring. Every aggregate matched a fresh calculation. WebKit's offline flag also blocked local file reloads. The test disabled that flag only for WebKit reloads while keeping HTTP and HTTPS blocked. Neither engine sent a web request. These checks do not measure a physical phone.
+
+### 4b. Guess from two clue givers
 
 After building the tables and the benchmark board-vector cache, run these from the root.
 
