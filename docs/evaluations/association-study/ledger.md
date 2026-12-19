@@ -11,3 +11,6 @@
 <!-- llm-benchmark:2026-12-19-server-guesser:start -->
 | 2026-12-19 | 2026-12-19-server-guesser | 2 · Screen | Direct guesser embedding index | complete | $0 | $0 | `2db2ad6acf0e` | [JSON](server-guesser.json) · [Markdown](server-guesser.md) · [HTML](server-guesser.html) |
 <!-- llm-benchmark:2026-12-19-server-guesser:end -->
+<!-- llm-benchmark:2026-12-19-cloud-guesser:start -->
+| 2026-12-19 | 2026-12-19-cloud-guesser | 2 · Screen | Direct guesser embedding index | complete | $0.0968 | $0.0515 | `2db2ad6acf0e` | [JSON](cloud-guesser.json) · [Markdown](cloud-guesser.md) · [HTML](cloud-guesser.html) |
+<!-- llm-benchmark:2026-12-19-cloud-guesser:end -->

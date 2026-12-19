@@ -1944,8 +1944,8 @@ async function loadOperativeContext({
       model: activeManifest.model,
     };
   }
-  const operativeDirectoryLabel = modelId === "gemma2"
-    ? ".cache/embedding-experiments/gemma2/index"
+  const operativeDirectoryLabel = ["gemma2", "gemini2"].includes(modelId)
+    ? `.cache/embedding-experiments/${modelId}/index`
     : `public/data/model-lab/${modelId}`;
   const operativeDirectory = resolve(ROOT, operativeDirectoryLabel);
   const operativeManifestBytes = await readFile(

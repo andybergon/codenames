@@ -1,0 +1,112 @@
+[
+  {
+    "count": 3000,
+    "model": "bge-small",
+    "completedGames": 20,
+    "correctCardsPerTurn": 1.362445,
+    "multiClueRate": 0.401747,
+    "meanTurnsPerGame": 11.45,
+    "wrongTeamHits": 0,
+    "neutralHits": 0,
+    "assassinHits": 0
+  },
+  {
+    "count": 3000,
+    "model": "gemma2",
+    "completedGames": 20,
+    "correctCardsPerTurn": 0.80791,
+    "multiClueRate": 0.327684,
+    "meanTurnsPerGame": 17.7,
+    "wrongTeamHits": 12,
+    "neutralHits": 33,
+    "assassinHits": 2
+  },
+  {
+    "count": 3000,
+    "model": "gemini2",
+    "completedGames": 20,
+    "correctCardsPerTurn": 0.878205,
+    "multiClueRate": 0.358974,
+    "meanTurnsPerGame": 15.6,
+    "wrongTeamHits": 12,
+    "neutralHits": 21,
+    "assassinHits": 3
+  },
+  {
+    "count": 10000,
+    "model": "bge-small",
+    "completedGames": 20,
+    "correctCardsPerTurn": 1.585859,
+    "multiClueRate": 0.585859,
+    "meanTurnsPerGame": 9.9,
+    "wrongTeamHits": 0,
+    "neutralHits": 0,
+    "assassinHits": 0
+  },
+  {
+    "count": 10000,
+    "model": "gemma2",
+    "completedGames": 20,
+    "correctCardsPerTurn": 0.884244,
+    "multiClueRate": 0.543408,
+    "meanTurnsPerGame": 15.55,
+    "wrongTeamHits": 12,
+    "neutralHits": 17,
+    "assassinHits": 3
+  },
+  {
+    "count": 10000,
+    "model": "gemini2",
+    "completedGames": 20,
+    "correctCardsPerTurn": 0.943894,
+    "multiClueRate": 0.557756,
+    "meanTurnsPerGame": 15.15,
+    "wrongTeamHits": 9,
+    "neutralHits": 18,
+    "assassinHits": 2
+  },
+  {
+    "count": 30000,
+    "model": "bge-small",
+    "completedGames": 20,
+    "correctCardsPerTurn": 1.726776,
+    "multiClueRate": 0.699454,
+    "meanTurnsPerGame": 9.15,
+    "wrongTeamHits": 0,
+    "neutralHits": 0,
+    "assassinHits": 0
+  },
+  {
+    "count": 30000,
+    "model": "gemma2",
+    "completedGames": 20,
+    "correctCardsPerTurn": 0.866261,
+    "multiClueRate": 0.668693,
+    "meanTurnsPerGame": 16.45,
+    "wrongTeamHits": 15,
+    "neutralHits": 26,
+    "assassinHits": 1
+  },
+  {
+    "count": 30000,
+    "model": "gemini2",
+    "completedGames": 20,
+    "correctCardsPerTurn": 0.938356,
+    "multiClueRate": 0.64726,
+    "meanTurnsPerGame": 14.6,
+    "wrongTeamHits": 10,
+    "neutralHits": 11,
+    "assassinHits": 2
+  },
+  {
+    "count": 100000,
+    "model": "bge-small",
+    "completedGames": 20,
+    "correctCardsPerTurn": 1.718919,
+    "multiClueRate": 0.691892,
+    "meanTurnsPerGame": 9.25,
+    "wrongTeamHits": 0,
+    "neutralHits": 0,
+    "assassinHits": 0
+  }
+]

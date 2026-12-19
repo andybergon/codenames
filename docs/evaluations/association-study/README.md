@@ -2,7 +2,7 @@
 
 **Keep the Play defaults. Test a 50/50 BGE-small and MiniLM-L12 clue giver with people first.** It helped two different bots understand generated clues. For interpreting a human's clue, Google's [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) was the strongest local model. These are separate decisions. No new human responses were collected.
 
-[1. Full games](#1-full-games) · [2. Recorded clues](#2-recorded-clues) · [3. Opening decisions](#3-opening-decisions) · [4. Human evaluation](#4-human-evaluation) · [5. Scope](#5-scope) · [Reproduction](reproduce.md)
+[Cloud provider comparison and vocabulary scaling](cloud.md) · [1. Full games](#1-full-games) · [2. Recorded clues](#2-recorded-clues) · [3. Opening decisions](#3-opening-decisions) · [4. Human evaluation](#4-human-evaluation) · [5. Scope](#5-scope) · [Reproduction](reproduce.md)
 
 ## 1. Full games
 
