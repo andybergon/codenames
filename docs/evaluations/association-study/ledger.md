@@ -32,3 +32,6 @@
 <!-- llm-benchmark:2026-12-19-treats-vocabulary:start -->
 | 2026-12-19 | 2026-12-19-treats-vocabulary | 3 · Deep | Candidate vocabulary | complete | $0 | $0 | `5b12ecd41734` | [JSON](vocabulary-report.json) · [Markdown](vocabulary-report.md) · [HTML](vocabulary-report.html) |
 <!-- llm-benchmark:2026-12-19-treats-vocabulary:end -->
+<!-- llm-benchmark:2026-12-19-treats-stopping:start -->
+| 2026-12-19 | 2026-12-19-treats-stopping | 3 · Deep | Guesser ranking and stopping | complete | $0 | $0 | `e1ae8d18d277` | [JSON](stopping-report.json) · [Markdown](stopping-report.md) · [HTML](stopping-report.html) |
+<!-- llm-benchmark:2026-12-19-treats-stopping:end -->

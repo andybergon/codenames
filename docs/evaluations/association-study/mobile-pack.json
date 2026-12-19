@@ -1,6 +1,6 @@
 {
   "inputs": "18c40793b12bef0498eaa320581241c92e7d3ce99893a42419952282020142f2",
-  "code": "fd5aed927116eb92beacbd6af3be2310b59e23f576d42406b430a134f86a493b",
+  "code": "6c81ed4cd3146fc1a54236c6c7879cf9cd6dfd61b0b8ca2a57613a917b87e76c",
   "interpretation": "Rank only. Original family-split fitted model. The curves use direct lowercase BGE on misses and below the retained prefix. Same-model fallback uses raw Gemini or Gemma on misses. Neither simulates passing.",
   "clues": 30000,
   "cards": 400,

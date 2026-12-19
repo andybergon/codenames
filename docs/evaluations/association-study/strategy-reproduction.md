@@ -207,6 +207,20 @@ node "$S/chart-smoke.mjs"
 
 Open `.cache/strategy-study/mobile/compare.html` to test a clue or `.cache/strategy-study/partner/compare.html` to edit the Owner's hand. Keep them private. The comparison pages contain real indexes or fitted orders, require no server and never change the game settings.
 
+### 3f. Replay guess and pass decisions
+
+The [decision protocol](decision-protocol.json) predates the new calibration results. Build the original Google pack, compact research reader and mobile assets first. The current mobile pack script also writes `decision.bin`. The two excluded partitions in each inner fit keep both the outer test rows and each calibration row out of fitting. The inner and outer splits are by clue family and initial board. The actual one-fit table uses the earlier, less strict training split and the development partition for both activity thresholds.
+
+```bash
+"$PY" "$S/decision_policy.py"
+"$PY" "$S/decision-scores.py"
+"$PY" "$S/evaluate-decisions.py"
+node "$S/build-decisions.mjs"
+node "$S/decision-smoke.mjs"
+```
+
+Open `.cache/strategy-study/mobile/decide.html` for the private exercise. Only the serving simulation replays uncached embeddings. The standalone file has no fallback outside its vocabulary or the Core deck.
+
 ## 4. Offline pilot
 
 After building the tables and the benchmark board-vector cache, run these from the root.

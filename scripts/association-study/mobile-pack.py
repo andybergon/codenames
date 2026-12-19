@@ -12,6 +12,7 @@ from interpretation import FLORIDA, LINKS
 from mobile_associations import (Associations, DEST, N, PRESETS, core_ids, estimate, features_for)
 from public_board import ROOT, OUT, TERMS, INDEX, Study, average, bootstrap, digest, rank, vectors
 from public_features import read_features
+from decision_policy import encode
 
 DEPTHS = [8, 16, 32, 64, 128, 256, 400]
 
@@ -160,6 +161,10 @@ def main():
     _,meta = store("direct",baseline,s,covered,base["gemini"],columns)
     data["files"]["direct"] = meta
     for key,m in matrices.items():
+        if key=="mobile":
+            # Keep scores as well as a ranking for the separate stop-policy
+            # experiment. This private binary uses the same Core word order.
+            encode(m).tofile(DEST/"decision.bin")
         ranks,meta = store(key,m,s,covered,outputs[key],columns)
         data["files"][key] = meta
         model = "gemma" if key=="local" else "gemini"

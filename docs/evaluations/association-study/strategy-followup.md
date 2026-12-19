@@ -7,6 +7,7 @@
 | [1](#1-practice-against-a-bge-team) | A known BGE bot guesses | Plan the groups left for later turns for maximum difficulty. Try the greedy version for a less abrupt game. |
 | [2](#2-an-unfamiliar-partner) | An unfamiliar partner guesses | Test clues that several models agree on. Favor this method in a blinded player trial. |
 | [3](#3-understanding-a-persons-clue) | A person gives the clue | Add human associations and phrases. Score likely responses in both directions. |
+| [3c](#3c-guess-or-pass) | Deciding whether to pick another card | Use the same overall number of attempts more selectively. The compact prototype still needs game tests. |
 | [4](#4-practical-size-and-speed) | A phone has to rank cards | Precompute the order of the 400 Core words per clue. Use a separate fallback on misses. |
 | [5](#5-what-vocabulary-buys) | Choosing a vocabulary | Keep 30k. Planning adds over ten times the gain of expanding from 30k to 100k. |
 
@@ -130,6 +131,27 @@ We also asked Qwen to grade each clue-card pair independently on a scale from 0 
 A **155,200-byte** extra table maps BGE clues to Core card scores. It learns a linear correction from the 30k bank's Gemma and Gemini similarities without game labels. On the 606 misses this raised BGE to **47.21%** (+3.75 points [0.80, 6.72]). Looking up the eight nearest BGE clues and averaging teacher scores reached 48.50% but also needs the teacher scores. Both still require an embedding for the new clue. The projection is a prototype. The offline demo explicitly rejects uncached clues.
 
 [Crossed fits, controls and fallback](mobile-signals.json) · [Missing clues](unknown-clues.json) · [Ordinal grade screen](grade-screen.json) · [Full benchmark](mobile-report.html)
+
+### 3c. Guess or pass
+
+The earlier confidence transfer missed its neutral-hit target. This separate experiment stores **one score byte per card**, so the bot can compare the strongest words with every other visible word. When the clue covers two cards, it considers plausible pairs. A second pick needs more evidence than the first. On training boards, set the two cutoffs to match the original guesser's overall number of first and later attempts. No card color enters that decision.
+
+On the 7,703 public-board replays the new rule found **4.7% more friendly cards** at nearly the same planned activity. The matched rule used 25 outer fits and 100 additional fits for calibration. All 606 uncached turns used the original Gemini decisions. Every method stopped on the first neutral or black hit. These are isolated turns from a cooperative game, without bonus guesses, opponent roles or score pressure.
+
+| Policy | Planned guesses | Friendly/turn ↑ | Intended/turn ↑ | Neutral hits ↓ | Black hits ↓ | Pass immediately |
+|---|---:|---:|---:|---:|---:|---:|
+| Current Gemini | 1.023 | 0.817 | 0.756 | 16.37% | 3.70% | 1.51% |
+| New ranking, same count on each turn | 1.023 | 0.849 | 0.797 | 13.77% | 3.08% | 1.51% |
+| New ranking, matched activity | 1.024 | **0.855** | **0.804** | **13.58%** | **2.95%** | **1.43%** |
+| Always try the full count on hits | 1.217 | 0.930 | 0.864 | 19.81% | 4.23% | 0.43% |
+
+Most of the gain came from ranking. Reallocating guesses added another 0.006 friendly cards/turn [0.001, 0.011]. Relative to the original, the matched policy gained 0.038 [0.028, 0.049], cut neutral hits by 2.79 points [2.01, 3.61] and cut black hits by 0.75 points [0.39, 1.15]. On the 1,491 multi-target turns, friendly cards rose from 0.944 to 1.001. These intervals resample clue families. Resampling boards gave the same direction. Trying every guess raised both hazards.
+
+**The actual one-fit binary did not clear the full criterion.** On the separate 1,414-turn split the single file gained 0.016 friendly cards/turn [−0.001, 0.036] by clue family. The 95% board interval was [0.001, 0.032]. Both hazard rates fell in the point estimates. That split has overlapping openings, 1,229 cache hits and 185 direct Gemini fallbacks. The two evaluations reuse data.
+
+The 30k × 400 table is **12,000,000 bytes** plus the dictionary. Across 7,097 cached turns, score rounding shifted target recall by +0.065 points [−0.040, 0.169] compared with full precision. Node and Python matched every top-N order and attempt count with the single file. Reversing the words left each decision unchanged. Median in-memory lookup and decision time was 4.0 µs in Node. The private 16.35 MB HTML includes the encoded table and runs offline. It explains when to stop and rejects uncached clues. The model's confidence is a decision score, separate from a measured probability of winning.
+
+[Frozen rule](decision-protocol.json) · [Activity and safety](decisions.json) · [JavaScript parity](decision-node.json) · [Benchmark record](stopping-report.md)
 
 ## 4. Practical size and speed
 

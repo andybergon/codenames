@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Treats · Guess or pass</title>
+<style>
+/* common styles */
+main{max-width:680px}
+#action{font-size:clamp(20px,5vw,25px);font-weight:730;letter-spacing:-.6px;color:var(--tone);overflow-wrap:anywhere}
+#decision{background:var(--wash);border-radius:16px;padding:14px 16px}
+#decision p{font-size:14px;margin-top:3px}
+#plan li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 0}
+#plan li:first-child{border-top:0}
+#plan span{font-size:12px;padding:3px 8px;border-radius:8px;background:var(--wash);color:var(--tone);white-space:nowrap;letter-spacing:.1px}
+#plan .hold span{background:none;color:var(--sub);font-weight:550}
+#plan .hold strong{font-weight:550;color:var(--sub)}
+#example{color:var(--sub);font-size:13px;font-weight:600;display:block;margin-top:14px}
+.samples{margin-top:5px}
+#matching{color:var(--tone);font-weight:650;font-size:12px}
+#result details{margin-top:4px}
+#signals{font-variant-numeric:tabular-nums;padding-left:17px}
+#signals li{font-size:13px;font-weight:550}
+#result[hidden],#tips[hidden]{display:none}
+#notes{border-top:1px solid var(--line);margin-top:6px}
+</style>
+<main>
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Treats</div><span class="badge">Offline experiment</span></header>
+<h1>Guess or pass</h1>
+<span id="example">Try a clue</span>
+<div class="samples" aria-labelledby="example" role="group">
+<button type="button" data-sample="apple">Apple</button><button type="button" data-sample="orbit">Orbit</button><button type="button" data-sample="bat">Bat</button><button type="button" data-sample="royal">Royal</button>
+</div>
+<form autocomplete="off">
+<div class="fields">
+<label>Clue<input id="cue" autocapitalize="off" spellcheck="false" maxlength="64"></label>
+<label>Count<select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+</div>
+<div class="line"><label for="words">Visible cards</label><span id="counter"></span></div>
+<textarea id="words" rows="2" spellcheck="false" maxlength="600" aria-describedby="hint"></textarea>
+<p id="hint">Separate English Core cards with commas or new lines.</p>
+<div class="actions"><button id="shuffle" type="button">New board</button><button id="compare" type="submit">Plan guesses</button></div>
+<p role="alert" id="error"></p>
+</form>
+<section id="result" aria-live="polite">
+<div id="decision"><div class="resultTitle"><small id="matching"></small></div>
+<h2 id="action"></h2><p id="reason"></p></div>
+<ol id="plan"></ol>
+<details id="tips"><summary>Why stop here?</summary>
+<p>The model compares each pick with the other visible words. The first pick needs a weaker signal than later picks. These scores determine the order and stopping point. They are not measured odds of success.</p>
+<ul id="signals"></ul>
+</details>
+</section>
+<details id="notes"><summary>What the bot knows</summary>
+<p>It sees only the clue, its count and the visible cards. It has no team key or history. Every later suggestion assumes that all prior picks succeeded. Stop immediately after a miss.</p>
+<p>The file contains scores for 30,000 clues and 400 English Core cards. They combine Gemini, Gemma, Qwen and word associations. No model loads here and nothing leaves the device.</p>
+<p>The stopping rule uses recorded clues for calibration. The examples illustrate behavior. They do not measure performance against a person.</p>
+</details>
+</main>
+<!-- private tables -->
+<script>
+"use strict";
+/* public decision */
+const dictionary=/* private dictionary */;
+const chunkSize=/* page length */;
+const cut=/* thresholds */;
+const el=id=>document.getElementById(id);
+const samples={
+  apple:["MAPLE","PIE","ORANGE","BERRY","KIWI","ROBOT","MOON","SHARK","KING"],
+  orbit:["MOON","STAR","RING","CIRCLE","ALIEN","SATELLITE","SHIP","MERCURY","SPIDER","WATCH"],
+  bat:["BALL","CLUB","BUG","STADIUM","FLY","WITCH","GLOVE","NIGHT","PITCH","STICK"],
+  royal:["CAPITAL","LONDON","SHIP","KING","PRINCESS","FRANCE","QUEEN","KNIGHT","PLANE","RING","STAR","CROWN"]
+};
+const read=createDecisionReader(dictionary,i=>{
+  const block=el("bytes-"+Math.floor(i/chunkSize));
+  const offset=i%chunkSize*400;
+  const start=Math.floor(offset/3)*4;
+  const stop=Math.ceil((offset+400)/3)*4;
+  const bytes=Uint8Array.from(atob(block.textContent.slice(start,stop)),c=>c.charCodeAt(0));
+  return bytes.subarray(offset%3,offset%3+400);
+},cut);
+const words=()=>el("words").value.split(/[,\n]+/u).map(w=>w.trim().replace(/\s+/gu," ").toUpperCase()).filter(Boolean);
+function run(){
+  el("error").textContent="";
+  el("result").hidden=true;
+  const board=words(),n=Number(el("count").value),clue=el("cue").value.trim();
+  try {
+    const {attempts,ranking,confidence}=read({clue,number:n,words:board});
+    el("matching").textContent=clue.toUpperCase()+" · "+n;
+    el("action").textContent=attempts?"Start with "+board[ranking[0]]:"Pass this turn";
+    el("reason").textContent=attempts===0?"The first choice is too uncertain.":attempts===n?
+      (n===1?"Stop after this pick.":"Try all "+n+" only if every pick is correct."):
+      (attempts===1?"Pass after one correct pick.":"Pass after "+attempts+" correct picks.");
+    el("plan").replaceChildren(...ranking.map((id,j)=>{
+      const row=document.createElement("li"),index=document.createElement("b");
+      const word=document.createElement("strong"),status=document.createElement("span");
+      index.textContent=String(j+1);
+      word.textContent=board[id];
+      status.textContent=j<attempts?(j===0?"Pick":"If correct"):"Skip";
+      row.classList.toggle("hold",j>=attempts);
+      row.append(index,word,status);
+      return row;
+    }));
+    el("signals").replaceChildren(...ranking.slice(0,attempts+1).map((id,j)=>{
+      const row=document.createElement("li"), min=j?cut.later:cut.first;
+      row.textContent=board[id]+" · "+confidence[j].toFixed(3)+(confidence[j]>=min?" ≥ ":" < ")+min.toFixed(3);
+      return row;
+    }));
+    el("tips").open=false;
+    el("tips").querySelector("summary").textContent=attempts===n?"Why keep guessing?":"Why stop here?";
+    el("result").hidden=false;
+  }catch(e){el("error").textContent=e.message;}
+}
+function changed(sample){
+  el("counter").textContent=words().length+" / 25";
+  el("error").textContent="";
+  el("result").hidden=true;
+  for(const key of document.querySelectorAll("[data-sample]")) key.setAttribute("aria-pressed",String(key.dataset.sample===sample));
+}
+function select(name){
+  el("cue").value=name;
+  el("count").value="2";
+  el("words").value=samples[name].join(", ");
+  changed(name);
+  run();
+}
+el("shuffle").onclick=()=>{
+  const keys=dictionary.cards.filter(w=>w!==el("cue").value.trim().toLowerCase());
+  for(let i=0;i<25;i++){
+    const j=i+Math.floor(Math.random()*(keys.length-i));
+    [keys[i],keys[j]]=[keys[j],keys[i]];
+  }
+  el("words").value=keys.slice(0,25).join(", ").toUpperCase();
+  changed();
+  run();
+};
+for(const btn of document.querySelectorAll("[data-sample]")) btn.onclick=()=>select(btn.dataset.sample);
+for(const id of ["cue","words","count"]) el(id).oninput=()=>changed();
+document.querySelector("form").onsubmit=e=>{e.preventDefault();run();};
+select("apple");
+</script></html>
