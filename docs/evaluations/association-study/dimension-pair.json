@@ -1,0 +1,661 @@
+{
+  "artifacts": [
+    {
+      "kind": "dimension sweep",
+      "path": "docs/evaluations/association-study/dimensions.md"
+    },
+    {
+      "kind": "aggregate metrics",
+      "path": "docs/evaluations/association-study/gemini-dimensions.json"
+    }
+  ],
+  "baselineReuse": null,
+  "budget": {
+    "actualCostUsd": 0.051493,
+    "approvedEstimateUsd": null,
+    "approvedMaxSpendUsd": null,
+    "approvedScopeSha256": null,
+    "estimateCorrection": null,
+    "estimateReconfirmationRequired": false,
+    "estimatedCostUsd": 0.0968454,
+    "maxSpendUsd": 0.15,
+    "paidAuthorizationPricingEligible": true,
+    "paidCallsMade": true,
+    "paidCallsPlanned": false,
+    "pricingSnapshots": [
+      {
+        "checkedAt": "2026-12-19T15:16:49Z",
+        "conflictResolution": null,
+        "conflictingSources": [],
+        "contextLength": {
+          "applicabilityChecked": true,
+          "estimatedMaxInputTokens": 128,
+          "longContextPricingApplied": false,
+          "longContextThresholdComparison": null,
+          "longContextThresholdTokens": null,
+          "notes": "Single term per input with similarity prefix"
+        },
+        "modelOrAlias": "google/gemini-embedding-2",
+        "officialSourceUrl": "https://openrouter.ai/api/v1/embeddings/models",
+        "pricingStatus": "exact",
+        "processing": {
+          "adjustmentSummary": "No discount or surcharge",
+          "effectiveRatesPerMillionTokens": {
+            "cacheWrite": 0,
+            "cachedInput": 0.2,
+            "input": 0.2,
+            "output": 0
+          },
+          "effects": [
+            {
+              "adjustment": "No adjustment",
+              "applies": true,
+              "kind": "processing-mode",
+              "rateMultipliers": {
+                "cacheWrite": 1,
+                "cachedInput": 1,
+                "input": 1,
+                "output": 1
+              }
+            },
+            {
+              "adjustment": "No adjustment",
+              "applies": false,
+              "kind": "regional",
+              "rateMultipliers": {
+                "cacheWrite": 1,
+                "cachedInput": 1,
+                "input": 1,
+                "output": 1
+              }
+            },
+            {
+              "adjustment": "No adjustment",
+              "applies": false,
+              "kind": "long-context",
+              "rateMultipliers": {
+                "cacheWrite": 1,
+                "cachedInput": 1,
+                "input": 1,
+                "output": 1
+              }
+            }
+          ],
+          "mode": "Standard text embeddings"
+        },
+        "provider": "OpenRouter",
+        "repositorySnapshot": {
+          "matchedOfficial": true,
+          "path": null,
+          "reconciled": false,
+          "reconciliation": "OpenRouter generation rate matched the model catalog. Local execution incurs no provider fee."
+        },
+        "retrievalMethod": "Model documentation and live provider price response",
+        "sourcePrecedence": "Provider list rate for text",
+        "standardRatesPerMillionTokens": {
+          "cacheWrite": 0,
+          "cachedInput": 0.2,
+          "input": 0.2,
+          "output": 0
+        },
+        "verifiedForRunId": "2026-12-19-gemini-dimensions"
+      }
+    ],
+    "reconfirmationThresholdMultiplier": 2.0,
+    "requiredSpendCeilingUsd": null,
+    "spendCapOverrun": null
+  },
+  "comparison": {
+    "allowedDifferences": [
+      "dimensions"
+    ],
+    "baselineLabel": "Gemini 768",
+    "candidateLabel": "Gemini 3072",
+    "factor": "Embedding dimensions",
+    "observedDifferences": [
+      "dimensions"
+    ]
+  },
+  "configuration": {
+    "baseline": {
+      "dimensions": 768,
+      "model": "google/gemini-embedding-2"
+    },
+    "candidate": {
+      "dimensions": 3072,
+      "model": "google/gemini-embedding-2"
+    },
+    "test": {
+      "context": {
+        "batchSize": 96,
+        "centering": 30000,
+        "fallback": "none",
+        "model": "google/gemini-embedding-2",
+        "parallelism": 5,
+        "precision": "float32",
+        "prompt": "task: sentence similarity | query: ",
+        "provider": "OpenRouter",
+        "retries": 0,
+        "termsHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "tokenLimits": "short single terms",
+        "transport": "embeddings API"
+      },
+      "domain": "Treats English Play",
+      "fixtures": {
+        "identity": {
+          "connector": {
+            "commit": "8d824794d623adf4dd19cbff13d987d539b19c5e",
+            "name": "Lexical Search and Pragmatics in Connector, Experiment 1",
+            "repository": "https://github.com/hawkrobe/lexical-search-and-pragmatics",
+            "turns": 2250
+          },
+          "cooccurrence": {
+            "clueBoards": 367,
+            "commit": "1902049d9a5e3fa9c7b1b78b4340c648a780b920",
+            "name": "Codenames as a Game of Co-occurrence Counting, English",
+            "repository": "https://github.com/xerevity/CodeNamesAgent",
+            "responses": 443
+          },
+          "culturalCodes": {
+            "commit": "9bf4550e681f7a42ac406439b00b0c717f59f13c",
+            "name": "Cultural Codes",
+            "repository": "https://github.com/SALT-NLP/codenames",
+            "turns": 7703
+          },
+          "licenseNote": "The upstream data repositories do not declare explicit dataset licenses. Raw snapshots are kept in the private codenames-calibration-data Blob store and a gitignored local cache; they are not publicly redistributed.",
+          "storage": {
+            "access": "private",
+            "blobStore": "codenames-calibration-data",
+            "fallback": "Pinned upstream source",
+            "region": "dub1"
+          },
+          "strategyGptClues": {
+            "boards": 400,
+            "commit": "936b9f412fa0368f84800dd46f66d493d623418c",
+            "name": "Strategy and Structure, GPT-4o clues",
+            "repository": "https://github.com/NoahPrescott/Codenames-Strategy-and-Structure",
+            "responses": 2327
+          },
+          "strategyHumanClues": {
+            "boards": 400,
+            "commit": "936b9f412fa0368f84800dd46f66d493d623418c",
+            "name": "Strategy and Structure, human clues",
+            "repository": "https://github.com/NoahPrescott/Codenames-Strategy-and-Structure",
+            "responses": 4009
+          }
+        },
+        "split": "historical"
+      },
+      "outcomeContract": "Human target retrieval on recorded clues",
+      "requiredContextDimensions": [
+        "provider",
+        "transport",
+        "retries",
+        "tokenLimits",
+        "fallback",
+        "prompt",
+        "centering",
+        "precision",
+        "termsHash",
+        "batchSize",
+        "parallelism",
+        "model"
+      ],
+      "scoring": {
+        "contract": "Paired by clue, 2000 cluster bootstrap resamples, seed 20261219. Normalize, center on first 30k and renormalize."
+      }
+    }
+  },
+  "fingerprints": {
+    "baselineConfigurationSha256": "f82e6cbd9b5aa13b9cf03e793c87239bbb14a97c842519000e87fb924122aa61",
+    "budgetApprovalScopeSha256": "46195c22f4e768113dd2a14a5c456fae7b683c5b18a60f79d978e15200643a17",
+    "candidateConfigurationSha256": "ad790c51801e5f4914a49af094f86c7fd2fbb81d32afff22edf180d7f6e1efd5",
+    "comparisonControlSha256": "2124e6766dd43d442418cbe6a4d384c057d06d0e8d5c1ef2d101338511ebc3ad",
+    "testConfigurationSha256": "e1fd799bb07b5676429991f3ac4ff80b4afc9f44a95caf0c0103466ecb60ef98"
+  },
+  "levelPlans": [
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0.0,
+      "escalationCondition": "The harness is valid and the candidate could matter",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 1,
+      "providerCallCount": 0,
+      "runPlan": "Static contract, fixture, fingerprint, and estimate validation",
+      "stageTotalUsd": 0.0,
+      "stopCondition": "Invalid contract, implausible mechanism, or excessive estimate",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0.0,
+          "label": "Provider calls"
+        }
+      ]
+    },
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0.0968454,
+      "escalationCondition": "A useful positive signal could change a decision",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 2,
+      "providerCallCount": 326,
+      "runPlan": "Embed 31,294 terms at 3072, validate prefixes against the existing API baseline, score paired human clues",
+      "stageTotalUsd": 0.0968454,
+      "stopCondition": "Neutral primary signal, reliability regression, or incomplete pairs",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0.0968454,
+          "label": "Full length vectors"
+        }
+      ]
+    },
+    {
+      "actionability": "actionable",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0.0968454,
+      "escalationCondition": "Evidence supports a high-consequence promotion check",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 3,
+      "providerCallCount": 0,
+      "runPlan": "Additional offline evaluation on new labeled fixtures if needed",
+      "stageTotalUsd": 0,
+      "stopCondition": "A required interval or gate fails, or instability persists",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local simulation"
+        }
+      ]
+    },
+    {
+      "actionability": "planning-only",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": null,
+      "escalationCondition": "No automatic escalation",
+      "estimateKind": "unavailable",
+      "largeRelativeToScreen": false,
+      "level": 4,
+      "providerCallCount": null,
+      "runPlan": "Deep survivors x held-out fixtures x fresh generations x blinded human review",
+      "stageTotalUsd": null,
+      "stopCondition": "The promotion decision is resolved or any hard gate fails",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": null,
+          "label": "Incremental promotion evidence"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "baseline": 100,
+      "benefitDirection": "higher",
+      "candidate": 100,
+      "definition": "Proportion of expected embedding rows returned.",
+      "delta": 0,
+      "family": "reliability",
+      "label": "Completion",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "%"
+    },
+    {
+      "baseline": null,
+      "benefitDirection": "lower",
+      "candidate": null,
+      "definition": "End-to-end interactive move latency.",
+      "delta": null,
+      "family": "latency",
+      "label": "Latency",
+      "measuredAtLevel": null,
+      "requiredFromLevel": 2,
+      "status": "unavailable",
+      "unit": "ms"
+    },
+    {
+      "baseline": 0,
+      "benefitDirection": "lower",
+      "candidate": 0.051493,
+      "definition": "Incremental cost to obtain the full vectors. The 768-dimensional reference was already available.",
+      "delta": 0.051493,
+      "family": "cost",
+      "label": "Actual cost",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "USD"
+    },
+    {
+      "baseline": null,
+      "benefitDirection": "higher",
+      "candidate": null,
+      "definition": "Top-choice agreement and full-rank stability across newly generated reruns of the same frozen configuration.",
+      "delta": null,
+      "family": "generation_stability",
+      "label": "Fresh top-choice / rank stability",
+      "measuredAtLevel": null,
+      "requiredFromLevel": 3,
+      "status": "unavailable",
+      "unit": null
+    },
+    {
+      "baseline": null,
+      "benefitDirection": "neutral",
+      "candidate": null,
+      "definition": "Blinded human judgments recorded with their evidence split and eligibility.",
+      "delta": null,
+      "family": "human_alignment",
+      "label": "Human alignment",
+      "measuredAtLevel": null,
+      "requiredFromLevel": 4,
+      "status": "unavailable",
+      "unit": null
+    },
+    {
+      "baseline": 0.729134,
+      "benefitDirection": "higher",
+      "candidate": 0.73035,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": 0.001216,
+      "family": "gameplay",
+      "interval95": [
+        -0.002387,
+        0.004582
+      ],
+      "label": "culturalCodes recall",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.669869,
+      "benefitDirection": "higher",
+      "candidate": 0.671167,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": 0.001298,
+      "family": "gameplay",
+      "interval95": [
+        -0.002823,
+        0.005127
+      ],
+      "label": "culturalCodes exact",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.06478,
+      "benefitDirection": "lower",
+      "candidate": 0.06439,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": -0.00039,
+      "family": "gameplay",
+      "interval95": [
+        -0.003065,
+        0.002311
+      ],
+      "label": "culturalCodes avoid",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.648656,
+      "benefitDirection": "higher",
+      "candidate": 0.648656,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": 0.0,
+      "family": "gameplay",
+      "interval95": [
+        -0.003237,
+        0.00352
+      ],
+      "label": "culturalCodes first",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.644838,
+      "benefitDirection": "higher",
+      "candidate": 0.643997,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": -0.000841,
+      "family": "gameplay",
+      "interval95": [
+        -0.003976,
+        0.002411
+      ],
+      "label": "culturalCodes guessRecall",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.647556,
+      "benefitDirection": "higher",
+      "candidate": 0.647111,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": -0.000445,
+      "family": "gameplay",
+      "interval95": [
+        -0.007004,
+        0.005616
+      ],
+      "label": "connector recall",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.393778,
+      "benefitDirection": "higher",
+      "candidate": 0.390667,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": -0.003111,
+      "family": "gameplay",
+      "interval95": [
+        -0.01482,
+        0.007093
+      ],
+      "label": "connector exact",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.744167,
+      "benefitDirection": "higher",
+      "candidate": 0.748333,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": 0.004166,
+      "family": "gameplay",
+      "interval95": [
+        -0.007718,
+        0.015529
+      ],
+      "label": "strategyHumanClues recall",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.365,
+      "benefitDirection": "higher",
+      "candidate": 0.37,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": 0.005,
+      "family": "gameplay",
+      "interval95": [
+        -0.021277,
+        0.031339
+      ],
+      "label": "strategyHumanClues exact",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.462709,
+      "benefitDirection": "higher",
+      "candidate": 0.458718,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": -0.003991,
+      "family": "gameplay",
+      "interval95": [
+        -0.013152,
+        0.003724
+      ],
+      "label": "strategyHumanClues first",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.72146,
+      "benefitDirection": "higher",
+      "candidate": 0.726532,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": 0.005072,
+      "family": "gameplay",
+      "interval95": [
+        -0.003068,
+        0.013764
+      ],
+      "label": "strategyHumanClues guessRecall",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.76,
+      "benefitDirection": "higher",
+      "candidate": 0.770833,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": 0.010833,
+      "family": "gameplay",
+      "interval95": [
+        0.002544,
+        0.01955
+      ],
+      "label": "strategyGptClues recall",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.3675,
+      "benefitDirection": "higher",
+      "candidate": 0.3975,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": 0.03,
+      "family": "gameplay",
+      "interval95": [
+        0.008402,
+        0.051685
+      ],
+      "label": "strategyGptClues exact",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.528148,
+      "benefitDirection": "higher",
+      "candidate": 0.529437,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": 0.001289,
+      "family": "gameplay",
+      "interval95": [
+        -0.009129,
+        0.011565
+      ],
+      "label": "strategyGptClues first",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.725684,
+      "benefitDirection": "higher",
+      "candidate": 0.727833,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": 0.002149,
+      "family": "gameplay",
+      "interval95": [
+        -0.003658,
+        0.008116
+      ],
+      "label": "strategyGptClues guessRecall",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.37246,
+      "benefitDirection": "higher",
+      "candidate": 0.37246,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": 0.0,
+      "family": "gameplay",
+      "interval95": [
+        -0.011341,
+        0.00957
+      ],
+      "label": "cooccurrence first",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.47073,
+      "benefitDirection": "higher",
+      "candidate": 0.475997,
+      "definition": "Fraction of hits under the recorded turn scoring rule in dimensions.md",
+      "delta": 0.005267,
+      "family": "gameplay",
+      "interval95": [
+        -0.008375,
+        0.018435
+      ],
+      "label": "cooccurrence guessRecall",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    }
+  ],
+  "recommendations": [],
+  "run": {
+    "evidenceLevel": 2,
+    "id": "2026-12-19-gemini-dimensions",
+    "measuredAt": "2026-12-19",
+    "recommendation": "Keep 768 dimensions. The small recall differences above 768 were within sampling uncertainty.",
+    "status": "complete",
+    "summary": "Paired retrieval on recorded English clues at 768 and 3,072 dimensions. The linked data includes four other lengths and signed-byte simulations.",
+    "title": "Gemini Embedding 2 output dimensions"
+  },
+  "schemaVersion": 1
+}

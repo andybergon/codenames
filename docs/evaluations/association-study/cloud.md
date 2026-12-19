@@ -43,7 +43,7 @@ EmbeddingGemma 2 ran locally with MPS in 15.72 seconds after model loading. Gemi
 
 Direct Google accepted a 100-term preflight, then rate-limited the concurrent bulk run. No vectors from those failed batches were mixed into the comparison. The first 100 Google and gateway vectors matched to float32 cosine precision. The direct preflight used 801 tokens, about $0.00016 at [Google text rates](https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding-2). Including the small direct preparation and live probes, total estimated spend was approximately $0.052. Quota errors returned no metered usage. The task cap was $0.80.
 
-Local checks exercised both 154 MB private packs, cloud build flags, cached board scoring, admission failures, provider response validation and cross-host consent. One live Google miss took 386 ms in the engine and a second took 424 ms through the local handler with test admission. These are individual samples. No production service latency was measured.
+Local checks exercised both 154 MB private packs, cloud build flags, cached board scoring, admission failures, provider response validation and cross-host consent. One live Google miss took 386 ms in the engine and a second took 424 ms through the local handler with test admission. The local Cloudflare handler took 511 ms on a live miss. Across 24 public vocabulary words, the minimum cosine between centered local and Cloudflare vectors was 0.99978 and the mean was 0.99985. These timings are individual samples. No production service latency was measured. See the [Gemini dimension sweep](dimensions.md) for the separate full-length experiment.
 
 ## 4. Reproduction
 

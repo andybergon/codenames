@@ -14,3 +14,6 @@
 <!-- llm-benchmark:2026-12-19-cloud-guesser:start -->
 | 2026-12-19 | 2026-12-19-cloud-guesser | 2 · Screen | Direct guesser embedding index | complete | $0.0968 | $0.0515 | `2db2ad6acf0e` | [JSON](cloud-guesser.json) · [Markdown](cloud-guesser.md) · [HTML](cloud-guesser.html) |
 <!-- llm-benchmark:2026-12-19-cloud-guesser:end -->
+<!-- llm-benchmark:2026-12-19-gemini-dimensions:start -->
+| 2026-12-19 | 2026-12-19-gemini-dimensions | 2 · Screen | Embedding dimensions | complete | $0.0968 | $0.0515 | `2124e6766dd4` | [JSON](dimension-pair.json) · [Markdown](dimension-pair.md) · [HTML](dimension-pair.html) |
+<!-- llm-benchmark:2026-12-19-gemini-dimensions:end -->
