@@ -32,6 +32,7 @@ import {
   modelOption,
 } from "../model-lab.js";
 import { analyzeEmbeddedBoardPair } from "../model.js";
+import { createTurnGuesser, serverAnalysis, serverGuesses } from "./server-inference.js";
 import { createRecommendationExplanationControl } from "../recommendation-explanation-control.js";
 import { translate } from "../locales.js";
 import { LANGUAGE, WORD_SET } from "../word-data.js";
@@ -90,6 +91,7 @@ import {
   PLAY_MISSED_TARGET_TIMING,
   PLAY_OPERATIVE_AGGRESSION,
   PLAY_OPERATIVE_NOISE,
+  SERVER_MODEL_ID,
   normalizePlayBotSettings,
 } from "./settings.js";
 import {
@@ -350,6 +352,12 @@ export function createPlayMode(options = {}) {
       ? options.guessCandidateExecutor
       : null;
   const elements = {
+    inference: document.querySelector("#play-inference"),
+    inferenceSetting: document.querySelector("#play-inference-setting"),
+    inferenceNote: document.querySelector("#play-inference-note"),
+    serverAccess: document.querySelector("#play-server-access"),
+    serverMessage: document.querySelector("#play-server-message"),
+    serverAllow: document.querySelector("#play-server-allow"),
     setup: document.querySelector("#play-setup"),
     game: document.querySelector("#play-game"),
     italianNote: document.querySelector("#italian-play-note"),
@@ -520,6 +528,12 @@ export function createPlayMode(options = {}) {
   const analyticsSync =
     options.analyticsSync ?? createPlayAnalyticsSync();
   let selectedLanguage = initialLanguage;
+  const serverAvailable = document.querySelector('meta[name="treats-inference"]')?.content === SERVER_MODEL_ID;
+  let serverAllowed = false;
+  let serverFailed = false;
+  let guessTurn = createTurnGuesser();
+  let localSettings = null;
+  const serverGame = () => game?.botSettings.modelId === SERVER_MODEL_ID;
   let savedGame = loadPlaySession();
   let selectedHumanSeat = savedGame
     ? { ...savedGame.humanSeat }
@@ -719,6 +733,31 @@ export function createPlayMode(options = {}) {
     });
   }
 
+  elements.inference.addEventListener("change", () => {
+    if (elements.inference.value === "server" && serverAvailable) {
+      localSettings = selectedBotSettings;
+      selectedBotSettings = normalizePlayBotSettings({ ...localSettings, modelId: SERVER_MODEL_ID });
+    } else {
+      selectedBotSettings = normalizePlayBotSettings({
+        ...selectedBotSettings,
+        modelId: localSettings?.modelId,
+        candidateCount: localSettings?.candidateCount,
+        operativeConcepts: localSettings?.operativeConcepts,
+      }, selectedLanguage);
+    }
+    renderSetup();
+  });
+  elements.serverAllow.addEventListener("click", () => {
+    if (!serverAvailable || !serverGame()) return;
+    serverAllowed = true;
+    serverFailed = false;
+    statusMessageIsError = false;
+    statusMessage = "";
+    if (postGameAnalysisState === "error") postGameAnalysisState = "idle";
+    renderGame();
+    ensureAnalysis();
+    ensurePostGameAnalysis();
+  });
   elements.startGame.addEventListener("click", startNewGame);
   elements.resumeSession.addEventListener("click", resumeSavedGame);
   elements.discardSession.addEventListener("click", discardSavedGame);
@@ -1077,6 +1116,13 @@ export function createPlayMode(options = {}) {
   }
 
   function renderModelSettings() {
+    const server = selectedBotSettings.modelId === SERVER_MODEL_ID;
+    elements.inferenceSetting.hidden = !serverAvailable || selectedLanguage !== LANGUAGE.ENGLISH;
+    elements.inference.value = server ? "server" : "local";
+    elements.inferenceNote.hidden = !server;
+    elements.botModel.closest("label").hidden = server;
+    elements.botCandidates.disabled = server;
+    elements.operativeConcepts.disabled = server;
     const configuration = modelConfigurationForLanguage(selectedLanguage);
     const models =
       selectedLanguage === LANGUAGE.ITALIAN
@@ -1089,7 +1135,7 @@ export function createPlayMode(options = {}) {
       return option;
     });
     elements.botModel.replaceChildren(...modelOptions);
-    elements.botModel.disabled = selectedLanguage === LANGUAGE.ITALIAN;
+    elements.botModel.disabled = server || selectedLanguage === LANGUAGE.ITALIAN;
 
     const candidateOptions =
       selectedLanguage === LANGUAGE.ITALIAN
@@ -1109,6 +1155,7 @@ export function createPlayMode(options = {}) {
   }
 
   function startNewGame() {
+    serverAllowed = serverAvailable && selectedBotSettings.modelId === SERVER_MODEL_ID;
     window.clearTimeout(botTimer);
     clearSharedGameUrl();
     const seed = createRandomSeed();
@@ -1170,6 +1217,10 @@ export function createPlayMode(options = {}) {
   }
 
   function resetRuntimeState(message) {
+    guessTurn = createTurnGuesser();
+    serverFailed = false;
+    if (!serverGame()) serverAllowed = false;
+    if (serverGame() && !serverAvailable) selectedBotSettings = normalizePlayBotSettings();
     analysisRun += 1;
     clearBotWaitDetail();
     analysis = { [SIDE.BLUE]: null, [SIDE.RED]: null };
@@ -1204,6 +1255,9 @@ export function createPlayMode(options = {}) {
   }
 
   function showSetup() {
+    serverAllowed = false;
+    elements.serverAccess.hidden = true;
+    if (!serverAvailable && serverGame()) selectedBotSettings = normalizePlayBotSettings();
     window.clearTimeout(botTimer);
     clearBotWaitDetail();
     botBusy = false;
@@ -1333,6 +1387,7 @@ export function createPlayMode(options = {}) {
   }
 
   function resetAnalysis(message = "") {
+    guessTurn = createTurnGuesser();
     analysis = { [SIDE.BLUE]: null, [SIDE.RED]: null };
     boardVectors = null;
     clueIndex = null;
@@ -1405,7 +1460,7 @@ export function createPlayMode(options = {}) {
   }
 
   function ensureAnalysis() {
-    if (!game) {
+    if (!game || (serverGame() && (!serverAllowed || serverFailed))) {
       return;
     }
     if (game.phase === GAME_PHASE.COMPLETE) {
@@ -1444,6 +1499,19 @@ export function createPlayMode(options = {}) {
       const { modelId, candidateCount } = gameAtStart.botSettings;
       const language = gameAtStart.language ?? LANGUAGE.ENGLISH;
       const cards = gameAtStart.cards.map((card) => ({ ...card }));
+      if (modelId === SERVER_MODEL_ID) {
+        const excluded = (side) => botClueExclusions(
+          cluesForSide(gameAtStart, side), gameAtStart.botSettings.clueRepeatPolicy,
+        );
+        const result = await serverAnalysis(cards, excluded(SIDE.BLUE), excluded(SIDE.RED));
+        if (runId !== analysisRun || game !== gameAtStart) return;
+        analysis = result;
+        activeModelId = modelId;
+        statusMessage = "";
+        renderGame();
+        queueBotAction();
+        return;
+      }
       if (analysisExecutor) {
         const activeCards =
           gameAtStart.activeSide === SIDE.BLUE
@@ -1545,9 +1613,10 @@ export function createPlayMode(options = {}) {
       renderGame();
       queueBotAction();
     } catch (error) {
-      if (runId !== analysisRun) {
+      if (runId !== analysisRun || game !== gameAtStart) {
         return;
       }
+      if (serverGame()) serverFailed = true;
       statusMessage = error instanceof Error ? error.message : String(error);
       statusMessageIsError = true;
       renderGame();
@@ -1615,6 +1684,7 @@ export function createPlayMode(options = {}) {
   }
 
   function ensurePostGameAnalysis() {
+    if (serverGame() && (!serverAllowed || serverFailed)) return;
     preparePostGameTurns();
     if (
       !active ||
@@ -1642,21 +1712,18 @@ export function createPlayMode(options = {}) {
     renderGame();
 
     try {
-      if (guessCandidateExecutor) {
-        const scores = await Promise.all(
-          turnsAtStart.map((turn) =>
-            guessCandidateExecutor({
-              cards: gameAtStart.cards.map(({ layoutId, word }) => ({
-                layoutId,
-                word,
-                done: false,
-              })),
-              clue: turn.clue,
-              clueNumber: turn.number,
-              language: gameAtStart.language ?? LANGUAGE.ENGLISH,
-            }),
-          ),
-        );
+      if (serverGame() || guessCandidateExecutor) {
+        const cards = gameAtStart.cards.map(({ layoutId, word }) => ({ layoutId, word, done: false }));
+        const scores = serverGame()
+          ? await serverGuesses(cards, turnsAtStart.map(({ clue, actor }) => ({ clue, actor })), true)
+          : await Promise.all(turnsAtStart.map((turn) =>
+              guessCandidateExecutor({
+                cards,
+                clue: turn.clue,
+                clueNumber: turn.number,
+                language: gameAtStart.language ?? LANGUAGE.ENGLISH,
+              }),
+            ));
         if (runId !== postGameAnalysisRun || game !== gameAtStart) {
           return;
         }
@@ -1751,6 +1818,7 @@ export function createPlayMode(options = {}) {
         return;
       }
       postGameAnalysisState = "error";
+      if (serverGame()) serverFailed = true;
       postGameAnalysisMessage =
         error instanceof Error ? error.message : String(error);
     }
@@ -1761,6 +1829,7 @@ export function createPlayMode(options = {}) {
     delay = botActionAfterHistoryMove ? BOT_ACTION_AFTER_UNDO_DELAY : BOT_ACTION_DELAY,
   ) {
     window.clearTimeout(botTimer);
+    if (serverGame() && (!serverAllowed || serverFailed)) return;
     if (!active || !game || game.phase === GAME_PHASE.COMPLETE || botBusy) {
       return;
     }
@@ -1873,6 +1942,7 @@ export function createPlayMode(options = {}) {
                 !game.cards.find((card) => card.layoutId === layoutId)?.done,
             )
           : await buildBotGuessCandidates(game.currentTurn.clue);
+        if (game !== gameAtStart || !active) return;
         if (game.developerMode) {
           game = recordCurrentClueDeveloperDiagnostics(game, {
             diagnosticsVersion: 1,
@@ -1969,8 +2039,13 @@ export function createPlayMode(options = {}) {
           game.phase === GAME_PHASE.COMPLETE,
       });
     } catch (error) {
+      if (game !== gameAtStart) return;
       statusMessage = error instanceof Error ? error.message : String(error);
       statusMessageIsError = true;
+      if (serverGame()) {
+        serverFailed = true;
+        return;
+      }
     } finally {
       botBusy = false;
       renderGame();
@@ -1996,6 +2071,14 @@ export function createPlayMode(options = {}) {
       includeRevealed = false,
     } = {},
   ) {
+    if (serverGame()) {
+      if (!serverAllowed || serverFailed) throw new Error(translate(gameLanguage(), "serverUnavailable"));
+      return guessTurn(
+        game.cards.map(({ word, layoutId, done }) => ({ word, layoutId, done })),
+        { clue, actor: game.currentTurn.actor },
+        includeRevealed,
+      );
+    }
     if (game && guessCandidateExecutor) {
       return guessCandidateExecutor({
         cards: game.cards.map(({ layoutId, word, done }) => ({
@@ -2081,6 +2164,15 @@ export function createPlayMode(options = {}) {
     if (!game) {
       return;
     }
+    elements.serverAccess.hidden = !serverGame() || (serverAllowed && !serverFailed);
+    if (!elements.serverAccess.hidden) {
+      elements.serverMessage.textContent = translate(gameLanguage(),
+        serverAvailable && !serverFailed ? "serverPrivacy" : "serverUnavailable");
+      elements.serverAllow.hidden = !serverAvailable;
+      elements.serverAllow.textContent = translate(gameLanguage(), serverFailed ? "serverRetry" : "serverAllow");
+    }
+    if (serverGame()) elements.clueInput.maxLength = 80;
+    else elements.clueInput.removeAttribute("maxlength");
     preparePostGameTurns();
     const selectedTurn = turnAnalysisEnabled()
       ? postGameTurns[selectedPostGameTurn] ?? null
@@ -2539,7 +2631,8 @@ export function createPlayMode(options = {}) {
     ) {
       return;
     }
-    if (!guessCandidateExecutor && (!boardVectors || !clueIndex)) {
+    if (serverGame() && (!serverAllowed || serverFailed)) return;
+    if (!serverGame() && !guessCandidateExecutor && (!boardVectors || !clueIndex)) {
       return;
     }
     const key = currentClueDiagnosticsKey();
@@ -3761,7 +3854,9 @@ function settingsLabel(
   settings,
   language,
 ) {
-  const model = modelOption(settings.modelId);
+  const model = settings.modelId === SERVER_MODEL_ID
+    ? { label: translate(language, "serverBots") }
+    : modelOption(settings.modelId);
   const style = translate(
     language,
     settings.cluePolicy === "hybrid"

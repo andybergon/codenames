@@ -2,7 +2,7 @@
 
 ## 1. Decision
 
-Use the existing BGE-small 10k option for a faster English game. This keeps the encoder and reduces the number of clues searched. Bekko A8M is interesting for interpreting two-target clues. The static models favor very fast encoding at a cost in association quality. No new model was enabled.
+Keep BGE-small 30k with the [optimized scorer](scoring.md). The measurements below predate that change. Bekko A8M is interesting for interpreting two-target clues. The static models favor very fast encoding at a cost in association quality. No Bekko model was enabled.
 
 ## 2. Warm local measurements
 

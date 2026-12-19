@@ -1944,7 +1944,9 @@ async function loadOperativeContext({
       model: activeManifest.model,
     };
   }
-  const operativeDirectoryLabel = `public/data/model-lab/${modelId}`;
+  const operativeDirectoryLabel = modelId === "gemma2"
+    ? ".cache/embedding-experiments/gemma2/index"
+    : `public/data/model-lab/${modelId}`;
   const operativeDirectory = resolve(ROOT, operativeDirectoryLabel);
   const operativeManifestBytes = await readFile(
     resolve(operativeDirectory, "manifest.json"),
@@ -2008,11 +2010,13 @@ async function loadOperativeContext({
       "The operative and spymaster clue vocabularies do not match.",
     );
   }
-  const raw = await embedTerms(words, { model: operativeManifest.model });
-  const centered = centerEmbeddings(
-    raw,
-    operativeClueIndex.centering.mean,
-  );
+  const precomputed = operativeManifest.embeddingRuntime === "precomputed";
+  const centered = precomputed
+    ? await loadPrecomputedBoardVectors(operativeDirectory, operativeManifest, words)
+    : centerEmbeddings(
+        await embedTerms(words, { model: operativeManifest.model }),
+        operativeClueIndex.centering.mean,
+      );
   return {
     asset: modelIndexAsset({
       id: modelId,
@@ -2021,6 +2025,10 @@ async function loadOperativeContext({
       manifestBytes: operativeManifestBytes,
       selectedShards: selectedOperativeShards,
       shardArtifacts: operativeShardArtifacts,
+      auxiliaryArtifacts: precomputed
+        ? [await readAsset(resolve(operativeDirectory, operativeManifest.boardVectors.file),
+            operativeManifest.boardVectors.file)]
+        : [],
     }),
     vectorByWord: new Map(
       words.map((word, index) => [word, centered[index]]),

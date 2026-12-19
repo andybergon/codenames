@@ -32,11 +32,21 @@ flowchart LR
   API --> OpenAI["🧠 OpenAI"]
 ```
 
-The runtime embeds only active board words. Guessed cards are excluded from embeddings, candidate legality, role counts, target combinations, and later recommendations.
+The runtime may embed all board words for diagnostics and replay. Guessed cards are excluded from candidate legality, role counts, target combinations, and later recommendations.
 
 Train and Play score both teams with a pair-scoped similarity workspace. Candidate-to-board rows and board-to-board similarities are reused only within that pair and only with matching language and calibration. Each side still owns its legality exclusions, hazards, overrides, and ranking. No workspace survives a board or model change.
 
 Scoring preflights at most 511 target groups and 51,100,000 group/candidate visits per side, covering nine remaining targets at the largest 100,000-clue picker setting. Oversized custom Train boards remain editable but stop before model loading or combination allocation. Play rejects oversized active boards before persistence; completed historical boards retain history-only review.
+
+Each pair computes the board's forbidden forms once per language and applies each team's exclusions separately. The similarity loop feeds each quantized clue component into four independent card accumulators in dimension order. Each target has a bit per legal candidate at the existing 0.04 minimum. Intersecting those bits eliminates exactly the candidates that would fail the weakest-target check. The remaining candidates enter the top 40 in original order, including ties. Overrides build their own masks. See the [matched 30k measurements](evaluations/association-study/scoring.md).
+
+## Private server play
+
+The private preview is a separate, optional host for English Play. Install dependencies and prepare the [local Gemma checkpoint, Python environment, centering manifest and BGE cache](evaluations/association-study/reproduce.md#1-prepare-and-validate-the-term-list). Use the pinned Gemma revision and the 30k corpus. Run `npm run build` then `npm run serve:gemma` from the repository root. The host binds to loopback on port 3535 by default. Set `PORT` to change it. For a trusted private HTTPS reverse proxy, set `TREATS_HOST` to its exact hostname. Keep this unauthenticated host off the public internet. It serves the compiled app and the inference endpoint only. Paid explanations, analytics ingestion and calibration sync require the normal backend and are unavailable on this host.
+
+Choose **Settings → All bots → Run bots → Server**. Local remains the default. Train and Italian Play keep their browser models. A new server game uses the 30k BGE-small index, direct similarity and the selected gameplay settings. A human Owner's clue goes to a persistent text-only EmbeddingGemma 2 worker for guessing. BGE-small handles bot-authored clues. A player in the pet seat therefore sees BGE-generated clues. These choices follow the [clue transfer screen](evaluations/association-study/scoring.md#2-guesser-selection).
+
+The same-origin Owner request includes words, roles, reveal flags, layout IDs and each team's excluded clues. The separate guess requests contain the public words and clues grouped by author. The browser removes revealed cards and applies guess policy. The client shares one pending or completed similarity row per turn. The server serializes requests, accepts at most four outstanding, validates board limits, and caps each request at 32 KiB. No model weights or clue index are needed by the phone for server play. The human clue input is limited to 80 characters. An unavailable server pauses the action and exposes a retry. A shared link or resumed session requires a fresh opt-in before inference.
 
 ## Public resource budgets
 

@@ -8,3 +8,6 @@
 <!-- llm-benchmark:2026-12-19-bekko:start -->
 | 2026-12-19 | 2026-12-19-bekko | 2 · Screen | Embedding model with its tokenizer and ONNX weights | complete | $0 | $0 | `286573237286` | [JSON](bekko-transfer.json) · [Markdown](bekko-transfer.md) · [HTML](bekko-transfer.html) |
 <!-- llm-benchmark:2026-12-19-bekko:end -->
+<!-- llm-benchmark:2026-12-19-server-guesser:start -->
+| 2026-12-19 | 2026-12-19-server-guesser | 2 · Screen | Direct guesser embedding index | complete | $0 | $0 | `2db2ad6acf0e` | [JSON](server-guesser.json) · [Markdown](server-guesser.md) · [HTML](server-guesser.html) |
+<!-- llm-benchmark:2026-12-19-server-guesser:end -->

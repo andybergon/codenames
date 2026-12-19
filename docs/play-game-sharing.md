@@ -62,7 +62,12 @@ Standard operative variation. Version 2 stores clue reuse and retains Standard
 variation. Version 3 stores both clue reuse and the explicit `none` or
 `standard` variation. Version 4 adds the explicit `guarded` or `direct`
 operative concept ranking. Older settings versions retain historical direct
-ranking. Format version 2 keeps its required final outcome.
+ranking. Settings version 5 is reserved for English private server games.
+It preserves the ten positions from version 4, with model `bge-gemma-v1`,
+30,000 clues, and direct similarity. Local games still encode version 4.
+The game code carries neither server credentials nor consent. Shared and
+resumed games wait for **Use server** on a compatible private host.
+Format version 2 keeps its required final outcome.
 Format version 3 permits a `null` outcome only when replay ends in an active
 phase.
 

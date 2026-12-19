@@ -57,7 +57,8 @@ export const DEFAULT_PLAY_BOT_SETTINGS = Object.freeze({
   bonusGuesses: PLAY_BONUS_POLICY.PASS,
 });
 
-const MODEL_IDS = new Set(PICKER_MODEL_OPTIONS.map(({ id }) => id));
+export const SERVER_MODEL_ID = "bge-gemma-v1";
+const MODEL_IDS = new Set([...PICKER_MODEL_OPTIONS.map(({ id }) => id), SERVER_MODEL_ID]);
 const CANDIDATE_COUNTS = new Set(CANDIDATE_OPTIONS.map(({ count }) => count));
 const ITALIAN_CANDIDATE_COUNTS = new Set(
   ITALIAN_CANDIDATE_OPTIONS.map(({ count }) => count),
@@ -86,6 +87,7 @@ export function normalizePlayBotSettings(
   language = LANGUAGE.ENGLISH,
 ) {
   const italian = language === LANGUAGE.ITALIAN;
+  const server = !italian && value.modelId === SERVER_MODEL_ID;
   const defaultModelId = italian
     ? ITALIAN_MODEL_ID
     : DEFAULT_PLAY_BOT_SETTINGS.modelId;
@@ -102,7 +104,7 @@ export function normalizePlayBotSettings(
     modelId: modelIds.has(value.modelId)
       ? value.modelId
       : defaultModelId,
-    candidateCount: candidateCounts.has(candidateCount)
+    candidateCount: !server && candidateCounts.has(candidateCount)
       ? candidateCount
       : defaultCandidateCount,
     cluePolicy: CLUE_POLICIES.has(value.cluePolicy)
@@ -120,9 +122,11 @@ export function normalizePlayBotSettings(
     operativeAggression: OPERATIVE_AGGRESSIONS.has(value.operativeAggression)
       ? value.operativeAggression
       : DEFAULT_PLAY_BOT_SETTINGS.operativeAggression,
-    operativeConcepts: CONCEPT_RANKING_VALUES.has(value.operativeConcepts)
-      ? value.operativeConcepts
-      : DEFAULT_PLAY_BOT_SETTINGS.operativeConcepts,
+    operativeConcepts: server
+      ? PLAY_CONCEPT_RANKING.DIRECT
+      : CONCEPT_RANKING_VALUES.has(value.operativeConcepts)
+        ? value.operativeConcepts
+        : DEFAULT_PLAY_BOT_SETTINGS.operativeConcepts,
     operativeNoise: OPERATIVE_NOISE_VALUES.has(value.operativeNoise)
       ? value.operativeNoise
       : DEFAULT_PLAY_BOT_SETTINGS.operativeNoise,

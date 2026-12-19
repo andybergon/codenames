@@ -3813,6 +3813,36 @@ h3 {
   text-transform: uppercase;
 }
 
+.play-setting[hidden] {
+  display: none;
+}
+
+#play-inference-note, #play-server-access {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  font-weight: 500;
+  text-transform: none;
+}
+
+#play-server-access:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--input-line);
+  border-radius: 8px;
+}
+
+#play-inference-setting::after {
+  top: 47px;
+  bottom: auto;
+}
+
+#play-inference-setting select {
+  min-height: 44px;
+}
+
 .play-setting-checkbox {
   display: grid;
   align-items: flex-start;
@@ -5973,7 +6003,7 @@ button.play-card:not(:disabled):hover {
     font-size: 0.68rem;
   }
 
-  .word-set-switch button span {
+  .word-set-switch button span:not([data-i18n]) {
     display: none;
   }
 
