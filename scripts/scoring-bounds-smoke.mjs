@@ -77,4 +77,29 @@ for (const cards of [sample.cards, sample.cards.map((card, index) => ({ ...card,
   }
 }
 assert.doesNotThrow(() => assertAnalysisBudget(sample.cards, 100000));
+// Exercise sign bits, partial blocks, the 40-entry tie cutoff and a
+// multi-target override crossing the minimum similarity threshold.
+const tieIndex = {
+  dimensions: 1, quantization: { scale: 100 },
+  clues: Array.from({ length: 97 }, (_, i) => `test${i}`),
+  frequencies: Array(97).fill(4), vectors: new Int8Array(97).fill(50),
+};
+const tieBoard = sample.cards.slice(0, 3).map((card, i) => ({
+  ...card, team: i === 2 ? "enemy" : "friendly",
+}));
+const tieVectors = [[1], [1], [-1]];
+const scoreTies = (options = {}) =>
+  analyzeEmbeddedBoard(tieBoard, tieVectors, tieIndex, options).suggestions;
+assert.equal(scoreTies()[0].clue, "test0");
+for (const position of [31, 32, 63, 64, 96]) {
+  tieIndex.vectors[position] = 90;
+  assert.equal(scoreTies()[0].clue, `test${position}`);
+  tieIndex.vectors[position] = 50;
+}
+tieIndex.vectors.fill(3);
+assert.deepEqual(scoreTies(), []);
+const promoted = scoreTies({ candidateSimilarityOverrides: {
+  rows: new Map([[96, new Map([[0, 0.6], [1, 0.6], [2, -0.5]])]]),
+} });
+assert.deepEqual(promoted.map(({ clue, number }) => [clue, number]), [["test96", 2]]);
 console.log(JSON.stringify({ result: "passed", exactOutputComparisons: 10, ordinaryVectorReads: ordinaryReads, pairedVectorReads: pairedReads, oversizedVectorReads: 0 }));

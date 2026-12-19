@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-13T03:27:11.011Z",
+  "generatedAt": "2026-12-19T06:02:51.803Z",
   "metric": "Exact normalized single-word human clue presence in the generated candidate prefix. This measures vocabulary coverage, not end-to-end ranking quality.",
   "datasets": {
     "culturalCodes": 7703,

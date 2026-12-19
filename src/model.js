@@ -83,6 +83,7 @@ function analyzeBoard(board, boardVectors, clueIndex, options, workspace) {
   const candidateIndices = buildLegalCandidateIndices(
     entries,
     clueIndex.clues,
+    workspace,
     options.language,
     options.excludedClues,
   );
@@ -113,6 +114,7 @@ function analyzeBoard(board, boardVectors, clueIndex, options, workspace) {
     candidateIndices,
     candidateSimilarities,
     entries,
+    friendlies,
     hazards,
     clueIndex,
   });
@@ -129,6 +131,7 @@ function analyzeBoard(board, boardVectors, clueIndex, options, workspace) {
           candidateIndices,
           candidateSimilarities: overriddenCandidateSimilarities,
           entries,
+          friendlies,
           hazards,
           clueIndex,
         });
@@ -245,22 +248,24 @@ function emptyAnalysis(friendlyTotal, candidateTotal) {
 function buildLegalCandidateIndices(
   entries,
   clues,
+  workspace,
   language = LANGUAGE.ENGLISH,
   excludedClues = [],
 ) {
-  const boardWords = entries.map((entry) => normalizeTerm(entry.word));
-  const candidateIndices = [];
-  const isForbidden = buildClueLegalityFilter(boardWords, language);
+  const key = `legal:${language}`;
+  if (!workspace.has(key)) {
+    const boardWords = entries.map((entry) => normalizeTerm(entry.word));
+    const isForbidden = buildClueLegalityFilter(boardWords, language);
+    const indices = [];
+    clues.forEach((clue, index) => {
+      if (!isForbidden(normalizeTerm(clue))) indices.push(index);
+    });
+    workspace.set(key, indices);
+  }
+  const legal = workspace.get(key);
+  if (!excludedClues.length) return legal;
   const excluded = new Set(excludedClues.map((clue) => normalizeTerm(clue)));
-
-  clues.forEach((clue, candidateIndex) => {
-    const normalizedClue = normalizeTerm(clue);
-    if (!excluded.has(normalizedClue) && !isForbidden(normalizedClue)) {
-      candidateIndices.push(candidateIndex);
-    }
-  });
-
-  return candidateIndices;
+  return legal.filter((index) => !excluded.has(normalizeTerm(clues[index])));
 }
 
 const KNOWN_COMPOUND_COMPONENTS = new Map(
@@ -391,6 +396,12 @@ function buildClueLegalityFilter(
       normalizeTerm(word).replaceAll(" ", ""),
     );
     const boardWordSet = new Set(compactBoardWords);
+    const related = new Set();
+    if (includeLexicalFamilies) {
+      for (const word of compactBoardWords) {
+        for (const form of ENGLISH_WORD_RELATIONS.get(word) ?? []) related.add(form);
+      }
+    }
     const boardStemSet = new Set(compactBoardWords.map(simpleStem));
     const boardInflections = new Set(
       compactBoardWords.flatMap(simpleInflections),
@@ -406,9 +417,8 @@ function buildClueLegalityFilter(
         boardInflections.has(compactClue) ||
         boardDerivations.has(compactClue) ||
         (includeLexicalFamilies &&
-          compactBoardWords.some((compactWord) =>
-            areEnglishWordFormsRelated(compactClue, compactWord),
-          )) ||
+          (related.has(compactClue) ||
+            ENGLISH_WORD_RELATIONS.get(compactClue)?.some((word) => boardWordSet.has(word)))) ||
         simpleInflections(compactClue).some((form) =>
           boardWordSet.has(form),
         ) ||
@@ -436,14 +446,15 @@ function buildClueLegalityFilter(
     };
   }
 
+  const forms = boardWords.map((word) => {
+    const compactWord = foldAccents(normalizeTerm(word)).replaceAll(" ", "");
+    return { compactWord, wordStem: simpleStem(compactWord, language) };
+  });
   return (clue) => {
     const compactClue = foldAccents(normalizeTerm(clue)).replaceAll(" ", "");
     const clueStem = simpleStem(compactClue, language);
 
-    return boardWords.some((word) => {
-      const compactWord = foldAccents(normalizeTerm(word)).replaceAll(" ", "");
-      const wordStem = simpleStem(compactWord, language);
-
+    return forms.some(({ compactWord, wordStem }) => {
       if (compactClue === compactWord || clueStem === wordStem) {
         return true;
       }
@@ -621,13 +632,6 @@ function simpleAgentNouns(value) {
   return forms;
 }
 
-function areEnglishWordFormsRelated(left, right) {
-  return (
-    ENGLISH_WORD_RELATIONS.get(left)?.includes(right) === true ||
-    ENGLISH_WORD_RELATIONS.get(right)?.includes(left) === true
-  );
-}
-
 function shouldDoubleFinalConsonant(value) {
   return (
     value.length >= 3 &&
@@ -663,6 +667,16 @@ function buildCandidateSimilarities(
   existingSimilarities,
 ) {
   const similarities = existingSimilarities ?? new Float32Array(clueIndex.clues.length * entries.length);
+  if (!candidateIndices.length) return similarities;
+  const { dimensions, vectors } = clueIndex;
+  // Interleave four cards so each quantized component feeds independent
+  // accumulators. Each dot product still adds in original dimension order.
+  const blocks = new Float64Array(Math.ceil(entries.length / 4) * 4 * dimensions);
+  for (const { entryIndex, vector } of entries) {
+    const start = (entryIndex & ~3) * dimensions + (entryIndex & 3);
+    for (let d = 0; d < dimensions; d++) blocks[start + 4 * d] = vector[d];
+  }
+  const totals = new Float64Array(entries.length + 3);
   const scale = clueIndex.quantization.scale;
   const useItalianGuard = language === LANGUAGE.ITALIAN;
   const entryForms = useItalianGuard
@@ -676,13 +690,23 @@ function buildCandidateSimilarities(
       ? italianOrthographicForm(clueIndex.clues[candidateIndex])
       : null;
 
-    for (const entry of entries) {
-      let total = 0;
-      for (let dimension = 0; dimension < clueIndex.dimensions; dimension += 1) {
-        total += clueIndex.vectors[vectorOffset + dimension] * entry.vector[dimension];
+    for (let i = 0; i < entries.length; i += 4) {
+      let a = 0, b = 0, c = 0, d = 0;
+      for (let j = 0, k = i * dimensions; j < dimensions; j++, k += 4) {
+        const weight = vectors[vectorOffset + j];
+        a += weight * blocks[k];
+        b += weight * blocks[k + 1];
+        c += weight * blocks[k + 2];
+        d += weight * blocks[k + 3];
       }
+      totals[i] = a;
+      totals[i + 1] = b;
+      totals[i + 2] = c;
+      totals[i + 3] = d;
+    }
+    for (const entry of entries) {
       const calibratedSimilarity = calibrateSimilarity(
-        total / scale,
+        totals[entry.entryIndex] / scale,
         similarityCalibration,
       );
       similarities[rowOffset + entry.entryIndex] = useItalianGuard
@@ -757,11 +781,23 @@ function prepareCandidates({
   candidateIndices,
   candidateSimilarities,
   entries,
+  friendlies,
   hazards,
   clueIndex,
 }) {
-  return candidateIndices.map((candidateIndex) => {
+  // One bit per legal clue. Intersection applies the exact minimum-target
+  // test to 32 clues at a time, keeping the original tie order.
+  const eligible = [];
+  for (const target of friendlies) {
+    eligible[target.entryIndex] = new Uint32Array(Math.ceil(candidateIndices.length / 32));
+  }
+  const candidates = candidateIndices.map((candidateIndex, position) => {
     const rowOffset = candidateIndex * entries.length;
+    for (const target of friendlies) {
+      if (candidateSimilarities[rowOffset + target.entryIndex] >= 0.04) {
+        eligible[target.entryIndex][position >>> 5] |= 1 << (position & 31);
+      }
+    }
     let closestDanger = null;
     let assassin = null;
 
@@ -791,6 +827,7 @@ function prepareCandidates({
       assassin,
     };
   });
+  return { candidates, eligible };
 }
 
 function rankSuggestions({
@@ -888,7 +925,20 @@ function shortlistCandidates(
 ) {
   const shortlist = [];
 
-  for (const candidate of preparedCandidates) {
+  const { candidates, eligible } = preparedCandidates;
+  const masks = context.targets.map((target) => eligible[target.entryIndex]);
+  for (let block = 0; block < masks[0].length; block++) {
+    let bits = masks[0][block];
+    for (let t = 1; t < masks.length && bits; t++) bits &= masks[t][block];
+    while (bits) {
+      const position = block * 32 + 31 - Math.clz32(bits & -bits);
+      bits &= bits - 1;
+      consider(candidates[position]);
+    }
+  }
+  return shortlist.map((entry) => entry.candidate);
+
+  function consider(candidate) {
     const rowOffset = candidate.candidateIndex * entryCount;
     let minTarget = Infinity;
     let targetTotal = 0;
@@ -899,21 +949,17 @@ function shortlistCandidates(
       targetTotal += sim;
     }
 
-    if (minTarget < 0.04) {
-      continue;
-    }
-
     const avgTarget = targetTotal / context.targets.length;
     const margin = minTarget - candidate.closestDanger.weighted;
     const quickScore =
       avgTarget + minTarget * 0.7 + margin * 1.4 + candidate.familiarity * 0.015;
 
-    insertRanked(shortlist, { candidate, quickScore }, SHORTLIST_SIZE, (left, right) =>
-      right.quickScore - left.quickScore,
-    );
+    if (shortlist.length === SHORTLIST_SIZE && quickScore <= shortlist[SHORTLIST_SIZE - 1].quickScore) return;
+    let i = shortlist.length;
+    while (i > 0 && shortlist[i - 1].quickScore < quickScore) i--;
+    shortlist.splice(i, 0, { candidate, quickScore });
+    if (shortlist.length > SHORTLIST_SIZE) shortlist.pop();
   }
-
-  return shortlist.map((entry) => entry.candidate);
 }
 
 function scoreCandidate({ candidate, context, candidateSimilarities, entryCount }) {
