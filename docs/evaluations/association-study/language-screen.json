@@ -1,0 +1,101 @@
+{
+  "sample": "First 300 development turns in NumPy Generator(7461) shuffle. Two opposite public card orders.",
+  "turns": 300,
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+  "device": "local MLX",
+  "code": "0aafb12347812327011ece77a75ce3886f2312d451cddc047361063077e631ec",
+  "prompts": {
+    "board_language.py": "7d2c27eaf844f6fb91471ca56708d74650d294f5cec93d69ed1d88a0785a9ec8",
+    "word_language.py": "6f8bab1611d9b1d2fdd5bc670ec9fd3a179f16c9be57518c486600fd1ccc398e",
+    "context-words.py": "eb287362e2bc2ac7c541bab66c899c3e8f141b0be39beda5720ffe2d5c67619a"
+  },
+  "hashes": {
+    "inputs": "2ae7ef50204da1d7c0a24a65da71f2ecea7a2463c740a8d20cf2f6eacbb8dd94",
+    "letterScores": "1acd828385b4412fc17e1c0ef62c2dbd08f4daf2af431cb234923a2a31e260bc",
+    "wordScores": "bc7bf1242df42e40d27fc6698e18b502e825b32d0f428693dbc4421cdbe26461",
+    "directionalScores": "52a0aa3e7c00ffd72989c5a2f1b6f693e97c2928098f478872dae1238e0149b0"
+  },
+  "order": {
+    "letters": {
+      "differentTop": 149,
+      "singleOrderRecall": [
+        0.501333,
+        0.471333
+      ]
+    },
+    "words": {
+      "differentTop": 138,
+      "singleOrderRecall": [
+        0.472,
+        0.468111
+      ]
+    }
+  },
+  "results": {
+    "gemini": {
+      "recall": 0.767,
+      "exact": 0.716667,
+      "multi": 0.640426,
+      "firstHit": 0.79,
+      "firstAgreement": 0.711864,
+      "avoid": 0.04
+    },
+    "letters": {
+      "recall": 0.548667,
+      "exact": 0.493333,
+      "multi": 0.502128,
+      "firstHit": 0.563333,
+      "firstAgreement": 0.501695,
+      "avoid": 0.066667
+    },
+    "words": {
+      "recall": 0.518667,
+      "exact": 0.47,
+      "multi": 0.480851,
+      "firstHit": 0.536667,
+      "firstAgreement": 0.477966,
+      "avoid": 0.09
+    },
+    "graph": {
+      "recall": 0.793111,
+      "exact": 0.746667,
+      "multi": 0.658156,
+      "firstHit": 0.816667,
+      "firstAgreement": 0.732203,
+      "avoid": 0.036667
+    },
+    "directionalWithLinks": {
+      "recall": 0.807556,
+      "exact": 0.76,
+      "multi": 0.665248,
+      "firstHit": 0.836667,
+      "firstAgreement": 0.755932,
+      "avoid": 0.04
+    },
+    "lettersPlusGemini": {
+      "recall": 0.659778,
+      "exact": 0.61,
+      "multi": 0.636879,
+      "firstHit": 0.676667,
+      "firstAgreement": 0.59322,
+      "avoid": 0.06
+    },
+    "graphPlusWords": {
+      "recall": 0.765889,
+      "exact": 0.716667,
+      "multi": 0.65461,
+      "firstHit": 0.786667,
+      "firstAgreement": 0.705085,
+      "avoid": 0.03
+    },
+    "directionalPlusWords": {
+      "recall": 0.769222,
+      "exact": 0.72,
+      "multi": 0.65461,
+      "firstHit": 0.793333,
+      "firstAgreement": 0.718644,
+      "avoid": 0.04
+    }
+  }
+}

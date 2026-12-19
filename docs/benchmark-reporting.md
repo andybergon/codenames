@@ -131,7 +131,15 @@ Model manifests, every selected index shard, and precomputed auxiliary vector as
 
 When a new behavior-affecting setting is added to Play or the benchmark runner, add it to `scripts/benchmark-configuration.mjs`, its required-field validation, fingerprint tests, and these docs in the same change. Bump `game.simulationContractVersion` when benchmark-only simulation semantics change without a separate exact configuration field.
 
-Canonical configuration schema 2 requires `spymaster.clueReranker`. The embedding-only policy records `null`; a research candidate records its exact CLI, version, selector, no-tools command, adapter hash, prompt and shortlist revisions, timeout, concurrency, and no-fallback policy. Schema 1 remains valid only for the historical artifacts created before this field existed.
+Canonical configuration schema 2 requires `spymaster.clueReranker`. The embedding-only policy records `null`. A subscription candidate records its exact CLI, version, selector, no-tools command, adapter hash, prompt and shortlist revisions, timeout, concurrency, and no-fallback policy. Schema 1 remains valid only for the historical artifacts created before this field existed.
+
+### Offline predicted guessers
+
+The [English strategy experiment](evaluations/association-study/strategies.md) uses the local `expected-friendly-prefix-v1` search only on custom English Core comparisons at offsets starting at 5,200. Use `--listener-search four` to score both sides. A one-sided duel also specifies `--listener-side blue` or `--listener-side red`. The other side uses production BGE hybrid scoring and six results per target size. Play both color assignments on every board and resample both games as one observation.
+
+The hybrid scoring identifier must match the search identifier. The identity records the selector, configuration including listener models, transport, selected side, opposition when applicable, SHA-256 digests of the search and adapter code, and the private table manifest. The shortlist size must agree with `resultsPerTargetSize`. The alternative scoring function, its shortlist and its thresholds together define one Owner algorithm. A comparison between algorithms does not isolate an individual coefficient.
+
+Use the [reproduction guide](evaluations/association-study/strategy-reproduction.md) to generate the local evidence. The custom games, recorded-turn fits and offline tuning forms are ineligible for promotion. The automatic index of ambition, momentum, suspense and flow measures a heuristic. Only players can supply enjoyment ratings.
 
 ### Subscription CLI research screen
 

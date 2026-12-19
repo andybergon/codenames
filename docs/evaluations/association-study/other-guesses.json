@@ -1,0 +1,531 @@
+{
+  "code": "72c4efe87c2e6e04e15888c46a44481c5d8f5ae35dbb4e2465fa9d5b924246ec",
+  "language": {
+    "model": "545dc4251c05440727734bcd94334791f6ab0192",
+    "public": "a0ec7004f6f15e46797644d404781c9744ba39e510070fca975c6ed998261678",
+    "file": "d3c609c28ff1a5291a294d8cd9fc70ee252b2d40af7fe63f52d1eecd86548a09",
+    "implementation": "6f8bab1611d9b1d2fdd5bc670ec9fd3a179f16c9be57518c486600fd1ccc398e"
+  },
+  "metric": "Mean across boards and clues of the fraction of top-N cards also in each recorded first N, averaged over responses per clue.",
+  "sources": {
+    "strategyHumanClues": {
+      "metadata": {
+        "name": "Strategy and Structure, human clues",
+        "repository": "https://github.com/NoahPrescott/Codenames-Strategy-and-Structure",
+        "commit": "936b9f412fa0368f84800dd46f66d493d623418c",
+        "boards": 400,
+        "responses": 4009
+      },
+      "turns": 400,
+      "boards": 400,
+      "responses": 4009,
+      "models": {
+        "gemini": {
+          "overlap": 0.720965,
+          "first": 0.458957,
+          "recall": 0.744167
+        },
+        "gemma": {
+          "overlap": 0.700418,
+          "first": 0.44451,
+          "recall": 0.730833
+        },
+        "BGE": {
+          "overlap": 0.614988,
+          "first": 0.413991,
+          "recall": 0.624167
+        },
+        "Cloud links": {
+          "overlap": 0.72708,
+          "first": 0.460189,
+          "recall": 0.751667,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 400,
+            "groups": 400,
+            "delta": 0.006115,
+            "interval": [
+              -0.001956,
+              0.014268
+            ]
+          },
+          "byFamily": {
+            "n": 400,
+            "groups": 264,
+            "delta": 0.006115,
+            "interval": [
+              -0.002222,
+              0.014974
+            ]
+          }
+        },
+        "Rank 16": {
+          "overlap": 0.723598,
+          "first": 0.459986,
+          "recall": 0.749167,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 400,
+            "groups": 400,
+            "delta": 0.002633,
+            "interval": [
+              -0.005955,
+              0.01101
+            ]
+          },
+          "byFamily": {
+            "n": 400,
+            "groups": 264,
+            "delta": 0.002633,
+            "interval": [
+              -0.006691,
+              0.011796
+            ]
+          }
+        },
+        "Local links": {
+          "overlap": 0.706805,
+          "first": 0.456538,
+          "recall": 0.739167,
+          "reference": "gemma",
+          "byBoard": {
+            "n": 400,
+            "groups": 400,
+            "delta": 0.006386,
+            "interval": [
+              -0.003894,
+              0.016539
+            ]
+          },
+          "byFamily": {
+            "n": 400,
+            "groups": 264,
+            "delta": 0.006386,
+            "interval": [
+              -0.004421,
+              0.016767
+            ]
+          }
+        },
+        "All links": {
+          "overlap": 0.728843,
+          "first": 0.469905,
+          "recall": 0.7575,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 400,
+            "groups": 400,
+            "delta": 0.007878,
+            "interval": [
+              -0.000462,
+              0.016442
+            ]
+          },
+          "byFamily": {
+            "n": 400,
+            "groups": 264,
+            "delta": 0.007878,
+            "interval": [
+              -0.000654,
+              0.016518
+            ]
+          }
+        },
+        "LM + links": {
+          "overlap": 0.735047,
+          "first": 0.471696,
+          "recall": 0.765,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 400,
+            "groups": 400,
+            "delta": 0.014082,
+            "interval": [
+              0.000676,
+              0.02734
+            ]
+          },
+          "byFamily": {
+            "n": 400,
+            "groups": 264,
+            "delta": 0.014082,
+            "interval": [
+              0.000476,
+              0.029884
+            ]
+          }
+        },
+        "Listener fit": {
+          "overlap": 0.726693,
+          "first": 0.461187,
+          "recall": 0.7525,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 400,
+            "groups": 400,
+            "delta": 0.005728,
+            "interval": [
+              -0.002243,
+              0.01365
+            ]
+          },
+          "byFamily": {
+            "n": 400,
+            "groups": 264,
+            "delta": 0.005728,
+            "interval": [
+              -0.002388,
+              0.014337
+            ]
+          }
+        }
+      }
+    },
+    "strategyGptClues": {
+      "metadata": {
+        "name": "Strategy and Structure, GPT-4o clues",
+        "repository": "https://github.com/NoahPrescott/Codenames-Strategy-and-Structure",
+        "commit": "936b9f412fa0368f84800dd46f66d493d623418c",
+        "boards": 400,
+        "responses": 2327
+      },
+      "turns": 400,
+      "boards": 400,
+      "responses": 2327,
+      "models": {
+        "gemini": {
+          "overlap": 0.728234,
+          "first": 0.532056,
+          "recall": 0.758333
+        },
+        "gemma": {
+          "overlap": 0.699382,
+          "first": 0.515252,
+          "recall": 0.731667
+        },
+        "BGE": {
+          "overlap": 0.630016,
+          "first": 0.459614,
+          "recall": 0.6575
+        },
+        "Cloud links": {
+          "overlap": 0.732418,
+          "first": 0.523411,
+          "recall": 0.756667,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 400,
+            "groups": 400,
+            "delta": 0.004184,
+            "interval": [
+              -0.002982,
+              0.01171
+            ]
+          },
+          "byFamily": {
+            "n": 400,
+            "groups": 153,
+            "delta": 0.004184,
+            "interval": [
+              -0.004234,
+              0.012155
+            ]
+          }
+        },
+        "Rank 16": {
+          "overlap": 0.73445,
+          "first": 0.523927,
+          "recall": 0.756667,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 400,
+            "groups": 400,
+            "delta": 0.006216,
+            "interval": [
+              -0.001555,
+              0.014079
+            ]
+          },
+          "byFamily": {
+            "n": 400,
+            "groups": 153,
+            "delta": 0.006216,
+            "interval": [
+              -0.003037,
+              0.015188
+            ]
+          }
+        },
+        "Local links": {
+          "overlap": 0.718589,
+          "first": 0.521002,
+          "recall": 0.74,
+          "reference": "gemma",
+          "byBoard": {
+            "n": 400,
+            "groups": 400,
+            "delta": 0.019207,
+            "interval": [
+              0.009155,
+              0.029381
+            ]
+          },
+          "byFamily": {
+            "n": 400,
+            "groups": 153,
+            "delta": 0.019207,
+            "interval": [
+              0.008088,
+              0.031945
+            ]
+          }
+        },
+        "All links": {
+          "overlap": 0.733495,
+          "first": 0.518245,
+          "recall": 0.755,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 400,
+            "groups": 400,
+            "delta": 0.005261,
+            "interval": [
+              -0.00242,
+              0.013322
+            ]
+          },
+          "byFamily": {
+            "n": 400,
+            "groups": 153,
+            "delta": 0.005261,
+            "interval": [
+              -0.003116,
+              0.013529
+            ]
+          }
+        },
+        "LM + links": {
+          "overlap": 0.748969,
+          "first": 0.52565,
+          "recall": 0.7775,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 400,
+            "groups": 400,
+            "delta": 0.020735,
+            "interval": [
+              0.010056,
+              0.031253
+            ]
+          },
+          "byFamily": {
+            "n": 400,
+            "groups": 153,
+            "delta": 0.020735,
+            "interval": [
+              0.010253,
+              0.031191
+            ]
+          }
+        },
+        "Listener fit": {
+          "overlap": 0.727429,
+          "first": 0.524372,
+          "recall": 0.75,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 400,
+            "groups": 400,
+            "delta": -0.000806,
+            "interval": [
+              -0.008746,
+              0.007178
+            ]
+          },
+          "byFamily": {
+            "n": 400,
+            "groups": 153,
+            "delta": -0.000806,
+            "interval": [
+              -0.009347,
+              0.007219
+            ]
+          }
+        }
+      }
+    },
+    "cooccurrence": {
+      "metadata": {
+        "name": "Codenames as a Game of Co-occurrence Counting, English",
+        "repository": "https://github.com/xerevity/CodeNamesAgent",
+        "commit": "1902049d9a5e3fa9c7b1b78b4340c648a780b920",
+        "clueBoards": 367,
+        "responses": 443
+      },
+      "turns": 367,
+      "boards": 98,
+      "responses": 443,
+      "models": {
+        "gemini": {
+          "overlap": 0.451635,
+          "first": 0.368302,
+          "team": 0.770663
+        },
+        "gemma": {
+          "overlap": 0.458598,
+          "first": 0.368756,
+          "team": 0.757039
+        },
+        "BGE": {
+          "overlap": 0.408417,
+          "first": 0.332425,
+          "team": 0.741599
+        },
+        "Cloud links": {
+          "overlap": 0.461626,
+          "first": 0.380563,
+          "team": 0.782016,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 367,
+            "groups": 98,
+            "delta": 0.009991,
+            "interval": [
+              -0.001425,
+              0.021667
+            ]
+          },
+          "byFamily": {
+            "n": 367,
+            "groups": 299,
+            "delta": 0.009991,
+            "interval": [
+              -0.001446,
+              0.021055
+            ]
+          }
+        },
+        "Rank 16": {
+          "overlap": 0.467984,
+          "first": 0.392825,
+          "team": 0.777021,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 367,
+            "groups": 98,
+            "delta": 0.016349,
+            "interval": [
+              0.005732,
+              0.027319
+            ]
+          },
+          "byFamily": {
+            "n": 367,
+            "groups": 299,
+            "delta": 0.016349,
+            "interval": [
+              0.004054,
+              0.028467
+            ]
+          }
+        },
+        "Local links": {
+          "overlap": 0.47419,
+          "first": 0.395095,
+          "team": 0.777021,
+          "reference": "gemma",
+          "byBoard": {
+            "n": 367,
+            "groups": 98,
+            "delta": 0.015592,
+            "interval": [
+              0.001749,
+              0.030211
+            ]
+          },
+          "byFamily": {
+            "n": 367,
+            "groups": 299,
+            "delta": 0.015592,
+            "interval": [
+              0.001357,
+              0.02909
+            ]
+          }
+        },
+        "All links": {
+          "overlap": 0.459809,
+          "first": 0.380563,
+          "team": 0.782925,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 367,
+            "groups": 98,
+            "delta": 0.008174,
+            "interval": [
+              -0.003584,
+              0.019706
+            ]
+          },
+          "byFamily": {
+            "n": 367,
+            "groups": 299,
+            "delta": 0.008174,
+            "interval": [
+              -0.004249,
+              0.0201
+            ]
+          }
+        },
+        "LM + links": {
+          "overlap": 0.485241,
+          "first": 0.399637,
+          "team": 0.781562,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 367,
+            "groups": 98,
+            "delta": 0.033606,
+            "interval": [
+              0.015473,
+              0.050863
+            ]
+          },
+          "byFamily": {
+            "n": 367,
+            "groups": 299,
+            "delta": 0.033606,
+            "interval": [
+              0.013888,
+              0.053854
+            ]
+          }
+        },
+        "Listener fit": {
+          "overlap": 0.456176,
+          "first": 0.391462,
+          "team": 0.778383,
+          "reference": "gemini",
+          "byBoard": {
+            "n": 367,
+            "groups": 98,
+            "delta": 0.004541,
+            "interval": [
+              -0.006464,
+              0.015297
+            ]
+          },
+          "byFamily": {
+            "n": 367,
+            "groups": 299,
+            "delta": 0.004541,
+            "interval": [
+              -0.006965,
+              0.015316
+            ]
+          }
+        }
+      }
+    }
+  }
+}

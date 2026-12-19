@@ -1,0 +1,602 @@
+{
+  "assumptions": "Each turn starts at the recorded visible board. Unknown scores. Number equals the intended count. Stop at first tan or black. Independent turns, no synthetic continuation.",
+  "policy": "832c6a9b89f7c8749973edd7a45e5d05bdcb1d8e69b83e2ed42b21ef28a56736",
+  "adapter": "d03ea63d1e498f4876d8dfcf60534184770cc3878e7ba9d508266b34db3ec5ea",
+  "scoring": "8e19ed7fce23a608c5c78de5f076c1ff29542f00650a87c178c5df33532eeb9b",
+  "results": {
+    "confirmation": {
+      "n": 1414,
+      "models": {
+        "Gemini": {
+          "goalCards": 0.818246,
+          "intendedCards": 0.757426,
+          "allSafe": 0.664074,
+          "black": 0.036775,
+          "neutral": 0.154173,
+          "noPick": 0.019802,
+          "passBeforeN": 0.144979
+        },
+        "Links ranked": {
+          "goalCards": 0.830269,
+          "intendedCards": 0.777228,
+          "allSafe": 0.67256,
+          "black": 0.029703,
+          "neutral": 0.149929,
+          "noPick": 0.019802,
+          "passBeforeN": 0.147808,
+          "paired": {
+            "goalCards": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.012023,
+              "interval": [
+                -0.002537,
+                0.027625
+              ]
+            },
+            "intendedCards": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.019802,
+              "interval": [
+                0.002597,
+                0.039001
+              ]
+            },
+            "allSafe": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.008487,
+              "interval": [
+                -0.003792,
+                0.021923
+              ]
+            },
+            "black": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.007072,
+              "interval": [
+                -0.015244,
+                -0.000648
+              ]
+            },
+            "neutral": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.004243,
+              "interval": [
+                -0.016529,
+                0.008469
+              ]
+            },
+            "noPick": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "passBeforeN": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.002829,
+              "interval": [
+                -0.003003,
+                0.008689
+              ]
+            }
+          }
+        },
+        "Links adjusted": {
+          "goalCards": 0.855021,
+          "intendedCards": 0.796322,
+          "allSafe": 0.693069,
+          "black": 0.033946,
+          "neutral": 0.164074,
+          "noPick": 0.007779,
+          "passBeforeN": 0.108911,
+          "paired": {
+            "goalCards": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.036775,
+              "interval": [
+                0.017615,
+                0.057536
+              ]
+            },
+            "intendedCards": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.038897,
+              "interval": [
+                0.018517,
+                0.060542
+              ]
+            },
+            "allSafe": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.028996,
+              "interval": [
+                0.01328,
+                0.045166
+              ]
+            },
+            "black": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.002829,
+              "interval": [
+                -0.010403,
+                0.003972
+              ]
+            },
+            "neutral": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.009901,
+              "interval": [
+                -0.004199,
+                0.024265
+              ]
+            },
+            "noPick": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.012023,
+              "interval": [
+                -0.018254,
+                -0.006711
+              ]
+            },
+            "passBeforeN": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.036068,
+              "interval": [
+                -0.050226,
+                -0.022895
+              ]
+            }
+          }
+        },
+        "Rank 16 ranked": {
+          "goalCards": 0.833098,
+          "intendedCards": 0.785714,
+          "allSafe": 0.674682,
+          "black": 0.026167,
+          "neutral": 0.149929,
+          "noPick": 0.019802,
+          "passBeforeN": 0.149222,
+          "paired": {
+            "goalCards": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.014851,
+              "interval": [
+                -0.00137,
+                0.034651
+              ]
+            },
+            "intendedCards": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.028289,
+              "interval": [
+                0.008141,
+                0.054607
+              ]
+            },
+            "allSafe": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.010608,
+              "interval": [
+                -0.003734,
+                0.028114
+              ]
+            },
+            "black": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.010608,
+              "interval": [
+                -0.021618,
+                -0.002601
+              ]
+            },
+            "neutral": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.004243,
+              "interval": [
+                -0.016807,
+                0.008203
+              ]
+            },
+            "noPick": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "passBeforeN": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.004243,
+              "interval": [
+                -0.000836,
+                0.009717
+              ]
+            }
+          }
+        },
+        "Rank 16 adjusted": {
+          "goalCards": 0.856436,
+          "intendedCards": 0.803395,
+          "allSafe": 0.693069,
+          "black": 0.029703,
+          "neutral": 0.165488,
+          "noPick": 0.007072,
+          "passBeforeN": 0.11174,
+          "paired": {
+            "goalCards": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.03819,
+              "interval": [
+                0.01735,
+                0.061533
+              ]
+            },
+            "intendedCards": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.045969,
+              "interval": [
+                0.022811,
+                0.073685
+              ]
+            },
+            "allSafe": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.028996,
+              "interval": [
+                0.011788,
+                0.048903
+              ]
+            },
+            "black": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.007072,
+              "interval": [
+                -0.016896,
+                0.000714
+              ]
+            },
+            "neutral": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.011315,
+              "interval": [
+                -0.003365,
+                0.025374
+              ]
+            },
+            "noPick": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.01273,
+              "interval": [
+                -0.019328,
+                -0.006884
+              ]
+            },
+            "passBeforeN": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.033239,
+              "interval": [
+                -0.046929,
+                -0.020833
+              ]
+            }
+          }
+        },
+        "Int8 adjusted": {
+          "goalCards": 0.858557,
+          "intendedCards": 0.799151,
+          "allSafe": 0.695898,
+          "black": 0.033946,
+          "neutral": 0.15983,
+          "noPick": 0.007779,
+          "passBeforeN": 0.110325,
+          "paired": {
+            "goalCards": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.040311,
+              "interval": [
+                0.02147,
+                0.060748
+              ]
+            },
+            "intendedCards": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.041726,
+              "interval": [
+                0.021607,
+                0.062974
+              ]
+            },
+            "allSafe": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.031825,
+              "interval": [
+                0.016604,
+                0.047619
+              ]
+            },
+            "black": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.002829,
+              "interval": [
+                -0.010383,
+                0.003892
+              ]
+            },
+            "neutral": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.005658,
+              "interval": [
+                -0.008436,
+                0.019758
+              ]
+            },
+            "noPick": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.012023,
+              "interval": [
+                -0.018254,
+                -0.006711
+              ]
+            },
+            "passBeforeN": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.034653,
+              "interval": [
+                -0.048948,
+                -0.021724
+              ]
+            }
+          }
+        },
+        "Int8 ranked": {
+          "goalCards": 0.833805,
+          "intendedCards": 0.779349,
+          "allSafe": 0.675389,
+          "black": 0.029703,
+          "neutral": 0.146393,
+          "noPick": 0.019802,
+          "passBeforeN": 0.148515,
+          "paired": {
+            "goalCards": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.015559,
+              "interval": [
+                0.001468,
+                0.030579
+              ]
+            },
+            "intendedCards": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.021924,
+              "interval": [
+                0.005431,
+                0.040551
+              ]
+            },
+            "allSafe": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.011315,
+              "interval": [
+                -0.00072,
+                0.024457
+              ]
+            },
+            "black": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.007072,
+              "interval": [
+                -0.015038,
+                -0.000661
+              ]
+            },
+            "neutral": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.007779,
+              "interval": [
+                -0.020014,
+                0.004474
+              ]
+            },
+            "noPick": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "passBeforeN": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.003536,
+              "interval": [
+                -0.002055,
+                0.009227
+              ]
+            }
+          }
+        }
+      }
+    },
+    "complete": {
+      "n": 1410,
+      "models": {
+        "Gemini": {
+          "goalCards": 0.819858,
+          "intendedCards": 0.758865,
+          "allSafe": 0.665248,
+          "black": 0.03617,
+          "neutral": 0.153901,
+          "noPick": 0.019149,
+          "passBeforeN": 0.144681
+        },
+        "Links ranked": {
+          "goalCards": 0.831915,
+          "intendedCards": 0.778723,
+          "allSafe": 0.673759,
+          "black": 0.029078,
+          "neutral": 0.149645,
+          "noPick": 0.019149,
+          "passBeforeN": 0.147518
+        },
+        "Links adjusted": {
+          "goalCards": 0.856738,
+          "intendedCards": 0.797872,
+          "allSafe": 0.694326,
+          "black": 0.033333,
+          "neutral": 0.16383,
+          "noPick": 0.007092,
+          "passBeforeN": 0.108511
+        },
+        "Rank 16 ranked": {
+          "goalCards": 0.834752,
+          "intendedCards": 0.787234,
+          "allSafe": 0.675887,
+          "black": 0.025532,
+          "neutral": 0.149645,
+          "noPick": 0.019149,
+          "passBeforeN": 0.148936
+        },
+        "Rank 16 adjusted": {
+          "goalCards": 0.857447,
+          "intendedCards": 0.804255,
+          "allSafe": 0.693617,
+          "black": 0.029078,
+          "neutral": 0.165248,
+          "noPick": 0.007092,
+          "passBeforeN": 0.112057
+        },
+        "Int8 adjusted": {
+          "goalCards": 0.860284,
+          "intendedCards": 0.800709,
+          "allSafe": 0.697163,
+          "black": 0.033333,
+          "neutral": 0.159574,
+          "noPick": 0.007092,
+          "passBeforeN": 0.109929
+        },
+        "Int8 ranked": {
+          "goalCards": 0.835461,
+          "intendedCards": 0.780851,
+          "allSafe": 0.676596,
+          "black": 0.029078,
+          "neutral": 0.146099,
+          "noPick": 0.019149,
+          "passBeforeN": 0.148227
+        }
+      }
+    },
+    "multi": {
+      "n": 258,
+      "models": {
+        "Gemini": {
+          "goalCards": 0.934109,
+          "intendedCards": 0.895349,
+          "allSafe": 0.089147,
+          "black": 0.034884,
+          "neutral": 0.178295,
+          "noPick": 0.011628,
+          "passBeforeN": 0.697674
+        },
+        "Links ranked": {
+          "goalCards": 0.953488,
+          "intendedCards": 0.918605,
+          "allSafe": 0.089147,
+          "black": 0.023256,
+          "neutral": 0.174419,
+          "noPick": 0.011628,
+          "passBeforeN": 0.713178
+        },
+        "Links adjusted": {
+          "goalCards": 1.05814,
+          "intendedCards": 1.011628,
+          "allSafe": 0.170543,
+          "black": 0.03876,
+          "neutral": 0.232558,
+          "noPick": 0.003876,
+          "passBeforeN": 0.55814
+        },
+        "Rank 16 ranked": {
+          "goalCards": 0.957364,
+          "intendedCards": 0.922481,
+          "allSafe": 0.089147,
+          "black": 0.01938,
+          "neutral": 0.170543,
+          "noPick": 0.011628,
+          "passBeforeN": 0.72093
+        },
+        "Rank 16 adjusted": {
+          "goalCards": 1.05814,
+          "intendedCards": 1.007752,
+          "allSafe": 0.162791,
+          "black": 0.034884,
+          "neutral": 0.224806,
+          "noPick": 0.003876,
+          "passBeforeN": 0.577519
+        },
+        "Int8 adjusted": {
+          "goalCards": 1.062016,
+          "intendedCards": 1.015504,
+          "allSafe": 0.170543,
+          "black": 0.03876,
+          "neutral": 0.224806,
+          "noPick": 0.003876,
+          "passBeforeN": 0.565891
+        },
+        "Int8 ranked": {
+          "goalCards": 0.957364,
+          "intendedCards": 0.918605,
+          "allSafe": 0.089147,
+          "black": 0.023256,
+          "neutral": 0.170543,
+          "noPick": 0.011628,
+          "passBeforeN": 0.717054
+        }
+      }
+    }
+  }
+}

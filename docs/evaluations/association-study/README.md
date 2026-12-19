@@ -1,6 +1,8 @@
 # Treats association study · 2026-12-19
 
-**Keep the Play defaults. Test a 50/50 BGE-small and MiniLM-L12 clue giver with people first.** It helped two different bots understand generated clues. For interpreting a human's clue, Google's [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) was the strongest local model. These are separate decisions. No new human responses were collected.
+**The [follow-up strategy study](strategies.md) supersedes this initial screen.** It compares the blend with a search that predicts several different guessers. It also reruns retrieval with all visible words. The Cultural Codes target metrics below use a historical restricted pool that omitted untargeted goal cards. The first-guess measures already used all remaining words.
+
+This earlier screen kept the Play defaults and identified a 50/50 BGE-small and MiniLM-L12 clue giver for further study. Google's [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) was the strongest local model here for interpreting a human clue. No new human responses were collected.
 
 [Cloud provider comparison and vocabulary scaling](cloud.md) · [1. Full games](#1-full-games) · [2. Recorded clues](#2-recorded-clues) · [3. Opening decisions](#3-opening-decisions) · [4. Human evaluation](#4-human-evaluation) · [5. Scope](#5-scope) · [Reproduction](reproduce.md)
 

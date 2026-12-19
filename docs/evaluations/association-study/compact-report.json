@@ -1,0 +1,379 @@
+{
+  "artifacts": [
+    {
+      "kind": "Paired pack replay",
+      "path": "docs/evaluations/association-study/graph-pack.json"
+    },
+    {
+      "kind": "Node reader, latency and policy",
+      "path": "docs/evaluations/association-study/compact-node.json"
+    },
+    {
+      "kind": "Grouped sensitivity",
+      "path": "docs/evaluations/association-study/generalization.json"
+    },
+    {
+      "kind": "Two compact pipeline simulations",
+      "path": "docs/evaluations/association-study/byte-check.json"
+    },
+    {
+      "kind": "Exploratory combined signals",
+      "path": "docs/evaluations/association-study/combination.json"
+    }
+  ],
+  "baselineReuse": null,
+  "budget": {
+    "actualCostUsd": 0.0,
+    "approvedEstimateUsd": null,
+    "approvedMaxSpendUsd": null,
+    "approvedScopeSha256": null,
+    "estimateCorrection": null,
+    "estimateReconfirmationRequired": false,
+    "estimatedCostUsd": 0.0,
+    "maxSpendUsd": null,
+    "paidAuthorizationPricingEligible": false,
+    "paidCallsMade": false,
+    "paidCallsPlanned": false,
+    "pricingSnapshots": [],
+    "reconfirmationThresholdMultiplier": 2.0,
+    "requiredSpendCeilingUsd": null,
+    "spendCapOverrun": null
+  },
+  "comparison": {
+    "allowedDifferences": [
+      "model"
+    ],
+    "baselineLabel": "Gemini float32",
+    "candidateLabel": "Gemini int8 with links and rank 16",
+    "factor": "Human-clue scoring pipeline",
+    "observedDifferences": [
+      "model.architecture",
+      "model.code",
+      "model.file",
+      "model.files",
+      "model.id",
+      "model.source",
+      "model.training"
+    ]
+  },
+  "configuration": {
+    "baseline": {
+      "model": {
+        "file": {
+          "bytes": 153925720,
+          "sha256": "b856c7f65d03fa89fc1900db2659bc230cd0306012719e23f2003db9c791d850"
+        },
+        "id": "v1",
+        "source": "01d8fbb474bc3dae14f01b222e490eb0053d20ed651a86e6570f8d34f18163a4"
+      }
+    },
+    "candidate": {
+      "model": {
+        "architecture": "int8 unit rows, clipped link adjustment in units of 1/256, 16-dimensional projected correction",
+        "code": {
+          "compact-guesser.mjs": "48464e24feda83e6f5f0dac07080722d7d683e6e35f3a544d9e04e6152fa380e",
+          "compact-replay.mjs": "c5f7d7bdaffcdfa767c00f31253b027f8c872782f73cc7e5bd90d605360726c9",
+          "compact-study.py": "b6a081d41a7123c611a228a6a46d172a32c3a09300f00a0ece20d97dc7dcc15f"
+        },
+        "files": {
+          "int8": {
+            "bytes": 82960224,
+            "sha256": "fec600ba0842e532b3bc7a0eba4404448545e8da0b6afda28cc6ba21ccd5ee09"
+          },
+          "pages": {
+            "bytes": 5426298,
+            "sha256": "6fa4542403848beb40d638a2b99d5e4065b41fbb615ac16987a031d4a0cb79fd"
+          },
+          "rank16": {
+            "bytes": 98304,
+            "sha256": "f43a760e59d84c9330d18489b1920dccd7c804f8bca32af682d4ec7549659c4e"
+          }
+        },
+        "id": "int8LinksRank16",
+        "training": "4450 Cultural Codes rows. Labels normalized per visible board."
+      }
+    },
+    "test": {
+      "context": {
+        "dimensions": 768,
+        "fallback": "Replay centered cached provider vector, no lexical bonus",
+        "input": {
+          "code": {
+            "graph-pack.py": "69cc174cebd8b616cce84d14ba5285b4d26accdb8607ba35a165a9d5b1935df6",
+            "interpretation.py": "526c50ab23a811f8a65b93584a141efa51dc9b713cb7717f7c7da21c5bc8f89b",
+            "owner_tables.py": "d4157ea1d0898d5f94ea2e0acdf4873116fe17fdebb0eb1ed17b4f63c48f659d",
+            "public_board.py": "da23f4cfbb1b1b3f59633f74501c65e2160fd969d2f36b3bf8f2838d0796ba65",
+            "public_features.py": "9f6e4a71dde2d6da5a5ef586f951842715e54dcb084719e562671a9045a38d6b",
+            "residual.py": "c9030b2ba4c2191ae7a5a88c740a11fccd6dafcbe3b71cdbe5b4799e72a6328b"
+          },
+          "features": "ef700058efaa9d5b3a2b3c51fcef39f583493d9121a229be9cb9b3cd653ed177",
+          "graph": "dfb71005c9fc5c16656d0049937e1614bef9198bbb9fd7d882b38d3324550a15",
+          "providerReplay": "e95866d8488cbcc0b73aecd9aa8387a5768befd63032ff0966fac82852a2aa10",
+          "serverReader": "01d8fbb474bc3dae14f01b222e490eb0053d20ed651a86e6570f8d34f18163a4",
+          "sources": "fb23f195d2fe25b4a39bc1462730e585561e0f9171a00058aaad10cebbff8b5a",
+          "terms": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6"
+        },
+        "locale": "en",
+        "modelId": "google/gemini-embedding-2",
+        "noise": "none",
+        "provider": null,
+        "retries": 0,
+        "roles": [
+          "human clue giver",
+          "automated guesser"
+        ],
+        "temperature": null,
+        "ties": "Lexical",
+        "tokenLimits": null,
+        "transport": "local Node, precomputed vector cache",
+        "vocabulary": 30000
+      },
+      "domain": "Treats English research",
+      "fixtures": {
+        "identity": "fb23f195d2fe25b4a39bc1462730e585561e0f9171a00058aaad10cebbff8b5a",
+        "mask": "SHA-256 approximate clue family, fold 0, all remaining words.",
+        "rows": 1414,
+        "split": "research-confirmation"
+      },
+      "outcomeContract": "Local replay and simulation only. No human promotion evidence.",
+      "requiredContextDimensions": [
+        "roles",
+        "transport",
+        "dimensions",
+        "vocabulary",
+        "modelId",
+        "input",
+        "fallback",
+        "ties",
+        "temperature",
+        "retries",
+        "provider",
+        "tokenLimits",
+        "locale",
+        "noise"
+      ],
+      "scoring": {
+        "contract": "Mean intended fraction at target count. Resample paired clue families 5000 times with seed 12192026."
+      }
+    }
+  },
+  "fingerprints": {
+    "baselineConfigurationSha256": "a3ec6ca76722ef183c5a73b712ab2ebf4cf83b2a294e9329d585767c637d52e3",
+    "budgetApprovalScopeSha256": "98c01b28e160a0e0edfe0ad4345e588da283c87c669d76cf5dbb72ea716c8897",
+    "candidateConfigurationSha256": "fea339143ec713c76ad042627b9e50eb682ffcb5e708dda835beb0e14dca376e",
+    "comparisonControlSha256": "dc4edc7f00a6533a43e90ee40c30409e45dc68743b9187c28779cd07ee35abca",
+    "testConfigurationSha256": "514cba65c390e105977a844946277b1967d547ef55b3352d3c71ef03a84084a9"
+  },
+  "levelPlans": [
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0.0,
+      "escalationCondition": "The harness is valid and the candidate could matter",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 1,
+      "providerCallCount": 0,
+      "runPlan": "Static contract, fixture, fingerprint, and estimate validation",
+      "stageTotalUsd": 0.0,
+      "stopCondition": "Invalid contract, implausible mechanism, or excessive estimate",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0.0,
+          "label": "Provider calls"
+        }
+      ]
+    },
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "A useful positive signal could change a decision",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 2,
+      "providerCallCount": 0,
+      "runPlan": "Development split of 1,381 turns. Frozen cached embeddings only.",
+      "stageTotalUsd": 0,
+      "stopCondition": "Neutral primary signal, reliability regression, or incomplete pairs",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation"
+        }
+      ]
+    },
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "Evidence supports a high-consequence promotion check",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 3,
+      "providerCallCount": 0,
+      "runPlan": "Replay 1,414 family-separated confirmation turns, compare Python and Node predictions on 7,703 rows and sample warm latency.",
+      "stageTotalUsd": 0,
+      "stopCondition": "A required interval or gate fails, or instability persists",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation"
+        }
+      ]
+    },
+    {
+      "actionability": "actionable",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": null,
+      "escalationCondition": "No automatic escalation",
+      "estimateKind": "unavailable",
+      "largeRelativeToScreen": false,
+      "level": 4,
+      "providerCallCount": null,
+      "runPlan": "Prospective blinded human play would require an independently reviewed protocol. No new human responses or publishing permission.",
+      "stageTotalUsd": null,
+      "stopCondition": "The promotion decision is resolved or any hard gate fails",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": null,
+          "label": "Incremental promotion evidence"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "baseline": 0,
+      "benefitDirection": "lower",
+      "candidate": 0,
+      "definition": "No paid requests in this stage. Previously cached artifacts retain their original costs.",
+      "delta": 0,
+      "family": "cost",
+      "label": "New paid inference",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "USD"
+    },
+    {
+      "baseline": 0.705504,
+      "benefitDirection": "higher",
+      "candidate": 0.737388,
+      "definition": "Mean intended fraction at target count.",
+      "delta": 0.031884,
+      "family": "task_quality",
+      "interval95": [
+        0.012712,
+        0.056798
+      ],
+      "label": "Target recall",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.658571,
+      "benefitDirection": "higher",
+      "candidate": 0.691429,
+      "definition": "Fraction matching the first recorded guess when present.",
+      "delta": 0.032858,
+      "family": "task_quality",
+      "label": "First guess agreement",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.057284,
+      "benefitDirection": "lower",
+      "candidate": 0.046676,
+      "definition": "Fraction with at least one black card in the ranked prefix.",
+      "delta": -0.010608,
+      "family": "task_quality",
+      "label": "Black card exposure",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 100,
+      "benefitDirection": "higher",
+      "candidate": 100,
+      "definition": "Every confirmation turn returned the requested number of cards, including 185 replayed cache misses.",
+      "delta": 0,
+      "family": "reliability",
+      "label": "Complete rankings",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "%"
+    },
+    {
+      "baseline": 100,
+      "benefitDirection": "higher",
+      "candidate": 100,
+      "definition": "Across all 7703 rows, Python and Node produced identical top-N orderings using cached inputs. No fresh model call.",
+      "delta": 0,
+      "family": "generation_stability",
+      "label": "Ordered prefix replay",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "%"
+    },
+    {
+      "baseline": 0.1135,
+      "benefitDirection": "lower",
+      "candidate": 0.101875,
+      "definition": "Warm in-process Node scoring on 7004 cached turns. Server-wrapper and direct-reader timings differ in overhead.",
+      "delta": -0.011625,
+      "family": "latency",
+      "label": "medianMs",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": 0.149625,
+      "benefitDirection": "lower",
+      "candidate": 0.124625,
+      "definition": "Warm in-process Node scoring on 7004 cached turns. Server-wrapper and direct-reader timings differ in overhead.",
+      "delta": -0.025,
+      "family": "latency",
+      "label": "p95Ms",
+      "measuredAtLevel": 3,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": null,
+      "benefitDirection": "neutral",
+      "candidate": null,
+      "definition": "Blinded human judgments recorded with their evidence split and eligibility.",
+      "delta": null,
+      "family": "human_alignment",
+      "label": "Human alignment",
+      "measuredAtLevel": null,
+      "requiredFromLevel": 4,
+      "status": "unavailable",
+      "unit": null
+    }
+  ],
+  "recommendations": [],
+  "run": {
+    "evidenceLevel": 3,
+    "id": "2026-12-19-treats-compact",
+    "measuredAt": "2026-12-19",
+    "recommendation": "Keep the fallback for uncached clues and validate with fresh players. The development-selected passing weight increased neutral hits on confirmation.",
+    "status": "complete",
+    "summary": "The compact policy improved intended recovery on 1,414 turns. The extra increment from the projection alone is uncertain in this split.",
+    "title": "Gemini 768 with compact association scoring"
+  },
+  "schemaVersion": 1
+}

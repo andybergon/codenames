@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Treats · Blind clue trial</title>
+<style>
+:root { color-scheme:light dark; --paper:#f8f6f1; --ink:#242f37; --sub:#52646a; --edge:#d7d9d4; --card:#fff; --focus:#cc6323; --tone:#0f6355; --sel:#cdeee4; --text:#fff }
+@media(prefers-color-scheme:dark) { :root { --paper:#171c20; --ink:#f0f3f4; --sub:#b0bec3; --edge:#424d52; --card:#242e34; --focus:#ffb275; --tone:#8de2c6; --sel:#1c4d42; --text:#112e26 } }
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,sans-serif}
+main{width:min(100%,720px);margin:auto;padding:clamp(10px,3vw,24px)}
+header,.toolbar,.foot,.end,button,.step{display:flex;align-items:center}
+header,.toolbar,.foot{justify-content:space-between;gap:8px}
+header{margin-bottom:10px;font-size:14px;color:var(--sub)}
+.brand{font-weight:750;color:var(--ink);font-size:17px}
+.track{height:5px;border-radius:4px;background:var(--edge);overflow:hidden}
+#progress{height:100%;background:var(--tone)}
+h1{font-size:clamp(23px,6.6vw,36px);line-height:1.15;letter-spacing:-.03em;overflow-wrap:anywhere;margin:20px auto 6px}
+p{margin:4px 0 15px;color:var(--sub);font-size:14px}
+button{color:inherit;background:var(--card);border:1px solid var(--edge);border-radius:11px;cursor:pointer;min-height:46px;justify-content:center;line-height:1.2;font:inherit;touch-action:manipulation}
+button:hover{border-color:var(--tone)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button:disabled{opacity:.42;cursor:default}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1vw,8px)}
+#grid button{font-weight:650;font-size:clamp(10px,2.95vw,15px);height:clamp(55px,10vh,83px);position:relative;line-height:1.12;overflow-wrap:anywhere;padding:8px 2px;letter-spacing:-.02em}
+#grid button[aria-pressed=true]{border:2px solid var(--tone);background:var(--sel);color:var(--tone);padding-top:17px}
+#grid button[data-order]::before{content:attr(data-order);position:absolute;left:2px;top:2px;font-size:10px;color:var(--text);background:var(--tone);border-radius:6px;min-width:16px;padding:2px 0}
+#feedback{font-size:14px;min-height:24px;color:var(--tone);font-weight:650;margin:10px 0;overflow-wrap:anywhere}
+.toolbar button,.end button{padding:10px 15px;font-size:15px;font-weight:650}
+#next,#export{background:var(--tone);color:var(--text);border-color:transparent;flex-grow:1}
+#next{max-width:230px}
+small,.foot{font-size:12px;color:var(--sub)}
+.foot{margin-top:16px}
+summary{cursor:pointer;font-size:13px;font-weight:650;padding:9px 0}
+details{margin-top:8px;color:var(--sub)}
+details p{font-size:13px;max-width:64ch}
+.end{gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:580px){
+  #grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #grid button{height:clamp(46px,6.1vh,61px);border-radius:9px;font-size:clamp(12px,3.55vw,16px);padding:3px}
+  #grid button.long{font-size:clamp(10.5px,3.12vw,14px)}
+  #grid button:last-child{grid-column:2}
+  .toolbar button{padding:11px 9px;font-size:14px}
+  h1{margin-top:14px}
+}
+@media(min-width:581px){#grid button.long{font-size:clamp(12px,2.1vw,14px)}}
+@media(max-width:365px){header{font-size:12px}.brand{font-size:15px}.toolbar{gap:5px}}
+@media(max-height:730px){#grid button{height:46px}h1{margin:9px 0 4px}p{margin-bottom:10px}#feedback{margin:6px 0}
+  .controls{position:sticky;bottom:0;background:var(--paper);padding:3px 0 8px;box-shadow:0 -6px 8px -8px var(--sub)}
+}
+</style>
+<main>
+<header><span class="brand">Treats</span><span id="counter"></span></header>
+<div class="track" aria-hidden="true"><div id="progress"></div></div>
+<section id="trial">
+<h1 id="clue" tabindex="-1"></h1>
+<p>Choose related words, strongest first. Tap again to undo.</p>
+<div id="grid" role="group" aria-labelledby="clue"></div>
+<div class="controls">
+<div id="feedback" aria-live="polite"></div>
+<div class="toolbar">
+<button id="back">Back</button>
+<button id="pass">Pass</button>
+<button id="next">Next clue</button>
+</div>
+</div>
+</section>
+<section id="complete" hidden>
+<h1 tabindex="-1" id="done">Trial complete</h1>
+<p>Save your guesses as a file for scoring. Your answers stay on this device.</p>
+<div class="end"><button id="review">Review</button><button id="export">Save guesses</button></div>
+</section>
+<div class="foot"><span id="local"></span><span>Blind trial · <span id="form"></span></span></div>
+<details><summary>How the trial works</summary>
+<p>Use one form per player. The trial mixes full boards with smaller boards from later in a game. The number tells you how many cards to look for. The two clue methods and answer key stay hidden.</p>
+<p>Select all your guesses before moving on. Use Pass to choose none, or Stop here if you want to stop early. Only your ordered choices and passes are exported. No account or network is needed.</p>
+</details>
+</main>
+<script type="application/json" id="data">__FORM_DATA__</script>
+<script>
+"use strict";
+const get = id=>document.getElementById(id);
+const {version,form,items} = JSON.parse(get("data").textContent);
+const key = "treats-private-trial-"+version+"-"+form;
+let cursor = 0;
+let saved = {};
+let selected = [];
+get("form").textContent = form;
+get("local").textContent = "Local session";
+function restore() {
+  try {
+    const state = JSON.parse(localStorage.getItem(key));
+    if (state && Number.isInteger(state.cursor) && state.cursor>=0 && state.cursor<=items.length &&
+        items.every((t,i)=> {
+          const picks = state.saved[t.id];
+          return (i>=state.cursor && picks===undefined) ||
+            (Array.isArray(picks) && picks.length<=t.number && new Set(picks).size===picks.length && picks.every(w=>t.words.includes(w)));
+        })) {
+      cursor = state.cursor;
+      saved = state.saved;
+    }
+  } catch {}
+}
+function persist() {
+  try {
+    localStorage.setItem(key,JSON.stringify({cursor,saved}));
+    get("local").textContent = "Saved on this device";
+  } catch { get("local").textContent = "Keep this tab open"; }
+}
+function refresh() {
+  const turn = items[cursor];
+  for (const [i,button] of [...get("grid").children].entries()) {
+    const index = selected.indexOf(turn.words[i]);
+    button.setAttribute("aria-pressed",String(index!==-1));
+    button.disabled = index===-1 && selected.length===turn.number;
+    if (index===-1) delete button.dataset.order;
+    else button.dataset.order = index+1;
+  }
+  get("feedback").textContent = selected.length ? selected.join(" → ") : "Choose up to "+turn.number;
+  get("pass").textContent = selected.length ? "Stop here" : "Pass";
+  get("pass").disabled = selected.length===turn.number;
+  get("next").disabled = selected.length!==turn.number;
+  get("next").textContent = cursor===items.length-1 ? "Finish" : "Next clue";
+}
+function draw(focus) {
+  const complete = cursor===items.length;
+  get("trial").hidden = complete;
+  get("complete").hidden = !complete;
+  get("counter").textContent = complete ? items.length+" complete" : "Clue "+(cursor+1)+" of "+items.length;
+  get("progress").style.width = 100*cursor/items.length+"%";
+  if (complete) { if (focus) get("done").focus(); return; }
+  const turn = items[cursor];
+  selected = [...(saved[turn.id] || [])];
+  get("clue").textContent = turn.clue.toUpperCase()+" · "+turn.number;
+  get("back").disabled = cursor===0;
+  get("grid").replaceChildren(...turn.words.map(word=>{
+    const button = document.createElement("button");
+    button.textContent = word;
+    if (word.length>8) button.className = "long";
+    button.onclick = ()=>{
+      if (selected.includes(word)) selected = selected.filter(w=>w!==word);
+      else if (selected.length<turn.number) selected.push(word);
+      saved[turn.id] = [...selected];
+      persist();
+      refresh();
+    };
+    return button;
+  }));
+  refresh();
+  if (focus) get("clue").focus();
+}
+function submit() {
+  saved[items[cursor].id] = [...selected];
+  cursor++;
+  persist();
+  draw(true);
+}
+get("next").onclick = submit;
+get("pass").onclick = submit;
+get("review").onclick = get("back").onclick = ()=>{ cursor--; persist(); draw(true); };
+get("export").onclick = ()=>{
+  const payload = {version,form,answers:items.map(t=>({id:t.id,picks:saved[t.id]}))};
+  const link = document.createElement("a");
+  link.download = "treats-"+form+"-guesses.json";
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+restore();
+draw(false);
+</script>
+</html>

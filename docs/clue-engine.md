@@ -40,6 +40,10 @@ Scoring preflights at most 511 target groups and 51,100,000 group/candidate visi
 
 Each pair computes the board's forbidden forms once per language and applies each team's exclusions separately. The similarity loop feeds each quantized clue component into four independent card accumulators in dimension order. Each target has a bit per legal candidate at the existing 0.04 minimum. Intersecting those bits eliminates exactly the candidates that would fail the weakest-target check. The remaining candidates enter the top 40 in original order, including ties. Overrides build their own masks. See the [matched 30k measurements](evaluations/association-study/scoring.md).
 
+## Research on public observations
+
+The [English association study](evaluations/association-study/strategies.md) evaluates a separate 30k Owner search and an int8 guesser with external word associations. Its [offline commands](evaluations/association-study/strategy-reproduction.md) use private artifacts. Neither approach changes the browser, private host or cloud defaults. Use every visible word for retrieval and apply target and danger labels only after sorting.
+
 ## Cloud server play
 
 [Cloud Play](cloud-play.md) uses the same English settings and browser transport as the private Mac host. A Vercel function scores a private 30k pack and sends only human clue misses plus a fixed public control word to the configured provider.

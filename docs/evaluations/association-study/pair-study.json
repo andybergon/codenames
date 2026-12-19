@@ -1,0 +1,329 @@
+{
+  "training": 711,
+  "code": "f2391487c96078a31b2c4f077fb555415cd9cc3a86338c24562dfd23139f3a1b",
+  "inference": "Enumerate all visible pairs. Select top two marginal inclusion probabilities, soft preferences only.",
+  "results": {
+    "links": {
+      "independent": {
+        "development": {
+          "n": 197,
+          "recall": 0.682741,
+          "exact": 0.426396
+        },
+        "confirmation": {
+          "n": 205,
+          "recall": 0.65122,
+          "exact": 0.37561
+        },
+        "connector": {
+          "n": 2250,
+          "recall": 0.649556,
+          "exact": 0.4
+        }
+      },
+      "similar": {
+        "development": {
+          "n": 197,
+          "recall": 0.675127,
+          "exact": 0.416244,
+          "byFamily": {
+            "n": 197,
+            "groups": 112,
+            "delta": -0.007614,
+            "interval": [
+              -0.025,
+              0.008065
+            ]
+          },
+          "byBoard": {
+            "n": 197,
+            "groups": 195,
+            "delta": -0.007614,
+            "interval": [
+              -0.022843,
+              0.007614
+            ]
+          }
+        },
+        "confirmation": {
+          "n": 205,
+          "recall": 0.643902,
+          "exact": 0.365854,
+          "byFamily": {
+            "n": 205,
+            "groups": 121,
+            "delta": -0.007317,
+            "interval": [
+              -0.025281,
+              0.00948
+            ]
+          },
+          "byBoard": {
+            "n": 205,
+            "groups": 201,
+            "delta": -0.007317,
+            "interval": [
+              -0.024631,
+              0.009709
+            ]
+          }
+        },
+        "connector": {
+          "n": 2250,
+          "recall": 0.644,
+          "exact": 0.392,
+          "byFamily": {
+            "n": 2250,
+            "groups": 904,
+            "delta": -0.005556,
+            "interval": [
+              -0.015531,
+              0.003615
+            ]
+          },
+          "byBoard": {
+            "n": 2250,
+            "groups": 20,
+            "delta": -0.005556,
+            "interval": [
+              -0.019111,
+              0.004572
+            ]
+          }
+        }
+      },
+      "context": {
+        "development": {
+          "n": 197,
+          "recall": 0.677665,
+          "exact": 0.416244,
+          "byFamily": {
+            "n": 197,
+            "groups": 112,
+            "delta": -0.005076,
+            "interval": [
+              -0.020205,
+              0.008571
+            ]
+          },
+          "byBoard": {
+            "n": 197,
+            "groups": 195,
+            "delta": -0.005076,
+            "interval": [
+              -0.017766,
+              0.007576
+            ]
+          }
+        },
+        "confirmation": {
+          "n": 205,
+          "recall": 0.653659,
+          "exact": 0.385366,
+          "byFamily": {
+            "n": 205,
+            "groups": 121,
+            "delta": 0.002439,
+            "interval": [
+              -0.011963,
+              0.017327
+            ]
+          },
+          "byBoard": {
+            "n": 205,
+            "groups": 201,
+            "delta": 0.002439,
+            "interval": [
+              -0.012077,
+              0.016992
+            ]
+          }
+        },
+        "connector": {
+          "n": 2250,
+          "recall": 0.642444,
+          "exact": 0.390222,
+          "byFamily": {
+            "n": 2250,
+            "groups": 904,
+            "delta": -0.007111,
+            "interval": [
+              -0.017074,
+              0.001879
+            ]
+          },
+          "byBoard": {
+            "n": 2250,
+            "groups": 20,
+            "delta": -0.007111,
+            "interval": [
+              -0.020028,
+              0.003556
+            ]
+          }
+        }
+      }
+    },
+    "language": {
+      "independent": {
+        "development": {
+          "n": 197,
+          "recall": 0.69797,
+          "exact": 0.441624
+        },
+        "confirmation": {
+          "n": 205,
+          "recall": 0.646341,
+          "exact": 0.370732
+        },
+        "connector": {
+          "n": 2250,
+          "recall": 0.655556,
+          "exact": 0.397333
+        }
+      },
+      "similar": {
+        "development": {
+          "n": 197,
+          "recall": 0.687817,
+          "exact": 0.426396,
+          "byFamily": {
+            "n": 197,
+            "groups": 112,
+            "delta": -0.010152,
+            "interval": [
+              -0.028302,
+              0.006727
+            ]
+          },
+          "byBoard": {
+            "n": 197,
+            "groups": 195,
+            "delta": -0.010152,
+            "interval": [
+              -0.030612,
+              0.01
+            ]
+          }
+        },
+        "confirmation": {
+          "n": 205,
+          "recall": 0.65122,
+          "exact": 0.370732,
+          "byFamily": {
+            "n": 205,
+            "groups": 121,
+            "delta": 0.004878,
+            "interval": [
+              -0.007212,
+              0.016204
+            ]
+          },
+          "byBoard": {
+            "n": 205,
+            "groups": 201,
+            "delta": 0.004878,
+            "interval": [
+              -0.007246,
+              0.017073
+            ]
+          }
+        },
+        "connector": {
+          "n": 2250,
+          "recall": 0.656222,
+          "exact": 0.403111,
+          "byFamily": {
+            "n": 2250,
+            "groups": 904,
+            "delta": 0.000667,
+            "interval": [
+              -0.009587,
+              0.012343
+            ]
+          },
+          "byBoard": {
+            "n": 2250,
+            "groups": 20,
+            "delta": 0.000667,
+            "interval": [
+              -0.011359,
+              0.013333
+            ]
+          }
+        }
+      },
+      "context": {
+        "development": {
+          "n": 197,
+          "recall": 0.687817,
+          "exact": 0.42132,
+          "byFamily": {
+            "n": 197,
+            "groups": 112,
+            "delta": -0.010152,
+            "interval": [
+              -0.029942,
+              0.00844
+            ]
+          },
+          "byBoard": {
+            "n": 197,
+            "groups": 195,
+            "delta": -0.010152,
+            "interval": [
+              -0.028205,
+              0.007614
+            ]
+          }
+        },
+        "confirmation": {
+          "n": 205,
+          "recall": 0.646341,
+          "exact": 0.370732,
+          "byFamily": {
+            "n": 205,
+            "groups": 121,
+            "delta": 0.0,
+            "interval": [
+              -0.009217,
+              0.009524
+            ]
+          },
+          "byBoard": {
+            "n": 205,
+            "groups": 201,
+            "delta": 0.0,
+            "interval": [
+              -0.012136,
+              0.012136
+            ]
+          }
+        },
+        "connector": {
+          "n": 2250,
+          "recall": 0.659556,
+          "exact": 0.412,
+          "byFamily": {
+            "n": 2250,
+            "groups": 904,
+            "delta": 0.004,
+            "interval": [
+              -0.005012,
+              0.01495
+            ]
+          },
+          "byBoard": {
+            "n": 2250,
+            "groups": 20,
+            "delta": 0.004,
+            "interval": [
+              -0.006749,
+              0.015604
+            ]
+          }
+        }
+      }
+    }
+  }
+}

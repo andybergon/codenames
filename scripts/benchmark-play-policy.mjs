@@ -190,6 +190,17 @@ const shards = shardArtifacts.map(({ bytes }) =>
   JSON.parse(bytes.toString("utf8")),
 );
 const clueIndex = hydrateClueShards(manifest, shards, options.candidates);
+const listenerSearch = options.listenerSearch
+  ? await (await import("./association-study/listener-search.mjs"))
+      .loadSearch(ROOT, options.listenerSearch, clueIndex.clues)
+  : null;
+if (listenerSearch) {
+  listenerSearch.identity.side = options.listenerSide;
+  listenerSearch.identity.adapter = sha256(await readFile(new URL(import.meta.url)));
+  if (options.listenerSide !== "both") {
+    listenerSearch.identity.opposition = { scoring: "hybrid-v1", resultsPerTargetSize: RESULTS_PER_SIZE };
+  }
+}
 const modelAsset = modelIndexAsset({
   id: options.modelId,
   directory: manifestDirectoryLabel,
@@ -297,8 +308,8 @@ const benchmarkConfiguration = createBenchmarkConfiguration({
   modelAsset,
   operativeAsset: operativeContext.asset,
   options,
-  resultsPerTargetSize: RESULTS_PER_SIZE,
-  subscriptionClueReranker: subscriptionClueReranker?.identity ?? reviewer?.identity ?? null,
+  resultsPerTargetSize: listenerSearch?.identity.config.shortlist ?? RESULTS_PER_SIZE,
+  subscriptionClueReranker: subscriptionClueReranker?.identity ?? reviewer?.identity ?? listenerSearch?.identity ?? null,
 });
 const resultsByPolicy = new Map(
   activePolicies.map((policy) => [policy, []]),
@@ -486,7 +497,8 @@ const report = {
     dimensions: manifest.dimensions,
     indexDirectory: manifestDirectoryLabel,
     candidateCount: options.candidates,
-    resultsPerTargetSize: RESULTS_PER_SIZE,
+    resultsPerTargetSize: listenerSearch?.identity.config.shortlist ?? RESULTS_PER_SIZE,
+    ...(listenerSearch && { listenerSearch: listenerSearch.identity }),
     boardSeed:
       "Eight deterministic bytes: ASCII CODE followed by a big-endian 1-based board index.",
     decisionSeed:
@@ -686,17 +698,19 @@ async function simulateGame({
         teamClues,
         clueRepeatPolicy,
       );
-      const analysis = analyzeEmbeddedBoard(
-        boardForSide(game.cards, game.activeSide),
-        boardVectors,
-        activeClueIndex,
-        {
-          excludedClues,
-          limit: RESULTS_PER_SIZE,
-          language,
-          similarityCalibration,
-        },
-      );
+      const ownerCards = boardForSide(game.cards, game.activeSide);
+      const useSearch = listenerSearch &&
+        (options.listenerSide === "both" || options.listenerSide === game.activeSide);
+      const analysis = useSearch
+        ? listenerSearch.analyze(ownerCards, excludedClues, (index, id) =>
+            dotVectors(clueVectorCache.get(activeClueIndex.clues[index]),
+                       boardVectors[ownerCards.findIndex(c => c.layoutId === id)]))
+        : analyzeEmbeddedBoard(ownerCards, boardVectors, activeClueIndex, {
+            excludedClues,
+            limit: RESULTS_PER_SIZE,
+            language,
+            similarityCalibration,
+          });
       const ownRemaining = remainingCardsForSide(game.cards, game.activeSide);
       const opponentRemaining = remainingCardsForSide(
         game.cards,
@@ -712,11 +726,11 @@ async function simulateGame({
         .map((candidate) => ({
           candidate,
           score:
-            scorePlayClue(candidate, {
+            (useSearch ? candidate.utility * 100 : scorePlayClue(candidate, {
               ownRemaining,
               opponentRemaining,
               policy,
-            }) +
+            })) +
             scoreMissedTargetPreference(candidate, {
               freshTargetCount,
               missedTargetLayoutIds,
@@ -807,7 +821,11 @@ async function simulateGame({
         expectedNet: rounded(suggestion.expectedNet ?? 0),
         success: rounded(suggestion.success ?? 0),
         margin: rounded(suggestion.margin ?? 0),
-        risk: suggestion.risk ?? "fallback",
+        risk: suggestion.risk ?? (useSearch && suggestion.utility != null ? "listener-estimate" : "fallback"),
+        ...(listenerSearch && {
+          predictedVet: suggestion.vet ?? null,
+          rescued: suggestion.rescued ?? false,
+        }),
         suggestionCount: scoredSuggestions.length,
         multiSuggestionCount: scoredSuggestions.filter(
           ({ candidate }) => candidate.number >= 2,
@@ -1087,6 +1105,18 @@ function summarizeGame(
     wrongTeamHits,
     neutralHits,
     assassinHits,
+    ...(listenerSearch && options.listenerSide !== "both" && {
+      duel: Object.fromEntries([SIDE.BLUE, SIDE.RED].map(side => {
+        const picks = guesses.filter(g => g.side === side);
+        return [side, {
+          turns: clues.filter(c => c.side === side).length,
+          correct: picks.filter(g => g.team === teamForSide(side)).length,
+          opponent: picks.filter(g => g.team === teamForSide(otherSide(side))).length,
+          neutral: picks.filter(g => g.team === "neutral").length,
+          vet: picks.filter(g => g.team === "assassin").length,
+        }];
+      })),
+    }),
     losingAgentsRemaining,
     passes: passes.length,
   };
@@ -1211,6 +1241,14 @@ function summarizePolicy(gameResults) {
     gameResults: gameResults.map(
       ({ clueDecisions, guessDecisions, ...result }) => ({
         ...result,
+        ...(listenerSearch && {
+          listenerSearch: {
+            evaluated: clueDecisions.filter(d => d.predictedVet != null).length,
+            worstVetSum: clueDecisions.reduce((sum,d) => sum + (d.predictedVet ?? 0), 0),
+            worstVetMax: Math.max(0, ...clueDecisions.map(d => d.predictedVet ?? 0)),
+            rescues: clueDecisions.filter(d => d.rescued).length,
+          },
+        }),
         calibrationTurns: clueDecisions.slice(0, 1).map((decision) => ({
           turn: decision.turn,
           side: decision.side,
@@ -1424,6 +1462,7 @@ function parseOptions(args) {
     similarityOffset: 0,
     comparisonOnly: false,
     subscriptionCliModel: null,
+    listenerSide: "both",
     testProtocol: null,
   };
   const explicit = new Set();
@@ -1495,6 +1534,10 @@ function parseOptions(args) {
     } else if (option === "--gemma-review") {
       values.gemmaReview = true;
       index -= 1;
+    } else if (option === "--listener-search") {
+      values.listenerSearch = requiredValue(value, option);
+    } else if (option === "--listener-side") {
+      values.listenerSide = requiredValue(value, option);
     } else if (option === "--comparison-only") {
       values.comparisonOnly = true;
       index -= 1;
@@ -1548,6 +1591,19 @@ function parseOptions(args) {
       throw new Error(`Unknown benchmark option: ${option}`);
     }
     index += 1;
+  }
+  if (args.includes("--listener-side") && (!values.listenerSearch ||
+        !["both", SIDE.BLUE, SIDE.RED].includes(values.listenerSide))) {
+    throw new Error("--listener-side requires --listener-search and both, blue, or red.");
+  }
+  if (values.listenerSearch && (
+      !values.comparisonOnly || values.gemmaReview || values.subscriptionCliModel ||
+      values.language !== LANGUAGE.ENGLISH || values.modelId !== "bge-small" ||
+      values.wordSet !== WORD_SET.OFFICIAL || values.indexDir || values.candidates !== 30000 ||
+      values.clueSelection !== "tempo" || values.cluePolicy !== PLAY_CLUE_POLICY.HYBRID ||
+      values.similarityScale !== 1 || values.similarityOffset !== 0 ||
+      values.split !== "custom" || values.boardOffset < 5200 || values.output === DEFAULT_OUTPUT)) {
+    throw new Error("--listener-search requires a custom research comparison at offset 5200 or higher with English Core BGE 30k hybrid tempo and explicit output.");
   }
   if (values.gemmaReview && (!values.comparisonOnly || values.subscriptionCliModel ||
       values.language !== LANGUAGE.ENGLISH || values.modelId !== "bge-small" ||
@@ -1944,9 +2000,11 @@ async function loadOperativeContext({
       model: activeManifest.model,
     };
   }
-  const operativeDirectoryLabel = ["gemma2", "gemini2"].includes(modelId)
-    ? `.cache/embedding-experiments/${modelId}/index`
-    : `public/data/model-lab/${modelId}`;
+  const operativeDirectoryLabel = modelId === "voyage-4-large"
+    ? ".cache/strategy-study/voyage/index"
+    : ["gemma2", "gemini2"].includes(modelId)
+      ? `.cache/embedding-experiments/${modelId}/index`
+      : `public/data/model-lab/${modelId}`;
   const operativeDirectory = resolve(ROOT, operativeDirectoryLabel);
   const operativeManifestBytes = await readFile(
     resolve(operativeDirectory, "manifest.json"),

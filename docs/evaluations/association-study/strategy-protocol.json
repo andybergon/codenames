@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-19T16:16:42.565928+00:00",
+  "main": "four",
+  "reason": "Best MPNet and Voyage combined correct rate among the 96-board candidates retaining at least 40% multi clues for each partner. MPNet tied local-gemma at 3 decimals; fewer neutral cards were hit with four. No outcome data on the finalist confirmation or duel boards used for selection.",
+  "primary": [
+    "mpnet-base",
+    "voyage-4-large"
+  ],
+  "stress": [
+    "same",
+    "gemma2",
+    "minilm-l6"
+  ],
+  "extra": [
+    "three",
+    "local-gemma"
+  ],
+  "reference": [
+    "bge-small",
+    "blend-minilm-l12"
+  ],
+  "criterion": "Higher correct cards per turn vs production with paired 95% lower bound above zero on both non-input listeners, and the repository safety gates. Also report differences vs the historical L12 blend; no evaluation-only run can promote.",
+  "duel": "Head to head versus production, both color assignments at fixed board and operative. Bootstrap mean win fraction by board against 50%.",
+  "ranges": {
+    "development": [
+      5801,
+      5896
+    ],
+    "confirmation": [
+      6201,
+      6712
+    ],
+    "duel": [
+      7001,
+      7512
+    ]
+  },
+  "hashes": {
+    "adapter": "549278ed0acb4e97908c4be2ff48eab44bfaaa600283121eac72143d061fd912",
+    "manifest": "6b1eadfd693dea37870c7e57fa65eb064da32c3e17aa580378db66f04dcfd2f9",
+    "implementation": "a421bef8efb378cfc8b27484595ece57500713e0303bca69a528bc2c5ae0a06f"
+  },
+  "settings": {
+    "models": [
+      "bge",
+      "gemini",
+      "mini",
+      "gemma"
+    ],
+    "gate": true,
+    "risk": 0.35,
+    "sharpness": 1.65,
+    "shortlist": 64,
+    "maxCount": 4,
+    "hazardWeight": 5.5
+  }
+}

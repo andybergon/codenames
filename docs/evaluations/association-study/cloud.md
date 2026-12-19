@@ -4,7 +4,9 @@
 
 ## 1. Human clues
 
-The fresh run compared 31,294 identical terms, 768 dimensions and the same sentence similarity instruction. Each model used its own mean over the first 30,000 normalized terms, then renormalization. For each clue, rank the public words by cosine similarity. Target recall is the recovered fraction in the first N predictions for N intended targets. Exact requires all N. First means matching the first recorded human guess. The intervals resample paired clue clusters 2,000 times with seed 20261219.
+**Correction.** The historical Cultural Codes target, exact and avoid rows below used a pool restricted by the hidden key. All visible cards give 68.22% for Gemma and 70.25% for Gemini on target recovery. The first-guess rows already used all visible cards. See [corrected retrieval](cloud-public.json) and the [strategy study](strategies.md). Strategy's 74.42% is recovery of intended targets.
+
+The run compared 31,294 identical terms, 768 dimensions and the same sentence similarity instruction. Each model used its own mean over the first 30,000 normalized terms, then renormalization. Target recall is the recovered fraction in the first N predictions for N intended targets. Exact requires all N. First means matching the first recorded human guess. The intervals resample paired clue clusters 2,000 times with seed 20261219.
 
 | Measure | Observations | Gemma | Gemini | Difference in points, 95% interval |
 |---|---:|---:|---:|---:|

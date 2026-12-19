@@ -1,0 +1,986 @@
+{
+  "purpose": "Sensitivity on reused Cultural Codes turns. All recipes fixed before cross-fitting.",
+  "method": "Mean per-turn top-N intended recall on the complete remaining board. Every target assessed once.",
+  "original": "Same family and exact-set split as public-boards.json, with initial-board clustering added.",
+  "openings": "Cross five clue-family partitions with five initial-board partitions. Exclude both from fitting.",
+  "cards": "Cross five clue-family partitions with 25 groups of four words. Each target is scored with its entire group excluded from training openings and clues. Distinct targets on one turn can use different fits. Frozen vectors and graph still contain these words.",
+  "uncertainty": "Paired 95% percentile intervals over 5,000 bootstraps of either clue families or opening boards. Predictions fixed, with no refitting inside the intervals.",
+  "controls": "Shuffled links randomizes training target positions but retains frozen semantic features. ShuffledTestRecall randomizes evaluation targets within each board. Hiding all nontraining labels leaves original predictions bit-identical.",
+  "audit": {
+    "openings": 793,
+    "turns": 7703,
+    "uniqueVisibleSets": 6874,
+    "twoKeyOpenings": 793,
+    "adjacentWithinKey": 6117,
+    "sameKeyFollowsGuesses": 6115,
+    "sharedLaterStates": 2,
+    "confirmationTurnsSharingOpeningWithTraining": 1390
+  },
+  "results": {
+    "original": {
+      "turns": 1414,
+      "intendedCards": 1731,
+      "chance": 0.054846,
+      "models": {
+        "gemini": {
+          "recall": 0.705504,
+          "shuffledTestRecall": 0.05752,
+          "firstAgreement": 0.658571,
+          "avoid": 0.057284
+        },
+        "gemma": {
+          "recall": 0.671381,
+          "shuffledTestRecall": 0.055752,
+          "firstAgreement": 0.63,
+          "avoid": 0.061528
+        },
+        "Cloud links": {
+          "recall": 0.729373,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 1414,
+            "groups": 671,
+            "delta": 0.023868,
+            "interval": [
+              0.011846,
+              0.036432
+            ]
+          },
+          "byFamily": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.023868,
+            "interval": [
+              0.007822,
+              0.041201
+            ]
+          },
+          "shuffledTestRecall": 0.056459,
+          "firstAgreement": 0.682143,
+          "avoid": 0.048091
+        },
+        "Local links": {
+          "recall": 0.712341,
+          "reference": "gemma",
+          "byOpening": {
+            "n": 1414,
+            "groups": 671,
+            "delta": 0.040959,
+            "interval": [
+              0.026192,
+              0.056407
+            ]
+          },
+          "byFamily": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.040959,
+            "interval": [
+              0.01623,
+              0.069519
+            ]
+          },
+          "shuffledTestRecall": 0.054161,
+          "firstAgreement": 0.663571,
+          "avoid": 0.045969
+        },
+        "Rank 16": {
+          "recall": 0.73786,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 1414,
+            "groups": 671,
+            "delta": 0.032355,
+            "interval": [
+              0.019456,
+              0.045466
+            ]
+          },
+          "byFamily": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.032355,
+            "interval": [
+              0.012994,
+              0.057024
+            ]
+          },
+          "increment": {
+            "reference": "Cloud links",
+            "byOpening": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.008487,
+              "interval": [
+                0.001268,
+                0.015825
+              ]
+            },
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.008487,
+              "interval": [
+                -0.002302,
+                0.020614
+              ]
+            }
+          },
+          "shuffledTestRecall": 0.056577,
+          "firstAgreement": 0.692857,
+          "avoid": 0.045262
+        },
+        "All links": {
+          "recall": 0.727723,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 1414,
+            "groups": 671,
+            "delta": 0.022218,
+            "interval": [
+              0.009911,
+              0.034588
+            ]
+          },
+          "byFamily": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.022218,
+            "interval": [
+              0.005939,
+              0.041068
+            ]
+          },
+          "increment": {
+            "reference": "Cloud links",
+            "byOpening": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.00165,
+              "interval": [
+                -0.008193,
+                0.004521
+              ]
+            },
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.00165,
+              "interval": [
+                -0.009672,
+                0.005318
+              ]
+            }
+          },
+          "shuffledTestRecall": 0.054338,
+          "firstAgreement": 0.681429,
+          "avoid": 0.045969
+        },
+        "LM + links": {
+          "recall": 0.729137,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 1414,
+            "groups": 671,
+            "delta": 0.023633,
+            "interval": [
+              0.00989,
+              0.037293
+            ]
+          },
+          "byFamily": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.023633,
+            "interval": [
+              0.006576,
+              0.042313
+            ]
+          },
+          "increment": {
+            "reference": "Cloud links",
+            "byOpening": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.000236,
+              "interval": [
+                -0.011499,
+                0.010684
+              ]
+            },
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.000236,
+              "interval": [
+                -0.012974,
+                0.012871
+              ]
+            }
+          },
+          "languageIncrement": {
+            "reference": "All links",
+            "byOpening": {
+              "n": 1414,
+              "groups": 671,
+              "delta": 0.001414,
+              "interval": [
+                -0.009663,
+                0.012241
+              ]
+            },
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.001414,
+              "interval": [
+                -0.010778,
+                0.013556
+              ]
+            }
+          },
+          "versusRank16": {
+            "reference": "Rank 16",
+            "byOpening": {
+              "n": 1414,
+              "groups": 671,
+              "delta": -0.008722,
+              "interval": [
+                -0.020391,
+                0.002766
+              ]
+            },
+            "byFamily": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.008722,
+              "interval": [
+                -0.025786,
+                0.006395
+              ]
+            }
+          },
+          "shuffledTestRecall": 0.053041,
+          "firstAgreement": 0.677143,
+          "avoid": 0.043847
+        },
+        "Shuffled links": {
+          "recall": 0.142621,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 1414,
+            "groups": 671,
+            "delta": -0.562883,
+            "interval": [
+              -0.592065,
+              -0.534932
+            ]
+          },
+          "byFamily": {
+            "n": 1414,
+            "groups": 416,
+            "delta": -0.562883,
+            "interval": [
+              -0.624299,
+              -0.495156
+            ]
+          },
+          "shuffledTestRecall": 0.070427,
+          "firstAgreement": 0.133571,
+          "avoid": 0.156294
+        }
+      },
+      "fits": 1,
+      "trainMin": 4450,
+      "trainMax": 4450,
+      "folds": []
+    },
+    "openings": {
+      "turns": 7703,
+      "intendedCards": 9519,
+      "chance": 0.05548,
+      "models": {
+        "gemini": {
+          "recall": 0.702495,
+          "shuffledTestRecall": 0.058845,
+          "firstAgreement": 0.648656,
+          "avoid": 0.054784
+        },
+        "gemma": {
+          "recall": 0.682208,
+          "shuffledTestRecall": 0.057436,
+          "firstAgreement": 0.635541,
+          "avoid": 0.056212
+        },
+        "Cloud links": {
+          "recall": 0.726875,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 7703,
+            "groups": 793,
+            "delta": 0.02438,
+            "interval": [
+              0.019069,
+              0.029683
+            ]
+          },
+          "byFamily": {
+            "n": 7703,
+            "groups": 1949,
+            "delta": 0.02438,
+            "interval": [
+              0.016023,
+              0.033625
+            ]
+          },
+          "shuffledTestRecall": 0.058261,
+          "firstAgreement": 0.671869,
+          "avoid": 0.05037
+        },
+        "Local links": {
+          "recall": 0.71645,
+          "reference": "gemma",
+          "byOpening": {
+            "n": 7703,
+            "groups": 793,
+            "delta": 0.034242,
+            "interval": [
+              0.02759,
+              0.040834
+            ]
+          },
+          "byFamily": {
+            "n": 7703,
+            "groups": 1949,
+            "delta": 0.034242,
+            "interval": [
+              0.025164,
+              0.044267
+            ]
+          },
+          "shuffledTestRecall": 0.057382,
+          "firstAgreement": 0.663344,
+          "avoid": 0.051798
+        },
+        "Rank 16": {
+          "recall": 0.737375,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 7703,
+            "groups": 793,
+            "delta": 0.03488,
+            "interval": [
+              0.029498,
+              0.04029
+            ]
+          },
+          "byFamily": {
+            "n": 7703,
+            "groups": 1949,
+            "delta": 0.03488,
+            "interval": [
+              0.026184,
+              0.0444
+            ]
+          },
+          "increment": {
+            "reference": "Cloud links",
+            "byOpening": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.0105,
+              "interval": [
+                0.00742,
+                0.013472
+              ]
+            },
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.0105,
+              "interval": [
+                0.005985,
+                0.015764
+              ]
+            }
+          },
+          "shuffledTestRecall": 0.057266,
+          "firstAgreement": 0.678951,
+          "avoid": 0.047254
+        },
+        "All links": {
+          "recall": 0.729525,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 7703,
+            "groups": 793,
+            "delta": 0.027031,
+            "interval": [
+              0.021564,
+              0.03252
+            ]
+          },
+          "byFamily": {
+            "n": 7703,
+            "groups": 1949,
+            "delta": 0.027031,
+            "interval": [
+              0.018411,
+              0.036254
+            ]
+          },
+          "increment": {
+            "reference": "Cloud links",
+            "byOpening": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.00265,
+              "interval": [
+                0.000205,
+                0.00511
+              ]
+            },
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.00265,
+              "interval": [
+                -0.0004,
+                0.005704
+              ]
+            }
+          },
+          "shuffledTestRecall": 0.057677,
+          "firstAgreement": 0.675279,
+          "avoid": 0.049851
+        },
+        "LM + links": {
+          "recall": 0.742049,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 7703,
+            "groups": 793,
+            "delta": 0.039554,
+            "interval": [
+              0.033141,
+              0.045939
+            ]
+          },
+          "byFamily": {
+            "n": 7703,
+            "groups": 1949,
+            "delta": 0.039554,
+            "interval": [
+              0.03041,
+              0.049358
+            ]
+          },
+          "increment": {
+            "reference": "Cloud links",
+            "byOpening": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.015174,
+              "interval": [
+                0.009869,
+                0.020546
+              ]
+            },
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.015174,
+              "interval": [
+                0.008203,
+                0.022846
+              ]
+            }
+          },
+          "languageIncrement": {
+            "reference": "All links",
+            "byOpening": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.012523,
+              "interval": [
+                0.007376,
+                0.017806
+              ]
+            },
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.012523,
+              "interval": [
+                0.005719,
+                0.019721
+              ]
+            }
+          },
+          "versusRank16": {
+            "reference": "Rank 16",
+            "byOpening": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.004674,
+              "interval": [
+                -0.000479,
+                0.009754
+              ]
+            },
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.004674,
+              "interval": [
+                -0.001053,
+                0.010626
+              ]
+            }
+          },
+          "shuffledTestRecall": 0.05841,
+          "firstAgreement": 0.683934,
+          "avoid": 0.046086
+        },
+        "Shuffled links": {
+          "recall": 0.244191,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 7703,
+            "groups": 793,
+            "delta": -0.458304,
+            "interval": [
+              -0.472393,
+              -0.444182
+            ]
+          },
+          "byFamily": {
+            "n": 7703,
+            "groups": 1949,
+            "delta": -0.458304,
+            "interval": [
+              -0.48325,
+              -0.433919
+            ]
+          },
+          "shuffledTestRecall": 0.057008,
+          "firstAgreement": 0.228721,
+          "avoid": 0.130209
+        }
+      },
+      "fits": 25,
+      "trainMin": 4806,
+      "trainMax": 5055,
+      "folds": [
+        {
+          "fold": 0,
+          "turns": 1414,
+          "recall": {
+            "gemini": 0.705504,
+            "gemma": 0.671381,
+            "Cloud links": 0.7345,
+            "Local links": 0.711987,
+            "Rank 16": 0.739804,
+            "All links": 0.73008,
+            "LM + links": 0.73338,
+            "Shuffled links": 0.277817
+          }
+        },
+        {
+          "fold": 1,
+          "turns": 1425,
+          "recall": {
+            "gemini": 0.703345,
+            "gemma": 0.698784,
+            "Cloud links": 0.737029,
+            "Local links": 0.727029,
+            "Rank 16": 0.750363,
+            "All links": 0.738433,
+            "LM + links": 0.754339,
+            "Shuffled links": 0.204386
+          }
+        },
+        {
+          "fold": 2,
+          "turns": 1677,
+          "recall": {
+            "gemini": 0.719589,
+            "gemma": 0.688074,
+            "Cloud links": 0.731117,
+            "Local links": 0.724925,
+            "Rank 16": 0.744782,
+            "All links": 0.738124,
+            "LM + links": 0.749523,
+            "Shuffled links": 0.291274
+          }
+        },
+        {
+          "fold": 3,
+          "turns": 1575,
+          "recall": {
+            "gemini": 0.701862,
+            "gemma": 0.685725,
+            "Cloud links": 0.72163,
+            "Local links": 0.715228,
+            "Rank 16": 0.734148,
+            "All links": 0.730148,
+            "LM + links": 0.744942,
+            "Shuffled links": 0.203661
+          }
+        },
+        {
+          "fold": 4,
+          "turns": 1612,
+          "recall": {
+            "gemini": 0.681938,
+            "gemma": 0.667514,
+            "Cloud links": 0.711921,
+            "Local links": 0.703391,
+            "Rank 16": 0.71921,
+            "All links": 0.711611,
+            "LM + links": 0.728184,
+            "Shuffled links": 0.240498
+          }
+        }
+      ]
+    },
+    "cards": {
+      "turns": 7703,
+      "intendedCards": 9519,
+      "chance": 0.05548,
+      "models": {
+        "gemini": {
+          "recall": 0.702495
+        },
+        "gemma": {
+          "recall": 0.682208
+        },
+        "Cloud links": {
+          "recall": 0.725782,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 7703,
+            "groups": 793,
+            "delta": 0.023287,
+            "interval": [
+              0.017833,
+              0.028775
+            ]
+          },
+          "byFamily": {
+            "n": 7703,
+            "groups": 1949,
+            "delta": 0.023287,
+            "interval": [
+              0.014628,
+              0.032696
+            ]
+          }
+        },
+        "Local links": {
+          "recall": 0.716082,
+          "reference": "gemma",
+          "byOpening": {
+            "n": 7703,
+            "groups": 793,
+            "delta": 0.033874,
+            "interval": [
+              0.027315,
+              0.040344
+            ]
+          },
+          "byFamily": {
+            "n": 7703,
+            "groups": 1949,
+            "delta": 0.033874,
+            "interval": [
+              0.02436,
+              0.044024
+            ]
+          }
+        },
+        "Rank 16": {
+          "recall": 0.729802,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 7703,
+            "groups": 793,
+            "delta": 0.027308,
+            "interval": [
+              0.021962,
+              0.032913
+            ]
+          },
+          "byFamily": {
+            "n": 7703,
+            "groups": 1949,
+            "delta": 0.027308,
+            "interval": [
+              0.018673,
+              0.036858
+            ]
+          },
+          "increment": {
+            "reference": "Cloud links",
+            "byOpening": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.00402,
+              "interval": [
+                0.001415,
+                0.006666
+              ]
+            },
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.00402,
+              "interval": [
+                0.000787,
+                0.007432
+              ]
+            }
+          }
+        },
+        "All links": {
+          "recall": 0.729828,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 7703,
+            "groups": 793,
+            "delta": 0.027334,
+            "interval": [
+              0.022026,
+              0.032744
+            ]
+          },
+          "byFamily": {
+            "n": 7703,
+            "groups": 1949,
+            "delta": 0.027334,
+            "interval": [
+              0.018789,
+              0.03636
+            ]
+          },
+          "increment": {
+            "reference": "Cloud links",
+            "byOpening": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.004046,
+              "interval": [
+                0.001729,
+                0.006413
+              ]
+            },
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.004046,
+              "interval": [
+                0.000735,
+                0.007322
+              ]
+            }
+          }
+        },
+        "LM + links": {
+          "recall": 0.741893,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 7703,
+            "groups": 793,
+            "delta": 0.039398,
+            "interval": [
+              0.03296,
+              0.045729
+            ]
+          },
+          "byFamily": {
+            "n": 7703,
+            "groups": 1949,
+            "delta": 0.039398,
+            "interval": [
+              0.030003,
+              0.049401
+            ]
+          },
+          "increment": {
+            "reference": "Cloud links",
+            "byOpening": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.016111,
+              "interval": [
+                0.010793,
+                0.02159
+              ]
+            },
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.016111,
+              "interval": [
+                0.008872,
+                0.023753
+              ]
+            }
+          },
+          "languageIncrement": {
+            "reference": "All links",
+            "byOpening": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.012065,
+              "interval": [
+                0.007014,
+                0.017445
+              ]
+            },
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.012065,
+              "interval": [
+                0.005176,
+                0.019471
+              ]
+            }
+          },
+          "versusRank16": {
+            "reference": "Rank 16",
+            "byOpening": {
+              "n": 7703,
+              "groups": 793,
+              "delta": 0.012091,
+              "interval": [
+                0.006828,
+                0.017676
+              ]
+            },
+            "byFamily": {
+              "n": 7703,
+              "groups": 1949,
+              "delta": 0.012091,
+              "interval": [
+                0.005262,
+                0.019494
+              ]
+            }
+          }
+        },
+        "Shuffled links": {
+          "recall": 0.242715,
+          "reference": "gemini",
+          "byOpening": {
+            "n": 7703,
+            "groups": 793,
+            "delta": -0.45978,
+            "interval": [
+              -0.473097,
+              -0.446417
+            ]
+          },
+          "byFamily": {
+            "n": 7703,
+            "groups": 1949,
+            "delta": -0.45978,
+            "interval": [
+              -0.489197,
+              -0.42997
+            ]
+          }
+        }
+      },
+      "fits": 125,
+      "trainMin": 1624,
+      "trainMax": 2094,
+      "folds": [
+        {
+          "fold": 0,
+          "turns": 1414,
+          "recall": {
+            "gemini": 0.705504,
+            "gemma": 0.671381,
+            "Cloud links": 0.7345,
+            "Local links": 0.714345,
+            "Rank 16": 0.737211,
+            "All links": 0.730611,
+            "LM + links": 0.7345,
+            "Shuffled links": 0.261315
+          }
+        },
+        {
+          "fold": 1,
+          "turns": 1425,
+          "recall": {
+            "gemini": 0.703345,
+            "gemma": 0.698784,
+            "Cloud links": 0.736094,
+            "Local links": 0.727497,
+            "Rank 16": 0.739719,
+            "All links": 0.739544,
+            "LM + links": 0.754924,
+            "Shuffled links": 0.222655
+          }
+        },
+        {
+          "fold": 2,
+          "turns": 1677,
+          "recall": {
+            "gemini": 0.719589,
+            "gemma": 0.688074,
+            "Cloud links": 0.728732,
+            "Local links": 0.721596,
+            "Rank 16": 0.735838,
+            "All links": 0.737279,
+            "LM + links": 0.750865,
+            "Shuffled links": 0.25652
+          }
+        },
+        {
+          "fold": 3,
+          "turns": 1575,
+          "recall": {
+            "gemini": 0.701862,
+            "gemma": 0.685725,
+            "Cloud links": 0.716868,
+            "Local links": 0.714116,
+            "Rank 16": 0.725206,
+            "All links": 0.725386,
+            "LM + links": 0.739841,
+            "Shuffled links": 0.244698
+          }
+        },
+        {
+          "fold": 4,
+          "turns": 1612,
+          "recall": {
+            "gemini": 0.681938,
+            "gemma": 0.667514,
+            "Cloud links": 0.714661,
+            "Local links": 0.703701,
+            "Rank 16": 0.712748,
+            "All links": 0.717142,
+            "LM + links": 0.729529,
+            "Shuffled links": 0.227833
+          }
+        }
+      ]
+    }
+  },
+  "source": "fb23f195d2fe25b4a39bc1462730e585561e0f9171a00058aaad10cebbff8b5a",
+  "inputs": {
+    "features.json": "741983f8069e9487ac995bbff26b81d376429006ec2d1421da64388ecf66a805",
+    "graph.json": "dfb71005c9fc5c16656d0049937e1614bef9198bbb9fd7d882b38d3324550a15",
+    "word-all.json": "59cb6dc5f19cea51b19ee7d1f4a5bcc8a57845498128f020df3e85bcd605ea0c"
+  },
+  "scripts": {
+    "generalization.py": "5c9348e73d20360c129213a131ef9f38379ef56fc20006029e10bcbafe57a9a7",
+    "public_board.py": "da23f4cfbb1b1b3f59633f74501c65e2160fd969d2f36b3bf8f2838d0796ba65",
+    "residual.py": "c9030b2ba4c2191ae7a5a88c740a11fccd6dafcbe3b71cdbe5b4799e72a6328b",
+    "interpretation.py": "526c50ab23a811f8a65b93584a141efa51dc9b713cb7717f7c7da21c5bc8f89b",
+    "public_features.py": "9f6e4a71dde2d6da5a5ef586f951842715e54dcb084719e562671a9045a38d6b"
+  }
+}

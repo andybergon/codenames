@@ -1,0 +1,484 @@
+{
+  "scope": "Private offline prototype. Server v1 still uses float32. No live requests or deployments.",
+  "inputs": {
+    "serverReader": "01d8fbb474bc3dae14f01b222e490eb0053d20ed651a86e6570f8d34f18163a4",
+    "terms": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+    "sources": "fb23f195d2fe25b4a39bc1462730e585561e0f9171a00058aaad10cebbff8b5a",
+    "providerReplay": "e95866d8488cbcc0b73aecd9aa8387a5768befd63032ff0966fac82852a2aa10",
+    "features": "ef700058efaa9d5b3a2b3c51fcef39f583493d9121a229be9cb9b3cd653ed177",
+    "graph": "dfb71005c9fc5c16656d0049937e1614bef9198bbb9fd7d882b38d3324550a15",
+    "code": {
+      "graph-pack.py": "69cc174cebd8b616cce84d14ba5285b4d26accdb8607ba35a165a9d5b1935df6",
+      "public_board.py": "da23f4cfbb1b1b3f59633f74501c65e2160fd969d2f36b3bf8f2838d0796ba65",
+      "public_features.py": "9f6e4a71dde2d6da5a5ef586f951842715e54dcb084719e562671a9045a38d6b",
+      "owner_tables.py": "d4157ea1d0898d5f94ea2e0acdf4873116fe17fdebb0eb1ed17b4f63c48f659d",
+      "interpretation.py": "526c50ab23a811f8a65b93584a141efa51dc9b713cb7717f7c7da21c5bc8f89b",
+      "residual.py": "c9030b2ba4c2191ae7a5a88c740a11fccd6dafcbe3b71cdbe5b4799e72a6328b"
+    }
+  },
+  "bank": {
+    "clues": 30000,
+    "dimensions": 768,
+    "words": 801,
+    "core": 400,
+    "coreGraphWords": 400,
+    "graphWords": 788,
+    "wordsWithoutGraph": 13,
+    "missPolicy": "Replay centered float32 provider row for misses with zero lexical bonus. The projection still applies.",
+    "connectorBoardsSupported": 0
+  },
+  "files": {
+    "v1": {
+      "bytes": 153925720,
+      "sha256": "b856c7f65d03fa89fc1900db2659bc230cd0306012719e23f2003db9c791d850"
+    },
+    "int8": {
+      "bytes": 82960224,
+      "sha256": "fec600ba0842e532b3bc7a0eba4404448545e8da0b6afda28cc6ba21ccd5ee09"
+    },
+    "sparse": {
+      "bytes": 15282346,
+      "sha256": "8312d223f6ee76ee82473cf3e06fb4550c6843e07c1d99233f8e4c8130ce9ebd"
+    },
+    "pages": {
+      "bytes": 5426298,
+      "sha256": "6fa4542403848beb40d638a2b99d5e4065b41fbb615ac16987a031d4a0cb79fd"
+    },
+    "rank16": {
+      "bytes": 98304,
+      "sha256": "f43a760e59d84c9330d18489b1920dccd7c804f8bca32af682d4ec7549659c4e"
+    }
+  },
+  "memory": {
+    "unit": "Resident binary payload if fully loaded. Excludes runtime, decoded metadata and allocator overhead.",
+    "humanFloat32Bytes": 94620672,
+    "humanInt8Bytes": 23655168,
+    "denseBytes": 24030000,
+    "nonzero": 5054114,
+    "pageRows": 32,
+    "maxDecodedPageBytes": 25632,
+    "packedGraphAndProjectionBytes": 5524602,
+    "int8WithGraphBytes": 88386522,
+    "int8WithGraphAndProjectionBytes": 88484826
+  },
+  "parity": {
+    "turns": 7703,
+    "orderedPrefixes": {
+      "v1": "e5c3194682a1515b25be7f7938123dd4c23d56779f8673c63e26f9c9501f2e10",
+      "int8": "28d45125cf1736d63214661f3a351ab8930b369cc61a6b9519cb4598c00a1384",
+      "int8Links": "b42b1d00b62d2a00df310ee2d656102c899faaaf5046ff48ae1153a27edb04db",
+      "int8LinksRank16": "1d6f166be3a33f6f26a61ee6c54bf2545edac84e71de4d99c21de71b83f8c521"
+    },
+    "graphPairs": 172139,
+    "graphByteMismatches": 0,
+    "exactV1ReplayRows": 30788,
+    "maxAbsClueFloatDiff": 3.1366944313049316e-06,
+    "maxAbsCardFloatDiff": 3.0063092708587646e-06,
+    "clueByteMismatches": 1523,
+    "changedFirstComparedToSimulation": 0,
+    "changedOrderedPrefix": 0,
+    "changedFirstCached": 0
+  },
+  "lookup": {
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "machine": "arm64",
+    "samples": 3000,
+    "warmup": 100,
+    "seed": 20261219,
+    "cards": 25,
+    "scope": "Warm Python microseconds per 25-card query. No app, network or disk loading.",
+    "percentiles": [
+      "p50",
+      "p95"
+    ],
+    "microseconds": {
+      "sparse": [
+        3.96,
+        5.12
+      ],
+      "pages": [
+        23.46,
+        41.54
+      ],
+      "int8Cosine": [
+        30.62,
+        33.42
+      ],
+      "rank16Extra": [
+        8.67,
+        9.17
+      ]
+    }
+  },
+  "comparison": "Mean per-turn top-N intended recovery. Pair 5,000 bootstrap samples by approximate clue stem.",
+  "results": {
+    "confirmation": {
+      "turns": 1414,
+      "cached": 1229,
+      "models": {
+        "v1": {
+          "recall": 0.705504,
+          "exact": 0.648515,
+          "multi": 0.606912,
+          "firstHit": 0.739038,
+          "firstAgreement": 0.658571,
+          "avoid": 0.057284
+        },
+        "int8": {
+          "recall": 0.704797,
+          "exact": 0.647808,
+          "multi": 0.606912,
+          "firstHit": 0.739038,
+          "firstAgreement": 0.657857,
+          "avoid": 0.057992
+        },
+        "int8Links": {
+          "recall": 0.730434,
+          "exact": 0.673267,
+          "multi": 0.631137,
+          "firstHit": 0.763791,
+          "firstAgreement": 0.683571,
+          "avoid": 0.049505
+        },
+        "int8LinksRank16": {
+          "recall": 0.737388,
+          "exact": 0.679632,
+          "multi": 0.638243,
+          "firstHit": 0.770156,
+          "firstAgreement": 0.691429,
+          "avoid": 0.046676
+        },
+        "simulated": {
+          "recall": 0.730434,
+          "exact": 0.673267,
+          "multi": 0.631137,
+          "firstHit": 0.763791,
+          "firstAgreement": 0.683571,
+          "avoid": 0.049505
+        }
+      },
+      "recallDelta": {
+        "int8 vs v1": {
+          "n": 1414,
+          "groups": 416,
+          "delta": -0.000707,
+          "interval": [
+            -0.002229,
+            0.0
+          ]
+        },
+        "int8Links vs int8": {
+          "n": 1414,
+          "groups": 416,
+          "delta": 0.025636,
+          "interval": [
+            0.010134,
+            0.042883
+          ]
+        },
+        "int8Links vs v1": {
+          "n": 1414,
+          "groups": 416,
+          "delta": 0.024929,
+          "interval": [
+            0.009171,
+            0.042345
+          ]
+        },
+        "int8LinksRank16 vs int8Links": {
+          "n": 1414,
+          "groups": 416,
+          "delta": 0.006954,
+          "interval": [
+            -0.003465,
+            0.018477
+          ]
+        },
+        "int8LinksRank16 vs v1": {
+          "n": 1414,
+          "groups": 416,
+          "delta": 0.031884,
+          "interval": [
+            0.012712,
+            0.056798
+          ]
+        }
+      }
+    },
+    "cached": {
+      "turns": 1229,
+      "cached": 1229,
+      "models": {
+        "v1": {
+          "recall": 0.694399,
+          "exact": 0.63629,
+          "multi": 0.603535,
+          "firstHit": 0.729048,
+          "firstAgreement": 0.644737,
+          "avoid": 0.058584
+        },
+        "int8": {
+          "recall": 0.693586,
+          "exact": 0.635476,
+          "multi": 0.603535,
+          "firstHit": 0.729048,
+          "firstAgreement": 0.643914,
+          "avoid": 0.059398
+        },
+        "int8Links": {
+          "recall": 0.723081,
+          "exact": 0.664768,
+          "multi": 0.630592,
+          "firstHit": 0.757526,
+          "firstAgreement": 0.67352,
+          "avoid": 0.049634
+        },
+        "int8LinksRank16": {
+          "recall": 0.730947,
+          "exact": 0.672091,
+          "multi": 0.642136,
+          "firstHit": 0.764036,
+          "firstAgreement": 0.681743,
+          "avoid": 0.045566
+        },
+        "simulated": {
+          "recall": 0.723081,
+          "exact": 0.664768,
+          "multi": 0.630592,
+          "firstHit": 0.757526,
+          "firstAgreement": 0.67352,
+          "avoid": 0.049634
+        }
+      },
+      "recallDelta": {
+        "int8 vs v1": {
+          "n": 1229,
+          "groups": 338,
+          "delta": -0.000814,
+          "interval": [
+            -0.002566,
+            0.0
+          ]
+        },
+        "int8Links vs int8": {
+          "n": 1229,
+          "groups": 338,
+          "delta": 0.029496,
+          "interval": [
+            0.010908,
+            0.049681
+          ]
+        },
+        "int8Links vs v1": {
+          "n": 1229,
+          "groups": 338,
+          "delta": 0.028682,
+          "interval": [
+            0.009784,
+            0.049215
+          ]
+        },
+        "int8LinksRank16 vs int8Links": {
+          "n": 1229,
+          "groups": 338,
+          "delta": 0.007865,
+          "interval": [
+            -0.003556,
+            0.020549
+          ]
+        },
+        "int8LinksRank16 vs v1": {
+          "n": 1229,
+          "groups": 338,
+          "delta": 0.036547,
+          "interval": [
+            0.013104,
+            0.063843
+          ]
+        }
+      }
+    },
+    "missing": {
+      "turns": 185,
+      "cached": 0,
+      "models": {
+        "v1": {
+          "recall": 0.779279,
+          "exact": 0.72973,
+          "multi": 0.635802,
+          "firstHit": 0.805405,
+          "firstAgreement": 0.75,
+          "avoid": 0.048649
+        },
+        "int8": {
+          "recall": 0.779279,
+          "exact": 0.72973,
+          "multi": 0.635802,
+          "firstHit": 0.805405,
+          "firstAgreement": 0.75,
+          "avoid": 0.048649
+        },
+        "int8Links": {
+          "recall": 0.779279,
+          "exact": 0.72973,
+          "multi": 0.635802,
+          "firstHit": 0.805405,
+          "firstAgreement": 0.75,
+          "avoid": 0.048649
+        },
+        "int8LinksRank16": {
+          "recall": 0.78018,
+          "exact": 0.72973,
+          "multi": 0.604938,
+          "firstHit": 0.810811,
+          "firstAgreement": 0.755435,
+          "avoid": 0.054054
+        },
+        "simulated": {
+          "recall": 0.779279,
+          "exact": 0.72973,
+          "multi": 0.635802,
+          "firstHit": 0.805405,
+          "firstAgreement": 0.75,
+          "avoid": 0.048649
+        }
+      },
+      "recallDelta": {
+        "int8 vs v1": {
+          "n": 185,
+          "groups": 80,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "int8Links vs int8": {
+          "n": 185,
+          "groups": 80,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "int8Links vs v1": {
+          "n": 185,
+          "groups": 80,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "int8LinksRank16 vs int8Links": {
+          "n": 185,
+          "groups": 80,
+          "delta": 0.000901,
+          "interval": [
+            -0.01184,
+            0.02059
+          ]
+        },
+        "int8LinksRank16 vs v1": {
+          "n": 185,
+          "groups": 80,
+          "delta": 0.000901,
+          "interval": [
+            -0.01184,
+            0.02059
+          ]
+        }
+      }
+    },
+    "strategy": {
+      "turns": 400,
+      "cached": 377,
+      "models": {
+        "v1": {
+          "recall": 0.744167,
+          "exact": 0.365,
+          "multi": 0.744167,
+          "firstHit": 0.9325,
+          "firstAgreement": 0.458957
+        },
+        "int8": {
+          "recall": 0.743333,
+          "exact": 0.365,
+          "multi": 0.743333,
+          "firstHit": 0.9325,
+          "firstAgreement": 0.458957
+        },
+        "int8Links": {
+          "recall": 0.749167,
+          "exact": 0.37,
+          "multi": 0.749167,
+          "firstHit": 0.9175,
+          "firstAgreement": 0.460018
+        },
+        "int8LinksRank16": {
+          "recall": 0.75,
+          "exact": 0.375,
+          "multi": 0.75,
+          "firstHit": 0.915,
+          "firstAgreement": 0.458267
+        },
+        "simulated": {
+          "recall": 0.749167,
+          "exact": 0.37,
+          "multi": 0.749167,
+          "firstHit": 0.9175,
+          "firstAgreement": 0.460018
+        }
+      },
+      "recallDelta": {
+        "int8 vs v1": {
+          "n": 400,
+          "groups": 264,
+          "delta": -0.000833,
+          "interval": [
+            -0.003797,
+            0.001826
+          ]
+        },
+        "int8Links vs int8": {
+          "n": 400,
+          "groups": 264,
+          "delta": 0.005833,
+          "interval": [
+            -0.005,
+            0.018277
+          ]
+        },
+        "int8Links vs v1": {
+          "n": 400,
+          "groups": 264,
+          "delta": 0.005,
+          "interval": [
+            -0.005823,
+            0.017594
+          ]
+        },
+        "int8LinksRank16 vs int8Links": {
+          "n": 400,
+          "groups": 264,
+          "delta": 0.000833,
+          "interval": [
+            -0.007895,
+            0.00939
+          ]
+        },
+        "int8LinksRank16 vs v1": {
+          "n": 400,
+          "groups": 264,
+          "delta": 0.005833,
+          "interval": [
+            -0.006913,
+            0.019725
+          ]
+        }
+      }
+    }
+  }
+}

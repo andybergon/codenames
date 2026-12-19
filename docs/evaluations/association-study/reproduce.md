@@ -4,6 +4,8 @@ Run from the repository root. Start in an isolated checkout because the report c
 
 ## 1. Prepare and validate the term list
 
+The current retrieval tools score the complete remaining board. They produce `retrieval-public.json`, `cloud-public.json` and `dimensions-public.json`. The older target-pool artifacts are historical. See [strategy reproduction](strategy-reproduction.md) for the fitted and game-level tests.
+
 The study used Node 26.15.1 and Python 3.12.13 on Apple silicon. EmbeddingGemma 2 used MPS, the symmetric SentenceSimilarity instruction and text-only encoders at revision `f9972ac22e696a105c482202646979e33e4b5a1e`. See the [model card](https://huggingface.co/google/embeddinggemma-2). CPU fallback, library revisions and batch composition can affect close rankings. The reference term list has 31,294 unique terms. Its first 30,000 are the centering corpus.
 
 ```bash

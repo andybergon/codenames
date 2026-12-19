@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import "./association-study/reviewer-smoke.mjs";
+import "./association-study/listener-search-smoke.mjs";
 import {
   classifyMetricChanges,
   comparePairedGameResults,
@@ -158,6 +159,30 @@ assert.equal(
 assert.equal(canonical.configuration.spymaster.vocabularySize, 30_000);
 assert.equal(canonical.configuration.spymaster.clueSelection, "tempo");
 assert.equal(canonical.configuration.spymaster.clueReranker, null);
+const research = structuredClone(canonical.configuration);
+const config = research.spymaster;
+config.clueScoring.hybrid = "expected-friendly-prefix-v1";
+config.resultsPerTargetSize = 64;
+config.clueReranker = {
+  search: config.clueScoring.hybrid, selector: "four", transport: "local", side: "both",
+  implementation: "a".repeat(64), adapter: "b".repeat(64), manifest: "c".repeat(64),
+  config: { models: ["bge", "gemini", "mini", "gemma"], shortlist: 64, gate: true },
+};
+validateCanonicalConfiguration(research);
+for (const path of ["implementation", "adapter", "manifest", "config.models", "config.shortlist", "side"]) {
+  const missing = structuredClone(research);
+  setPath(missing.spymaster.clueReranker, path, undefined);
+  assert.throws(() => validateCanonicalConfiguration(missing), /listener search evidence/u);
+}
+const duel = structuredClone(research);
+duel.spymaster.clueReranker.side = "blue";
+assert.throws(() => validateCanonicalConfiguration(duel), /listener search evidence/u);
+duel.spymaster.clueReranker.opposition = { scoring:"hybrid-v1",resultsPerTargetSize:6 };
+validateCanonicalConfiguration(duel);
+assert.notEqual(stableFingerprint(duel), stableFingerprint(research));
+const alternate = structuredClone(research);
+alternate.spymaster.clueReranker.config.gate = false;
+assert.notEqual(stableFingerprint(alternate), stableFingerprint(research));
 assert.equal(canonical.configuration.spymaster.multiClueTolerance, 5);
 assert.equal(canonical.configuration.spymaster.clueRepeatPolicy, "never");
 assert.equal(canonical.configuration.spymaster.missedTargetTiming, "late");

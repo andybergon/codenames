@@ -1,0 +1,339 @@
+{
+  "node": "v26.15.1",
+  "timings": {
+    "original": {
+      "n": 7004,
+      "medianMs": 0.11350000000038563,
+      "p95Ms": 0.14962500000001455
+    },
+    "compact": {
+      "n": 7004,
+      "medianMs": 0.10187500000000682,
+      "p95Ms": 0.1246249999999236
+    }
+  },
+  "scripts": {
+    "compact-guesser.mjs": "48464e24feda83e6f5f0dac07080722d7d683e6e35f3a544d9e04e6152fa380e",
+    "compact-replay.mjs": "c5f7d7bdaffcdfa767c00f31253b027f8c872782f73cc7e5bd90d605360726c9",
+    "compact-study.py": "b6a081d41a7123c611a228a6a46d172a32c3a09300f00a0ece20d97dc7dcc15f"
+  },
+  "pack": {
+    "v1": {
+      "bytes": 153925720,
+      "sha256": "b856c7f65d03fa89fc1900db2659bc230cd0306012719e23f2003db9c791d850"
+    },
+    "int8": {
+      "bytes": 82960224,
+      "sha256": "fec600ba0842e532b3bc7a0eba4404448545e8da0b6afda28cc6ba21ccd5ee09"
+    },
+    "sparse": {
+      "bytes": 15282346,
+      "sha256": "8312d223f6ee76ee82473cf3e06fb4550c6843e07c1d99233f8e4c8130ce9ebd"
+    },
+    "pages": {
+      "bytes": 5426298,
+      "sha256": "6fa4542403848beb40d638a2b99d5e4065b41fbb615ac16987a031d4a0cb79fd"
+    },
+    "rank16": {
+      "bytes": 98304,
+      "sha256": "f43a760e59d84c9330d18489b1920dccd7c804f8bca32af682d4ec7549659c4e"
+    }
+  },
+  "metric": "One public turn. Target count stands in for N. Stop on any non-goal. Dynamic aggression with no score pressure, no noise and no bonus guess. The source does not include per-team scores.",
+  "timingsScope": "Warm local Node in-process scoring only on cached clues, first 100 turns skipped. Original awaits server engine. Candidate includes graph and rank correction.",
+  "selection": "Maximize goal cards on development subject to no more tan and black hits than v1. Break ties toward less adjustment. This is exploratory.",
+  "parity": {
+    "v1": 0.705504,
+    "int8": 0.704797,
+    "int8Links": 0.730434,
+    "int8LinksRank16": 0.737388
+  },
+  "results": {
+    "development": {
+      "0": {
+        "goals": 0.83273,
+        "intended": 0.787835,
+        "black": 0.033309,
+        "neutral": 0.140478,
+        "noPick": 0.016655
+      },
+      "1": {
+        "goals": 0.859522,
+        "intended": 0.811007,
+        "black": 0.039102,
+        "neutral": 0.15134,
+        "noPick": 0.007965
+      },
+      "v1": {
+        "goals": 0.79218,
+        "intended": 0.739319,
+        "black": 0.045619,
+        "neutral": 0.170167,
+        "noPick": 0.016655
+      },
+      "0.25": {
+        "goals": 0.843592,
+        "intended": 0.797973,
+        "black": 0.03693,
+        "neutral": 0.146271,
+        "noPick": 0.01231
+      },
+      "0.5": {
+        "goals": 0.850109,
+        "intended": 0.803765,
+        "black": 0.037654,
+        "neutral": 0.149167,
+        "noPick": 0.009413
+      },
+      "0.75": {
+        "goals": 0.853005,
+        "intended": 0.806662,
+        "black": 0.039102,
+        "neutral": 0.15134,
+        "noPick": 0.007965
+      }
+    },
+    "confirmation": {
+      "0": {
+        "goals": 0.833098,
+        "intended": 0.785714,
+        "black": 0.026167,
+        "neutral": 0.149929,
+        "noPick": 0.019802,
+        "paired": {
+          "goals": {
+            "n": 1414,
+            "groups": 671,
+            "delta": 0.014851,
+            "interval": [
+              0.002119,
+              0.027998
+            ]
+          },
+          "intended": {
+            "n": 1414,
+            "groups": 671,
+            "delta": 0.028289,
+            "interval": [
+              0.015119,
+              0.041458
+            ]
+          },
+          "black": {
+            "n": 1414,
+            "groups": 671,
+            "delta": -0.010608,
+            "interval": [
+              -0.017143,
+              -0.004778
+            ]
+          },
+          "neutral": {
+            "n": 1414,
+            "groups": 671,
+            "delta": -0.004243,
+            "interval": [
+              -0.01653,
+              0.0072
+            ]
+          },
+          "noPick": {
+            "n": 1414,
+            "groups": 671,
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "byFamily": {
+          "goals": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.014851,
+            "interval": [
+              -0.00137,
+              0.034651
+            ]
+          },
+          "intended": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.028289,
+            "interval": [
+              0.008141,
+              0.054607
+            ]
+          },
+          "black": {
+            "n": 1414,
+            "groups": 416,
+            "delta": -0.010608,
+            "interval": [
+              -0.021618,
+              -0.002601
+            ]
+          },
+          "neutral": {
+            "n": 1414,
+            "groups": 416,
+            "delta": -0.004243,
+            "interval": [
+              -0.016807,
+              0.008203
+            ]
+          },
+          "noPick": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "1": {
+        "goals": 0.857143,
+        "intended": 0.804102,
+        "black": 0.03041,
+        "neutral": 0.165488,
+        "noPick": 0.007072,
+        "paired": {
+          "goals": {
+            "n": 1414,
+            "groups": 671,
+            "delta": 0.038897,
+            "interval": [
+              0.023204,
+              0.054953
+            ]
+          },
+          "intended": {
+            "n": 1414,
+            "groups": 671,
+            "delta": 0.046676,
+            "interval": [
+              0.031701,
+              0.062191
+            ]
+          },
+          "black": {
+            "n": 1414,
+            "groups": 671,
+            "delta": -0.006365,
+            "interval": [
+              -0.013514,
+              0.0
+            ]
+          },
+          "neutral": {
+            "n": 1414,
+            "groups": 671,
+            "delta": 0.011315,
+            "interval": [
+              -0.002131,
+              0.024799
+            ]
+          },
+          "noPick": {
+            "n": 1414,
+            "groups": 671,
+            "delta": -0.01273,
+            "interval": [
+              -0.019567,
+              -0.006863
+            ]
+          }
+        },
+        "byFamily": {
+          "goals": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.038897,
+            "interval": [
+              0.018132,
+              0.062321
+            ]
+          },
+          "intended": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.046676,
+            "interval": [
+              0.023617,
+              0.074501
+            ]
+          },
+          "black": {
+            "n": 1414,
+            "groups": 416,
+            "delta": -0.006365,
+            "interval": [
+              -0.016384,
+              0.001447
+            ]
+          },
+          "neutral": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.011315,
+            "interval": [
+              -0.003365,
+              0.025374
+            ]
+          },
+          "noPick": {
+            "n": 1414,
+            "groups": 416,
+            "delta": -0.01273,
+            "interval": [
+              -0.019328,
+              -0.006884
+            ]
+          }
+        }
+      },
+      "v1": {
+        "goals": 0.818246,
+        "intended": 0.757426,
+        "black": 0.036775,
+        "neutral": 0.154173,
+        "noPick": 0.019802
+      },
+      "0.25": {
+        "goals": 0.84017,
+        "intended": 0.790665,
+        "black": 0.028289,
+        "neutral": 0.152758,
+        "noPick": 0.013437
+      },
+      "0.5": {
+        "goals": 0.844413,
+        "intended": 0.794201,
+        "black": 0.028289,
+        "neutral": 0.158416,
+        "noPick": 0.010608
+      },
+      "0.75": {
+        "goals": 0.8529,
+        "intended": 0.800566,
+        "black": 0.029703,
+        "neutral": 0.161952,
+        "noPick": 0.007072
+      }
+    }
+  },
+  "orderedPrefixes": {
+    "turns": 7703,
+    "sha256": {
+      "v1": "e5c3194682a1515b25be7f7938123dd4c23d56779f8673c63e26f9c9501f2e10",
+      "int8": "28d45125cf1736d63214661f3a351ab8930b369cc61a6b9519cb4598c00a1384",
+      "int8Links": "b42b1d00b62d2a00df310ee2d656102c899faaaf5046ff48ae1153a27edb04db",
+      "int8LinksRank16": "1d6f166be3a33f6f26a61ee6c54bf2545edac84e71de4d99c21de71b83f8c521"
+    }
+  },
+  "selected": "1"
+}

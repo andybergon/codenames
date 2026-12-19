@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from vectors import CACHE, DATA, TERMS, EXPERIMENTS, center, norm
+from target_pool import has_targets, pool_contract
 
 out = Path("docs/evaluations/association-study")
 source = json.loads((CACHE / "turns.json").read_text())
@@ -54,18 +55,18 @@ def evaluate(turns, dataset, models, names, delta_key):
     samples = defaultdict(list)
     for t in turns:
         c = t["clue"]
-        if t["targets"]:
+        pred = ranks(models, c, t["remaining"])
+        if has_targets(t):
             target = [ids[w] for w in t["targets"]]
-            pred = ranks(models, c, t["targets"] + t["neutral"] + t["avoid"])[:, :len(target)]
-            hit = np.isin(pred, target)
+            top = pred[:, :len(target)]
+            hit = np.isin(top, target)
             samples["recall"].append((c, hit.mean(1)))
             samples["exact"].append((c, hit.all(1)))
             if t["avoid"]:
-                samples["avoid"].append((c, np.isin(pred, [ids[w] for w in t["avoid"]]).any(1)))
+                samples["avoid"].append((c, np.isin(top, [ids[w] for w in t["avoid"]]).any(1)))
             elif dataset == "culturalCodes":
                 samples["avoid"].append((c, np.zeros(len(names), bool)))
         if t.get("guessSets") or t.get("guesses"):
-            pred = ranks(models, c, t["remaining"])
             for guesses in t.get("guessSets", [t.get("guesses")]):
                 valid = [ids[w] for w in guesses if w in t["remaining"]]
                 if not valid:
@@ -85,7 +86,8 @@ def run_pair(raw):
         result = evaluate(turns, dataset, models, names, "geminiMinusGemma")
         report["results"][dataset] = result
         print(dataset, {k: v["rates"] for k, v in result.items()}, flush=True)
-    (out / "cloud-human.json").write_text(json.dumps(report, indent=2) + "\n")
+    report["contract"] = pool_contract(source["datasets"])
+    (out / "cloud-public.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 def run_dimensions():
@@ -114,7 +116,8 @@ def run_dimensions():
                                            ["api768", name], "difference")
             report["results"][name] = result
             print(name, result["culturalCodes"]["recall"], flush=True)
-    (out / "gemini-dimensions.json").write_text(json.dumps(report, indent=2) + "\n")
+    report["contract"] = pool_contract(source["datasets"])
+    (out / "dimensions-public.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":

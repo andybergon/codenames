@@ -1,0 +1,294 @@
+{
+  "termsHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+  "sources": {
+    "culturalCodes": {
+      "name": "Cultural Codes",
+      "repository": "https://github.com/SALT-NLP/codenames",
+      "commit": "9bf4550e681f7a42ac406439b00b0c717f59f13c",
+      "turns": 7703
+    },
+    "connector": {
+      "name": "Lexical Search and Pragmatics in Connector, Experiment 1",
+      "repository": "https://github.com/hawkrobe/lexical-search-and-pragmatics",
+      "commit": "8d824794d623adf4dd19cbff13d987d539b19c5e",
+      "turns": 2250
+    },
+    "strategyHumanClues": {
+      "name": "Strategy and Structure, human clues",
+      "repository": "https://github.com/NoahPrescott/Codenames-Strategy-and-Structure",
+      "commit": "936b9f412fa0368f84800dd46f66d493d623418c",
+      "boards": 400,
+      "responses": 4009
+    },
+    "strategyGptClues": {
+      "name": "Strategy and Structure, GPT-4o clues",
+      "repository": "https://github.com/NoahPrescott/Codenames-Strategy-and-Structure",
+      "commit": "936b9f412fa0368f84800dd46f66d493d623418c",
+      "boards": 400,
+      "responses": 2327
+    },
+    "cooccurrence": {
+      "name": "Codenames as a Game of Co-occurrence Counting, English",
+      "repository": "https://github.com/xerevity/CodeNamesAgent",
+      "commit": "1902049d9a5e3fa9c7b1b78b4340c648a780b920",
+      "clueBoards": 367,
+      "responses": 443
+    },
+    "licenseNote": "The upstream data repositories do not declare explicit dataset licenses. Raw snapshots are kept in the private codenames-calibration-data Blob store and a gitignored local cache; they are not publicly redistributed.",
+    "storage": {
+      "blobStore": "codenames-calibration-data",
+      "access": "private",
+      "region": "dub1",
+      "fallback": "Pinned upstream source"
+    }
+  },
+  "vectorHashes": {
+    "EmbeddingGemma 2": "a3f9e4ba5798f287c784125e4f20e748ed99710906eea1e1d3e66a61038c2146",
+    "Gemini Embedding 2": "383b297146e3388dde9c6fee1858df7f393cd6daca0b566b1444d24154bd662e"
+  },
+  "results": {
+    "culturalCodes": {
+      "recall": {
+        "n": 7703,
+        "clues": 2148,
+        "rates": {
+          "EmbeddingGemma 2": 0.682208,
+          "Gemini Embedding 2": 0.702495
+        },
+        "geminiMinusGemma": 0.020286,
+        "interval": [
+          0.009459,
+          0.031034
+        ]
+      },
+      "exact": {
+        "n": 7703,
+        "clues": 2148,
+        "rates": {
+          "EmbeddingGemma 2": 0.621187,
+          "Gemini Embedding 2": 0.642737
+        },
+        "geminiMinusGemma": 0.02155,
+        "interval": [
+          0.010725,
+          0.033071
+        ]
+      },
+      "avoid": {
+        "n": 7703,
+        "clues": 2148,
+        "rates": {
+          "EmbeddingGemma 2": 0.056212,
+          "Gemini Embedding 2": 0.054784
+        },
+        "geminiMinusGemma": -0.001428,
+        "interval": [
+          -0.006183,
+          0.003248
+        ]
+      },
+      "first": {
+        "n": 7625,
+        "clues": 2132,
+        "rates": {
+          "EmbeddingGemma 2": 0.635541,
+          "Gemini Embedding 2": 0.648656
+        },
+        "geminiMinusGemma": 0.013115,
+        "interval": [
+          0.002312,
+          0.023988
+        ]
+      },
+      "guessRecall": {
+        "n": 7625,
+        "clues": 2132,
+        "rates": {
+          "EmbeddingGemma 2": 0.628401,
+          "Gemini Embedding 2": 0.644838
+        },
+        "geminiMinusGemma": 0.016437,
+        "interval": [
+          0.006371,
+          0.026626
+        ]
+      }
+    },
+    "connector": {
+      "recall": {
+        "n": 2250,
+        "clues": 920,
+        "rates": {
+          "EmbeddingGemma 2": 0.626,
+          "Gemini Embedding 2": 0.647556
+        },
+        "geminiMinusGemma": 0.021556,
+        "interval": [
+          0.005766,
+          0.037478
+        ]
+      },
+      "exact": {
+        "n": 2250,
+        "clues": 920,
+        "rates": {
+          "EmbeddingGemma 2": 0.367111,
+          "Gemini Embedding 2": 0.393778
+        },
+        "geminiMinusGemma": 0.026667,
+        "interval": [
+          -0.001292,
+          0.056149
+        ]
+      }
+    },
+    "strategyHumanClues": {
+      "recall": {
+        "n": 400,
+        "clues": 276,
+        "rates": {
+          "EmbeddingGemma 2": 0.730833,
+          "Gemini Embedding 2": 0.744167
+        },
+        "geminiMinusGemma": 0.013333,
+        "interval": [
+          -0.004964,
+          0.033333
+        ]
+      },
+      "exact": {
+        "n": 400,
+        "clues": 276,
+        "rates": {
+          "EmbeddingGemma 2": 0.36,
+          "Gemini Embedding 2": 0.365
+        },
+        "geminiMinusGemma": 0.005,
+        "interval": [
+          -0.037949,
+          0.046086
+        ]
+      },
+      "first": {
+        "n": 4009,
+        "clues": 276,
+        "rates": {
+          "EmbeddingGemma 2": 0.442005,
+          "Gemini Embedding 2": 0.462709
+        },
+        "geminiMinusGemma": 0.020703,
+        "interval": [
+          0.004781,
+          0.038261
+        ]
+      },
+      "guessRecall": {
+        "n": 4009,
+        "clues": 276,
+        "rates": {
+          "EmbeddingGemma 2": 0.701921,
+          "Gemini Embedding 2": 0.72146
+        },
+        "geminiMinusGemma": 0.019539,
+        "interval": [
+          0.006075,
+          0.033158
+        ]
+      }
+    },
+    "strategyGptClues": {
+      "recall": {
+        "n": 398,
+        "clues": 158,
+        "rates": {
+          "EmbeddingGemma 2": 0.732831,
+          "Gemini Embedding 2": 0.759631
+        },
+        "geminiMinusGemma": 0.026801,
+        "interval": [
+          0.010899,
+          0.043989
+        ]
+      },
+      "exact": {
+        "n": 398,
+        "clues": 158,
+        "rates": {
+          "EmbeddingGemma 2": 0.329146,
+          "Gemini Embedding 2": 0.366834
+        },
+        "geminiMinusGemma": 0.037688,
+        "interval": [
+          -0.002218,
+          0.077511
+        ]
+      },
+      "first": {
+        "n": 2327,
+        "clues": 159,
+        "rates": {
+          "EmbeddingGemma 2": 0.511388,
+          "Gemini Embedding 2": 0.528148
+        },
+        "geminiMinusGemma": 0.01676,
+        "interval": [
+          -0.00643,
+          0.038795
+        ]
+      },
+      "guessRecall": {
+        "n": 2327,
+        "clues": 159,
+        "rates": {
+          "EmbeddingGemma 2": 0.697035,
+          "Gemini Embedding 2": 0.725684
+        },
+        "geminiMinusGemma": 0.028649,
+        "interval": [
+          0.016151,
+          0.041334
+        ]
+      }
+    },
+    "cooccurrence": {
+      "first": {
+        "n": 443,
+        "clues": 302,
+        "rates": {
+          "EmbeddingGemma 2": 0.370203,
+          "Gemini Embedding 2": 0.37246
+        },
+        "geminiMinusGemma": 0.002257,
+        "interval": [
+          -0.029686,
+          0.032682
+        ]
+      },
+      "guessRecall": {
+        "n": 443,
+        "clues": 302,
+        "rates": {
+          "EmbeddingGemma 2": 0.469187,
+          "Gemini Embedding 2": 0.47073
+        },
+        "geminiMinusGemma": 0.001543,
+        "interval": [
+          -0.019512,
+          0.023953
+        ]
+      }
+    }
+  },
+  "contract": {
+    "words": "remaining",
+    "size": "number of intended targets",
+    "excludedMissingTarget": {
+      "culturalCodes": 0,
+      "connector": 0,
+      "strategyHumanClues": 0,
+      "strategyGptClues": 2,
+      "cooccurrence": 0
+    },
+    "guessRecall": "Overlap at the recorded valid guess count, retrospective only."
+  }
+}

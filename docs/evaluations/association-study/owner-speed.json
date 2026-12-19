@@ -1,0 +1,35 @@
+{
+  "environment": {
+    "node": "v26.15.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M5 Pro"
+  },
+  "scope": "Single team opening selection. One warm process. Excludes model load, board embedding and IO. Alternating order. Local computer may be under concurrent load.",
+  "firstBoard": 6201,
+  "boards": 128,
+  "warmups": 8,
+  "vocabulary": 30000,
+  "cards": 25,
+  "parity": "Clue, number and ordered intended IDs matched full-game records for every selection.",
+  "files": {
+    "helper": "ecf097db2d56ebafbd1feb6b2c90d1640c37c32e6c4787700afc0011cb42eec4",
+    "adapter": "0fb30d57acf505178219d83a43d26d931f4447e4c60285dae551ead0e05980d7",
+    "manifest": "df9997658cb028aac476db5291b03d2fb88a7923304036c651da7206968da8fb",
+    "boardCache": "f2650e203ded274b42c8678bb9954b86601973bd1ae97f262f2454665ea86fae",
+    "implementation": "a421bef8efb378cfc8b27484595ece57500713e0303bca69a528bc2c5ae0a06f",
+    "bank": "6b1eadfd693dea37870c7e57fa65eb064da32c3e17aa580378db66f04dcfd2f9"
+  },
+  "results": {
+    "bge-small": {
+      "samples": 120,
+      "medianMs": 175.401,
+      "p95Ms": 188.366
+    },
+    "four": {
+      "samples": 120,
+      "medianMs": 19.431,
+      "p95Ms": 20.691
+    }
+  }
+}

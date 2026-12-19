@@ -17,3 +17,9 @@
 <!-- llm-benchmark:2026-12-19-gemini-dimensions:start -->
 | 2026-12-19 | 2026-12-19-gemini-dimensions | 2 · Screen | Embedding dimensions | complete | $0.0968 | $0.0515 | `2124e6766dd4` | [JSON](dimension-pair.json) · [Markdown](dimension-pair.md) · [HTML](dimension-pair.html) |
 <!-- llm-benchmark:2026-12-19-gemini-dimensions:end -->
+<!-- llm-benchmark:2026-12-19-treats-compact:start -->
+| 2026-12-19 | 2026-12-19-treats-compact | 3 · Deep | Human-clue scoring pipeline | complete | $0 | $0 | `dc4edc7f00a6` | [JSON](compact-report.json) · [Markdown](compact-report.md) · [HTML](compact-report.html) |
+<!-- llm-benchmark:2026-12-19-treats-compact:end -->
+<!-- llm-benchmark:2026-12-19-treats-owners:start -->
+| 2026-12-19 | 2026-12-19-treats-owners | 3 · Deep | Owner decision algorithm | complete | $0 | $0 | `24a15f7c8181` | [JSON](owners-report.json) · [Markdown](owners-report.md) · [HTML](owners-report.html) |
+<!-- llm-benchmark:2026-12-19-treats-owners:end -->

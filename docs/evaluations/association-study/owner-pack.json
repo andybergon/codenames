@@ -1,0 +1,92 @@
+{
+  "format": "owner-affine-u8-peak-v1",
+  "cards": 400,
+  "clues": 30000,
+  "models": [
+    "bge",
+    "gemini",
+    "mini",
+    "gemma"
+  ],
+  "node": "v26.15.1",
+  "implementation": "b51a7a2ffda2eebc6e19480c13c453dee4ef9ebaf956ada59e8f09c74f46ff63",
+  "upstream": "6b1eadfd693dea37870c7e57fa65eb064da32c3e17aa580378db66f04dcfd2f9",
+  "manifestHash": "8a5dab2be3467960779db57ead8fea04e8b5b411f579c6a853058b13d820c0fa",
+  "scoresHash": "2ea87236edc7f315b514df90008330ca1ec5209203254dca26fde7c20ef37301",
+  "banks": {
+    "bge": {
+      "source": "1dd9baba95225862f9b38b53545cd1058cbede4cf3339fb5043182b5d80e02f1",
+      "decoded": "e145ead3967f56243c8af4165d9e51740f5a28d3fe86cd06ef8a21c3e9fb3bcf",
+      "entries": 12000000,
+      "cosine": {
+        "meanAbs": 0.001051471713250758,
+        "maxAbs": 0.002468208782374859
+      },
+      "temperatureScaled": {
+        "meanAbs": 0.013237193160927068,
+        "maxAbs": 0.031072787009179592
+      }
+    },
+    "gemini": {
+      "source": "c4a952f16a33286acb6511b36172aa67c7dc431724a78c4416b2ddf41218794a",
+      "decoded": "57a6efcc52781a0a50b011af9458d06a2fd95d635c73bdee47d9caad09258398",
+      "entries": 12000000,
+      "cosine": {
+        "meanAbs": 0.0009428770789321379,
+        "maxAbs": 0.0021636346355080605
+      },
+      "temperatureScaled": {
+        "meanAbs": 0.014570258279094516,
+        "maxAbs": 0.03343459963798523
+      }
+    },
+    "mini": {
+      "source": "a367aaaca8ac457ea466b26a4d5b4d20760157bb68f9d5b299d50f1b2525f2cf",
+      "decoded": "50528f6a0ac02e5d309c07c46f2c3ad938601ada243d05f91d1f1dd6b8afd5f0",
+      "entries": 12000000,
+      "cosine": {
+        "meanAbs": 0.0010546721124832913,
+        "maxAbs": 0.0025295764207839966
+      },
+      "temperatureScaled": {
+        "meanAbs": 0.013015201143188757,
+        "maxAbs": 0.031216278672218323
+      }
+    },
+    "gemma": {
+      "source": "f4a37cdaba4c1072d79d0bc0a502081a40b680a33fadb04043a2d9725a58542e",
+      "decoded": "de73e4f23e140fe6c82d5f1cd520bea32db2371c438d42b4fdaf04acbdd83157",
+      "entries": 12000000,
+      "cosine": {
+        "meanAbs": 0.0010135204919976908,
+        "maxAbs": 0.002378717064857483
+      },
+      "temperatureScaled": {
+        "meanAbs": 0.015094738750017033,
+        "maxAbs": 0.035427093505859375
+      }
+    }
+  },
+  "bytes": {
+    "source": 192000000,
+    "table": 48019200,
+    "manifest": 26941,
+    "perCard": 120048,
+    "per25Cards": 3001200,
+    "decoded25Cards": 12000000
+  },
+  "timings": {
+    "samples": 96,
+    "warmupBoards": 16,
+    "cards": 25,
+    "method": "Node, warm local filesystem. Read, hash and decode four models. No search or network.",
+    "freshRows": {
+      "medianMs": 3.5093749999999773,
+      "p95Ms": 4.041790999999989
+    },
+    "sameRows": {
+      "medianMs": 0.0037499999999681677,
+      "p95Ms": 0.008708999999953448
+    }
+  }
+}

@@ -138,7 +138,7 @@ export function createBenchmarkConfiguration({
       comparisonPolicy,
       clueScoring: {
         current: "current-v1",
-        hybrid: "hybrid-v1",
+        hybrid: subscriptionClueReranker?.search ?? "hybrid-v1",
       },
       clueSelection: options.clueSelection,
       clueReranker: subscriptionClueReranker,
@@ -223,6 +223,21 @@ export function validateCanonicalConfiguration(
     throw new Error(
       `${label} is missing required behavior fields: ${missing.join(", ")}.`,
     );
+  }
+  const { clueScoring, clueReranker, resultsPerTargetSize } = configuration.spymaster;
+  if (clueScoring.hybrid === "expected-friendly-prefix-v1" || clueReranker?.search) {
+    if (clueScoring.hybrid !== "expected-friendly-prefix-v1" ||
+        clueReranker?.search !== clueScoring.hybrid || clueReranker.transport !== "local" ||
+        !clueReranker.selector || !clueReranker.config?.models?.length ||
+        !Number.isInteger(resultsPerTargetSize) || resultsPerTargetSize < 1 ||
+        clueReranker.config.shortlist !== resultsPerTargetSize ||
+        !["both","blue","red"].includes(clueReranker.side) ||
+        (clueReranker.side !== "both" && (clueReranker.opposition?.scoring !== "hybrid-v1" ||
+          !Number.isInteger(clueReranker.opposition?.resultsPerTargetSize))) ||
+        ![clueReranker.implementation,clueReranker.manifest,clueReranker.adapter]
+          .every(v => /^[a-f0-9]{64}$/u.test(v))) {
+      throw new Error(`${label} has incomplete listener search evidence.`);
+    }
   }
   return configuration;
 }

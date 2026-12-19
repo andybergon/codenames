@@ -1,6 +1,8 @@
 # Gemini Embedding 2 dimensions · 2026-12-19
 
-**Keep the 768-dimensional server pack.** On 7,703 Cultural Codes turns, doubling the vector length improved target recall by 0.22 percentage points. Quadrupling it improved recall by 0.12 points. Both paired 95% intervals include zero. On 2,250 Connector turns, 768 had the best float32 result. Shortening to 512 lost 1.27 points on Cultural Codes.
+**Keep 768 dimensions.** The [corrected public-board run](dimensions-public.json) gives 70.25% target recall on 7,703 Cultural Codes turns. At 768 dimensions int8 gave 70.22%, a change of −0.03 points [−0.08, +0.01]. Float32 gave 70.28% at 1,536 dimensions and 70.21% at 3,072. Neither larger size gave a clear gain. See [association strategies](strategies.md) for the comparison with concept links.
+
+The tables below preserve the earlier Cultural Codes run, whose target pool omitted untargeted goal cards. The reproduction command now scores the complete public board and writes `dimensions-public.json`. The archived `gemini-dimensions.json` retains the restricted results.
 
 ## 1. Matryoshka retrieval
 

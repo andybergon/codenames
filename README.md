@@ -30,7 +30,7 @@ The public theme maps Cat team to the stable `blue` side and Dog team to `red`. 
 ## Docs
 
 - [Clue engine](docs/clue-engine.md) explains the embedding pipeline, legality filter, scoring contract, model assets, and evaluation commands.
-- [Association study](docs/evaluations/association-study/README.md) compares guessing historical clues with generating new ones and includes the offline Gemma and ensemble experiments.
+- [Association strategies](docs/evaluations/association-study/strategies.md) compares public-board guessing, concept links and 30k clue generation. The [earlier study](docs/evaluations/association-study/README.md) covers embedding selection and offline Gemma reranking.
 - [Play game sharing](docs/play-game-sharing.md) defines the portable active and completed game export, local archive, and validation boundary.
 - [Play analytics](docs/play-analytics.md) defines automatic snapshot ingestion, anonymous browser ownership, player feedback, and the internal review UI.
 - [Data licenses and attribution](docs/data-licenses.md) records Italian board, corpus, and model provenance.

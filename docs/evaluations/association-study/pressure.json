@@ -1,0 +1,499 @@
+{
+  "boards": 512,
+  "cards": "uppercase Core, lowercase clues, float32 centered",
+  "scoring": "Compulsory picks to N. Correct and intended stop at the first miss. RankedTargetFraction ignores stopping.",
+  "protocol": "3fdbb4381a4aa628b136605d36beacdbc3249c9a47f6df6a97b3ad35b7687758",
+  "inputs": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+  "sources": {
+    "pressure.py": "3e6d54349c78271dfac92144c11b22d70a7c03e1710fb8494d231c38d42a8a04",
+    "budget-openings.mjs": "833354f83a9eab503cbe2b973eb23e8e694ca95f7f3840bd964b5c74ee213c0b"
+  },
+  "timing": {
+    "samples": 500,
+    "medianMs": 21.76733299999978,
+    "p95Ms": 24.19641700000011,
+    "node": "v26.15.1"
+  },
+  "panel": {
+    "mpnet-base": {
+      "hash": "43257da07bb989cdb44f05ce1bca5a760c834b95734229b0806e7a356866deb9",
+      "results": {
+        "3000": {
+          "correct": 1.726562,
+          "full": 0.761719,
+          "enemy": 0.107422,
+          "neutral": 0.123047,
+          "vet": 0.007812,
+          "intended": 0.813314,
+          "rankedTargetFraction": 0.822591,
+          "firstVet": 0.009196,
+          "firstFriendly": 0.816252,
+          "number": 2.027344,
+          "rescue": 0
+        },
+        "10000": {
+          "correct": 1.916016,
+          "full": 0.763672,
+          "enemy": 0.111328,
+          "neutral": 0.113281,
+          "vet": 0.011719,
+          "intended": 0.81543,
+          "rankedTargetFraction": 0.827637,
+          "firstVet": 0.00981,
+          "firstFriendly": 0.809147,
+          "number": 2.216797,
+          "rescue": 0
+        },
+        "20000": {
+          "correct": 1.970703,
+          "full": 0.767578,
+          "enemy": 0.111328,
+          "neutral": 0.113281,
+          "vet": 0.007812,
+          "intended": 0.82373,
+          "rankedTargetFraction": 0.833333,
+          "firstVet": 0.009307,
+          "firstFriendly": 0.820014,
+          "number": 2.267578,
+          "rescue": 0
+        },
+        "30000": {
+          "correct": 2.007812,
+          "full": 0.777344,
+          "enemy": 0.107422,
+          "neutral": 0.109375,
+          "vet": 0.005859,
+          "intended": 0.837402,
+          "rankedTargetFraction": 0.847493,
+          "firstVet": 0.008529,
+          "firstFriendly": 0.829719,
+          "number": 2.291016,
+          "rescue": 0
+        },
+        "bge-small": {
+          "correct": 1.589844,
+          "full": 0.548828,
+          "enemy": 0.201172,
+          "neutral": 0.230469,
+          "vet": 0.019531,
+          "intended": 0.619792,
+          "rankedTargetFraction": 0.662272,
+          "firstVet": 0.014821,
+          "firstFriendly": 0.72064,
+          "number": 2.253906,
+          "rescue": 0
+        },
+        "blend-minilm-l12": {
+          "correct": 1.798828,
+          "full": 0.650391,
+          "enemy": 0.173828,
+          "neutral": 0.167969,
+          "vet": 0.007812,
+          "intended": 0.743164,
+          "rankedTargetFraction": 0.77474,
+          "firstVet": 0.011005,
+          "firstFriendly": 0.777485,
+          "number": 2.279297,
+          "rescue": 0
+        }
+      },
+      "paired": {
+        "bge-small": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.417969,
+          "interval": [
+            0.337842,
+            0.496143
+          ]
+        },
+        "blend-minilm-l12": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.208984,
+          "interval": [
+            0.140625,
+            0.277344
+          ]
+        },
+        "3000": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.28125,
+          "interval": [
+            0.21875,
+            0.34375
+          ]
+        },
+        "10000": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.091797,
+          "interval": [
+            0.044922,
+            0.138672
+          ]
+        },
+        "20000": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.037109,
+          "interval": [
+            0.011719,
+            0.064453
+          ]
+        }
+      },
+      "matched": {
+        "bge-small": {
+          "boards": 361,
+          "base": 1.542936,
+          "candidate": 1.908587,
+          "delta": {
+            "n": 361,
+            "groups": 361,
+            "delta": 0.365651,
+            "interval": [
+              0.288089,
+              0.445983
+            ]
+          }
+        },
+        "blend-minilm-l12": {
+          "boards": 352,
+          "base": 1.741477,
+          "candidate": 1.894886,
+          "delta": {
+            "n": 352,
+            "groups": 352,
+            "delta": 0.153409,
+            "interval": [
+              0.085227,
+              0.224432
+            ]
+          }
+        }
+      }
+    },
+    "voyage-4-large-1024-expanded": {
+      "hash": "4525effca1db8d5c55f309aff81598d530edad757cca62379aedd6db5f8f035e",
+      "results": {
+        "3000": {
+          "correct": 1.876953,
+          "full": 0.880859,
+          "enemy": 0.060547,
+          "neutral": 0.052734,
+          "vet": 0.005859,
+          "intended": 0.901855,
+          "rankedTargetFraction": 0.908854,
+          "firstVet": 0.005994,
+          "firstFriendly": 0.869526,
+          "number": 2.027344,
+          "rescue": 0
+        },
+        "10000": {
+          "correct": 2.074219,
+          "full": 0.880859,
+          "enemy": 0.066406,
+          "neutral": 0.048828,
+          "vet": 0.003906,
+          "intended": 0.894857,
+          "rankedTargetFraction": 0.900716,
+          "firstVet": 0.006117,
+          "firstFriendly": 0.858879,
+          "number": 2.216797,
+          "rescue": 0
+        },
+        "20000": {
+          "correct": 2.128906,
+          "full": 0.886719,
+          "enemy": 0.052734,
+          "neutral": 0.058594,
+          "vet": 0.001953,
+          "intended": 0.8986,
+          "rankedTargetFraction": 0.903646,
+          "firstVet": 0.005916,
+          "firstFriendly": 0.868062,
+          "number": 2.267578,
+          "rescue": 0
+        },
+        "30000": {
+          "correct": 2.152344,
+          "full": 0.886719,
+          "enemy": 0.050781,
+          "neutral": 0.060547,
+          "vet": 0.001953,
+          "intended": 0.903809,
+          "rankedTargetFraction": 0.907227,
+          "firstVet": 0.005977,
+          "firstFriendly": 0.87292,
+          "number": 2.291016,
+          "rescue": 0
+        },
+        "bge-small": {
+          "correct": 1.6875,
+          "full": 0.615234,
+          "enemy": 0.148438,
+          "neutral": 0.224609,
+          "vet": 0.011719,
+          "intended": 0.680013,
+          "rankedTargetFraction": 0.713704,
+          "firstVet": 0.012313,
+          "firstFriendly": 0.760965,
+          "number": 2.253906,
+          "rescue": 0
+        },
+        "blend-minilm-l12": {
+          "correct": 1.833984,
+          "full": 0.691406,
+          "enemy": 0.148438,
+          "neutral": 0.150391,
+          "vet": 0.009766,
+          "intended": 0.767253,
+          "rankedTargetFraction": 0.795573,
+          "firstVet": 0.009214,
+          "firstFriendly": 0.794641,
+          "number": 2.279297,
+          "rescue": 0
+        }
+      },
+      "paired": {
+        "bge-small": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.464844,
+          "interval": [
+            0.388672,
+            0.537109
+          ]
+        },
+        "blend-minilm-l12": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.318359,
+          "interval": [
+            0.251904,
+            0.386719
+          ]
+        },
+        "3000": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.275391,
+          "interval": [
+            0.21875,
+            0.332031
+          ]
+        },
+        "10000": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.078125,
+          "interval": [
+            0.037109,
+            0.121094
+          ]
+        },
+        "20000": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.023438,
+          "interval": [
+            0.0,
+            0.046875
+          ]
+        }
+      },
+      "matched": {
+        "bge-small": {
+          "boards": 361,
+          "base": 1.6759,
+          "candidate": 2.01385,
+          "delta": {
+            "n": 361,
+            "groups": 361,
+            "delta": 0.33795,
+            "interval": [
+              0.263158,
+              0.412742
+            ]
+          }
+        },
+        "blend-minilm-l12": {
+          "boards": 352,
+          "base": 1.772727,
+          "candidate": 2.036932,
+          "delta": {
+            "n": 352,
+            "groups": 352,
+            "delta": 0.264205,
+            "interval": [
+              0.198864,
+              0.335227
+            ]
+          }
+        }
+      }
+    },
+    "cohere/embed-v4.0": {
+      "hash": "f48fa6fc4541576a44840d3f4f13c538e7241d0a26ed3b88ec9dfde4b7c3374c",
+      "results": {
+        "3000": {
+          "correct": 1.830078,
+          "full": 0.857422,
+          "enemy": 0.050781,
+          "neutral": 0.082031,
+          "vet": 0.009766,
+          "intended": 0.858398,
+          "rankedTargetFraction": 0.870768,
+          "firstVet": 0.009554,
+          "firstFriendly": 0.834014,
+          "number": 2.027344,
+          "rescue": 0
+        },
+        "10000": {
+          "correct": 2.025391,
+          "full": 0.845703,
+          "enemy": 0.064453,
+          "neutral": 0.082031,
+          "vet": 0.007812,
+          "intended": 0.860026,
+          "rankedTargetFraction": 0.869792,
+          "firstVet": 0.008076,
+          "firstFriendly": 0.833926,
+          "number": 2.216797,
+          "rescue": 0
+        },
+        "20000": {
+          "correct": 2.076172,
+          "full": 0.847656,
+          "enemy": 0.068359,
+          "neutral": 0.076172,
+          "vet": 0.007812,
+          "intended": 0.869466,
+          "rankedTargetFraction": 0.878581,
+          "firstVet": 0.007757,
+          "firstFriendly": 0.845864,
+          "number": 2.267578,
+          "rescue": 0
+        },
+        "30000": {
+          "correct": 2.082031,
+          "full": 0.837891,
+          "enemy": 0.074219,
+          "neutral": 0.080078,
+          "vet": 0.007812,
+          "intended": 0.862142,
+          "rankedTargetFraction": 0.869954,
+          "firstVet": 0.007386,
+          "firstFriendly": 0.853509,
+          "number": 2.291016,
+          "rescue": 0
+        },
+        "bge-small": {
+          "correct": 1.5625,
+          "full": 0.560547,
+          "enemy": 0.195312,
+          "neutral": 0.222656,
+          "vet": 0.021484,
+          "intended": 0.631673,
+          "rankedTargetFraction": 0.673665,
+          "firstVet": 0.014811,
+          "firstFriendly": 0.722261,
+          "number": 2.253906,
+          "rescue": 0
+        },
+        "blend-minilm-l12": {
+          "correct": 1.765625,
+          "full": 0.650391,
+          "enemy": 0.162109,
+          "neutral": 0.177734,
+          "vet": 0.009766,
+          "intended": 0.724284,
+          "rankedTargetFraction": 0.756022,
+          "firstVet": 0.012314,
+          "firstFriendly": 0.765252,
+          "number": 2.279297,
+          "rescue": 0
+        }
+      },
+      "paired": {
+        "bge-small": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.519531,
+          "interval": [
+            0.435547,
+            0.601562
+          ]
+        },
+        "blend-minilm-l12": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.316406,
+          "interval": [
+            0.242188,
+            0.394531
+          ]
+        },
+        "3000": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.251953,
+          "interval": [
+            0.191406,
+            0.314453
+          ]
+        },
+        "10000": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.056641,
+          "interval": [
+            0.013672,
+            0.099609
+          ]
+        },
+        "20000": {
+          "n": 512,
+          "groups": 512,
+          "delta": 0.005859,
+          "interval": [
+            -0.023438,
+            0.033203
+          ]
+        }
+      },
+      "matched": {
+        "bge-small": {
+          "boards": 361,
+          "base": 1.570637,
+          "candidate": 1.980609,
+          "delta": {
+            "n": 361,
+            "groups": 361,
+            "delta": 0.409972,
+            "interval": [
+              0.32687,
+              0.495845
+            ]
+          }
+        },
+        "blend-minilm-l12": {
+          "boards": 352,
+          "base": 1.713068,
+          "candidate": 1.954545,
+          "delta": {
+            "n": 352,
+            "groups": 352,
+            "delta": 0.241477,
+            "interval": [
+              0.170455,
+              0.318182
+            ]
+          }
+        }
+      }
+    }
+  }
+}

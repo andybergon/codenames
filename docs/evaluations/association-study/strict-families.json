@@ -1,0 +1,461 @@
+{
+  "purpose": "Sensitivity on reused Cultural Codes turns, retaining the combination.py recipes.",
+  "grouping": "Connected components over observed lowercase clue strings. Edges join equal prior family() values or a direct relation in either direction in the generated English map. A component inherits its lexicographically first clue's prior fold.",
+  "limitation": "The generated map covers project vocabulary. No edges are inferred through unobserved words. A crossing link is potential exposure, not proof the fit used information from the relative.",
+  "design": "Both schemes refit the same five-by-five grid excluding the tested clue group partition and the entire opening partition. Original recall, first agreement and avoid aggregates match combination.json.",
+  "uncertainty": "Strict minus raw or strict minus prior split on identical turns. 5000 paired percentile bootstraps by strict component. Nominal 95% intervals conditional on the fitted predictions.",
+  "source": "fb23f195d2fe25b4a39bc1462730e585561e0f9171a00058aaad10cebbff8b5a",
+  "relations": "7d6aa1d39e35657dbde7496e850484d7ac7d6af08d6f847dd30c1cbcc5fb5949",
+  "control": "e45c8c6a4bc17ca1394236e0f0b5fb5b1997591f6c5a1f06709bdca038ff8d27",
+  "scripts": {
+    "strict-families.py": "9ffc5256b6d20bc44e68dd44d6a0c4ca0b000dfaac59c75b28cf2b3caf8e59aa",
+    "combination.py": "3ab9a2206e46e35479758311ea1331bf879f40f579ad55c1c17da517832ed068",
+    "generalization.py": "5c9348e73d20360c129213a131ef9f38379ef56fc20006029e10bcbafe57a9a7",
+    "public_board.py": "da23f4cfbb1b1b3f59633f74501c65e2160fd969d2f36b3bf8f2838d0796ba65",
+    "interpretation.py": "526c50ab23a811f8a65b93584a141efa51dc9b713cb7717f7c7da21c5bc8f89b",
+    "residual.py": "c9030b2ba4c2191ae7a5a88c740a11fccd6dafcbe3b71cdbe5b4799e72a6328b",
+    "public_features.py": "9f6e4a71dde2d6da5a5ef586f951842715e54dcb084719e562671a9045a38d6b"
+  },
+  "inputs": {
+    "features.json": "741983f8069e9487ac995bbff26b81d376429006ec2d1421da64388ecf66a805",
+    "graph.json": "dfb71005c9fc5c16656d0049937e1614bef9198bbb9fd7d882b38d3324550a15",
+    "word-all.json": "59cb6dc5f19cea51b19ee7d1f4a5bcc8a57845498128f020df3e85bcd605ea0c"
+  },
+  "audit": {
+    "relationKeys": 505,
+    "observedRelationPairs": 46,
+    "relationPairsInsideOldFamily": 17,
+    "relationPairsAcrossOldFolds": 24,
+    "crossFoldFraction": 0.521739,
+    "relationPairsAcrossNewFolds": 0,
+    "wordsOnCrossFoldPairs": 47,
+    "turnsOnCrossFoldPairs": 364,
+    "originalConfirmationTurnsWithDirectTrainingLink": 4,
+    "original": {
+      "groups": 1949,
+      "words": 2148,
+      "maxWords": 4,
+      "turns": 7703,
+      "maxTurns": 82
+    },
+    "strict": {
+      "groups": 1920,
+      "words": 2148,
+      "maxWords": 4,
+      "turns": 7703,
+      "maxTurns": 82
+    },
+    "joined": {
+      "groups": 28,
+      "words": 63,
+      "maxWords": 4,
+      "turns": 472,
+      "maxTurns": 63
+    },
+    "acrossOldFolds": {
+      "groups": 23,
+      "words": 52,
+      "maxWords": 4,
+      "turns": 372,
+      "maxTurns": 63
+    },
+    "reassignedTurns": 96,
+    "reassignedWords": 26
+  },
+  "models": {
+    "gemini": {
+      "recall": 0.702495,
+      "firstAgreement": 0.648656,
+      "avoid": 0.054784
+    },
+    "gemma": {
+      "recall": 0.682208,
+      "firstAgreement": 0.635541,
+      "avoid": 0.056212
+    },
+    "Cloud links": {
+      "recall": 0.727005,
+      "firstAgreement": 0.671869,
+      "avoid": 0.05011,
+      "reference": "gemini",
+      "vsRaw": {
+        "recall": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.02451,
+          "interval": [
+            0.01567,
+            0.033293
+          ]
+        },
+        "firstAgreement": {
+          "n": 7625,
+          "groups": 1906,
+          "delta": 0.023213,
+          "interval": [
+            0.015037,
+            0.031883
+          ]
+        },
+        "avoid": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": -0.004674,
+          "interval": [
+            -0.008208,
+            -0.001261
+          ]
+        }
+      },
+      "vsOriginalSplit": {
+        "recall": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.00013,
+          "interval": [
+            -0.000133,
+            0.000481
+          ]
+        },
+        "firstAgreement": {
+          "n": 7625,
+          "groups": 1906,
+          "delta": 0.0,
+          "interval": [
+            -0.00039,
+            0.000386
+          ]
+        },
+        "avoid": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": -0.00026,
+          "interval": [
+            -0.000658,
+            0.0
+          ]
+        }
+      }
+    },
+    "Rank 16": {
+      "recall": 0.736726,
+      "firstAgreement": 0.678557,
+      "avoid": 0.047514,
+      "reference": "gemini",
+      "vsRaw": {
+        "recall": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.034231,
+          "interval": [
+            0.025355,
+            0.043364
+          ]
+        },
+        "firstAgreement": {
+          "n": 7625,
+          "groups": 1906,
+          "delta": 0.029902,
+          "interval": [
+            0.021858,
+            0.038865
+          ]
+        },
+        "avoid": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": -0.00727,
+          "interval": [
+            -0.010943,
+            -0.0037
+          ]
+        }
+      },
+      "vsOriginalSplit": {
+        "recall": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": -0.000649,
+          "interval": [
+            -0.001396,
+            0.0
+          ]
+        },
+        "firstAgreement": {
+          "n": 7625,
+          "groups": 1906,
+          "delta": -0.000393,
+          "interval": [
+            -0.001076,
+            0.000265
+          ]
+        },
+        "avoid": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.00026,
+          "interval": [
+            -0.000242,
+            0.000783
+          ]
+        }
+      }
+    },
+    "LM + links": {
+      "recall": 0.741984,
+      "firstAgreement": 0.684066,
+      "avoid": 0.046086,
+      "reference": "gemini",
+      "vsRaw": {
+        "recall": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.039489,
+          "interval": [
+            0.030245,
+            0.048848
+          ]
+        },
+        "firstAgreement": {
+          "n": 7625,
+          "groups": 1906,
+          "delta": 0.03541,
+          "interval": [
+            0.026312,
+            0.04495
+          ]
+        },
+        "avoid": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": -0.008698,
+          "interval": [
+            -0.012625,
+            -0.004572
+          ]
+        }
+      },
+      "vsOriginalSplit": {
+        "recall": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": -6.5e-05,
+          "interval": [
+            -0.000201,
+            0.0
+          ]
+        },
+        "firstAgreement": {
+          "n": 7625,
+          "groups": 1906,
+          "delta": 0.000131,
+          "interval": [
+            -0.000276,
+            0.00063
+          ]
+        },
+        "avoid": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.0,
+          "interval": [
+            -0.000386,
+            0.000384
+          ]
+        }
+      }
+    },
+    "LM + links + rank16": {
+      "recall": 0.746718,
+      "firstAgreement": 0.687213,
+      "avoid": 0.045437,
+      "reference": "gemini",
+      "vsRaw": {
+        "recall": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.044223,
+          "interval": [
+            0.034665,
+            0.05425
+          ]
+        },
+        "firstAgreement": {
+          "n": 7625,
+          "groups": 1906,
+          "delta": 0.038557,
+          "interval": [
+            0.029342,
+            0.048494
+          ]
+        },
+        "avoid": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": -0.009347,
+          "interval": [
+            -0.013638,
+            -0.004976
+          ]
+        }
+      },
+      "vsOriginalSplit": {
+        "recall": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.000325,
+          "interval": [
+            -0.000132,
+            0.00083
+          ]
+        },
+        "firstAgreement": {
+          "n": 7625,
+          "groups": 1906,
+          "delta": 0.0,
+          "interval": [
+            -0.000526,
+            0.00053
+          ]
+        },
+        "avoid": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.00013,
+          "interval": [
+            0.0,
+            0.000408
+          ]
+        }
+      }
+    },
+    "Local links": {
+      "recall": 0.71645,
+      "firstAgreement": 0.663344,
+      "avoid": 0.051798,
+      "reference": "gemma",
+      "vsRaw": {
+        "recall": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.034242,
+          "interval": [
+            0.024954,
+            0.044329
+          ]
+        },
+        "firstAgreement": {
+          "n": 7625,
+          "groups": 1906,
+          "delta": 0.027803,
+          "interval": [
+            0.018832,
+            0.03749
+          ]
+        },
+        "avoid": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": -0.004414,
+          "interval": [
+            -0.008548,
+            -0.00027
+          ]
+        }
+      },
+      "vsOriginalSplit": {
+        "recall": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.0,
+          "interval": [
+            -0.000384,
+            0.000386
+          ]
+        },
+        "firstAgreement": {
+          "n": 7625,
+          "groups": 1906,
+          "delta": 0.0,
+          "interval": [
+            -0.000524,
+            0.000527
+          ]
+        },
+        "avoid": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "Local links + rank16": {
+      "recall": 0.722329,
+      "firstAgreement": 0.670426,
+      "avoid": 0.05063,
+      "reference": "gemma",
+      "vsRaw": {
+        "recall": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.040121,
+          "interval": [
+            0.030341,
+            0.050616
+          ]
+        },
+        "firstAgreement": {
+          "n": 7625,
+          "groups": 1906,
+          "delta": 0.034885,
+          "interval": [
+            0.02555,
+            0.044869
+          ]
+        },
+        "avoid": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": -0.005582,
+          "interval": [
+            -0.009617,
+            -0.001738
+          ]
+        }
+      },
+      "vsOriginalSplit": {
+        "recall": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.000195,
+          "interval": [
+            -0.000259,
+            0.000678
+          ]
+        },
+        "firstAgreement": {
+          "n": 7625,
+          "groups": 1906,
+          "delta": 0.000262,
+          "interval": [
+            -0.000255,
+            0.000813
+          ]
+        },
+        "avoid": {
+          "n": 7703,
+          "groups": 1920,
+          "delta": 0.0,
+          "interval": [
+            -0.000515,
+            0.00052
+          ]
+        }
+      }
+    }
+  }
+}

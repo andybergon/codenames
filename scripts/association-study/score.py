@@ -1,6 +1,7 @@
 """Screen direct associations. Never use hidden labels as ranking features."""
 import json
 from collections import defaultdict
+from target_pool import has_targets, pool_contract
 from pathlib import Path
 
 import numpy as np
@@ -62,18 +63,18 @@ def evaluate(turns, dataset):
     samples = defaultdict(list)
     for t in turns:
         c = t["clue"]
-        if t["targets"]:
+        pred = ranks(c,t["remaining"])
+        if has_targets(t):
             target = [ids[w] for w in t["targets"]]
-            pred = ranks(c,t["targets"]+t["neutral"]+t["avoid"])[:,:len(target)]
-            hit = np.isin(pred,target)
+            top = pred[:,:len(target)]
+            hit = np.isin(top,target)
             samples["recall"].append((c, hit.mean(1)))
             samples["exact"].append((c, hit.all(1)))
             if t["avoid"]:
-                samples["avoid"].append((c, np.isin(pred,[ids[w] for w in t["avoid"]]).any(1)))
+                samples["avoid"].append((c, np.isin(top,[ids[w] for w in t["avoid"]]).any(1)))
             elif dataset == "culturalCodes":
                 samples["avoid"].append((c, np.zeros(len(names),bool)))
         if t.get("guessSets") or t.get("guesses"):
-            pred = ranks(c,t["remaining"])
             for guesses in t.get("guessSets", [t.get("guesses")]):
                 valid = [ids[w] for w in guesses if w in t["remaining"]]
                 if not valid:
@@ -88,4 +89,5 @@ for dataset, turns in source["datasets"].items():
     result = evaluate(turns, dataset)
     report["results"][dataset] = result
     print(dataset, {k:[v["n"],v["rates"]["BGE"],v["rates"]["Gemma"]] for k,v in result.items()}, flush=True)
-(OUT/"retrieval.json").write_text(json.dumps(report,indent=2)+"\n")
+report["contract"] = pool_contract(source["datasets"])
+(OUT/"retrieval-public.json").write_text(json.dumps(report,indent=2)+"\n")

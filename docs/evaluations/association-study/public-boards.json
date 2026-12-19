@@ -1,0 +1,2037 @@
+{
+  "primary": "Cloud links",
+  "secondary": [
+    "Rank 16",
+    "LM + links",
+    "Pack int8"
+  ],
+  "policy": "public remaining, top intended N, lexical ties",
+  "uncertainty": "5,000 percentile pairs by approximate clue stem and separately by exact visible word set, seed 12192026",
+  "metadata": {
+    "culturalCodes": {
+      "name": "Cultural Codes",
+      "repository": "https://github.com/SALT-NLP/codenames",
+      "commit": "9bf4550e681f7a42ac406439b00b0c717f59f13c",
+      "turns": 7703
+    },
+    "connector": {
+      "name": "Lexical Search and Pragmatics in Connector, Experiment 1",
+      "repository": "https://github.com/hawkrobe/lexical-search-and-pragmatics",
+      "commit": "8d824794d623adf4dd19cbff13d987d539b19c5e",
+      "turns": 2250
+    },
+    "strategyHumanClues": {
+      "name": "Strategy and Structure, human clues",
+      "repository": "https://github.com/NoahPrescott/Codenames-Strategy-and-Structure",
+      "commit": "936b9f412fa0368f84800dd46f66d493d623418c",
+      "boards": 400,
+      "responses": 4009
+    }
+  },
+  "termsHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+  "sources": "fb23f195d2fe25b4a39bc1462730e585561e0f9171a00058aaad10cebbff8b5a",
+  "scripts": {
+    "public_board.py": "da23f4cfbb1b1b3f59633f74501c65e2160fd969d2f36b3bf8f2838d0796ba65",
+    "public_features.py": "9f6e4a71dde2d6da5a5ef586f951842715e54dcb084719e562671a9045a38d6b",
+    "association_graph.py": "db06d7260fd0a1529b9e7c38d333c493feb3bf8b335877e4c243512f60db4500",
+    "interpretation.py": "526c50ab23a811f8a65b93584a141efa51dc9b713cb7717f7c7da21c5bc8f89b",
+    "word_language.py": "6f8bab1611d9b1d2fdd5bc670ec9fd3a179f16c9be57518c486600fd1ccc398e",
+    "residual.py": "c9030b2ba4c2191ae7a5a88c740a11fccd6dafcbe3b71cdbe5b4799e72a6328b",
+    "validate-interpretation.py": "3dcc25847280133f9aca88535f681c3d58498269bcc8c8f29d00614d563366bb"
+  },
+  "inputs": {
+    "public": "2ae7ef50204da1d7c0a24a65da71f2ecea7a2463c740a8d20cf2f6eacbb8dd94",
+    "terms": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+    "vectors": {
+      "gemini2": "712db22d65a5bc809f99371809a0fe29d70f9ff767886ecaec1137f04cfcff8e",
+      "gemma2": "ea49b64ef6155f01664ab036b68539876a5dcf385a705b4a264adc89868da5e1",
+      "bge-small": "b5fd25f0b6e890a08e4e081ba770bb8600102bf0a1c4da130866f160a6fd87a5",
+      "minilm-l12": "7ec5b11f1aa8ad5a358485ce8ef6fd530d86c60cf7493505136a459bbb6ea325",
+      "voyage-4-large-1024-expanded": "4525effca1db8d5c55f309aff81598d530edad757cca62379aedd6db5f8f035e"
+    },
+    "code": "9f6e4a71dde2d6da5a5ef586f951842715e54dcb084719e562671a9045a38d6b",
+    "graph": "db06d7260fd0a1529b9e7c38d333c493feb3bf8b335877e4c243512f60db4500",
+    "sha256": "ef700058efaa9d5b3a2b3c51fcef39f583493d9121a229be9cb9b3cd653ed177"
+  },
+  "lm": {
+    "model": "mlx-community/Qwen3-8B-4bit",
+    "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+    "code": "6f8bab1611d9b1d2fdd5bc670ec9fd3a179f16c9be57518c486600fd1ccc398e",
+    "inputs": "2ae7ef50204da1d7c0a24a65da71f2ecea7a2463c740a8d20cf2f6eacbb8dd94",
+    "file": "52a0aa3e7c00ffd72989c5a2f1b6f693e97c2928098f478872dae1238e0149b0",
+    "phase": "all",
+    "pairs": 111955,
+    "batch": 48
+  },
+  "graph": {
+    "vocabulary": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+    "florida": "bb4f1823167c4e586766543a1bc316712d806875d94ced3a526674857157611f",
+    "edinburgh": "ad1d948d0547724a7a3687c1d1fa6e681d903110dc5f8cccfb2825258f78653e",
+    "conceptnet": "accd65fe94038584295574ddc26e1500c1919c8c4532bf771811cafd0948af7e"
+  },
+  "counts": {
+    "train": 4450,
+    "development": 1381,
+    "confirmation": 1414,
+    "connector": 2250,
+    "strategy": 400,
+    "allCC": 7703
+  },
+  "controls": {
+    "shuffled": {
+      "recall": 0.067898,
+      "exact": 0.049964,
+      "multi": 0.113901,
+      "firstHit": 0.071687,
+      "firstAgreement": 0.059254,
+      "avoid": 0.164374
+    },
+    "chance": 0.054247
+  },
+  "development": {
+    "gemini": {
+      "recall": 0.702945,
+      "exact": 0.653874,
+      "multi": 0.64156,
+      "firstHit": 0.723389,
+      "firstAgreement": 0.64594,
+      "avoid": 0.062998
+    },
+    "gemma": {
+      "recall": 0.699686,
+      "exact": 0.651702,
+      "multi": 0.596879,
+      "firstHit": 0.723389,
+      "firstAgreement": 0.651792,
+      "avoid": 0.05286
+    },
+    "BGE": {
+      "recall": 0.542011,
+      "exact": 0.491673,
+      "multi": 0.466028,
+      "firstHit": 0.569877,
+      "firstAgreement": 0.523043,
+      "avoid": 0.072411
+    },
+    "Gemini + Gemma": {
+      "recall": 0.71441,
+      "exact": 0.666184,
+      "multi": 0.645106,
+      "firstHit": 0.737147,
+      "firstAgreement": 0.66496,
+      "avoid": 0.04924
+    },
+    "Gemini + BGE": {
+      "recall": 0.701436,
+      "exact": 0.648081,
+      "multi": 0.624184,
+      "firstHit": 0.726285,
+      "firstAgreement": 0.653255,
+      "avoid": 0.060101
+    },
+    "Local RMS": {
+      "recall": 0.700748,
+      "exact": 0.65315,
+      "multi": 0.586099,
+      "firstHit": 0.727009,
+      "firstAgreement": 0.653987,
+      "avoid": 0.049964
+    },
+    "RMS": {
+      "recall": 0.705539,
+      "exact": 0.656046,
+      "multi": 0.627021,
+      "firstHit": 0.73063,
+      "firstAgreement": 0.651792,
+      "avoid": 0.058653
+    },
+    "CSLS": {
+      "recall": 0.69679,
+      "exact": 0.645185,
+      "multi": 0.613901,
+      "firstHit": 0.723389,
+      "firstAgreement": 0.643014,
+      "avoid": 0.060101
+    },
+    "Inverse rank": {
+      "recall": 0.706746,
+      "exact": 0.657495,
+      "multi": 0.646879,
+      "firstHit": 0.729906,
+      "firstAgreement": 0.651061,
+      "avoid": 0.060101
+    },
+    "Inverse mass": {
+      "recall": 0.649035,
+      "exact": 0.594497,
+      "multi": 0.550284,
+      "firstHit": 0.679942,
+      "firstAgreement": 0.607901,
+      "avoid": 0.076032
+    },
+    "Shared neighbors": {
+      "recall": 0.70216,
+      "exact": 0.651702,
+      "multi": 0.632695,
+      "firstHit": 0.724837,
+      "firstAgreement": 0.648866,
+      "avoid": 0.062274
+    },
+    "Bottleneck": {
+      "recall": 0.697695,
+      "exact": 0.648081,
+      "multi": 0.62773,
+      "firstHit": 0.716872,
+      "firstAgreement": 0.642282,
+      "avoid": 0.06155
+    },
+    "Diffuse": {
+      "recall": 0.676394,
+      "exact": 0.624909,
+      "multi": 0.608936,
+      "firstHit": 0.698769,
+      "firstAgreement": 0.621068,
+      "avoid": 0.060825
+    },
+    "Whiten": {
+      "recall": 0.718694,
+      "exact": 0.670529,
+      "multi": 0.649007,
+      "firstHit": 0.742216,
+      "firstAgreement": 0.662034,
+      "avoid": 0.057205
+    },
+    "Strong whiten": {
+      "recall": 0.704815,
+      "exact": 0.657495,
+      "multi": 0.631277,
+      "firstHit": 0.729906,
+      "firstAgreement": 0.652524,
+      "avoid": 0.060825
+    },
+    "Compound": {
+      "recall": 0.722616,
+      "exact": 0.673425,
+      "multi": 0.655035,
+      "firstHit": 0.74294,
+      "firstAgreement": 0.658376,
+      "avoid": 0.06155
+    },
+    "Single calibration": {
+      "recall": 0.707108,
+      "exact": 0.65677,
+      "multi": 0.640496,
+      "firstHit": 0.73063,
+      "firstAgreement": 0.652524,
+      "avoid": 0.055757
+    },
+    "Learned blend": {
+      "recall": 0.710186,
+      "exact": 0.660391,
+      "multi": 0.637305,
+      "firstHit": 0.733526,
+      "firstAgreement": 0.656181,
+      "avoid": 0.055757
+    },
+    "Ensemble": {
+      "recall": 0.699686,
+      "exact": 0.648805,
+      "multi": 0.635177,
+      "firstHit": 0.722665,
+      "firstAgreement": 0.652524,
+      "avoid": 0.058653
+    },
+    "ConceptNet": {
+      "recall": 0.716522,
+      "exact": 0.667632,
+      "multi": 0.653262,
+      "firstHit": 0.737147,
+      "firstAgreement": 0.656181,
+      "avoid": 0.052136
+    },
+    "Edinburgh": {
+      "recall": 0.735409,
+      "exact": 0.686459,
+      "multi": 0.649362,
+      "firstHit": 0.761043,
+      "firstAgreement": 0.681053,
+      "avoid": 0.05286
+    },
+    "Local links": {
+      "recall": 0.726901,
+      "exact": 0.678494,
+      "multi": 0.654681,
+      "firstHit": 0.751629,
+      "firstAgreement": 0.67008,
+      "avoid": 0.056481
+    },
+    "Cloud links": {
+      "recall": 0.738064,
+      "exact": 0.689356,
+      "multi": 0.664965,
+      "firstHit": 0.761767,
+      "firstAgreement": 0.675201,
+      "avoid": 0.054308
+    },
+    "Florida": {
+      "recall": 0.721772,
+      "exact": 0.671253,
+      "multi": 0.645816,
+      "firstHit": 0.744388,
+      "firstAgreement": 0.662765,
+      "avoid": 0.056481
+    },
+    "All links": {
+      "recall": 0.738125,
+      "exact": 0.688631,
+      "multi": 0.665319,
+      "firstHit": 0.759594,
+      "firstAgreement": 0.677396,
+      "avoid": 0.053584
+    },
+    "Local all links": {
+      "recall": 0.73384,
+      "exact": 0.685735,
+      "multi": 0.657163,
+      "firstHit": 0.757422,
+      "firstAgreement": 0.678859,
+      "avoid": 0.051412
+    },
+    "Associations": {
+      "recall": 0.734625,
+      "exact": 0.683563,
+      "multi": 0.661773,
+      "firstHit": 0.755974,
+      "firstAgreement": 0.670812,
+      "avoid": 0.058653
+    },
+    "BGE links": {
+      "recall": 0.66867,
+      "exact": 0.616944,
+      "multi": 0.584823,
+      "firstHit": 0.698045,
+      "firstAgreement": 0.626189,
+      "avoid": 0.06155
+    },
+    "Single + links": {
+      "recall": 0.739995,
+      "exact": 0.690804,
+      "multi": 0.659291,
+      "firstHit": 0.765387,
+      "firstAgreement": 0.67959,
+      "avoid": 0.053584
+    },
+    "Blend + links": {
+      "recall": 0.735771,
+      "exact": 0.686459,
+      "multi": 0.655745,
+      "firstHit": 0.760319,
+      "firstAgreement": 0.676664,
+      "avoid": 0.055757
+    },
+    "All embeddings + links": {
+      "recall": 0.734444,
+      "exact": 0.683563,
+      "multi": 0.652199,
+      "firstHit": 0.75887,
+      "firstAgreement": 0.681053,
+      "avoid": 0.057929
+    },
+    "LM only": {
+      "recall": 0.635783,
+      "exact": 0.582911,
+      "multi": 0.578794,
+      "firstHit": 0.661839,
+      "firstAgreement": 0.591807,
+      "avoid": 0.062274
+    },
+    "LM + Gemini": {
+      "recall": 0.734383,
+      "exact": 0.685735,
+      "multi": 0.673121,
+      "firstHit": 0.756698,
+      "firstAgreement": 0.681785,
+      "avoid": 0.057205
+    },
+    "LM + links": {
+      "recall": 0.756167,
+      "exact": 0.706734,
+      "multi": 0.681986,
+      "firstHit": 0.781318,
+      "firstAgreement": 0.700073,
+      "avoid": 0.054308
+    },
+    "LM + all": {
+      "recall": 0.747659,
+      "exact": 0.699493,
+      "multi": 0.666028,
+      "firstHit": 0.774801,
+      "firstAgreement": 0.695684,
+      "avoid": 0.057205
+    },
+    "Human choices": {
+      "recall": 0.737944,
+      "exact": 0.687907,
+      "multi": 0.655745,
+      "firstHit": 0.762491,
+      "firstAgreement": 0.683248,
+      "avoid": 0.056481
+    },
+    "Shuffled targets": {
+      "recall": 0.166751,
+      "exact": 0.141202,
+      "multi": 0.179929,
+      "firstHit": 0.174511,
+      "firstAgreement": 0.146306,
+      "avoid": 0.14265
+    },
+    "Probability pool": {
+      "recall": 0.716582,
+      "exact": 0.66908,
+      "multi": 0.645106,
+      "firstHit": 0.741492,
+      "firstAgreement": 0.667886,
+      "avoid": 0.053584
+    },
+    "Rank fusion": {
+      "recall": 0.714651,
+      "exact": 0.66546,
+      "multi": 0.633759,
+      "firstHit": 0.734251,
+      "firstAgreement": 0.656913,
+      "avoid": 0.055033
+    },
+    "Rank 16": {
+      "recall": 0.75146,
+      "exact": 0.70239,
+      "multi": 0.671348,
+      "firstHit": 0.774077,
+      "firstAgreement": 0.683248,
+      "avoid": 0.051412
+    },
+    "Pack int8": {
+      "recall": 0.736375,
+      "exact": 0.688631,
+      "multi": 0.663546,
+      "firstHit": 0.760319,
+      "firstAgreement": 0.67447,
+      "avoid": 0.055033
+    }
+  },
+  "rankStudy": {
+    "gemini / targets / 0": {
+      "recall": 0.702945,
+      "exact": 0.653874,
+      "multi": 0.64156,
+      "firstHit": 0.723389,
+      "firstAgreement": 0.64594,
+      "avoid": 0.062998
+    },
+    "gemini / targets / 0.05": {
+      "recall": 0.717186,
+      "exact": 0.666184,
+      "multi": 0.635887,
+      "firstHit": 0.740768,
+      "firstAgreement": 0.662034,
+      "avoid": 0.058653
+    },
+    "gemini / targets / 0.2": {
+      "recall": 0.701762,
+      "exact": 0.649529,
+      "multi": 0.604823,
+      "firstHit": 0.732802,
+      "firstAgreement": 0.65545,
+      "avoid": 0.062274
+    },
+    "gemini / targets / 0.5": {
+      "recall": 0.61762,
+      "exact": 0.561188,
+      "multi": 0.501844,
+      "firstHit": 0.643736,
+      "firstAgreement": 0.580834,
+      "avoid": 0.066618
+    },
+    "gemini / guesses / 0": {
+      "recall": 0.702945,
+      "exact": 0.653874,
+      "multi": 0.64156,
+      "firstHit": 0.723389,
+      "firstAgreement": 0.64594,
+      "avoid": 0.062998
+    },
+    "gemini / guesses / 0.05": {
+      "recall": 0.71091,
+      "exact": 0.659667,
+      "multi": 0.628794,
+      "firstHit": 0.735699,
+      "firstAgreement": 0.657644,
+      "avoid": 0.059377
+    },
+    "gemini / guesses / 0.2": {
+      "recall": 0.701376,
+      "exact": 0.650253,
+      "multi": 0.611064,
+      "firstHit": 0.727009,
+      "firstAgreement": 0.651792,
+      "avoid": 0.060101
+    },
+    "gemini / guesses / 0.5": {
+      "recall": 0.593302,
+      "exact": 0.53874,
+      "multi": 0.516383,
+      "firstHit": 0.614048,
+      "firstAgreement": 0.553767,
+      "avoid": 0.066618
+    },
+    "Cloud links / targets / 0": {
+      "recall": 0.738064,
+      "exact": 0.689356,
+      "multi": 0.664965,
+      "firstHit": 0.761767,
+      "firstAgreement": 0.675201,
+      "avoid": 0.054308
+    },
+    "Cloud links / targets / 0.05": {
+      "recall": 0.75146,
+      "exact": 0.70239,
+      "multi": 0.671348,
+      "firstHit": 0.774077,
+      "firstAgreement": 0.683248,
+      "avoid": 0.051412
+    },
+    "Cloud links / targets / 0.2": {
+      "recall": 0.743435,
+      "exact": 0.687183,
+      "multi": 0.611418,
+      "firstHit": 0.773353,
+      "firstAgreement": 0.687637,
+      "avoid": 0.054308
+    },
+    "Cloud links / targets / 0.5": {
+      "recall": 0.64936,
+      "exact": 0.593049,
+      "multi": 0.526667,
+      "firstHit": 0.679942,
+      "firstAgreement": 0.599854,
+      "avoid": 0.062274
+    },
+    "Cloud links / guesses / 0": {
+      "recall": 0.740719,
+      "exact": 0.691528,
+      "multi": 0.667801,
+      "firstHit": 0.763939,
+      "firstAgreement": 0.677396,
+      "avoid": 0.051412
+    },
+    "Cloud links / guesses / 0.05": {
+      "recall": 0.746693,
+      "exact": 0.697321,
+      "multi": 0.66461,
+      "firstHit": 0.770456,
+      "firstAgreement": 0.683248,
+      "avoid": 0.051412
+    },
+    "Cloud links / guesses / 0.2": {
+      "recall": 0.747055,
+      "exact": 0.6937,
+      "multi": 0.619929,
+      "firstHit": 0.777697,
+      "firstAgreement": 0.692758,
+      "avoid": 0.050688
+    },
+    "Cloud links / guesses / 0.5": {
+      "recall": 0.623172,
+      "exact": 0.569153,
+      "multi": 0.513191,
+      "firstHit": 0.645185,
+      "firstAgreement": 0.578639,
+      "avoid": 0.066618
+    }
+  },
+  "results": {
+    "confirmation": {
+      "turns": 1414,
+      "families": 416,
+      "boards": 1387,
+      "multi": 258,
+      "models": {
+        "gemini": {
+          "recall": 0.705504,
+          "exact": 0.648515,
+          "multi": 0.606912,
+          "firstHit": 0.739038,
+          "firstAgreement": 0.658571,
+          "avoid": 0.057284
+        },
+        "Cloud links": {
+          "recall": 0.729373,
+          "exact": 0.67256,
+          "multi": 0.636951,
+          "firstHit": 0.762376,
+          "firstAgreement": 0.682143,
+          "avoid": 0.048091,
+          "paired": {
+            "recall": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.023868,
+              "interval": [
+                0.007822,
+                0.041201
+              ],
+              "board": {
+                "n": 1414,
+                "groups": 1387,
+                "delta": 0.023868,
+                "interval": [
+                  0.011659,
+                  0.036019
+                ]
+              }
+            },
+            "multi": {
+              "n": 258,
+              "groups": 143,
+              "delta": 0.030039,
+              "interval": [
+                0.012428,
+                0.049532
+              ]
+            },
+            "exact": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.024045,
+              "interval": [
+                0.007479,
+                0.041701
+              ]
+            },
+            "firstAgreement": {
+              "n": 1400,
+              "groups": 412,
+              "delta": 0.023571,
+              "interval": [
+                0.007397,
+                0.040323
+              ]
+            },
+            "avoid": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.009194,
+              "interval": [
+                -0.016829,
+                -0.002208
+              ]
+            },
+            "firstHit": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.023338,
+              "interval": [
+                0.00557,
+                0.043118
+              ]
+            }
+          }
+        },
+        "Rank 16": {
+          "recall": 0.73786,
+          "exact": 0.679632,
+          "multi": 0.640827,
+          "firstHit": 0.770863,
+          "firstAgreement": 0.692857,
+          "avoid": 0.045262,
+          "paired": {
+            "recall": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.032355,
+              "interval": [
+                0.012994,
+                0.057024
+              ],
+              "board": {
+                "n": 1414,
+                "groups": 1387,
+                "delta": 0.032355,
+                "interval": [
+                  0.019475,
+                  0.045299
+                ]
+              }
+            },
+            "multi": {
+              "n": 258,
+              "groups": 143,
+              "delta": 0.033915,
+              "interval": [
+                0.014559,
+                0.056109
+              ]
+            },
+            "exact": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.031117,
+              "interval": [
+                0.01115,
+                0.056229
+              ]
+            },
+            "firstAgreement": {
+              "n": 1400,
+              "groups": 412,
+              "delta": 0.034286,
+              "interval": [
+                0.01518,
+                0.056929
+              ]
+            },
+            "avoid": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.012023,
+              "interval": [
+                -0.022696,
+                -0.003499
+              ]
+            },
+            "firstHit": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.031825,
+              "interval": [
+                0.01111,
+                0.058401
+              ]
+            }
+          }
+        },
+        "LM + links": {
+          "recall": 0.729137,
+          "exact": 0.671853,
+          "multi": 0.635659,
+          "firstHit": 0.763083,
+          "firstAgreement": 0.677143,
+          "avoid": 0.043847,
+          "paired": {
+            "recall": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.023633,
+              "interval": [
+                0.006576,
+                0.042313
+              ],
+              "board": {
+                "n": 1414,
+                "groups": 1387,
+                "delta": 0.023633,
+                "interval": [
+                  0.009856,
+                  0.037416
+                ]
+              }
+            },
+            "multi": {
+              "n": 258,
+              "groups": 143,
+              "delta": 0.028747,
+              "interval": [
+                0.007021,
+                0.054502
+              ]
+            },
+            "exact": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.023338,
+              "interval": [
+                0.005657,
+                0.042586
+              ]
+            },
+            "firstAgreement": {
+              "n": 1400,
+              "groups": 412,
+              "delta": 0.018571,
+              "interval": [
+                -0.000613,
+                0.038515
+              ]
+            },
+            "avoid": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.013437,
+              "interval": [
+                -0.023405,
+                -0.004481
+              ]
+            },
+            "firstHit": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.024045,
+              "interval": [
+                0.006201,
+                0.043924
+              ]
+            }
+          }
+        },
+        "Pack int8": {
+          "recall": 0.730434,
+          "exact": 0.673267,
+          "multi": 0.631137,
+          "firstHit": 0.763791,
+          "firstAgreement": 0.683571,
+          "avoid": 0.049505,
+          "paired": {
+            "recall": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.024929,
+              "interval": [
+                0.009171,
+                0.042345
+              ],
+              "board": {
+                "n": 1414,
+                "groups": 1387,
+                "delta": 0.024929,
+                "interval": [
+                  0.013083,
+                  0.036591
+                ]
+              }
+            },
+            "multi": {
+              "n": 258,
+              "groups": 143,
+              "delta": 0.024225,
+              "interval": [
+                0.006704,
+                0.043419
+              ]
+            },
+            "exact": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.024752,
+              "interval": [
+                0.008384,
+                0.042321
+              ]
+            },
+            "firstAgreement": {
+              "n": 1400,
+              "groups": 412,
+              "delta": 0.025,
+              "interval": [
+                0.009623,
+                0.041344
+              ]
+            },
+            "avoid": {
+              "n": 1414,
+              "groups": 416,
+              "delta": -0.007779,
+              "interval": [
+                -0.015442,
+                -0.000719
+              ]
+            },
+            "firstHit": {
+              "n": 1414,
+              "groups": 416,
+              "delta": 0.024752,
+              "interval": [
+                0.007849,
+                0.044129
+              ]
+            }
+          }
+        },
+        "Local links": {
+          "recall": 0.712341,
+          "exact": 0.657001,
+          "multi": 0.625,
+          "firstHit": 0.74116,
+          "firstAgreement": 0.663571,
+          "avoid": 0.045969,
+          "ownDelta": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.040959,
+            "interval": [
+              0.01623,
+              0.069519
+            ]
+          }
+        },
+        "BGE links": {
+          "recall": 0.654231,
+          "exact": 0.596888,
+          "multi": 0.558463,
+          "firstHit": 0.688119,
+          "firstAgreement": 0.616429,
+          "avoid": 0.062235,
+          "ownDelta": {
+            "n": 1414,
+            "groups": 416,
+            "delta": 0.109029,
+            "interval": [
+              0.07847,
+              0.143874
+            ]
+          }
+        },
+        "gemma": {
+          "recall": 0.671381,
+          "exact": 0.610325,
+          "multi": 0.582687,
+          "firstHit": 0.707921,
+          "firstAgreement": 0.63,
+          "avoid": 0.061528
+        },
+        "BGE": {
+          "recall": 0.545203,
+          "exact": 0.489392,
+          "multi": 0.472545,
+          "firstHit": 0.575672,
+          "firstAgreement": 0.517857,
+          "avoid": 0.089816
+        },
+        "Whiten": {
+          "recall": 0.701733,
+          "exact": 0.642857,
+          "multi": 0.613372,
+          "firstHit": 0.736917,
+          "firstAgreement": 0.657143,
+          "avoid": 0.058699
+        },
+        "All links": {
+          "recall": 0.727723,
+          "exact": 0.671853,
+          "multi": 0.639535,
+          "firstHit": 0.759547,
+          "firstAgreement": 0.681429,
+          "avoid": 0.045969
+        },
+        "Learned blend": {
+          "recall": 0.706978,
+          "exact": 0.650636,
+          "multi": 0.611111,
+          "firstHit": 0.743281,
+          "firstAgreement": 0.660714,
+          "avoid": 0.063649
+        },
+        "LM + Gemini": {
+          "recall": 0.719884,
+          "exact": 0.663366,
+          "multi": 0.627584,
+          "firstHit": 0.753182,
+          "firstAgreement": 0.673571,
+          "avoid": 0.050212
+        }
+      },
+      "human": {
+        "recall": 0.831035,
+        "firstHit": 0.882143,
+        "firstN": 1400
+      }
+    },
+    "connector": {
+      "turns": 2250,
+      "families": 904,
+      "boards": 20,
+      "multi": 2250,
+      "models": {
+        "gemini": {
+          "recall": 0.647556,
+          "exact": 0.393778,
+          "multi": 0.647556,
+          "firstHit": 0.810222
+        },
+        "Cloud links": {
+          "recall": 0.649556,
+          "exact": 0.4,
+          "multi": 0.649556,
+          "firstHit": 0.816,
+          "paired": {
+            "recall": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.002,
+              "interval": [
+                -0.009316,
+                0.013502
+              ],
+              "board": {
+                "n": 2250,
+                "groups": 20,
+                "delta": 0.002,
+                "interval": [
+                  -0.012212,
+                  0.01682
+                ]
+              }
+            },
+            "multi": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.002,
+              "interval": [
+                -0.009316,
+                0.013502
+              ]
+            },
+            "exact": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.006222,
+              "interval": [
+                -0.011767,
+                0.023675
+              ]
+            },
+            "firstHit": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.005778,
+              "interval": [
+                -0.013965,
+                0.023831
+              ]
+            }
+          }
+        },
+        "Rank 16": {
+          "recall": 0.645333,
+          "exact": 0.388,
+          "multi": 0.645333,
+          "firstHit": 0.814667,
+          "paired": {
+            "recall": {
+              "n": 2250,
+              "groups": 904,
+              "delta": -0.002222,
+              "interval": [
+                -0.015309,
+                0.009716
+              ],
+              "board": {
+                "n": 2250,
+                "groups": 20,
+                "delta": -0.002222,
+                "interval": [
+                  -0.01489,
+                  0.011111
+                ]
+              }
+            },
+            "multi": {
+              "n": 2250,
+              "groups": 904,
+              "delta": -0.002222,
+              "interval": [
+                -0.015309,
+                0.009716
+              ]
+            },
+            "exact": {
+              "n": 2250,
+              "groups": 904,
+              "delta": -0.005778,
+              "interval": [
+                -0.027652,
+                0.01409
+              ]
+            },
+            "firstHit": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.004444,
+              "interval": [
+                -0.015443,
+                0.022543
+              ]
+            }
+          }
+        },
+        "LM + links": {
+          "recall": 0.655556,
+          "exact": 0.397333,
+          "multi": 0.655556,
+          "firstHit": 0.848,
+          "paired": {
+            "recall": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.008,
+              "interval": [
+                -0.007274,
+                0.023362
+              ],
+              "board": {
+                "n": 2250,
+                "groups": 20,
+                "delta": 0.008,
+                "interval": [
+                  -0.014391,
+                  0.030157
+                ]
+              }
+            },
+            "multi": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.008,
+              "interval": [
+                -0.007274,
+                0.023362
+              ]
+            },
+            "exact": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.003556,
+              "interval": [
+                -0.022821,
+                0.029279
+              ]
+            },
+            "firstHit": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.037778,
+              "interval": [
+                0.020351,
+                0.056539
+              ]
+            }
+          }
+        },
+        "Pack int8": {
+          "recall": 0.647111,
+          "exact": 0.394222,
+          "multi": 0.647111,
+          "firstHit": 0.815556,
+          "paired": {
+            "recall": {
+              "n": 2250,
+              "groups": 904,
+              "delta": -0.000444,
+              "interval": [
+                -0.011689,
+                0.010691
+              ],
+              "board": {
+                "n": 2250,
+                "groups": 20,
+                "delta": -0.000444,
+                "interval": [
+                  -0.013092,
+                  0.012893
+                ]
+              }
+            },
+            "multi": {
+              "n": 2250,
+              "groups": 904,
+              "delta": -0.000444,
+              "interval": [
+                -0.011689,
+                0.010691
+              ]
+            },
+            "exact": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.000444,
+              "interval": [
+                -0.016669,
+                0.017404
+              ]
+            },
+            "firstHit": {
+              "n": 2250,
+              "groups": 904,
+              "delta": 0.005333,
+              "interval": [
+                -0.014605,
+                0.023367
+              ]
+            }
+          }
+        },
+        "Local links": {
+          "recall": 0.644667,
+          "exact": 0.384889,
+          "multi": 0.644667,
+          "firstHit": 0.818667,
+          "ownDelta": {
+            "n": 2250,
+            "groups": 904,
+            "delta": 0.018667,
+            "interval": [
+              0.004007,
+              0.033751
+            ]
+          }
+        },
+        "BGE links": {
+          "recall": 0.618,
+          "exact": 0.377778,
+          "multi": 0.618,
+          "firstHit": 0.787111,
+          "ownDelta": {
+            "n": 2250,
+            "groups": 904,
+            "delta": 0.092444,
+            "interval": [
+              0.062719,
+              0.123469
+            ]
+          }
+        },
+        "gemma": {
+          "recall": 0.626,
+          "exact": 0.367111,
+          "multi": 0.626,
+          "firstHit": 0.801778
+        },
+        "BGE": {
+          "recall": 0.525556,
+          "exact": 0.239111,
+          "multi": 0.525556,
+          "firstHit": 0.706222
+        },
+        "Whiten": {
+          "recall": 0.637333,
+          "exact": 0.379111,
+          "multi": 0.637333,
+          "firstHit": 0.811111
+        },
+        "All links": {
+          "recall": 0.645111,
+          "exact": 0.392,
+          "multi": 0.645111,
+          "firstHit": 0.832444
+        },
+        "Learned blend": {
+          "recall": 0.646,
+          "exact": 0.387556,
+          "multi": 0.646,
+          "firstHit": 0.816444
+        },
+        "LM + Gemini": {
+          "recall": 0.657778,
+          "exact": 0.406667,
+          "multi": 0.657778,
+          "firstHit": 0.833778
+        }
+      }
+    },
+    "strategy": {
+      "turns": 400,
+      "families": 264,
+      "boards": 400,
+      "multi": 400,
+      "models": {
+        "gemini": {
+          "recall": 0.744167,
+          "exact": 0.365,
+          "multi": 0.744167,
+          "firstHit": 0.9325,
+          "firstAgreement": 0.458957
+        },
+        "Cloud links": {
+          "recall": 0.751667,
+          "exact": 0.3725,
+          "multi": 0.751667,
+          "firstHit": 0.9175,
+          "firstAgreement": 0.460189,
+          "paired": {
+            "recall": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.0075,
+              "interval": [
+                -0.003376,
+                0.020123
+              ],
+              "board": {
+                "n": 400,
+                "groups": 400,
+                "delta": 0.0075,
+                "interval": [
+                  -0.004167,
+                  0.019167
+                ]
+              }
+            },
+            "multi": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.0075,
+              "interval": [
+                -0.003376,
+                0.020123
+              ]
+            },
+            "exact": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.0075,
+              "interval": [
+                -0.019284,
+                0.03827
+              ]
+            },
+            "firstAgreement": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.001233,
+              "interval": [
+                -0.01188,
+                0.014664
+              ]
+            },
+            "firstHit": {
+              "n": 400,
+              "groups": 264,
+              "delta": -0.015,
+              "interval": [
+                -0.029558,
+                0.0
+              ]
+            }
+          }
+        },
+        "Rank 16": {
+          "recall": 0.749167,
+          "exact": 0.3775,
+          "multi": 0.749167,
+          "firstHit": 0.9175,
+          "firstAgreement": 0.459986,
+          "paired": {
+            "recall": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.005,
+              "interval": [
+                -0.007736,
+                0.018519
+              ],
+              "board": {
+                "n": 400,
+                "groups": 400,
+                "delta": 0.005,
+                "interval": [
+                  -0.008333,
+                  0.0175
+                ]
+              }
+            },
+            "multi": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.005,
+              "interval": [
+                -0.007736,
+                0.018519
+              ]
+            },
+            "exact": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.0125,
+              "interval": [
+                -0.019608,
+                0.04595
+              ]
+            },
+            "firstAgreement": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.001029,
+              "interval": [
+                -0.012416,
+                0.014693
+              ]
+            },
+            "firstHit": {
+              "n": 400,
+              "groups": 264,
+              "delta": -0.015,
+              "interval": [
+                -0.029558,
+                0.0
+              ]
+            }
+          }
+        },
+        "LM + links": {
+          "recall": 0.765,
+          "exact": 0.4075,
+          "multi": 0.765,
+          "firstHit": 0.935,
+          "firstAgreement": 0.471696,
+          "paired": {
+            "recall": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.020833,
+              "interval": [
+                0.000813,
+                0.043193
+              ],
+              "board": {
+                "n": 400,
+                "groups": 400,
+                "delta": 0.020833,
+                "interval": [
+                  0.001667,
+                  0.038333
+                ]
+              }
+            },
+            "multi": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.020833,
+              "interval": [
+                0.000813,
+                0.043193
+              ]
+            },
+            "exact": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.0425,
+              "interval": [
+                0.0,
+                0.089978
+              ]
+            },
+            "firstAgreement": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.01274,
+              "interval": [
+                -0.005048,
+                0.032366
+              ]
+            },
+            "firstHit": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.0025,
+              "interval": [
+                -0.014321,
+                0.020999
+              ]
+            }
+          }
+        },
+        "Pack int8": {
+          "recall": 0.749167,
+          "exact": 0.37,
+          "multi": 0.749167,
+          "firstHit": 0.9175,
+          "firstAgreement": 0.460018,
+          "paired": {
+            "recall": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.005,
+              "interval": [
+                -0.005823,
+                0.017594
+              ],
+              "board": {
+                "n": 400,
+                "groups": 400,
+                "delta": 0.005,
+                "interval": [
+                  -0.006667,
+                  0.016667
+                ]
+              }
+            },
+            "multi": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.005,
+              "interval": [
+                -0.005823,
+                0.017594
+              ]
+            },
+            "exact": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.005,
+              "interval": [
+                -0.02148,
+                0.034189
+              ]
+            },
+            "firstAgreement": {
+              "n": 400,
+              "groups": 264,
+              "delta": 0.001062,
+              "interval": [
+                -0.011211,
+                0.014459
+              ]
+            },
+            "firstHit": {
+              "n": 400,
+              "groups": 264,
+              "delta": -0.015,
+              "interval": [
+                -0.029558,
+                0.0
+              ]
+            }
+          }
+        },
+        "Local links": {
+          "recall": 0.739167,
+          "exact": 0.36,
+          "multi": 0.739167,
+          "firstHit": 0.9,
+          "firstAgreement": 0.456538,
+          "ownDelta": {
+            "n": 400,
+            "groups": 264,
+            "delta": 0.008333,
+            "interval": [
+              -0.006602,
+              0.024047
+            ]
+          }
+        },
+        "BGE links": {
+          "recall": 0.6725,
+          "exact": 0.255,
+          "multi": 0.6725,
+          "firstHit": 0.8675,
+          "firstAgreement": 0.43358,
+          "ownDelta": {
+            "n": 400,
+            "groups": 264,
+            "delta": 0.048333,
+            "interval": [
+              0.02831,
+              0.069616
+            ]
+          }
+        },
+        "gemma": {
+          "recall": 0.730833,
+          "exact": 0.36,
+          "multi": 0.730833,
+          "firstHit": 0.915,
+          "firstAgreement": 0.44451
+        },
+        "BGE": {
+          "recall": 0.624167,
+          "exact": 0.1875,
+          "multi": 0.624167,
+          "firstHit": 0.8475,
+          "firstAgreement": 0.413991
+        },
+        "Whiten": {
+          "recall": 0.7325,
+          "exact": 0.36,
+          "multi": 0.7325,
+          "firstHit": 0.92,
+          "firstAgreement": 0.450182
+        },
+        "All links": {
+          "recall": 0.7575,
+          "exact": 0.39,
+          "multi": 0.7575,
+          "firstHit": 0.925,
+          "firstAgreement": 0.469905
+        },
+        "Learned blend": {
+          "recall": 0.7475,
+          "exact": 0.37,
+          "multi": 0.7475,
+          "firstHit": 0.93,
+          "firstAgreement": 0.459023
+        },
+        "LM + Gemini": {
+          "recall": 0.763333,
+          "exact": 0.4075,
+          "multi": 0.763333,
+          "firstHit": 0.9325,
+          "firstAgreement": 0.464509
+        }
+      }
+    },
+    "novelConnector": {
+      "turns": 1363,
+      "families": 638,
+      "boards": 20,
+      "multi": 1363,
+      "models": {
+        "gemini": {
+          "recall": 0.661042,
+          "exact": 0.409391,
+          "multi": 0.661042,
+          "firstHit": 0.813646
+        },
+        "Cloud links": {
+          "recall": 0.664343,
+          "exact": 0.419663,
+          "multi": 0.664343,
+          "firstHit": 0.812179
+        },
+        "Rank 16": {
+          "recall": 0.666178,
+          "exact": 0.41526,
+          "multi": 0.666178,
+          "firstHit": 0.811445
+        },
+        "LM + links": {
+          "recall": 0.670946,
+          "exact": 0.418195,
+          "multi": 0.670946,
+          "firstHit": 0.851798
+        },
+        "Pack int8": {
+          "recall": 0.661409,
+          "exact": 0.411592,
+          "multi": 0.661409,
+          "firstHit": 0.812179
+        },
+        "Local links": {
+          "recall": 0.654072,
+          "exact": 0.399853,
+          "multi": 0.654072,
+          "firstHit": 0.818048
+        },
+        "BGE links": {
+          "recall": 0.613353,
+          "exact": 0.373441,
+          "multi": 0.613353,
+          "firstHit": 0.763756
+        },
+        "gemma": {
+          "recall": 0.633896,
+          "exact": 0.383712,
+          "multi": 0.633896,
+          "firstHit": 0.798239
+        },
+        "BGE": {
+          "recall": 0.519442,
+          "exact": 0.22964,
+          "multi": 0.519442,
+          "firstHit": 0.702861
+        },
+        "Whiten": {
+          "recall": 0.648569,
+          "exact": 0.386647,
+          "multi": 0.648569,
+          "firstHit": 0.813646
+        },
+        "All links": {
+          "recall": 0.662876,
+          "exact": 0.415994,
+          "multi": 0.662876,
+          "firstHit": 0.831988
+        },
+        "Learned blend": {
+          "recall": 0.659208,
+          "exact": 0.403522,
+          "multi": 0.659208,
+          "firstHit": 0.815114
+        },
+        "LM + Gemini": {
+          "recall": 0.666544,
+          "exact": 0.412326,
+          "multi": 0.666544,
+          "firstHit": 0.831988
+        }
+      }
+    },
+    "novelStrategy": {
+      "turns": 170,
+      "families": 146,
+      "boards": 170,
+      "multi": 170,
+      "models": {
+        "gemini": {
+          "recall": 0.731373,
+          "exact": 0.335294,
+          "multi": 0.731373,
+          "firstHit": 0.935294,
+          "firstAgreement": 0.461447
+        },
+        "Cloud links": {
+          "recall": 0.756863,
+          "exact": 0.388235,
+          "multi": 0.756863,
+          "firstHit": 0.929412,
+          "firstAgreement": 0.473763
+        },
+        "Rank 16": {
+          "recall": 0.745098,
+          "exact": 0.382353,
+          "multi": 0.745098,
+          "firstHit": 0.929412,
+          "firstAgreement": 0.469748
+        },
+        "LM + links": {
+          "recall": 0.770588,
+          "exact": 0.417647,
+          "multi": 0.770588,
+          "firstHit": 0.935294,
+          "firstAgreement": 0.477111
+        },
+        "Pack int8": {
+          "recall": 0.752941,
+          "exact": 0.388235,
+          "multi": 0.752941,
+          "firstHit": 0.929412,
+          "firstAgreement": 0.469719
+        },
+        "Local links": {
+          "recall": 0.731373,
+          "exact": 0.358824,
+          "multi": 0.731373,
+          "firstHit": 0.9,
+          "firstAgreement": 0.469451
+        },
+        "BGE links": {
+          "recall": 0.656863,
+          "exact": 0.258824,
+          "multi": 0.656863,
+          "firstHit": 0.852941,
+          "firstAgreement": 0.424046
+        },
+        "gemma": {
+          "recall": 0.709804,
+          "exact": 0.335294,
+          "multi": 0.709804,
+          "firstHit": 0.911765,
+          "firstAgreement": 0.457543
+        },
+        "BGE": {
+          "recall": 0.582353,
+          "exact": 0.135294,
+          "multi": 0.582353,
+          "firstHit": 0.8,
+          "firstAgreement": 0.406745
+        },
+        "Whiten": {
+          "recall": 0.717647,
+          "exact": 0.335294,
+          "multi": 0.717647,
+          "firstHit": 0.929412,
+          "firstAgreement": 0.447314
+        },
+        "All links": {
+          "recall": 0.752941,
+          "exact": 0.382353,
+          "multi": 0.752941,
+          "firstHit": 0.929412,
+          "firstAgreement": 0.47744
+        },
+        "Learned blend": {
+          "recall": 0.723529,
+          "exact": 0.329412,
+          "multi": 0.723529,
+          "firstHit": 0.929412,
+          "firstAgreement": 0.449018
+        },
+        "LM + Gemini": {
+          "recall": 0.754902,
+          "exact": 0.382353,
+          "multi": 0.754902,
+          "firstHit": 0.929412,
+          "firstAgreement": 0.478632
+        }
+      }
+    },
+    "cached": {
+      "turns": 1229,
+      "families": 338,
+      "boards": 1210,
+      "multi": 231,
+      "models": {
+        "gemini": {
+          "recall": 0.694399,
+          "exact": 0.63629,
+          "multi": 0.603535,
+          "firstHit": 0.729048,
+          "firstAgreement": 0.644737,
+          "avoid": 0.058584
+        },
+        "Cloud links": {
+          "recall": 0.722674,
+          "exact": 0.663954,
+          "multi": 0.632756,
+          "firstHit": 0.757526,
+          "firstAgreement": 0.672697,
+          "avoid": 0.04882
+        },
+        "Rank 16": {
+          "recall": 0.730811,
+          "exact": 0.671277,
+          "multi": 0.641414,
+          "firstHit": 0.764036,
+          "firstAgreement": 0.681743,
+          "avoid": 0.045566
+        },
+        "LM + links": {
+          "recall": 0.719555,
+          "exact": 0.6607,
+          "multi": 0.633478,
+          "firstHit": 0.754272,
+          "firstAgreement": 0.662007,
+          "avoid": 0.045566
+        },
+        "Pack int8": {
+          "recall": 0.723081,
+          "exact": 0.664768,
+          "multi": 0.630592,
+          "firstHit": 0.757526,
+          "firstAgreement": 0.67352,
+          "avoid": 0.049634
+        },
+        "Local links": {
+          "recall": 0.710673,
+          "exact": 0.655004,
+          "multi": 0.629509,
+          "firstHit": 0.739626,
+          "firstAgreement": 0.654605,
+          "avoid": 0.048007
+        },
+        "BGE links": {
+          "recall": 0.668904,
+          "exact": 0.609439,
+          "multi": 0.56746,
+          "firstHit": 0.703824,
+          "firstAgreement": 0.629112,
+          "avoid": 0.056957
+        },
+        "gemma": {
+          "recall": 0.667752,
+          "exact": 0.606184,
+          "multi": 0.587302,
+          "firstHit": 0.704638,
+          "firstAgreement": 0.620888,
+          "avoid": 0.065907
+        },
+        "BGE": {
+          "recall": 0.553363,
+          "exact": 0.496338,
+          "multi": 0.476551,
+          "firstHit": 0.584215,
+          "firstAgreement": 0.525493,
+          "avoid": 0.08869
+        },
+        "Whiten": {
+          "recall": 0.692501,
+          "exact": 0.633035,
+          "multi": 0.615079,
+          "firstHit": 0.728234,
+          "firstAgreement": 0.643092,
+          "avoid": 0.057771
+        },
+        "All links": {
+          "recall": 0.720776,
+          "exact": 0.663141,
+          "multi": 0.635642,
+          "firstHit": 0.754272,
+          "firstAgreement": 0.671875,
+          "avoid": 0.046379
+        },
+        "Learned blend": {
+          "recall": 0.695688,
+          "exact": 0.638731,
+          "multi": 0.61039,
+          "firstHit": 0.733116,
+          "firstAgreement": 0.646382,
+          "avoid": 0.065094
+        },
+        "LM + Gemini": {
+          "recall": 0.709452,
+          "exact": 0.651749,
+          "multi": 0.623016,
+          "firstHit": 0.744508,
+          "firstAgreement": 0.659539,
+          "avoid": 0.052075
+        }
+      },
+      "human": {
+        "recall": 0.82757,
+        "firstHit": 0.879934,
+        "firstN": 1216
+      }
+    },
+    "missing": {
+      "turns": 185,
+      "families": 80,
+      "boards": 183,
+      "multi": 27,
+      "models": {
+        "gemini": {
+          "recall": 0.779279,
+          "exact": 0.72973,
+          "multi": 0.635802,
+          "firstHit": 0.805405,
+          "firstAgreement": 0.75,
+          "avoid": 0.048649
+        },
+        "Cloud links": {
+          "recall": 0.773874,
+          "exact": 0.72973,
+          "multi": 0.67284,
+          "firstHit": 0.794595,
+          "firstAgreement": 0.744565,
+          "avoid": 0.043243
+        },
+        "Rank 16": {
+          "recall": 0.784685,
+          "exact": 0.735135,
+          "multi": 0.635802,
+          "firstHit": 0.816216,
+          "firstAgreement": 0.766304,
+          "avoid": 0.043243
+        },
+        "LM + links": {
+          "recall": 0.792793,
+          "exact": 0.745946,
+          "multi": 0.654321,
+          "firstHit": 0.821622,
+          "firstAgreement": 0.777174,
+          "avoid": 0.032432
+        },
+        "Pack int8": {
+          "recall": 0.779279,
+          "exact": 0.72973,
+          "multi": 0.635802,
+          "firstHit": 0.805405,
+          "firstAgreement": 0.75,
+          "avoid": 0.048649
+        },
+        "Local links": {
+          "recall": 0.723423,
+          "exact": 0.67027,
+          "multi": 0.58642,
+          "firstHit": 0.751351,
+          "firstAgreement": 0.722826,
+          "avoid": 0.032432
+        },
+        "BGE links": {
+          "recall": 0.556757,
+          "exact": 0.513514,
+          "multi": 0.481481,
+          "firstHit": 0.583784,
+          "firstAgreement": 0.532609,
+          "avoid": 0.097297
+        },
+        "gemma": {
+          "recall": 0.695495,
+          "exact": 0.637838,
+          "multi": 0.54321,
+          "firstHit": 0.72973,
+          "firstAgreement": 0.690217,
+          "avoid": 0.032432
+        },
+        "BGE": {
+          "recall": 0.490991,
+          "exact": 0.443243,
+          "multi": 0.438272,
+          "firstHit": 0.518919,
+          "firstAgreement": 0.467391,
+          "avoid": 0.097297
+        },
+        "Whiten": {
+          "recall": 0.763063,
+          "exact": 0.708108,
+          "multi": 0.598765,
+          "firstHit": 0.794595,
+          "firstAgreement": 0.75,
+          "avoid": 0.064865
+        },
+        "All links": {
+          "recall": 0.773874,
+          "exact": 0.72973,
+          "multi": 0.67284,
+          "firstHit": 0.794595,
+          "firstAgreement": 0.744565,
+          "avoid": 0.043243
+        },
+        "Learned blend": {
+          "recall": 0.781982,
+          "exact": 0.72973,
+          "multi": 0.617284,
+          "firstHit": 0.810811,
+          "firstAgreement": 0.755435,
+          "avoid": 0.054054
+        },
+        "LM + Gemini": {
+          "recall": 0.789189,
+          "exact": 0.740541,
+          "multi": 0.666667,
+          "firstHit": 0.810811,
+          "firstAgreement": 0.766304,
+          "avoid": 0.037838
+        }
+      },
+      "human": {
+        "recall": 0.854054,
+        "firstHit": 0.896739,
+        "firstN": 184
+      }
+    },
+    "allCC": {
+      "turns": 7703,
+      "families": 1949,
+      "boards": 6874,
+      "multi": 1491,
+      "models": {
+        "gemini": {
+          "recall": 0.702495,
+          "exact": 0.642737,
+          "multi": 0.622613,
+          "firstHit": 0.734389,
+          "firstAgreement": 0.648656,
+          "avoid": 0.054784
+        },
+        "gemma": {
+          "recall": 0.682208,
+          "exact": 0.621187,
+          "multi": 0.596948,
+          "firstHit": 0.714008,
+          "firstAgreement": 0.635541,
+          "avoid": 0.056212
+        },
+        "BGE": {
+          "recall": 0.558921,
+          "exact": 0.498507,
+          "multi": 0.486497,
+          "firstHit": 0.588342,
+          "firstAgreement": 0.524197,
+          "avoid": 0.077372
+        }
+      },
+      "human": {
+        "recall": 0.831003,
+        "firstHit": 0.884852,
+        "firstN": 7625
+      }
+    }
+  }
+}

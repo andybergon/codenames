@@ -1,0 +1,2078 @@
+{
+  "purpose": "Cached simulation only. No production pack or deployment.",
+  "design": "Same 25 crossed Cultural Codes fits excluding both the clue family and the entire opening group. No weights selected here.",
+  "scoring": "Train from full-precision similarities and lexical features. Quantize every card and each cached clue independently to signed bytes and renormalize. Uncached clues reuse a float32 row and omit graph bonuses. Round cached bonuses in steps of 1/256 clipped to +/-127 steps. Float32 projection matrices use the fixed 0.05 step divided by each fitted cosine coefficient.",
+  "metrics": "Mean top-N intended recall using target count for N, agreement with valid first choices and fraction with any black card in the prefix. FullRank16 includes links even on cache misses.",
+  "uncertainty": "Candidate minus reference, 5000 paired 95% percentile bootstraps by clue family and separately by opening. Reused fixtures and fixed predictions.",
+  "source": "fb23f195d2fe25b4a39bc1462730e585561e0f9171a00058aaad10cebbff8b5a",
+  "features": "741983f8069e9487ac995bbff26b81d376429006ec2d1421da64388ecf66a805",
+  "scripts": {
+    "byte-check.py": "68982db280539e75257d1679407c2c0d4042b5627ed1bc4628254c10d4a8df6c",
+    "graph-pack.py": "69cc174cebd8b616cce84d14ba5285b4d26accdb8607ba35a165a9d5b1935df6",
+    "generalization.py": "5c9348e73d20360c129213a131ef9f38379ef56fc20006029e10bcbafe57a9a7",
+    "interpretation.py": "526c50ab23a811f8a65b93584a141efa51dc9b713cb7717f7c7da21c5bc8f89b",
+    "residual.py": "c9030b2ba4c2191ae7a5a88c740a11fccd6dafcbe3b71cdbe5b4799e72a6328b",
+    "public_board.py": "da23f4cfbb1b1b3f59633f74501c65e2160fd969d2f36b3bf8f2838d0796ba65",
+    "public_features.py": "9f6e4a71dde2d6da5a5ef586f951842715e54dcb084719e562671a9045a38d6b"
+  },
+  "results": {
+    "gemma": {
+      "all": {
+        "turns": 7703,
+        "models": {
+          "raw": {
+            "recall": 0.682208,
+            "firstAgreement": 0.635541,
+            "avoid": 0.056212
+          },
+          "int8": {
+            "recall": 0.682468,
+            "firstAgreement": 0.635934,
+            "avoid": 0.056472
+          },
+          "int8Links": {
+            "recall": 0.714676,
+            "firstAgreement": 0.662295,
+            "avoid": 0.052187
+          },
+          "int8LinksRank16": {
+            "recall": 0.720966,
+            "firstAgreement": 0.66859,
+            "avoid": 0.051409
+          },
+          "fullRank16": {
+            "recall": 0.722134,
+            "firstAgreement": 0.670164,
+            "avoid": 0.05063
+          }
+        },
+        "paired": {
+          "int8 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": 0.00026,
+                "interval": [
+                  0.0,
+                  0.000666
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": 0.00026,
+                "interval": [
+                  0.0,
+                  0.000653
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7625,
+                "groups": 1935,
+                "delta": 0.000393,
+                "interval": [
+                  0.0,
+                  0.000902
+                ]
+              },
+              "byOpening": {
+                "n": 7625,
+                "groups": 793,
+                "delta": 0.000393,
+                "interval": [
+                  0.0,
+                  0.000912
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": 0.00026,
+                "interval": [
+                  -0.000373,
+                  0.000923
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": 0.00026,
+                "interval": [
+                  -0.000386,
+                  0.000908
+                ]
+              }
+            }
+          },
+          "int8Links vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": 0.032468,
+                "interval": [
+                  0.02321,
+                  0.042189
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": 0.032468,
+                "interval": [
+                  0.02585,
+                  0.038888
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7625,
+                "groups": 1935,
+                "delta": 0.026754,
+                "interval": [
+                  0.017475,
+                  0.036144
+                ]
+              },
+              "byOpening": {
+                "n": 7625,
+                "groups": 793,
+                "delta": 0.026754,
+                "interval": [
+                  0.019793,
+                  0.033456
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": -0.004024,
+                "interval": [
+                  -0.008039,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": -0.004024,
+                "interval": [
+                  -0.007871,
+                  -0.000261
+                ]
+              }
+            }
+          },
+          "int8LinksRank16 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": 0.038758,
+                "interval": [
+                  0.029004,
+                  0.049035
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": 0.038758,
+                "interval": [
+                  0.032261,
+                  0.045324
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7625,
+                "groups": 1935,
+                "delta": 0.033049,
+                "interval": [
+                  0.023516,
+                  0.042863
+                ]
+              },
+              "byOpening": {
+                "n": 7625,
+                "groups": 793,
+                "delta": 0.033049,
+                "interval": [
+                  0.026076,
+                  0.039975
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": -0.004803,
+                "interval": [
+                  -0.008693,
+                  -0.000902
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": -0.004803,
+                "interval": [
+                  -0.008783,
+                  -0.000907
+                ]
+              }
+            }
+          },
+          "int8LinksRank16 vs fullRank16": {
+            "recall": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": -0.001168,
+                "interval": [
+                  -0.00273,
+                  0.000237
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": -0.001168,
+                "interval": [
+                  -0.002495,
+                  0.000151
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7625,
+                "groups": 1935,
+                "delta": -0.001574,
+                "interval": [
+                  -0.00332,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 7625,
+                "groups": 793,
+                "delta": -0.001574,
+                "interval": [
+                  -0.003057,
+                  -0.00013
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": 0.000779,
+                "interval": [
+                  -0.000265,
+                  0.001903
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": 0.000779,
+                "interval": [
+                  -0.000261,
+                  0.001939
+                ]
+              }
+            }
+          },
+          "fullRank16 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": 0.039926,
+                "interval": [
+                  0.030236,
+                  0.050397
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": 0.039926,
+                "interval": [
+                  0.033532,
+                  0.046515
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7625,
+                "groups": 1935,
+                "delta": 0.034623,
+                "interval": [
+                  0.025123,
+                  0.044604
+                ]
+              },
+              "byOpening": {
+                "n": 7625,
+                "groups": 793,
+                "delta": 0.034623,
+                "interval": [
+                  0.027637,
+                  0.041624
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": -0.005582,
+                "interval": [
+                  -0.009505,
+                  -0.001604
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": -0.005582,
+                "interval": [
+                  -0.009628,
+                  -0.001551
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cached": {
+        "turns": 7097,
+        "models": {
+          "raw": {
+            "recall": 0.687457,
+            "firstAgreement": 0.639351,
+            "avoid": 0.055376
+          },
+          "int8": {
+            "recall": 0.687739,
+            "firstAgreement": 0.639778,
+            "avoid": 0.055657
+          },
+          "int8Links": {
+            "recall": 0.722697,
+            "firstAgreement": 0.668374,
+            "avoid": 0.051007
+          },
+          "int8LinksRank16": {
+            "recall": 0.728068,
+            "firstAgreement": 0.674634,
+            "avoid": 0.050444
+          },
+          "fullRank16": {
+            "recall": 0.728655,
+            "firstAgreement": 0.67563,
+            "avoid": 0.04988
+          }
+        },
+        "paired": {
+          "int8 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": 0.000282,
+                "interval": [
+                  0.0,
+                  0.000732
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": 0.000282,
+                "interval": [
+                  0.0,
+                  0.000709
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7029,
+                "groups": 1599,
+                "delta": 0.000427,
+                "interval": [
+                  0.0,
+                  0.000969
+                ]
+              },
+              "byOpening": {
+                "n": 7029,
+                "groups": 793,
+                "delta": 0.000427,
+                "interval": [
+                  0.0,
+                  0.00099
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": 0.000282,
+                "interval": [
+                  -0.000404,
+                  0.000999
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": 0.000282,
+                "interval": [
+                  -0.000418,
+                  0.000987
+                ]
+              }
+            }
+          },
+          "int8Links vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": 0.03524,
+                "interval": [
+                  0.025047,
+                  0.046264
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": 0.03524,
+                "interval": [
+                  0.028028,
+                  0.042259
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7029,
+                "groups": 1599,
+                "delta": 0.029023,
+                "interval": [
+                  0.019258,
+                  0.039182
+                ]
+              },
+              "byOpening": {
+                "n": 7029,
+                "groups": 793,
+                "delta": 0.029023,
+                "interval": [
+                  0.021502,
+                  0.036304
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": -0.004368,
+                "interval": [
+                  -0.008771,
+                  -0.000138
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": -0.004368,
+                "interval": [
+                  -0.008571,
+                  -0.000284
+                ]
+              }
+            }
+          },
+          "int8LinksRank16 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": 0.040611,
+                "interval": [
+                  0.029708,
+                  0.051924
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": 0.040611,
+                "interval": [
+                  0.033599,
+                  0.047596
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7029,
+                "groups": 1599,
+                "delta": 0.035282,
+                "interval": [
+                  0.025046,
+                  0.045699
+                ]
+              },
+              "byOpening": {
+                "n": 7029,
+                "groups": 793,
+                "delta": 0.035282,
+                "interval": [
+                  0.027884,
+                  0.04277
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": -0.004932,
+                "interval": [
+                  -0.009277,
+                  -0.000824
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": -0.004932,
+                "interval": [
+                  -0.009204,
+                  -0.000714
+                ]
+              }
+            }
+          },
+          "int8LinksRank16 vs fullRank16": {
+            "recall": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": -0.000587,
+                "interval": [
+                  -0.001539,
+                  0.000264
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": -0.000587,
+                "interval": [
+                  -0.001436,
+                  0.000232
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7029,
+                "groups": 1599,
+                "delta": -0.000996,
+                "interval": [
+                  -0.001983,
+                  -0.000143
+                ]
+              },
+              "byOpening": {
+                "n": 7029,
+                "groups": 793,
+                "delta": -0.000996,
+                "interval": [
+                  -0.001851,
+                  -0.000279
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": 0.000564,
+                "interval": [
+                  -0.000145,
+                  0.001371
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": 0.000564,
+                "interval": [
+                  -0.000143,
+                  0.001398
+                ]
+              }
+            }
+          },
+          "fullRank16 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": 0.041198,
+                "interval": [
+                  0.030296,
+                  0.052558
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": 0.041198,
+                "interval": [
+                  0.034306,
+                  0.048177
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7029,
+                "groups": 1599,
+                "delta": 0.036278,
+                "interval": [
+                  0.025881,
+                  0.046805
+                ]
+              },
+              "byOpening": {
+                "n": 7029,
+                "groups": 793,
+                "delta": 0.036278,
+                "interval": [
+                  0.028927,
+                  0.043699
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": -0.005495,
+                "interval": [
+                  -0.009751,
+                  -0.00144
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": -0.005495,
+                "interval": [
+                  -0.009809,
+                  -0.001394
+                ]
+              }
+            }
+          }
+        }
+      },
+      "missing": {
+        "turns": 606,
+        "models": {
+          "raw": {
+            "recall": 0.620737,
+            "firstAgreement": 0.590604,
+            "avoid": 0.066007
+          },
+          "int8": {
+            "recall": 0.620737,
+            "firstAgreement": 0.590604,
+            "avoid": 0.066007
+          },
+          "int8Links": {
+            "recall": 0.620737,
+            "firstAgreement": 0.590604,
+            "avoid": 0.066007
+          },
+          "int8LinksRank16": {
+            "recall": 0.637789,
+            "firstAgreement": 0.597315,
+            "avoid": 0.062706
+          },
+          "fullRank16": {
+            "recall": 0.645765,
+            "firstAgreement": 0.605705,
+            "avoid": 0.059406
+          }
+        },
+        "paired": {
+          "int8 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 596,
+                "groups": 360,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 596,
+                "groups": 391,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "int8Links vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 596,
+                "groups": 360,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 596,
+                "groups": 391,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "int8LinksRank16 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.017052,
+                "interval": [
+                  0.005993,
+                  0.03043
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.017052,
+                "interval": [
+                  0.005443,
+                  0.029539
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 596,
+                "groups": 360,
+                "delta": 0.006711,
+                "interval": [
+                  -0.005301,
+                  0.019131
+                ]
+              },
+              "byOpening": {
+                "n": 596,
+                "groups": 391,
+                "delta": 0.006711,
+                "interval": [
+                  -0.00678,
+                  0.020701
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": -0.0033,
+                "interval": [
+                  -0.012822,
+                  0.005705
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": -0.0033,
+                "interval": [
+                  -0.012027,
+                  0.005227
+                ]
+              }
+            }
+          },
+          "int8LinksRank16 vs fullRank16": {
+            "recall": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": -0.007976,
+                "interval": [
+                  -0.022764,
+                  0.006323
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": -0.007976,
+                "interval": [
+                  -0.021684,
+                  0.006047
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 596,
+                "groups": 360,
+                "delta": -0.008389,
+                "interval": [
+                  -0.025478,
+                  0.008591
+                ]
+              },
+              "byOpening": {
+                "n": 596,
+                "groups": 391,
+                "delta": -0.008389,
+                "interval": [
+                  -0.025158,
+                  0.00817
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.0033,
+                "interval": [
+                  -0.007018,
+                  0.013313
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.0033,
+                "interval": [
+                  -0.0067,
+                  0.013491
+                ]
+              }
+            }
+          },
+          "fullRank16 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.025028,
+                "interval": [
+                  0.007623,
+                  0.043874
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.025028,
+                "interval": [
+                  0.010399,
+                  0.041067
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 596,
+                "groups": 360,
+                "delta": 0.015101,
+                "interval": [
+                  -0.005077,
+                  0.03595
+                ]
+              },
+              "byOpening": {
+                "n": 596,
+                "groups": 391,
+                "delta": 0.015101,
+                "interval": [
+                  -0.00491,
+                  0.033981
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": -0.006601,
+                "interval": [
+                  -0.019513,
+                  0.005849
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": -0.006601,
+                "interval": [
+                  -0.019481,
+                  0.006452
+                ]
+              }
+            }
+          }
+        }
+      },
+      "manifest": "6ee89a94cb5db85cc1100e67deb46ff032998d7c5a317bf9ceb9ac369606139d"
+    },
+    "gemini": {
+      "all": {
+        "turns": 7703,
+        "models": {
+          "raw": {
+            "recall": 0.702495,
+            "firstAgreement": 0.648656,
+            "avoid": 0.054784
+          },
+          "int8": {
+            "recall": 0.70217,
+            "firstAgreement": 0.648131,
+            "avoid": 0.054914
+          },
+          "int8Links": {
+            "recall": 0.726853,
+            "firstAgreement": 0.671607,
+            "avoid": 0.0505
+          },
+          "int8LinksRank16": {
+            "recall": 0.73586,
+            "firstAgreement": 0.678033,
+            "avoid": 0.047644
+          },
+          "fullRank16": {
+            "recall": 0.737375,
+            "firstAgreement": 0.678951,
+            "avoid": 0.047254
+          }
+        },
+        "paired": {
+          "int8 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": -0.000325,
+                "interval": [
+                  -0.000835,
+                  6.6e-05
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": -0.000325,
+                "interval": [
+                  -0.000836,
+                  6.5e-05
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7625,
+                "groups": 1935,
+                "delta": -0.000525,
+                "interval": [
+                  -0.001079,
+                  -0.000125
+                ]
+              },
+              "byOpening": {
+                "n": 7625,
+                "groups": 793,
+                "delta": -0.000525,
+                "interval": [
+                  -0.001075,
+                  -0.000129
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": 0.00013,
+                "interval": [
+                  0.0,
+                  0.000408
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": 0.00013,
+                "interval": [
+                  0.0,
+                  0.000395
+                ]
+              }
+            }
+          },
+          "int8Links vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": 0.024358,
+                "interval": [
+                  0.016037,
+                  0.03346
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": 0.024358,
+                "interval": [
+                  0.01907,
+                  0.02964
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7625,
+                "groups": 1935,
+                "delta": 0.022951,
+                "interval": [
+                  0.014861,
+                  0.031389
+                ]
+              },
+              "byOpening": {
+                "n": 7625,
+                "groups": 793,
+                "delta": 0.022951,
+                "interval": [
+                  0.017167,
+                  0.028509
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": -0.004284,
+                "interval": [
+                  -0.007814,
+                  -0.000955
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": -0.004284,
+                "interval": [
+                  -0.007859,
+                  -0.00078
+                ]
+              }
+            }
+          },
+          "int8LinksRank16 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": 0.033366,
+                "interval": [
+                  0.024676,
+                  0.042723
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": 0.033366,
+                "interval": [
+                  0.027985,
+                  0.038645
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7625,
+                "groups": 1935,
+                "delta": 0.029377,
+                "interval": [
+                  0.020966,
+                  0.038094
+                ]
+              },
+              "byOpening": {
+                "n": 7625,
+                "groups": 793,
+                "delta": 0.029377,
+                "interval": [
+                  0.023623,
+                  0.035177
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": -0.00714,
+                "interval": [
+                  -0.010807,
+                  -0.00361
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": -0.00714,
+                "interval": [
+                  -0.010688,
+                  -0.00362
+                ]
+              }
+            }
+          },
+          "int8LinksRank16 vs fullRank16": {
+            "recall": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": -0.001515,
+                "interval": [
+                  -0.002777,
+                  -0.000341
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": -0.001515,
+                "interval": [
+                  -0.002722,
+                  -0.000362
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7625,
+                "groups": 1935,
+                "delta": -0.000918,
+                "interval": [
+                  -0.002262,
+                  0.000393
+                ]
+              },
+              "byOpening": {
+                "n": 7625,
+                "groups": 793,
+                "delta": -0.000918,
+                "interval": [
+                  -0.002253,
+                  0.000396
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": 0.000389,
+                "interval": [
+                  -0.000514,
+                  0.001342
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": 0.000389,
+                "interval": [
+                  -0.000394,
+                  0.00128
+                ]
+              }
+            }
+          },
+          "fullRank16 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": 0.03488,
+                "interval": [
+                  0.026184,
+                  0.0444
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": 0.03488,
+                "interval": [
+                  0.029498,
+                  0.04029
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7625,
+                "groups": 1935,
+                "delta": 0.030295,
+                "interval": [
+                  0.021922,
+                  0.0389
+                ]
+              },
+              "byOpening": {
+                "n": 7625,
+                "groups": 793,
+                "delta": 0.030295,
+                "interval": [
+                  0.024557,
+                  0.036036
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7703,
+                "groups": 1949,
+                "delta": -0.00753,
+                "interval": [
+                  -0.011251,
+                  -0.003874
+                ]
+              },
+              "byOpening": {
+                "n": 7703,
+                "groups": 793,
+                "delta": -0.00753,
+                "interval": [
+                  -0.011248,
+                  -0.003895
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cached": {
+        "turns": 7097,
+        "models": {
+          "raw": {
+            "recall": 0.703652,
+            "firstAgreement": 0.648599,
+            "avoid": 0.053685
+          },
+          "int8": {
+            "recall": 0.7033,
+            "firstAgreement": 0.64803,
+            "avoid": 0.053826
+          },
+          "int8Links": {
+            "recall": 0.73009,
+            "firstAgreement": 0.673496,
+            "avoid": 0.049035
+          },
+          "int8LinksRank16": {
+            "recall": 0.739115,
+            "firstAgreement": 0.679471,
+            "avoid": 0.046217
+          },
+          "fullRank16": {
+            "recall": 0.740008,
+            "firstAgreement": 0.679898,
+            "avoid": 0.046499
+          }
+        },
+        "paired": {
+          "int8 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": -0.000352,
+                "interval": [
+                  -0.000915,
+                  7.2e-05
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": -0.000352,
+                "interval": [
+                  -0.000908,
+                  7.1e-05
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7029,
+                "groups": 1599,
+                "delta": -0.000569,
+                "interval": [
+                  -0.001181,
+                  -0.000134
+                ]
+              },
+              "byOpening": {
+                "n": 7029,
+                "groups": 793,
+                "delta": -0.000569,
+                "interval": [
+                  -0.00117,
+                  -0.00014
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": 0.000141,
+                "interval": [
+                  0.0,
+                  0.000447
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": 0.000141,
+                "interval": [
+                  0.0,
+                  0.000429
+                ]
+              }
+            }
+          },
+          "int8Links vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": 0.026438,
+                "interval": [
+                  0.01743,
+                  0.036318
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": 0.026438,
+                "interval": [
+                  0.020658,
+                  0.03217
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7029,
+                "groups": 1599,
+                "delta": 0.024897,
+                "interval": [
+                  0.016014,
+                  0.034175
+                ]
+              },
+              "byOpening": {
+                "n": 7029,
+                "groups": 793,
+                "delta": 0.024897,
+                "interval": [
+                  0.018624,
+                  0.030926
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": -0.00465,
+                "interval": [
+                  -0.008427,
+                  -0.000931
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": -0.00465,
+                "interval": [
+                  -0.008534,
+                  -0.000844
+                ]
+              }
+            }
+          },
+          "int8LinksRank16 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": 0.035463,
+                "interval": [
+                  0.026071,
+                  0.045693
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": 0.035463,
+                "interval": [
+                  0.029663,
+                  0.041301
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7029,
+                "groups": 1599,
+                "delta": 0.030872,
+                "interval": [
+                  0.021788,
+                  0.040714
+                ]
+              },
+              "byOpening": {
+                "n": 7029,
+                "groups": 793,
+                "delta": 0.030872,
+                "interval": [
+                  0.024715,
+                  0.037043
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": -0.007468,
+                "interval": [
+                  -0.011443,
+                  -0.003793
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": -0.007468,
+                "interval": [
+                  -0.011336,
+                  -0.003654
+                ]
+              }
+            }
+          },
+          "int8LinksRank16 vs fullRank16": {
+            "recall": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": -0.000892,
+                "interval": [
+                  -0.001919,
+                  6.4e-05
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": -0.000892,
+                "interval": [
+                  -0.001897,
+                  7.3e-05
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7029,
+                "groups": 1599,
+                "delta": -0.000427,
+                "interval": [
+                  -0.001449,
+                  0.000563
+                ]
+              },
+              "byOpening": {
+                "n": 7029,
+                "groups": 793,
+                "delta": -0.000427,
+                "interval": [
+                  -0.00145,
+                  0.000584
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": -0.000282,
+                "interval": [
+                  -0.00098,
+                  0.000417
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": -0.000282,
+                "interval": [
+                  -0.000984,
+                  0.000418
+                ]
+              }
+            }
+          },
+          "fullRank16 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": 0.036356,
+                "interval": [
+                  0.027003,
+                  0.046546
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": 0.036356,
+                "interval": [
+                  0.030581,
+                  0.04212
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 7029,
+                "groups": 1599,
+                "delta": 0.031299,
+                "interval": [
+                  0.022328,
+                  0.041041
+                ]
+              },
+              "byOpening": {
+                "n": 7029,
+                "groups": 793,
+                "delta": 0.031299,
+                "interval": [
+                  0.025064,
+                  0.037453
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 7097,
+                "groups": 1609,
+                "delta": -0.007186,
+                "interval": [
+                  -0.011162,
+                  -0.003412
+                ]
+              },
+              "byOpening": {
+                "n": 7097,
+                "groups": 793,
+                "delta": -0.007186,
+                "interval": [
+                  -0.011091,
+                  -0.003343
+                ]
+              }
+            }
+          }
+        }
+      },
+      "missing": {
+        "turns": 606,
+        "models": {
+          "raw": {
+            "recall": 0.688944,
+            "firstAgreement": 0.649329,
+            "avoid": 0.067657
+          },
+          "int8": {
+            "recall": 0.688944,
+            "firstAgreement": 0.649329,
+            "avoid": 0.067657
+          },
+          "int8Links": {
+            "recall": 0.688944,
+            "firstAgreement": 0.649329,
+            "avoid": 0.067657
+          },
+          "int8LinksRank16": {
+            "recall": 0.697745,
+            "firstAgreement": 0.661074,
+            "avoid": 0.064356
+          },
+          "fullRank16": {
+            "recall": 0.706546,
+            "firstAgreement": 0.667785,
+            "avoid": 0.056106
+          }
+        },
+        "paired": {
+          "int8 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 596,
+                "groups": 360,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 596,
+                "groups": 391,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "int8Links vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 596,
+                "groups": 360,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 596,
+                "groups": 391,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "int8LinksRank16 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.008801,
+                "interval": [
+                  -0.003325,
+                  0.023537
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.008801,
+                "interval": [
+                  -0.003031,
+                  0.020935
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 596,
+                "groups": 360,
+                "delta": 0.011745,
+                "interval": [
+                  0.0,
+                  0.025381
+                ]
+              },
+              "byOpening": {
+                "n": 596,
+                "groups": 391,
+                "delta": 0.011745,
+                "interval": [
+                  0.0,
+                  0.023973
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": -0.0033,
+                "interval": [
+                  -0.012122,
+                  0.004318
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": -0.0033,
+                "interval": [
+                  -0.011532,
+                  0.004793
+                ]
+              }
+            }
+          },
+          "int8LinksRank16 vs fullRank16": {
+            "recall": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": -0.008801,
+                "interval": [
+                  -0.018953,
+                  0.0
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": -0.008801,
+                "interval": [
+                  -0.019201,
+                  0.001621
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 596,
+                "groups": 360,
+                "delta": -0.006711,
+                "interval": [
+                  -0.018451,
+                  0.005865
+                ]
+              },
+              "byOpening": {
+                "n": 596,
+                "groups": 391,
+                "delta": -0.006711,
+                "interval": [
+                  -0.019097,
+                  0.005146
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.008251,
+                "interval": [
+                  0.001681,
+                  0.015949
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.008251,
+                "interval": [
+                  0.001664,
+                  0.016026
+                ]
+              }
+            }
+          },
+          "fullRank16 vs raw": {
+            "recall": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": 0.017602,
+                "interval": [
+                  0.003359,
+                  0.034065
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": 0.017602,
+                "interval": [
+                  0.002271,
+                  0.03297
+                ]
+              }
+            },
+            "firstAgreement": {
+              "byFamily": {
+                "n": 596,
+                "groups": 360,
+                "delta": 0.018456,
+                "interval": [
+                  0.001773,
+                  0.035473
+                ]
+              },
+              "byOpening": {
+                "n": 596,
+                "groups": 391,
+                "delta": 0.018456,
+                "interval": [
+                  0.003184,
+                  0.035656
+                ]
+              }
+            },
+            "avoid": {
+              "byFamily": {
+                "n": 606,
+                "groups": 364,
+                "delta": -0.011551,
+                "interval": [
+                  -0.02099,
+                  -0.001905
+                ]
+              },
+              "byOpening": {
+                "n": 606,
+                "groups": 393,
+                "delta": -0.011551,
+                "interval": [
+                  -0.021739,
+                  -0.003164
+                ]
+              }
+            }
+          }
+        }
+      },
+      "manifest": "e2b3e724f537fb2c25f13f817581541373e8954424dade32232eb632a34d2d52"
+    }
+  }
+}
