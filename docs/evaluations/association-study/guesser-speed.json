@@ -1,0 +1,21 @@
+{
+  "node": "v26.15.1",
+  "seed": "guesser-reader-speed-v1",
+  "queries": 512,
+  "rounds": 8,
+  "stats": {
+    "gemini": {
+      "calls": 4096,
+      "medianUs": 117.5,
+      "p95Us": 152.583
+    },
+    "portable": {
+      "calls": 4096,
+      "medianUs": 4.833,
+      "p95Us": 7.125
+    }
+  },
+  "boardHash": "047c76b75ee77c58be0b9149db7c1a0fdfaf92190b4c462aeacb6e95d7247579",
+  "source": "1a0b182ada5998bbf92262d863e674574faa77fbf2e476293dcc53e0ca7ff512",
+  "scope": "Local in-memory first pick or pass on 25 random cards with an unrelated two-card clue. Warm all 512 queries, then alternate method order. Excludes parsing, setup, network and rendering. All measured choices matched the warmup."
+}

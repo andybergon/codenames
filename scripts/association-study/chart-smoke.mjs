@@ -21,7 +21,7 @@ for (const engine of [chromium,webkit]) {
       await ctx.setOffline(true);
       const fits=async()=>{
         assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
-          [...document.querySelectorAll("button,select")].every(e=>{
+          [...document.querySelectorAll("button,select")].filter(e=>e.getClientRects().length).every(e=>{
             const {left,right,height,width}=e.getBoundingClientRect();
             return left>=0 && right<=innerWidth && height>=44 && width>=44;
           })),engine.name()+" width "+width);
@@ -56,8 +56,25 @@ for (const engine of [chromium,webkit]) {
         assert.equal(await p.locator("#stops .row b").nth(2).innerText(),value);
       }
       assert.equal(await p.locator("#fallback").innerText(),"74.82%");
+      const toggle=p.locator(".trial summary");
+      await toggle.click();
+      for (const [clue,answer] of Object.entries({apple:"PIE",orbit:"SATELLITE",bat:"PITCH",royal:"CROWN"})) {
+        await p.selectOption("#trialClue",clue);
+        assert.equal(await p.locator("#trialResponse div").count(),0);
+        const cards=p.locator("#trialWords button");
+        if(touch) await cards.last().tap(); else await cards.first().click();
+        await fits();
+        assert.equal(await p.locator("#trialWords [aria-pressed=true]").count(),1);
+        assert.equal(await p.locator("#trialResponse span").last().innerText(),answer+" → pass");
+      }
+      await toggle.click();
       assert.equal(await p.locator("#transfer tr").count(),3);
       assert.deepEqual(await p.locator("#transfer tr").nth(1).locator("td").allTextContents(),["63.6%","65.6%","67.6%"]);
+      assert.equal(await p.locator("#duels .row").count(),5);
+      await p.selectOption("#role","guess");
+      await fits();
+      assert.deepEqual(await p.locator("#duels b").allTextContents(),["47.27%","32.23%"]);
+      await p.selectOption("#role","owner");
       assert.equal(await p.locator("#duels .row").count(),5);
       assert.deepEqual(errors,[]);
       console.log(engine.name(),width,"7 metrics, all tiers, 4 human and 4 decision measures OK");

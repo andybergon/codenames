@@ -201,8 +201,6 @@ node "$S/build-practice.mjs"
 node "$S/practice-smoke.mjs"
 node "$S/practice-speed.mjs"
 node "$S/vocabulary-speed.mjs"
-node "$S/strategy-chart.mjs"
-node "$S/chart-smoke.mjs"
 ```
 
 Open `.cache/strategy-study/mobile/compare.html` to test a clue or `.cache/strategy-study/partner/compare.html` to edit the Owner's hand. Keep them private. The comparison pages contain real indexes or fitted orders, require no server and never change the game settings.
@@ -250,11 +248,37 @@ node "$S/build-decisions.mjs" --norms
 node "$S/decision-smoke.mjs" --norms
 node "$S/portable-owner.mjs"
 "$PY" "$S/portable-openings.py"
+node "$S/decision-examples.mjs" --examples
+```
+
+Open `.cache/strategy-study/mobile/norms/decide.html` to try the strongest compact guesser. It has no network access. The Owner screen uses board IDs 13001 to 13512, the legality-first four-model control and the same shortlist in every comparison. The fifth opinion uses the new byte scores with one fifth of the utility weight and the same Vet veto. The future-turn estimate values disjoint target groups, discounting the remaining savings by 0.65. The exported JSON contains aggregates only. The [screen](portable-openings.json) rejected all three alternatives.
+
+### 3i. Stress-test guessers in competitive games
+
+The [game protocol](guesser-games-protocol.json) fixes the two clue givers, direct BGE server control, direct Gemini, compact guesser, private pack hashes, server implementation and game rules. This is separate from changing the clue-giving method. The harness forces both human-clue guessers to interpret simulated clues. Nothing sends a real player request.
+
+```bash
+set -e
+node "$S/guesser-games.mjs" preflight
+node "$S/summarize-guesser-games.mjs" --preflight
+for id in 0 1 2 3 4 5; do
+  node "$S/guesser-games.mjs" "$id"
+done
+node "$S/summarize-guesser-games.mjs"
+node "$S/decision-examples.mjs" --timing
 node "$S/strategy-chart.mjs"
 node "$S/chart-smoke.mjs"
 ```
 
-Open `.cache/strategy-study/mobile/norms/decide.html` to try the strongest compact guesser. It has no network access. The Owner screen uses board IDs 13001 to 13512, the legality-first four-model control and the same shortlist in every comparison. The fifth opinion uses the new byte scores with one fifth of the utility weight and the same Vet veto. The future-turn estimate values disjoint target groups, discounting the remaining savings by 0.65. The exported JSON contains aggregates only. The [screen](portable-openings.json) rejected all three alternatives.
+The six partitions can run concurrently. Run all of them after preflight. Preflight checks 24 regular and accelerated BGE analyses for exact agreement, then repeats one game per configuration and checks the full action digest. Ordinary games use board IDs 14001 to 14512. Head-to-head games reverse the guesser assignment on boards 14601 to 15112. The harness rejects any clue outside the 30k bank and any method that needs a fallback clue. All scoring uses the same game state and the original forced-progress rule after two passes. Only scores from already revealed play reach the dynamic server thresholds. The compact guesser takes only a clue, word list and count.
+
+Run the timing command on an idle machine. It uses 512 seeded sets of 25 cards and unrelated two-card clues to time only the first pick or pass. Both readers warm up on all queries, alternate order and repeat each decision eight times. The chart uses the full-game aggregates and the four hand-written cases from section 3h.
+
+Try a constructed case from the chart on the two readers without a hosted request. This command prints a single comparison. It never writes the supplied board to the public example file.
+
+```bash
+echo '{"clue":"apple","number":2,"words":["MAPLE","PIE","ORANGE","BERRY","KIWI","ROBOT","MOON","SHARK","KING"]}' | node "$S/decision-examples.mjs"
+```
 
 ## 4. Offline pilot
 

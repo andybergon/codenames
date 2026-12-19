@@ -1,0 +1,127 @@
+{
+  "scope": "Constructed examples. No scoring key or test outcomes. Each later pick assumes all previous picks succeeded.",
+  "source": "1a0b182ada5998bbf92262d863e674574faa77fbf2e476293dcc53e0ca7ff512",
+  "examples": [
+    {
+      "clue": "apple",
+      "number": 2,
+      "words": [
+        "MAPLE",
+        "PIE",
+        "ORANGE",
+        "BERRY",
+        "KIWI",
+        "ROBOT",
+        "MOON",
+        "SHARK",
+        "KING"
+      ],
+      "gemini": {
+        "top": [
+          "MAPLE",
+          "BERRY"
+        ],
+        "attempts": 1
+      },
+      "portable": {
+        "top": [
+          "PIE",
+          "ORANGE"
+        ],
+        "attempts": 1
+      }
+    },
+    {
+      "clue": "orbit",
+      "number": 2,
+      "words": [
+        "MOON",
+        "STAR",
+        "RING",
+        "CIRCLE",
+        "ALIEN",
+        "SATELLITE",
+        "SHIP",
+        "MERCURY",
+        "SPIDER",
+        "WATCH"
+      ],
+      "gemini": {
+        "top": [
+          "SATELLITE",
+          "CIRCLE"
+        ],
+        "attempts": 1
+      },
+      "portable": {
+        "top": [
+          "SATELLITE",
+          "MOON"
+        ],
+        "attempts": 1
+      }
+    },
+    {
+      "clue": "bat",
+      "number": 2,
+      "words": [
+        "BALL",
+        "CLUB",
+        "BUG",
+        "STADIUM",
+        "FLY",
+        "WITCH",
+        "GLOVE",
+        "NIGHT",
+        "PITCH",
+        "STICK"
+      ],
+      "gemini": {
+        "top": [
+          "STICK",
+          "BALL"
+        ],
+        "attempts": 2
+      },
+      "portable": {
+        "top": [
+          "PITCH",
+          "BALL"
+        ],
+        "attempts": 1
+      }
+    },
+    {
+      "clue": "royal",
+      "number": 2,
+      "words": [
+        "CAPITAL",
+        "LONDON",
+        "SHIP",
+        "KING",
+        "PRINCESS",
+        "FRANCE",
+        "QUEEN",
+        "KNIGHT",
+        "PLANE",
+        "RING",
+        "STAR",
+        "CROWN"
+      ],
+      "gemini": {
+        "top": [
+          "KING",
+          "QUEEN"
+        ],
+        "attempts": 2
+      },
+      "portable": {
+        "top": [
+          "CROWN",
+          "PRINCESS"
+        ],
+        "attempts": 1
+      }
+    }
+  ]
+}

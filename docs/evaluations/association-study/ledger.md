@@ -41,3 +41,6 @@
 <!-- llm-benchmark:2026-12-19-treats-portable:start -->
 | 2026-12-19 | 2026-12-19-treats-portable | 3 · Deep | Additional SWOW associations | complete | $0 | $0 | `8c045834e143` | [JSON](portable-report.json) · [Markdown](portable-report.md) · [HTML](portable-report.html) |
 <!-- llm-benchmark:2026-12-19-treats-portable:end -->
+<!-- llm-benchmark:2026-12-19-treats-games:start -->
+| 2026-12-19 | 2026-12-19-treats-games | 3 · Deep | Guesser policy including its confidence rule | complete | $0 | $0 | `dd1c994fa00f` | [JSON](games-report.json) · [Markdown](games-report.md) · [HTML](games-report.html) |
+<!-- llm-benchmark:2026-12-19-treats-games:end -->

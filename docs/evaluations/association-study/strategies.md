@@ -1,6 +1,6 @@
 # Which associations actually help in Treats?
 
-**2026-12-19 · English research.** Keep the 30,000 clues. The [follow-up experiments](strategy-followup.md) found a strong planner for BGE pairs, confirmed transfer of the four-model search with a new guesser and reduced guesser storage to 13.5 MB. No production settings, model assets or hosted services changed. All new inference used local files, including cached outputs from the earlier paid runs.
+**2026-12-19 · English research.** Keep the 30,000 clues. The [follow-up experiments](strategy-followup.md) found a strong planner for BGE pairs, confirmed transfer of the four-model search with a new guesser and produced a [12 MB score table](strategy-followup.md#3e-the-12-mb-trial) for human clues. The compact guesser lost ground when forced to play on bot clues. No production settings, model assets or hosted services changed. All new inference used local files, including cached outputs from the earlier paid runs.
 
 | ID | Decision | Evidence |
 |---|---|---|
@@ -23,7 +23,7 @@ For N intended targets, recall is the number found among the first N predictions
 
 ### 1b. Associations that carry information
 
-On a constructed board with MAPLE, PIE, ORANGE, BERRY, KIWI, ROBOT, MOON, SHARK and KING, the compact guesser ranked MAPLE and BERRY first for **APPLE 2**. Links moved PIE and ORANGE to the top. On a second example, **CHEESE 2**, it chose LEMON and HAM ahead of MOUSE. These examples illustrate behavior, including a failure. Neither contributes to the measured gains.
+On a constructed board with MAPLE, PIE, ORANGE, BERRY, KIWI, ROBOT, MOON, SHARK and KING, direct Gemini ranked MAPLE and BERRY first for **APPLE 2**. Links moved PIE and ORANGE to the top. On a second example, **CHEESE 2**, the links method chose LEMON and HAM ahead of MOUSE. These examples illustrate behavior, including a failure. Neither contributes to the measured gains.
 
 * **Links** combine [ConceptNet](https://github.com/commonsense/conceptnet5/wiki/Downloads), forward and reverse [Edinburgh associations](https://github.com/dariusk/ea-thesaurus), common neighbors weighted toward rarer concepts, and compounds from the pinned WordNet data and the clue bank. Treating an association as useful in only one sense would miss cross-sense clues such as BAT for baseball and vampire.
 * **Rank 16** learns a small correction. From training turns only, compare the predicted distribution to the intended cards. Retain the 16 strongest directions of that difference, with a fixed 0.05 step. The two projection matrices occupy 98,304 bytes. They are specific to their embedding model.

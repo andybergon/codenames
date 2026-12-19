@@ -1,4 +1,4 @@
-// Generate a standalone view of the aggregate study. No boards or model assets.
+// The standalone chart uses aggregates and four constructed examples only.
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
@@ -13,6 +13,7 @@ const norms = read("extra-associations").results.openings;
 const portable = read("portable-decisions");
 const stops = portable.crossed;
 const transfer = read("transfer-clues").results;
+const guessers = read("guesser-games").results;
 const priorStops = read("decisions").crossed;
 assert.equal(stops.turns,whole.turns);
 assert.deepEqual(stops.methods.v1.means,priorStops.methods.v1.means);
@@ -45,12 +46,14 @@ const duel = (name, value) => {
   return {name,winRate,interval,wins:red+blue};
 };
 const data = {
+  examples:read("decision-examples").examples,
   sizes, games, pressure,
   duels:[
     duel("Planner · BGE", planner), duel("Four · BGE",earlier.same),
     duel("Four · MPNet",earlier["mpnet-base"]),duel("Four · Voyage",earlier["voyage-4-large"]),
     duel("Four · Cohere",fresh),
   ],
+  guesses:[duel("BGE clues",guessers.bge.duel),duel("Four-model clues",guessers["four-legal"].duel)],
   turns:whole.turns,
   people:[
     ["Gemma",whole.models.gemma],["Gemini",whole.models.gemini],
@@ -172,18 +175,60 @@ function render(d) {
       const format=key==="goals"||key==="planned"?v.toFixed(3):pct(v);
       return '<div class="row"><span>'+name+'</span><div class="track"><span class="bar" style="background:'+color+';width:'+pct(v/max)+'"></span></div><b>'+format+'</b></div>';
     }).join("");
-    $("stopNote").textContent=note+" Order only keeps each original guess count. The stopping rule reallocates attempts across turns.";
+    $("stopNote").textContent=note+" Order only keeps each original guess count. Attempting every pick raises both neutral and black hits.";
   }
   $("stopMetric").onchange=actions;
   actions();
+  function exercise(){
+    const example=d.examples[$("trialClue").selectedIndex];
+    $("trialResponse").replaceChildren();
+    $("trialWords").replaceChildren(...example.words.map(word=>{
+      const el=document.createElement("button");
+      el.type="button";
+      el.textContent=word;
+      el.setAttribute("aria-pressed","false");
+      el.onclick=()=>{
+        for(const candidate of $("trialWords").children) candidate.setAttribute("aria-pressed",String(el===candidate));
+        $("trialResponse").replaceChildren(...[["Gemini",example.gemini],["12 MB file",example.portable]].map(([label,p])=>{
+          const entry=document.createElement("div"),title=document.createElement("strong"),answer=document.createElement("span");
+          title.textContent=label;
+          answer.textContent=p.attempts===0?"Pass":p.top.slice(0,p.attempts).join(" → ")+(p.attempts<p.top.length?" → pass":"");
+          const detail=document.createElement("small");
+          detail.textContent=p.attempts<p.top.length?"Next in rank · "+p.top[p.attempts]:"Both picks planned";
+          entry.append(title,answer,detail);
+          return entry;
+        }));
+      };
+      return el;
+    }));
+  }
+  $("trialClue").replaceChildren(...d.examples.map(row=>{
+    const option=document.createElement("option");
+    option.value=row.clue;
+    option.textContent=row.clue.toUpperCase()+" · "+row.number;
+    return option;
+  }));
+  $("trialClue").onchange=exercise;
+  exercise();
   $("transfer").innerHTML=d.extra.map(({label,n,scores})=>'<tr><th scope="row">'+label+'<small>'+fmt(n)+' clues</small></th>'+
     scores.map((value,i)=>'<td style="color:'+(i===2?"var(--best)":"inherit")+'">'+pct(value,1)+'</td>').join("")+'</tr>').join("");
   $("winAxis").innerHTML=scale(0,1);
   $("peopleMetric").onchange=people;
   people();
   $("fallback").textContent=pct(d.fallback);
-  $("duels").innerHTML=d.duels.map(({name,winRate,interval:[lo,hi],wins})=>
+  function showWins(){
+    const owner=$("role").value==="owner";
+    $("duelIntro").textContent=owner?
+      "The planner and the four-model clue giver each face the current clue giver. Both teams use the guesser named in each row.":
+      "Win rate of the 12 MB guesser against Gemini. Both teams use the same bot clue giver. These are synthetic clues.";
+    $("duelScope").textContent=owner?
+      "MPNet and Voyage informed selection. Cohere used matched score scales. No human played these games.":
+      "The compact method improved on recorded human clues but lost ground on bot clues. Keep BGE for its own bot partner.";
+    $("duels").innerHTML=(owner?d.duels:d.guesses).map(({name,winRate,interval:[lo,hi],wins})=>
     '<div class="row contest"><span>'+name+'</span><div class="track" title="'+wins+'/1,024 wins, 95% interval '+pct(lo)+' to '+pct(hi)+'"><i class="middle"></i><i class="range" style="left:'+pct(lo)+';width:'+pct(hi-lo)+'"></i><i class="point" style="left:'+pct(winRate)+';background:'+(winRate<.5?"var(--loss)":"var(--best)")+'"></i></div><b>'+pct(winRate)+'</b><small>'+pct(lo,1)+' to '+pct(hi,1)+'</small></div>').join("");
+  }
+  $("role").onchange=showWins;
+  showWins();
 }
 
 const style = `
@@ -223,6 +268,16 @@ select{appearance:none;-webkit-appearance:none;padding-right:28px;background-ima
 .row b{text-align:right;font-size:13px}
 .track{height:3px;border-radius:4px;position:relative;background:var(--hair)}
 #stops .track{height:8px}.bar{display:block;height:100%;border-radius:4px}
+.trial{margin:8px 0 0}.trial summary{line-height:44px;font-weight:600;cursor:pointer;font-size:13px}
+.trial label{display:flex;align-items:center;gap:14px;font-weight:550;font-size:13px}
+#trialWords{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.trial button{position:static;transform:none;min-width:48px;border-color:var(--hair);padding:4px 10px}
+.trial button[aria-pressed=true]{color:var(--best);border-color:currentColor}
+#trialResponse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#trialResponse strong,#trialResponse span,#trialResponse small{display:block;font-size:12px}
+#trialResponse span{font-size:13px;font-weight:550;margin-top:3px}
+#trialResponse div{padding:10px 0;border-top:2px solid var(--base)}
+#trialResponse div+div{border-color:var(--best)}
 table{width:100%;font-size:12px;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0}
 th,td{text-align:right;font-weight:550;padding:6px 3px;border-bottom:1px solid var(--hair)}
 th:first-child{text-align:left;padding-left:0}td:last-child{font-weight:750}
@@ -253,11 +308,12 @@ const html = `<!doctype html>
 <p id="hazards"></p><p id="explain"></p>
 </section>
 <section id="duel">
-<header><h2>2 · Win rate against the current clue giver</h2></header>
-<p class="intro">The planner predicts BGE's picks. The four-model strategy looks for clues several guessers can solve.</p>
-<div id="winAxis" class="row contest"></div><div id="duels" class="rows"></div>
-<p>Each row pairs a clue giver with the named guesser. Both sides used the same guesser in 1,024 games, swapping colors on 512 boards. The center mark is 50%. Ranges show 95% intervals by board.</p>
-<p>MPNet and Voyage informed selection. Cohere used matched score scales. Each study used its own boards. No human played these games.</p>
+<header><h2>2 · Head-to-head win rate</h2>
+<select id="role" aria-label="Head-to-head comparison"><option value="owner">Clue givers</option><option value="guess">Guessers on bot clues</option></select></header>
+<p id="duelIntro" class="intro"></p>
+<div id="winAxis" class="row contest"></div><div id="duels" class="rows" aria-live="polite"></div>
+<p>1,024 games per row, swapping colors on 512 boards. The center mark is 50%. Ranges show 95% intervals by board.</p>
+<p id="duelScope"></p>
 </section>
 <section id="interpretation">
 <header><h2>3 · Interpreting recorded human clues</h2>
@@ -273,6 +329,12 @@ const html = `<!doctype html>
 <p class="intro">The new order and stopping rule found 5.1% more friendly cards than the current policy with nearly the same number of planned guesses.</p>
 <div id="stops" class="rows" aria-live="polite"></div><p id="stopNote"></p>
 <p>7,703 cooperative turns. All policies kept the original guesses on misses. On a smaller, overlapping 1,414-turn split the single offline file with fallback gained 3.1%.</p>
+<details class="trial"><summary>Try four examples and compare your first pick</summary>
+<label>Pick a card for <select id="trialClue" aria-label="Example clue"></select></label>
+<div id="trialWords" role="group" aria-label="Visible cards"></div>
+<div id="trialResponse" aria-live="polite"></div>
+<p>Constructed examples with no answer key. A second pick assumes the first one was correct. No choices are saved.</p>
+</details>
 </section>
 <section>
 <h2>5 · Two more sets of human clues</h2>

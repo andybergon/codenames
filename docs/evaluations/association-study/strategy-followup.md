@@ -7,9 +7,10 @@
 | [1](#1-practice-against-a-bge-team) | A known BGE bot guesses | Plan the groups left for later turns for maximum difficulty. Try the greedy version for a less abrupt game. |
 | [2](#2-an-unfamiliar-partner) | An unfamiliar partner guesses | Test clues that several models agree on. Favor this method in a blinded player trial. |
 | [3](#3-understanding-a-persons-clue) | A person gives the clue | Add human associations and phrases. Score likely responses in both directions. |
-| [3c](#3c-guess-or-pass) | Deciding whether to pick another card | Use the same overall number of attempts more selectively. The compact prototype still needs game tests. |
+| [3c](#3c-guess-or-pass) | Deciding whether to pick another card | Use the same overall number of attempts more selectively on human clues. |
 | [3d](#3d-new-associations-and-new-clues) | How well the method travels | Adding responses from Small World of Words helped recover pairs. Matching the first word a person picked is still difficult. |
 | [3e](#3e-the-12-mb-trial) | A person gives a clue on the phone | Try the 12 MB score table. It decides when to pass and works offline within the Core bank. |
+| [3f](#3f-when-a-bot-gives-the-clue) | A bot gives the clue | Keep the BGE teammate. The compact guesser lost both full-game contests against direct Gemini. |
 | [4](#4-practical-size-and-speed) | Memory, startup and timing | Compare the cost of the different tables, including the first load. |
 | [5](#5-what-vocabulary-buys) | Choosing a vocabulary | Keep 30k. Planning adds over ten times the gain of expanding from 30k to 100k. |
 
@@ -215,9 +216,37 @@ The 7,097 cached predictions gave 75.33% recall, +0.02 points [−0.12, +0.16] o
 
 [Decision results](portable-decisions.json) · [Reader checks](portable-node.json) · [Benchmark record](portable-report.md) · [Build the exercise](strategy-reproduction.md#3h-try-the-12-mb-table)
 
+### 3f. When a bot gives the clue
+
+**Keep the human-clue method separate.** A synthetic clue giver searches for words that work with particular models. A person may choose a phrase or cultural connection that the models rarely suggest. Success on one source did not predict success on the other.
+
+The [frozen test](guesser-games-protocol.json) forced the two human-clue readers to play complete competitive games. Both teams used the same clue-giving method and guesser in each of 512 paired games per row. The BGE clue giver was the primary test. The four-model clue giver already uses the two Google models. Its result is supporting evidence only. Direct BGE is a cached server control. It differs from the fresh local BGE in [1](#1-practice-against-a-bge-team).
+
+| Clue giver | Guesser | Correct/turn ↑ | Turns/game | Multi-card | Early pass | Wrong | Neutral | Vet |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| BGE | BGE | **1.620** | 9.62 | 65.3% | 8.7% | 0 | 0 | 0 |
+| BGE | Gemini | 0.911 | 14.76 | 65.0% | 50.1% | 279 | 503 | 53 |
+| BGE | 12 MB | 0.900 | 14.79 | 65.7% | 51.4% | 348 | 603 | 57 |
+| Four-model | BGE | **1.229** | 12.64 | 44.5% | 24.2% | 1 | 9 | 0 |
+| Four-model | Gemini | 1.121 | 13.91 | 43.6% | 32.8% | 0 | 2 | 0 |
+| Four-model | 12 MB | 1.049 | 14.95 | 43.2% | 38.7% | 4 | 10 | 0 |
+
+Early passes here count turns that ended in a pass before the declared number. The direct readers used the public score to adjust their thresholds. The compact file used fixed thresholds trained on cooperative turns. This compares the complete policies. The simulator forced progress after two consecutive passes 12 times for Gemini on BGE clues and zero times in the other five rows. All games finished without fallback clues.
+
+* With **BGE clues**, the file lost 0.011 correct cards/turn [−0.022, −0.001] against Gemini. Neutral hits rose by 0.195 per game [0.082, 0.307], exceeding the allowed 0.15 at the point estimate. The wrong-team result was inconclusive against that margin. Vet endings rose by four, with an uncertain difference of +0.78 percentage points [−2.34, +4.10].
+* With **four-model clues**, it lost 0.072 correct cards/turn [−0.079, −0.065] and added 1.04 turns/game [0.92, 1.16]. Both arms had zero Vet endings. The lower pace persisted even when the mistakes were rare.
+
+On 512 different boards, both sides kept the same clue giver and swapped guessers for a return game. The compact method won **484/1,024 (47.27%, 95% interval 44.92% to 49.61%)** on BGE clues. It won 442 games by clearing the board and 42 from opponent Vet hits, and lost 488 and 52 respectively. On four-model clues it won **330/1,024 (32.23%, 29.98% to 34.47%)**. All of these games ended by completing the cards. Neither comparison cleared the win criterion. These tests give no estimate of a win rate with people.
+
+The [interactive comparison](strategy-results.html#decisions) lets you pick a card on four constructed boards. For ROYAL 2, Gemini plans KING and QUEEN. The file chooses CROWN, then passes with PRINCESS next. These [examples](decision-examples.json) have no answer keys.
+
+[Full game counts, intervals and checks](guesser-games.json) · [Benchmark record](games-report.md) · [Reproduction](strategy-reproduction.md#3i-stress-test-guessers-in-competitive-games)
+
 ## 4. Practical size and speed
 
 ### 4a. Guesser lookup
+
+On [512 identical 25-card inputs](guesser-speed.json), the median time for a first pick or pass was **117.5 µs for cached Gemini and 4.8 µs for the compact file**. The 95th percentiles were 152.6 and 7.1 µs. Each method made 4,096 timed calls in Node after a warmup. These arbitrary queries test speed only. The difference saves about 0.11 ms per opening decision. Neither timing includes file loading, network or rendering.
 
 Store the sorted indices of the 400 English Core cards in 9 bits each. One 450-byte row answers a cached clue. A complete table takes **13,500,000 bytes** plus a 317,936-byte shared dictionary. The local comparison page contains two base64-encoded tables for side-by-side testing, so it is 36.39 MB. The decoder reproduced all 7,474 covered ordered prefixes in each of three methods, including reversed board order. The warmed Node median was 3.5 µs for the combined row lookup. This excludes transfer, startup, validation of the full file and rendering.
 
@@ -277,8 +306,8 @@ The [timing replay](vocabulary-speed.json) reproduced all 1,920 opening decision
 
 ## 6. Evidence limits
 
-All comparisons are local. The Google, Voyage and Cohere vectors came from existing caches. The extra language-model computations ran locally. No new paid calls, human recruitment, publishing or deployment were part of this study. Across the four stages, 18,688 initial search runs, 21,632 transfer and sensitivity runs, 8,320 known-partner runs and 7,680 vocabulary runs sum to **56,320 simulated games**. These include repeated boards under different conditions, development screens and side swaps. They exclude preflights and opening-only tests.
+All comparisons are local. The Google, Voyage and Cohere vectors came from existing caches. The extra language-model computations ran locally. No new paid calls, human recruitment, publishing or deployment were part of this study. The five stages totaled **61,440 simulated games**. We ran 18,688 for the initial search, 21,632 for transfer and sensitivity, 8,320 for known partners, 7,680 for vocabulary and 5,120 for guesser transfer. These include repeated boards under different conditions, development screens and side swaps. They exclude preflights and opening-only tests.
 
 For simulated games, each interval resamples 512 entire boards with replacement 10,000 times, preserving both color assignments in duels. For recorded targets, the main check uses 25 crossed fits with both initial board and approximate clue family held out. The 7,703 turns contain 793 openings and only 100 card words. Intervals use 5,000 paired family resamples. The reports also include board intervals. First-pick agreement has 7,625 observed turns. The recorded human prefix recovered 83.10% under different stopping conditions.
 
-These are reused research fixtures, with exploratory methods and nominal intervals per comparison. The samples lack player IDs. Development observations informed which methods to test. No user has guessed from the generated clues. The [blinded forms](strategy-reproduction.md#4-offline-pilot) provide a small prospective test, with separate scoring keys and no communication to participants.
+These are reused research fixtures, with exploratory methods and nominal intervals per comparison. The prepared Cultural Codes turns lack player IDs. The separate Connector panel check in [3d](#3d-new-associations-and-new-clues) applied the eligibility rule per participant. The aggregate report retains no identities. Development observations informed which methods to test. No user has guessed from the generated clues. The [blinded forms](strategy-reproduction.md#4-offline-pilot) provide a small prospective test, with separate scoring keys and no communication to participants.
