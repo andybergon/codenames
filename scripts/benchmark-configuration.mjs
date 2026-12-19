@@ -61,6 +61,30 @@ const REQUIRED_CONFIGURATION_PATHS = Object.freeze([
   "randomness.clueSelectionRandomized",
 ]);
 
+// Match the existing derive-similarity-calibration transform. The sample is
+// fixed before games and uses neither roles nor evaluation outcomes.
+export function partnerPolicyEvidence(mode, reference, partner, adapter) {
+  if (!["native", "matched", "compulsory"].includes(mode) ||
+      typeof adapter !== "string" || !/^[0-9a-f]{64}$/u.test(adapter)) {
+    throw new Error("Invalid research partner policy");
+  }
+  const evidence = { mode, adapter, fixedEnglishBge: true };
+  if (mode !== "matched") return evidence;
+  for (const sample of [reference, partner]) {
+    if (sample?.pairSamples !== 128 * 128 || !Number.isFinite(sample.mean) ||
+        !Number.isFinite(sample.standardDeviation) || sample.standardDeviation <= 0) {
+      throw new Error("Invalid research partner geometry");
+    }
+  }
+  const scale = reference.standardDeviation / partner.standardDeviation;
+  const offset = reference.mean - partner.mean * scale;
+  const transform = { scale: Number(scale.toFixed(6)), offset: Number(offset.toFixed(6)) };
+  if (!(transform.scale > 0) || !Number.isFinite(transform.scale + transform.offset)) {
+    throw new Error("Invalid research partner transform");
+  }
+  return { ...evidence, reference, partner, transform };
+}
+
 export function createBenchmarkConfiguration({
   activeAggressions,
   activePolicies,
@@ -73,6 +97,7 @@ export function createBenchmarkConfiguration({
   modelAsset,
   operativeAsset,
   options,
+  partnerPolicy,
   resultsPerTargetSize,
   subscriptionClueReranker,
 }) {
@@ -151,6 +176,7 @@ export function createBenchmarkConfiguration({
     },
     operative: {
       modelIndex: operativeAsset,
+      ...(partnerPolicy && { partnerPolicy }),
       aggression: options.operativeAggression,
       additionalAggressionVariants: activeAggressions,
       conceptBridges: {
@@ -225,12 +251,29 @@ export function validateCanonicalConfiguration(
     );
   }
   const { clueScoring, clueReranker, resultsPerTargetSize } = configuration.spymaster;
+  const { partnerPolicy } = configuration.operative;
+  if (partnerPolicy !== undefined) {
+    const expected = partnerPolicyEvidence(partnerPolicy?.mode, partnerPolicy?.reference,
+      partnerPolicy?.partner, partnerPolicy?.adapter);
+    if (configuration.evidence.split !== "custom" || configuration.evidence.boardOffset < 7600 ||
+        configuration.board.language !== "en" || configuration.board.wordSet !== "official" ||
+        configuration.spymaster.modelIndex.id !== "bge-small" ||
+        configuration.spymaster.vocabularySize !== 30000 ||
+        configuration.operative.guessVariation !== "none" ||
+        configuration.operative.extraGuessPolicy !== "pass" ||
+        (clueReranker && partnerPolicy.adapter !== clueReranker.adapter) ||
+        stableFingerprint(expected) !== stableFingerprint(partnerPolicy)) {
+      throw new Error(`${label} has inconsistent research partner evidence.`);
+    }
+  }
   if (clueScoring.hybrid === "expected-friendly-prefix-v1" || clueReranker?.search) {
     if (clueScoring.hybrid !== "expected-friendly-prefix-v1" ||
         clueReranker?.search !== clueScoring.hybrid || clueReranker.transport !== "local" ||
         !clueReranker.selector || !clueReranker.config?.models?.length ||
         !Number.isInteger(resultsPerTargetSize) || resultsPerTargetSize < 1 ||
         clueReranker.config.shortlist !== resultsPerTargetSize ||
+        (clueReranker.config.packed && ![clueReranker.pack, clueReranker.decoder]
+          .every(v => /^[a-f0-9]{64}$/u.test(v))) ||
         !["both","blue","red"].includes(clueReranker.side) ||
         (clueReranker.side !== "both" && (clueReranker.opposition?.scoring !== "hybrid-v1" ||
           !Number.isInteger(clueReranker.opposition?.resultsPerTargetSize))) ||
@@ -262,11 +305,12 @@ export function configurationLabels(configuration) {
   const reranker = spymaster.clueReranker
     ? `, ${spymaster.clueReranker.transport === "local" ? "local" : "CLI"} reranker ${spymaster.clueReranker.selector}`
     : "";
+  const policyLabel = operative.partnerPolicy ? `, partner policy ${operative.partnerPolicy.mode}` : "";
   return {
     modelIndex: `${spymaster.modelIndex.id} ${candidateCount}`,
     board: `${board.language} ${board.wordSet}`,
     clue: `${spymaster.comparisonPolicy}, ${spymaster.clueSelection}, tolerance ${spymaster.multiClueTolerance}, repeats ${spymaster.clueRepeatPolicy}${reranker}`,
-    operative: `${operative.modelIndex.id}, ${operative.aggression}, ${bridge}, variation ${operative.guessVariation}, extra ${operative.extraGuessPolicy}`,
+    operative: `${operative.modelIndex.id}, ${operative.aggression}, ${bridge}, variation ${operative.guessVariation}, extra ${operative.extraGuessPolicy}${policyLabel}`,
     split: `${evidence.split} ${evidence.boardCount} boards at ${evidence.boardOffset}`,
   };
 }

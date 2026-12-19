@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-19T17:05:34.683Z",
+  "firstStudy": "da4a150a03800a8166e201883ac67230ac34d726",
+  "prior": "3fdbb4381a4aa628b136605d36beacdbc3249c9a47f6df6a97b3ad35b7687758",
+  "hypotheses": [
+    "Under identical guess rules, does the frozen four-model policy improve friendly cards per turn and safety relative to BGE? Compare all nine combinations. Primary transfer is Cohere at matched scale. The MPNet and Voyage families influenced original selection. Cohere opening diagnostics were inspected after selection, before these full games.",
+    "For matched guesses, match the static partner score mean and standard deviation to BGE on 128 by 128 deterministic pairs, before play. For compulsory guesses, choose the highest direct score until the declared count, first mistake or game end. Do not use the key in either decision.",
+    "Measure net competition on fresh Cohere boards under native and matched thresholds. Both sides use Cohere. Swap which side uses the four-model search and bootstrap boards across both assignments.",
+    "Secondary native comparisons isolate tolerance, a compact table, legality before truncation and the local Gemma variant. Call table performance retained only if the paired lower correct bound is above -0.02 and all repository safety gates pass. No promotion.",
+    "Separate pace screen. Across MPNet and Voyage choose highest mean correct rate among alternatives above 53% multi-card clues on each partner, with at most one extra Vet game each and fewer than 0.06 total errors per turn. If none pass, keep four. Validate any selection on new boards. Never use Cohere for selection."
+  ],
+  "effect": "Candidate minus reference, 10,000 paired board resamples. Report 95% nominal intervals, hazards, pass rate, ambition and duration. No human validity or multiple comparison guarantee.",
+  "ranges": {
+    "preflight": [
+      7601,
+      7608
+    ],
+    "transfer": [
+      7701,
+      8212
+    ],
+    "pace": [
+      8301,
+      8396
+    ],
+    "duel": [
+      8401,
+      8912
+    ],
+    "paceConfirmation": [
+      9201,
+      9712
+    ]
+  },
+  "chunk": 128,
+  "listeners": [
+    "mpnet-base",
+    "voyage-4-large",
+    "cohere-v4"
+  ],
+  "modes": [
+    "native",
+    "matched",
+    "compulsory"
+  ],
+  "primary": "cohere-v4",
+  "main": "four",
+  "arms": {
+    "native": [
+      "bge-small",
+      "four",
+      "bge-zero",
+      "four-byte",
+      "four-legal",
+      "local-gemma"
+    ],
+    "other": [
+      "bge-small",
+      "four"
+    ],
+    "pace": [
+      "four",
+      "four-legal",
+      "four-pace",
+      "four-race",
+      "four-chase",
+      "local-race"
+    ],
+    "duel": [
+      "four-blue",
+      "four-red"
+    ]
+  },
+  "candidates": {
+    "four": {
+      "models": [
+        "bge",
+        "gemini",
+        "mini",
+        "gemma"
+      ],
+      "gate": true,
+      "risk": 0.35,
+      "sharpness": 1.65,
+      "shortlist": 64,
+      "maxCount": 4,
+      "hazardWeight": 5.5
+    },
+    "four-byte": {
+      "models": [
+        "bge",
+        "gemini",
+        "mini",
+        "gemma"
+      ],
+      "gate": true,
+      "risk": 0.35,
+      "sharpness": 1.65,
+      "shortlist": 64,
+      "maxCount": 4,
+      "hazardWeight": 5.5,
+      "packed": true
+    },
+    "four-legal": {
+      "models": [
+        "bge",
+        "gemini",
+        "mini",
+        "gemma"
+      ],
+      "gate": true,
+      "risk": 0.35,
+      "sharpness": 1.65,
+      "shortlist": 64,
+      "maxCount": 4,
+      "hazardWeight": 5.5,
+      "earlyLegal": true
+    },
+    "local-gemma": {
+      "models": [
+        "bge",
+        "gemma",
+        "mini"
+      ],
+      "gate": true,
+      "risk": 0.35,
+      "sharpness": 1.65,
+      "shortlist": 64,
+      "maxCount": 4,
+      "hazardWeight": 5.5
+    },
+    "four-pace": {
+      "models": [
+        "bge",
+        "gemini",
+        "mini",
+        "gemma"
+      ],
+      "gate": true,
+      "risk": 0.35,
+      "sharpness": 1.65,
+      "shortlist": 64,
+      "maxCount": 4,
+      "hazardWeight": 5.5,
+      "earlyLegal": true,
+      "pairBonus": 0.35
+    },
+    "four-race": {
+      "models": [
+        "bge",
+        "gemini",
+        "mini",
+        "gemma"
+      ],
+      "gate": true,
+      "risk": 0.35,
+      "sharpness": 1.65,
+      "shortlist": 64,
+      "maxCount": 4,
+      "hazardWeight": 5.5,
+      "earlyLegal": true,
+      "urgency": 0.5
+    },
+    "four-chase": {
+      "models": [
+        "bge",
+        "gemini",
+        "mini",
+        "gemma"
+      ],
+      "gate": true,
+      "risk": 0.35,
+      "sharpness": 1.65,
+      "shortlist": 64,
+      "maxCount": 4,
+      "hazardWeight": 5.5,
+      "earlyLegal": true,
+      "urgency": 0.85
+    },
+    "local-race": {
+      "models": [
+        "bge",
+        "gemma",
+        "mini"
+      ],
+      "gate": true,
+      "risk": 0.35,
+      "sharpness": 1.65,
+      "shortlist": 64,
+      "maxCount": 4,
+      "hazardWeight": 5.5,
+      "earlyLegal": true,
+      "urgency": 0.5
+    }
+  },
+  "paths": {
+    "adapter": "scripts/benchmark-play-policy.mjs",
+    "implementation": "scripts/association-study/listener-search.mjs",
+    "model": "src/model.js",
+    "configuration": "scripts/benchmark-configuration.mjs",
+    "manifest": ".cache/strategy-study/owner/manifest.json",
+    "decoder": "scripts/association-study/owner-pack.mjs",
+    "pack": ".cache/strategy-study/owner-pack/manifest.json"
+  },
+  "hashes": {
+    "adapter": "1f302023b8cc73a80ac870b5c6f923c58bcfc8260b27f5a49685cbf22be1287f",
+    "implementation": "bb06162a2dbf56a3268650360ee981a2a3e84fa8954a60bc7290833a1822b4d4",
+    "model": "8a6a5e0085e51208add5a1f604e6db653d098c4b2f1e017fde5cad35816c6f0a",
+    "configuration": "507ddc8a6cfccf06179563c55f4a1d4c80dab4d09074294e6f4dbbd8ef807137",
+    "manifest": "6b1eadfd693dea37870c7e57fa65eb064da32c3e17aa580378db66f04dcfd2f9",
+    "decoder": "b51a7a2ffda2eebc6e19480c13c453dee4ef9ebaf956ada59e8f09c74f46ff63",
+    "pack": "8a5dab2be3467960779db57ead8fea04e8b5b411f579c6a853058b13d820c0fa"
+  },
+  "indexes": {
+    "mpnet-base": "f2bc903b32885da591bc7c2ad02ee538567d92cbbc9eebd49d4b284c3fe692a0",
+    "voyage-4-large": "0ffdd42fc3a86903d186a5ed6517293f665c6721f996b75a3156d33a5cc30edd",
+    "cohere-v4": "2ec0633b8f11a3b9a7d44d7904470b9acc3c2d15bba9c4afaf52d2f192477033"
+  }
+}

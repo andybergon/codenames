@@ -1,0 +1,45 @@
+{
+  "node": "v26.15.1",
+  "cpu": "Apple M5 Pro",
+  "initMs": {
+    "fixed": 10408.635,
+    "four": 344.54,
+    "byte": 2.584
+  },
+  "results": {
+    "live": {
+      "samples": 120,
+      "medianMs": 175.265,
+      "p95Ms": 229.484
+    },
+    "fixed": {
+      "samples": 120,
+      "medianMs": 32.313,
+      "p95Ms": 37.312
+    },
+    "four": {
+      "samples": 120,
+      "medianMs": 16.144,
+      "p95Ms": 17.468
+    },
+    "byte": {
+      "samples": 120,
+      "medianMs": 20.507,
+      "p95Ms": 23.85
+    }
+  },
+  "boards": 128,
+  "warmups": 8,
+  "byteSameClueCountAndOrderedTargets": 124,
+  "partialBoardFullParity": 16,
+  "hashes": {
+    "adapter": "1f302023b8cc73a80ac870b5c6f923c58bcfc8260b27f5a49685cbf22be1287f",
+    "implementation": "bb06162a2dbf56a3268650360ee981a2a3e84fa8954a60bc7290833a1822b4d4",
+    "model": "8a6a5e0085e51208add5a1f604e6db653d098c4b2f1e017fde5cad35816c6f0a",
+    "configuration": "507ddc8a6cfccf06179563c55f4a1d4c80dab4d09074294e6f4dbbd8ef807137",
+    "manifest": "6b1eadfd693dea37870c7e57fa65eb064da32c3e17aa580378db66f04dcfd2f9",
+    "decoder": "b51a7a2ffda2eebc6e19480c13c453dee4ef9ebaf956ada59e8f09c74f46ff63",
+    "pack": "8a5dab2be3467960779db57ead8fea04e8b5b411f579c6a853058b13d820c0fa"
+  },
+  "scope": "128 identical Core openings, rotating method order. Initialization measured once on warm disk. Excludes shared BGE index, embedding and board hydration. Live BGE computes scores. Fixed BGE prepares a 48 MB matrix and conflicts. Four reads four float tables. Byte includes reads for fresh rows and retains surviving rows. No network."
+}

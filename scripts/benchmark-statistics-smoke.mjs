@@ -21,6 +21,7 @@ import {
 } from "./benchmark-comparison-report.mjs";
 import {
   createBenchmarkConfiguration,
+  partnerPolicyEvidence,
   stableFingerprint,
   validateCanonicalConfiguration,
 } from "./benchmark-configuration.mjs";
@@ -183,6 +184,30 @@ assert.notEqual(stableFingerprint(duel), stableFingerprint(research));
 const alternate = structuredClone(research);
 alternate.spymaster.clueReranker.config.gate = false;
 assert.notEqual(stableFingerprint(alternate), stableFingerprint(research));
+const calibrated = structuredClone(research);
+calibrated.evidence.split = "custom";
+calibrated.evidence.boardOffset = 7600;
+const ref = { pairSamples: 16384, mean: .2, standardDeviation: .1 };
+const other = { pairSamples: 16384, mean: .05, standardDeviation: .05 };
+const adapter = config.clueReranker.adapter;
+const matched = partnerPolicyEvidence("matched", ref, other, adapter);
+assert.deepEqual(matched.transform, { scale: 2, offset: .1 });
+assert.throws(() => partnerPolicyEvidence("matched", ref, {...other,standardDeviation:0},adapter), /geometry/u);
+assert.throws(() => partnerPolicyEvidence("invalid", ref, other, adapter), /partner policy/u);
+calibrated.operative.partnerPolicy = matched;
+validateCanonicalConfiguration(calibrated);
+const forced = structuredClone(calibrated);
+forced.operative.partnerPolicy = partnerPolicyEvidence("compulsory", null, null, adapter);
+validateCanonicalConfiguration(forced);
+assert.notEqual(stableFingerprint(calibrated), stableFingerprint(forced));
+matched.transform.scale += .01;
+assert.throws(() => validateCanonicalConfiguration(calibrated), /partner evidence/u);
+const packed = structuredClone(research);
+packed.spymaster.clueReranker.config.packed = true;
+assert.throws(() => validateCanonicalConfiguration(packed), /listener search evidence/u);
+packed.spymaster.clueReranker.pack = "d".repeat(64);
+packed.spymaster.clueReranker.decoder = "e".repeat(64);
+validateCanonicalConfiguration(packed);
 assert.equal(canonical.configuration.spymaster.multiClueTolerance, 5);
 assert.equal(canonical.configuration.spymaster.clueRepeatPolicy, "never");
 assert.equal(canonical.configuration.spymaster.missedTargetTiming, "late");

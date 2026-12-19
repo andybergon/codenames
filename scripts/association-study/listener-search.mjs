@@ -3,9 +3,10 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { isForbiddenClue, normalizeTerm } from "../../src/model.js";
+import { buildClueLegalityFilter, normalizeTerm } from "../../src/model.js";
 
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
+const FOUR = ["bge", "gemini", "mini", "gemma"];
 const BASIC = { models: ["bge", "gemini"], gate: true, risk: .35, sharpness: 1.65,
   shortlist: 64, maxCount: 4, hazardWeight: 5.5 };
 export const VARIANTS = {
@@ -51,7 +52,13 @@ export const VARIANTS = {
   "three-local": { models:["bge","mini"] },
   "local-gemma": { models:["bge","gemma","mini"] },
   "google": { models:["bge","gemma","gemini"] },
-  "four": { models:["bge","gemini","mini","gemma"] },
+  "four": { models:FOUR },
+  "four-byte": { models:FOUR, packed:true },
+  "four-legal": { models:FOUR, earlyLegal:true },
+  "four-pace": { models:FOUR, earlyLegal:true, pairBonus:.35 },
+  "four-race": { models:FOUR, earlyLegal:true, urgency:.5 },
+  "four-chase": { models:FOUR, earlyLegal:true, urgency:.85 },
+  "local-race": { models:["bge","gemma","mini"], earlyLegal:true, urgency:.5 },
   "four-pair": { models:["bge","gemini","mini","gemma"], recognition:.2, pairBonus:.35, sharpness:1.9 },
   "handoff": { models:["bge","gemini","mini"], recognition:.18, align:.35, pairBonus:.35, sharpness:1.9 },
   "cooperate": { models:["bge","gemini","mini"], recognition:.15, align:.8, pairBonus:1.18, sharpness:2 },
@@ -140,7 +147,7 @@ function evaluate(option, getScores, cards, config, temperatures) {
   };
 }
 
-function shortlist(cards, readings, clues, config, excluded) {
+function shortlist(cards, readings, clues, config, excluded, forbidden) {
   const friendly = [], hazards = [];
   cards.forEach((card, i) => (card.team === "friendly" ? friendly : hazards).push(i));
   const limit = Math.min(config.maxCount, friendly.length);
@@ -181,11 +188,15 @@ function shortlist(cards, readings, clues, config, excluded) {
       values[at] = v;
       best[at] = i;
     }
-    let total = 0;
+    let total = 0, checked = false;
     for (let k=0; k<limit; k++) {
       total += values[k];
       const quality = .8*values[k] + .4*total/(k+1) - danger;
       if (quality <= floor[k] || excluded.has(clues[j])) continue;
+      if (config.earlyLegal && !checked) {
+        if (forbidden(clues[j])) break;
+        checked = true;
+      }
       const lane = lanes[k];
       lane.push({index:j, quality, targets:Array.from(best.subarray(0,k+1))});
       if (lane.length === 2*width) {
@@ -209,8 +220,11 @@ export async function loadSearch(root, name, clues) {
       info.words.length !== 400 || new Set(info.words).size !== 400) {
     throw Error("Mismatched English 30k listener tables");
   }
+  const compact = config.packed
+    ? (await import("./owner-pack.mjs")).openCompactOwner(root, info, config.models)
+    : null;
   const banks = [];
-  for (const key of config.models) {
+  for (const key of compact ? [] : config.models) {
     const data = await readFile(resolve(dir,key+".f32"));
     const {sha256,temperature} = info.tables[key];
     if (sha(data)!==sha256 || data.length !== 4*n*info.words.length || !(temperature > 0)) {
@@ -229,22 +243,36 @@ export async function loadSearch(root, name, clues) {
   const temperatures = config.models.map(key => info.tables[key].temperature);
   const identity = { selector:name, transport:"local", search:"expected-friendly-prefix-v1", config,
     manifest:sha(bytes), implementation:sha(await readFile(new URL(import.meta.url))) };
+  if (compact) {
+    identity.pack = compact.manifestHash;
+    identity.decoder = sha(await readFile(new URL("owner-pack.mjs", import.meta.url)));
+  }
   function analyze(input, excludedClues, similarity) {
     const cards = input.filter(card => !card.done);
     const board = cards.map(c => c.word);
     if (!board.every(w => words.has(w))) throw Error("Unsupported board word");
-    const readings = banks.map((_, m) => board.map(w => words.get(w)[m]));
+    const table = compact ? compact.readWords(board) : words;
+    const readings = Array.from({length:compact ? config.models.length : banks.length},
+      (_,m) => board.map(w => table.get(w)[m]));
     const getScores = readings.map(rows => index => rows.map(row => row[index]));
     const excluded = new Set(excludedClues.map(normalizeTerm));
-    const lanes = shortlist(cards,readings,clues,config,excluded);
+    const forbidden = buildClueLegalityFilter(board,"en");
+    const lanes = shortlist(cards,readings,clues,config,excluded,forbidden);
+    const own = cards.filter(c=>c.team==="friendly").length;
+    const opponent = cards.filter(c=>c.team==="enemy").length;
+    const pressure = Math.min(1, Math.max(0, (own-opponent+1)/4) + Math.max(0, 4-opponent)/4);
     const suggestions = [], blocked = [];
-    const legal = new Map();
     for (const lane of lanes) {
       for (const item of lane) {
         const clue = clues[item.index];
-        if (!legal.has(clue)) legal.set(clue, !isForbiddenClue(clue, board, { language:"en" }));
-        if (!legal.get(clue)) continue;
+        if (!config.earlyLegal && forbidden(clue)) continue;
         const candidate = {clue,...evaluate(item,getScores,cards,config,temperatures)};
+        if (config.urgency && candidate.number > 1) {
+          // Take more chances when trailing, near defeat, or able to finish.
+          // This cannot override any listener's veto.
+          candidate.utility += config.urgency * (.3 + .7*pressure);
+          if (candidate.number === own) candidate.utility += .3*candidate.success;
+        }
         if (config.anchor || config.align) {
           // A bot partner must recognize the complete prefix before its pass
           // threshold. The Owner sees only its own BGE index, never the evaluator.
@@ -270,5 +298,5 @@ export async function loadSearch(root, name, clues) {
     }
     return { suggestions };
   }
-  return {identity,analyze};
+  return {identity,analyze,close:()=>compact?.close()};
 }

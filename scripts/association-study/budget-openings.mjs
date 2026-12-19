@@ -19,7 +19,9 @@ const load = name => {
 const base = load("bge-small");
 const results = [];
 const search = await loadSearch(".",protocol.main,clues);
-assert.equal(search.identity.implementation,protocol.hashes.implementation);
+const followUp = read("docs/evaluations/association-study/sensitivity-protocol.json");
+assert.equal(search.identity.implementation,followUp.hashes.implementation);
+assert.deepEqual(search.identity.config,protocol.settings);
 assert.equal(search.identity.manifest,protocol.hashes.manifest);
 const budgets = [3000,10000,20000,30000];
 const exclusions = budgets.map(n=>clues.slice(n));

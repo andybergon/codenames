@@ -102,7 +102,7 @@ done
 node "$S/summarize-strategies.mjs" --screen
 ```
 
-The [frozen protocol](strategy-protocol.json) defines the primary comparison. The scripts reject mismatched board keys, controls, behavior fingerprints and hash drift. Recreate with the corresponding code revision. The additional BGE duel was a post-review stress test.
+The [frozen protocol](strategy-protocol.json) defines the primary comparison. Use revision `da4a150` to recreate the original simulation artifacts below. The scripts reject mismatched board keys, controls, behavior fingerprints and hash drift. The additional BGE duel was a post-review stress test.
 
 ```bash
 "$PY" "$S/strategy-games.py" --stage confirmation --owners bge-small four --listeners mpnet-base voyage-4-large same gemma2 minilm-l6
@@ -117,6 +117,20 @@ node "$S/owner-pack-smoke.mjs"
 ```
 
 The first command runs with each Owner on both sides. The duel uses the candidate on one side at a time. Neither stage consumes reserved test offsets. Compare native, matched and compulsory guesses only within their own experiment. Opening vocabulary caps exclude words beyond a prefix without changing the model or the centering mean.
+
+### 3a. Sensitivity checks after independent review
+
+The [second protocol](sensitivity-protocol.json) pins the code and banks for fresh comparisons. The optional `--partner-policy` switch activates a fixed English Core BGE table for BGE turns. Its native mode must match normal gameplay exactly. Matched mode adjusts the cross-model guesser's scores using the same sample and scale calculation as the calibration utility. Compulsory mode takes the highest remaining score until the declared number, first error or game end. The experiment runner verifies the frozen hashes before and after each run. Each batch is private and can be resumed.
+
+```bash
+node scripts/scoring-bounds-smoke.mjs
+node scripts/benchmark-statistics-smoke.mjs
+node "$S/fixed-speed.mjs"
+"$PY" "$S/sensitivity.py" preflight
+"$PY" "$S/sensitivity.py" pace transfer duel
+```
+
+The timing run requires the saved first 128 original openings and the byte table. It compares all four selectors on every board, verifies the original opening choices against the game records, and checks full BGE suggestions on 16 partial boards with prior clues. Its load timings exclude the common BGE index and board embeddings. Run without simultaneous simulation work.
 
 ## 4. Offline pilot
 

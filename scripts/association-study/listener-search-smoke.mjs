@@ -26,6 +26,10 @@ for (const [options, message] of [
   [["--listener-search","four"],/custom research comparison/],
   [["--listener-search","four","--comparison-only","--board-offset","248"],/custom research comparison/],
   [["--listener-side","blue"],/requires --listener-search/],
+  [["--partner-policy","native"],/custom English Core/],
+  [["--partner-policy","matched","--comparison-only","--board-offset","248"],/custom English Core/],
+  [["--partner-policy","compulsory","--comparison-only","--board-offset","7600",
+    "--split","custom","--output",".cache/forbidden.json"],/custom English Core/],
   [["--listener-search","four","--listener-side","both-players"],/both, blue, or red/],
 ]) {
   const cmd = spawnSync(process.execPath, ["scripts/benchmark-play-policy.mjs", ...options], {encoding:"utf8"});

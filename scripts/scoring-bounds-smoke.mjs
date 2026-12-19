@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createSampleBoardState, encodeBoardParam, decodeBoardParam } from "../src/board-share.js";
-import { analyzeEmbeddedBoard, analyzeEmbeddedBoardPair, assertAnalysisBudget } from "../src/model.js";
+import { analyzeEmbeddedBoard, analyzeEmbeddedBoardPair, assertAnalysisBudget, createFixedEnglishAnalyzer } from "../src/model.js";
 import { boardForSide, SIDE } from "../src/gameplay.js";
 import { createPlayGame, validateStoredGame } from "../src/play/game-state.js";
 import { encodePlayGame, decodePlayGame, completedGameIdentity } from "../src/play/game-share.js";
@@ -48,6 +48,23 @@ const historical = decodePlayGame(Buffer.from(JSON.stringify(payload)).toString(
 assert.equal(historical.reviewCompatibility, "history-only");
 assert.equal(historical.phase, "complete");
 assert.equal(decodePlayGame(code).phase, game.phase);
+
+// The offline analyzer must recompute eligibility as cards disappear. The
+// public game path does not depend on these private benchmark tables.
+const fixedWords = ["SHIP", "STAR", "PLANE", "STARFISH", "TREE", "CROWN", "MOUSE"];
+const fixedBank = { ...index, vectors: rawVectors,
+  clues: ["tree","trees","plane","starfish","stars","ship","star","mice",...index.clues.slice(8)] };
+const fixed = createFixedEnglishAnalyzer(fixedWords, vectors.slice(0,fixedWords.length),fixedBank);
+for (let mask=0; mask<16; mask++) {
+  const cards = fixedWords.map((word,i)=>({word,layoutId:i,done:i<4 && !!(mask&(1<<i)),
+    team:["friendly","enemy","friendly","neutral","friendly","enemy","assassin"][i]})).reverse();
+  const options = {language:"en",excludedClues:mask%2 ? ["zebrai", "MICE"] : []};
+  assert.deepEqual(fixed(cards,options),
+    analyzeEmbeddedBoard(cards,cards.map(c=>vectors[c.layoutId]),fixedBank,options));
+}
+assert.throws(()=>fixed([{word:"absent"}]), /Unknown fixed/);
+assert.throws(()=>fixed([],{language:"it"}), /unscaled/);
+assert.throws(()=>fixed([],{similarityCalibration:{scale:2,offset:0}}), /unscaled/);
 
 const variants = [
   { blue: {}, red: {} },

@@ -28,6 +28,7 @@ import {
 import {
   analyzeEmbeddedBoard,
   calibrateSimilarity,
+  createFixedEnglishAnalyzer,
   isForbiddenClue,
   normalizeTerm,
 } from "../src/model.js";
@@ -74,6 +75,7 @@ import { PLAY_FUN_OBJECTIVE, scorePlayFun } from "./play-fun-score.mjs";
 import { writePlayPolicySummary } from "./play-policy-summary.mjs";
 import {
   createBenchmarkConfiguration,
+  partnerPolicyEvidence,
   stableFingerprint,
 } from "./benchmark-configuration.mjs";
 import {
@@ -271,6 +273,13 @@ const operativeContext = await loadOperativeContext({
   modelId: options.operativeModel,
   modelAsset,
 });
+const partnerPolicy = options.partnerPolicy
+  ? partnerPolicyEvidence(options.partnerPolicy, similarityGeometry, operativeContext.geometry,
+      sha256(await readFile(new URL(import.meta.url))))
+  : null;
+const fixedBge = partnerPolicy && (!listenerSearch || options.listenerSide !== "both")
+  ? createFixedEnglishAnalyzer(boardWords, centeredBoardWords, clueIndex)
+  : null;
 const conceptRankingEnabled =
   ["concept", "concept-rerank"].includes(
     options.operativeRanking,
@@ -308,6 +317,7 @@ const benchmarkConfiguration = createBenchmarkConfiguration({
   modelAsset,
   operativeAsset: operativeContext.asset,
   options,
+  partnerPolicy,
   resultsPerTargetSize: listenerSearch?.identity.config.shortlist ?? RESULTS_PER_SIZE,
   subscriptionClueReranker: subscriptionClueReranker?.identity ?? reviewer?.identity ?? listenerSearch?.identity ?? null,
 });
@@ -636,6 +646,7 @@ if (!options.comparisonOnly) {
 if (benchmarkReranker?.model?.dispose) {
   await benchmarkReranker.model.dispose();
 }
+listenerSearch?.close();
 printSummary(policies, activePolicies);
 
 async function simulateGame({
@@ -701,16 +712,14 @@ async function simulateGame({
       const ownerCards = boardForSide(game.cards, game.activeSide);
       const useSearch = listenerSearch &&
         (options.listenerSide === "both" || options.listenerSide === game.activeSide);
+      const ownerOptions = { excludedClues, limit: RESULTS_PER_SIZE, language, similarityCalibration };
       const analysis = useSearch
         ? listenerSearch.analyze(ownerCards, excludedClues, (index, id) =>
             dotVectors(clueVectorCache.get(activeClueIndex.clues[index]),
                        boardVectors[ownerCards.findIndex(c => c.layoutId === id)]))
-        : analyzeEmbeddedBoard(ownerCards, boardVectors, activeClueIndex, {
-            excludedClues,
-            limit: RESULTS_PER_SIZE,
-            language,
-            similarityCalibration,
-          });
+        : fixedBge
+          ? fixedBge(ownerCards, ownerOptions)
+          : analyzeEmbeddedBoard(ownerCards, boardVectors, activeClueIndex, ownerOptions);
       const ownRemaining = remainingCardsForSide(game.cards, game.activeSide);
       const opponentRemaining = remainingCardsForSide(
         game.cards,
@@ -797,7 +806,8 @@ async function simulateGame({
           random: clueSelection === "top" ? () => 0 : random,
         });
       }
-      if (!suggestion) {
+      const usedFallback = !suggestion;
+      if (usedFallback) {
         suggestion = chooseFallbackClue(
           boardForSide(game.cards, game.activeSide),
           boardVectors,
@@ -823,6 +833,7 @@ async function simulateGame({
         margin: rounded(suggestion.margin ?? 0),
         risk: suggestion.risk ?? (useSearch && suggestion.utility != null ? "listener-estimate" : "fallback"),
         ...(listenerSearch && {
+          usedFallback,
           predictedVet: suggestion.vet ?? null,
           rescued: suggestion.rescued ?? false,
         }),
@@ -869,9 +880,9 @@ async function simulateGame({
               ),
               similarityCalibration,
             )
-          : dotVectors(
-              clueVector,
-              operativeContext.boardVectors[index],
+          : calibrateSimilarity(
+              dotVectors(clueVector, operativeContext.boardVectors[index]),
+              partnerPolicy?.transform,
             ),
     }));
     const rankedCandidates =
@@ -911,7 +922,9 @@ async function simulateGame({
     let layoutId =
       bonusGuessPolicy === "pass" && reachedDeclaredNumber
         ? null
-        : chooseBotGuess({
+        : partnerPolicy?.mode === "compulsory"
+          ? candidates.reduce((best, c) => c.similarity > best.similarity ? c : best).layoutId
+          : chooseBotGuess({
             aggression: operativeAggression,
             candidates,
             guessesMade,
@@ -1110,6 +1123,7 @@ function summarizeGame(
         const picks = guesses.filter(g => g.side === side);
         return [side, {
           turns: clues.filter(c => c.side === side).length,
+          fallbacks: clues.filter(c => c.side === side && c.usedFallback).length,
           correct: picks.filter(g => g.team === teamForSide(side)).length,
           opponent: picks.filter(g => g.team === teamForSide(otherSide(side))).length,
           neutral: picks.filter(g => g.team === "neutral").length,
@@ -1538,6 +1552,8 @@ function parseOptions(args) {
       values.listenerSearch = requiredValue(value, option);
     } else if (option === "--listener-side") {
       values.listenerSide = requiredValue(value, option);
+    } else if (option === "--partner-policy") {
+      values.partnerPolicy = requiredValue(value, option);
     } else if (option === "--comparison-only") {
       values.comparisonOnly = true;
       index -= 1;
@@ -1591,6 +1607,20 @@ function parseOptions(args) {
       throw new Error(`Unknown benchmark option: ${option}`);
     }
     index += 1;
+  }
+  if (values.partnerPolicy && (
+      !["native", "matched", "compulsory"].includes(values.partnerPolicy) ||
+      !["mpnet-base", "voyage-4-large", "cohere-v4", "same"].includes(values.operativeModel) ||
+      (values.operativeModel === "same" && values.partnerPolicy !== "native") ||
+      !values.comparisonOnly || values.gemmaReview || values.subscriptionCliModel ||
+      values.language !== LANGUAGE.ENGLISH || values.modelId !== "bge-small" ||
+      values.wordSet !== WORD_SET.OFFICIAL || values.indexDir || values.candidates !== 30000 ||
+      values.clueSelection !== "tempo" || values.cluePolicy !== PLAY_CLUE_POLICY.HYBRID ||
+      values.similarityScale !== 1 || values.similarityOffset !== 0 ||
+      values.operativeNoise !== "none" || values.bonusGuesses !== "pass" ||
+      values.operativeAggression !== "dynamic" || values.operativeRanking !== "concept" ||
+      values.split !== "custom" || values.boardOffset < 7600 || values.output === DEFAULT_OUTPUT)) {
+    throw new Error("--partner-policy requires a custom English Core 30k research comparison at offset 7600 or higher.");
   }
   if (args.includes("--listener-side") && (!values.listenerSearch ||
         !["both", SIDE.BLUE, SIDE.RED].includes(values.listenerSide))) {
@@ -2000,7 +2030,9 @@ async function loadOperativeContext({
       model: activeManifest.model,
     };
   }
-  const operativeDirectoryLabel = modelId === "voyage-4-large"
+  const operativeDirectoryLabel = modelId === "cohere-v4"
+    ? ".cache/strategy-study/cohere/index"
+    : modelId === "voyage-4-large"
     ? ".cache/strategy-study/voyage/index"
     : ["gemma2", "gemini2"].includes(modelId)
       ? `.cache/embedding-experiments/${modelId}/index`
@@ -2076,6 +2108,9 @@ async function loadOperativeContext({
         operativeClueIndex.centering.mean,
       );
   return {
+    geometry: options.partnerPolicy === "matched"
+      ? measureSimilarityGeometry(operativeClueIndex, centered)
+      : null,
     asset: modelIndexAsset({
       id: modelId,
       directory: operativeDirectoryLabel,

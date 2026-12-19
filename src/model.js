@@ -60,7 +60,62 @@ export function analyzeEmbeddedBoard(board, boardVectors, clueIndex, options = {
   return analyzeBoard(board, boardVectors, clueIndex, options, new Map());
 }
 
-function analyzeBoard(board, boardVectors, clueIndex, options, workspace) {
+// Offline comparison only. Bind the vectors, word order and index together so
+// a table cannot be reused with a different vocabulary, model or calibration.
+export function createFixedEnglishAnalyzer(words, vectors, clueIndex) {
+  const width = words.length;
+  const positions = new Map(words.map((word, i) => [word, i]));
+  if (!width || width > 400 || positions.size !== width || vectors.length !== width ||
+      words.some(word => !word || word !== cleanDisplayWord(word)) ||
+      clueIndex.clues.length > 30_000) {
+    throw new Error("Invalid fixed English board bank");
+  }
+  const entries = words.map((word, entryIndex) => ({
+    word, entryIndex, vector: vectors[entryIndex].slice(),
+  }));
+  validateDimensions(entries, clueIndex.dimensions);
+  const all = Array.from(clueIndex.clues.keys());
+  const table = buildCandidateSimilarities(entries, all, clueIndex, LANGUAGE.ENGLISH);
+  // Every English veto is triggered by an individual card. Combining the
+  // individual lists keeps exclusions exact even when cards are revealed.
+  const normalized = clueIndex.clues.map(normalizeTerm);
+  const conflicts = words.map(word => {
+    const veto = buildClueLegalityFilter([word], LANGUAGE.ENGLISH);
+    return all.filter(index => veto(normalized[index]));
+  });
+  function legal(active, excluded) {
+    const blocked = new Uint8Array(all.length);
+    for (const card of active) {
+      for (const index of conflicts[positions.get(card.word)]) blocked[index] = 1;
+    }
+    const repeats = new Set((excluded ?? []).map(normalizeTerm));
+    return all.filter(index => !blocked[index] && !repeats.has(normalized[index]));
+  }
+  function lookup(active, legal) {
+    const columns = active.map(({ word }) => positions.get(word));
+    const result = new Float32Array(active.length * all.length);
+    for (const index of legal) {
+      const start = index * width;
+      const row = index * columns.length;
+      for (let j = 0; j < columns.length; j++) result[row+j] = table[start+columns[j]];
+    }
+    return result;
+  }
+  return function analyze(board, options = {}) {
+    const { language = LANGUAGE.ENGLISH, similarityCalibration: scale } = options;
+    if (language !== LANGUAGE.ENGLISH || (scale && (scale.scale !== 1 || scale.offset !== 0))) {
+      throw new Error("Fixed English analysis requires unscaled similarities");
+    }
+    const bound = board.map(card => {
+      const index = positions.get(cleanDisplayWord(card.word));
+      if (index === undefined) throw new Error("Unknown fixed English card");
+      return entries[index].vector;
+    });
+    return analyzeBoard(board, bound, clueIndex, options, new Map(), { lookup, legal });
+  };
+}
+
+function analyzeBoard(board, boardVectors, clueIndex, options, workspace, fixed) {
   assertAnalysisBudget(board, clueIndex.clues.length);
   const limit = options.limit ?? 8;
   const similarityCalibration = options.similarityCalibration;
@@ -80,13 +135,15 @@ function analyzeBoard(board, boardVectors, clueIndex, options, workspace) {
 
   const friendlies = entries.filter((card) => card.team === "friendly");
   const hazards = entries.filter((card) => card.team !== "friendly");
-  const candidateIndices = buildLegalCandidateIndices(
-    entries,
-    clueIndex.clues,
-    workspace,
-    options.language,
-    options.excludedClues,
-  );
+  const candidateIndices = fixed
+    ? fixed.legal(entries, options.excludedClues)
+    : buildLegalCandidateIndices(
+        entries,
+        clueIndex.clues,
+        workspace,
+        options.language,
+        options.excludedClues,
+      );
 
   if (friendlies.length < 1 || hazards.length === 0 || candidateIndices.length === 0) {
     return emptyAnalysis(friendlies.length, candidateIndices.length);
@@ -98,17 +155,21 @@ function analyzeBoard(board, boardVectors, clueIndex, options, workspace) {
     geometry = { computed: new Set(), board: buildBoardSimilarities(entries, similarityCalibration) };
     workspace.set(geometryKey, geometry);
   }
-  const missingCandidates = candidateIndices.filter((index) => !geometry.computed.has(index));
-  const candidateSimilarities = buildCandidateSimilarities(
-    entries,
-    missingCandidates,
-    clueIndex,
-    options.language,
-    similarityCalibration,
-    geometry.candidates,
-  );
-  geometry.candidates = candidateSimilarities;
-  for (const index of missingCandidates) geometry.computed.add(index);
+  if (fixed) {
+    geometry.candidates = fixed.lookup(entries, candidateIndices);
+  } else {
+    const missingCandidates = candidateIndices.filter((index) => !geometry.computed.has(index));
+    geometry.candidates = buildCandidateSimilarities(
+      entries,
+      missingCandidates,
+      clueIndex,
+      options.language,
+      similarityCalibration,
+      geometry.candidates,
+    );
+    for (const index of missingCandidates) geometry.computed.add(index);
+  }
+  const candidateSimilarities = geometry.candidates;
   const boardSimilarities = geometry.board;
   const preparedCandidates = prepareCandidates({
     candidateIndices,
@@ -385,7 +446,7 @@ function adjustItalianOrthographicSimilarity(clueForm, wordForm, similarity) {
     : similarity;
 }
 
-function buildClueLegalityFilter(
+export function buildClueLegalityFilter(
   boardWords,
   language,
   includeDerivations = true,

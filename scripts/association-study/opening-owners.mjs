@@ -25,11 +25,14 @@ const cached = await loadOrCreateBoardVectors({identity,cacheDirectory:".cache/b
 export const byWord = new Map(words.map((w,i)=>[w,cached.vectors[i]]));
 export const search = await loadSearch(".",protocol.main,index.clues);
 assert.equal(search.identity.manifest,protocol.hashes.manifest);
-assert.equal(search.identity.implementation,protocol.hashes.implementation);
+const followUp = read(out+"sensitivity-protocol.json");
+assert.equal(search.identity.implementation,followUp.hashes.implementation);
+assert.deepEqual(search.identity.config,protocol.settings);
 
-export function baseline(board) {
-  const analysis = analyzeEmbeddedBoard(board,board.map(c=>byWord.get(c.word)),index,
-      {limit:6,language,excludedClues:[],similarityCalibration:{scale:1,offset:0}});
+export function baseline(board, fixed) {
+  const options = {limit:6,language,excludedClues:[],similarityCalibration:{scale:1,offset:0}};
+  const analysis = fixed ? fixed(board,options)
+    : analyzeEmbeddedBoard(board,board.map(c=>byWord.get(c.word)),index,options);
   const left = team=>board.filter(c=>c.team===team && !c.done).length;
   const ownRemaining = left("friendly");
   return evaluateBotClue({analysis,ownRemaining,opponentRemaining:left("enemy"),freshTargetCount:ownRemaining,
