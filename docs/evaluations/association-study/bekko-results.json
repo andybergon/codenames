@@ -1,0 +1,2380 @@
+{
+  "base": "8881042",
+  "date": "2026-12-19",
+  "wordOrdering": "prepare:embedding-candidate, 31294 terms, batches of 64, first 30000 center",
+  "runtime": "Python 3.12.13, ORT 1.32.0 CPU 3 threads, tokenizers 0.23.3, Apple silicon. ONNX mean pool, L2, no prefixes. Static int8 with special tokens off. A8M/A25M compact default ONNX. XENOVA q8 controls.",
+  "timing": "Latency arrays are median and p95 in ms on 60 warmed calls after 10 warmups on random English words, seed 20261219. Truncation uses the full encoder and re-normalization offline. Bytes list tokenizer then model. Node 26.15.1 analyzeEmbeddedBoardPair plus metrics, int8 external indexes, both sides, no calibration for timings. Three warmups then nine different boards, rotating order. Model and index loading excluded.",
+  "games": "20 smoke boards at 10k clues against MiniLM-L6. Score calibration to BGE. Offsets 0\u201319. Base uses production model path. Tuning only.",
+  "sources": {
+    "culturalCodes": {
+      "name": "Cultural Codes",
+      "repository": "https://github.com/SALT-NLP/codenames",
+      "commit": "9bf4550e681f7a42ac406439b00b0c717f59f13c",
+      "turns": 7703
+    },
+    "connector": {
+      "name": "Lexical Search and Pragmatics in Connector, Experiment 1",
+      "repository": "https://github.com/hawkrobe/lexical-search-and-pragmatics",
+      "commit": "8d824794d623adf4dd19cbff13d987d539b19c5e",
+      "turns": 2250
+    },
+    "strategyHumanClues": {
+      "name": "Strategy and Structure, human clues",
+      "repository": "https://github.com/NoahPrescott/Codenames-Strategy-and-Structure",
+      "commit": "936b9f412fa0368f84800dd46f66d493d623418c",
+      "boards": 400,
+      "responses": 4009
+    },
+    "strategyGptClues": {
+      "name": "Strategy and Structure, GPT-4o clues",
+      "repository": "https://github.com/NoahPrescott/Codenames-Strategy-and-Structure",
+      "commit": "936b9f412fa0368f84800dd46f66d493d623418c",
+      "boards": 400,
+      "responses": 2327
+    },
+    "cooccurrence": {
+      "name": "Codenames as a Game of Co-occurrence Counting, English",
+      "repository": "https://github.com/xerevity/CodeNamesAgent",
+      "commit": "1902049d9a5e3fa9c7b1b78b4340c648a780b920",
+      "clueBoards": 367,
+      "responses": 443
+    },
+    "licenseNote": "The upstream data repositories do not declare explicit dataset licenses. Raw snapshots are kept in the private codenames-calibration-data Blob store and a gitignored local cache; they are not publicly redistributed.",
+    "storage": {
+      "blobStore": "codenames-calibration-data",
+      "access": "private",
+      "region": "dub1",
+      "fallback": "Pinned upstream source"
+    }
+  },
+  "models": {
+    "BGE": {
+      "encoder": {
+        "inputHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "provider": "local",
+        "model": "BGE",
+        "dimensions": 384,
+        "runtime": "ONNX Runtime CPU 3 threads",
+        "revision": null,
+        "latencyMs": {
+          "1": [
+            0.6562,
+            0.7388
+          ],
+          "25": [
+            6.1276,
+            9.0345
+          ]
+        },
+        "loadSec": 0.055,
+        "termsSec": 8.875,
+        "bytes": [
+          711396,
+          34014426
+        ],
+        "hash": "0a1dbd70c9ab2f99ff5a2cbe286b9421f11edec5bce505a5fcfed97f44b8626a"
+      },
+      "analysis": {
+        "3000": {
+          "median": 67.53,
+          "samples": [
+            62.65,
+            69.05,
+            59.7,
+            73.49,
+            57.21,
+            74.89,
+            76.64,
+            67.53,
+            58.58
+          ]
+        },
+        "10000": {
+          "median": 171.66,
+          "samples": [
+            169.49,
+            171.66,
+            167.8,
+            179.46,
+            170.47,
+            179.23,
+            187.74,
+            175.98,
+            163.4
+          ]
+        },
+        "30000": {
+          "median": 455.65,
+          "samples": [
+            455.65,
+            447.92,
+            444.49,
+            457.47,
+            442.89,
+            463.3,
+            460.3,
+            461.37,
+            446.76
+          ]
+        }
+      },
+      "centered": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.5258,
+          "guessRecallAtHumanCount": 0.5216,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5916,
+          "exactTargetSetAccuracy": 0.532,
+          "avoidWordRate": 0.0913,
+          "pairwiseTargetAccuracy": 0.856
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.528,
+          "exactTargetSetAccuracy": 0.2462,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.825
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4096,
+          "guessRecallAtHumanCount": 0.6176,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6283,
+          "exactTargetSetAccuracy": 0.205,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.825
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.456,
+          "guessRecallAtHumanCount": 0.6274,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6633,
+          "exactTargetSetAccuracy": 0.21,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8535
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3341,
+          "guessRecallAtHumanCount": 0.4248,
+          "goodWordRateAtHumanCount": 0.7359,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "raw": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.5099,
+          "guessRecallAtHumanCount": 0.5045,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5685,
+          "exactTargetSetAccuracy": 0.5107,
+          "avoidWordRate": 0.0988,
+          "pairwiseTargetAccuracy": 0.8392
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.4991,
+          "exactTargetSetAccuracy": 0.2071,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8078
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3924,
+          "guessRecallAtHumanCount": 0.5963,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.615,
+          "exactTargetSetAccuracy": 0.185,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8094
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4499,
+          "guessRecallAtHumanCount": 0.6158,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6367,
+          "exactTargetSetAccuracy": 0.195,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8217
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3318,
+          "guessRecallAtHumanCount": 0.4157,
+          "goodWordRateAtHumanCount": 0.7281,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "historicalGate": true
+    },
+    "L6": {
+      "encoder": {
+        "inputHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "provider": "local",
+        "model": "L6",
+        "dimensions": 384,
+        "runtime": "ONNX Runtime CPU 3 threads",
+        "revision": null,
+        "latencyMs": {
+          "1": [
+            0.3076,
+            0.3249
+          ],
+          "25": [
+            3.1433,
+            4.5518
+          ]
+        },
+        "loadSec": 0.027,
+        "termsSec": 4.56,
+        "bytes": [
+          711661,
+          22972370
+        ],
+        "hash": "da20203a306c27d0f88ee39eb418dd90def9342230fd24d480c6ce3eed85eb60"
+      },
+      "analysis": {
+        "3000": {
+          "median": 57.68,
+          "samples": [
+            52.52,
+            56.94,
+            58.48,
+            56.14,
+            53.16,
+            58.75,
+            61.71,
+            60.39,
+            57.68
+          ]
+        },
+        "10000": {
+          "median": 165.95,
+          "samples": [
+            203.58,
+            171.19,
+            167.35,
+            162.66,
+            161.56,
+            161.28,
+            182.58,
+            165.95,
+            155.53
+          ]
+        },
+        "30000": {
+          "median": 443.83,
+          "samples": [
+            430.54,
+            443.25,
+            457.95,
+            443.83,
+            438.4,
+            456.23,
+            442.03,
+            468.77,
+            451.83
+          ]
+        }
+      },
+      "centered": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.5225,
+          "guessRecallAtHumanCount": 0.5175,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5807,
+          "exactTargetSetAccuracy": 0.5197,
+          "avoidWordRate": 0.0944,
+          "pairwiseTargetAccuracy": 0.854
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5153,
+          "exactTargetSetAccuracy": 0.2489,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.806
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4038,
+          "guessRecallAtHumanCount": 0.629,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6325,
+          "exactTargetSetAccuracy": 0.2075,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8284
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4766,
+          "guessRecallAtHumanCount": 0.6436,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.67,
+          "exactTargetSetAccuracy": 0.2475,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8508
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3138,
+          "guessRecallAtHumanCount": 0.4392,
+          "goodWordRateAtHumanCount": 0.744,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "raw": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.507,
+          "guessRecallAtHumanCount": 0.5048,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5657,
+          "exactTargetSetAccuracy": 0.5055,
+          "avoidWordRate": 0.1,
+          "pairwiseTargetAccuracy": 0.8408
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.4904,
+          "exactTargetSetAccuracy": 0.22,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7839
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3996,
+          "guessRecallAtHumanCount": 0.6059,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6108,
+          "exactTargetSetAccuracy": 0.175,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8176
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4663,
+          "guessRecallAtHumanCount": 0.6329,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6525,
+          "exactTargetSetAccuracy": 0.2275,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8308
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3183,
+          "guessRecallAtHumanCount": 0.4464,
+          "goodWordRateAtHumanCount": 0.7369,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "historicalGate": false
+    },
+    "static128": {
+      "encoder": {
+        "inputHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "provider": "local",
+        "model": "static128",
+        "dimensions": 128,
+        "runtime": "ONNX Runtime CPU 3 threads",
+        "revision": "c18167b8f244c1bc6de21ce9b710bac8a29c4615",
+        "latencyMs": {
+          "1": [
+            0.0139,
+            0.0162
+          ],
+          "25": [
+            0.1025,
+            0.1078
+          ]
+        },
+        "loadSec": 0.064,
+        "termsSec": 0.138,
+        "bytes": [
+          5104874,
+          26400965
+        ],
+        "hash": "e9a4264f73793e4bd322a7d91ef21d0d01823df534ac055fc75ca1d2b84208c4"
+      },
+      "analysis": {
+        "3000": {
+          "median": 43.71,
+          "samples": [
+            44.44,
+            42.67,
+            42.42,
+            43.71,
+            42.12,
+            44.03,
+            43.21,
+            45.4,
+            44.84
+          ]
+        },
+        "10000": {
+          "median": 123.55,
+          "samples": [
+            123.95,
+            124.65,
+            125.89,
+            123.55,
+            121.48,
+            122.51,
+            122.58,
+            125.72,
+            121.66
+          ]
+        },
+        "30000": {
+          "median": 338.08,
+          "samples": [
+            334.45,
+            331.46,
+            341.98,
+            334.05,
+            345.58,
+            356.54,
+            338.08,
+            337.05,
+            344.88
+          ]
+        }
+      },
+      "centered": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.44,
+          "guessRecallAtHumanCount": 0.4324,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.4928,
+          "exactTargetSetAccuracy": 0.4342,
+          "avoidWordRate": 0.1218,
+          "pairwiseTargetAccuracy": 0.8024
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.4369,
+          "exactTargetSetAccuracy": 0.172,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7729
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.344,
+          "guessRecallAtHumanCount": 0.5417,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5508,
+          "exactTargetSetAccuracy": 0.115,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7671
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4009,
+          "guessRecallAtHumanCount": 0.5733,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.59,
+          "exactTargetSetAccuracy": 0.16,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7928
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.2799,
+          "guessRecallAtHumanCount": 0.331,
+          "goodWordRateAtHumanCount": 0.6559,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "raw": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.439,
+          "guessRecallAtHumanCount": 0.4327,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.4911,
+          "exactTargetSetAccuracy": 0.4323,
+          "avoidWordRate": 0.121,
+          "pairwiseTargetAccuracy": 0.8021
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.4391,
+          "exactTargetSetAccuracy": 0.1791,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7724
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.344,
+          "guessRecallAtHumanCount": 0.5464,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5567,
+          "exactTargetSetAccuracy": 0.115,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7675
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3979,
+          "guessRecallAtHumanCount": 0.5744,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5867,
+          "exactTargetSetAccuracy": 0.1575,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7919
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.2777,
+          "guessRecallAtHumanCount": 0.3284,
+          "goodWordRateAtHumanCount": 0.6597,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "historicalGate": false
+    },
+    "static256": {
+      "encoder": {
+        "inputHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "provider": "local",
+        "model": "static256",
+        "dimensions": 256,
+        "runtime": "ONNX Runtime CPU 3 threads",
+        "revision": "c18167b8f244c1bc6de21ce9b710bac8a29c4615",
+        "latencyMs": {
+          "1": [
+            0.0132,
+            0.0162
+          ],
+          "25": [
+            0.1059,
+            0.1112
+          ]
+        },
+        "loadSec": 0.066,
+        "termsSec": 0.141,
+        "bytes": [
+          5104874,
+          52000965
+        ],
+        "hash": "316f0969efaca23854b2eaaebef1a87f10eaddb830ea9b1798804751fd0d3da6"
+      },
+      "analysis": {
+        "3000": {
+          "median": 43.14,
+          "samples": [
+            43.14,
+            43.51,
+            41.86,
+            42.98,
+            42.46,
+            45.38,
+            42.61,
+            43.86,
+            43.75
+          ]
+        },
+        "10000": {
+          "median": 131.84,
+          "samples": [
+            131.52,
+            131.1,
+            135.07,
+            131.96,
+            127.62,
+            136.67,
+            130.47,
+            131.84,
+            137.35
+          ]
+        },
+        "30000": {
+          "median": 373.85,
+          "samples": [
+            371.58,
+            371.01,
+            367.73,
+            373.85,
+            371.92,
+            390.54,
+            387.01,
+            374.18,
+            377.84
+          ]
+        }
+      },
+      "centered": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.4626,
+          "guessRecallAtHumanCount": 0.4526,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5147,
+          "exactTargetSetAccuracy": 0.4568,
+          "avoidWordRate": 0.1153,
+          "pairwiseTargetAccuracy": 0.8044
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.4598,
+          "exactTargetSetAccuracy": 0.1978,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7771
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.352,
+          "guessRecallAtHumanCount": 0.5558,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.565,
+          "exactTargetSetAccuracy": 0.14,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7719
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4108,
+          "guessRecallAtHumanCount": 0.5876,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.605,
+          "exactTargetSetAccuracy": 0.165,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7903
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.2777,
+          "guessRecallAtHumanCount": 0.3286,
+          "goodWordRateAtHumanCount": 0.6343,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "raw": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.4633,
+          "guessRecallAtHumanCount": 0.453,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5159,
+          "exactTargetSetAccuracy": 0.4574,
+          "avoidWordRate": 0.1145,
+          "pairwiseTargetAccuracy": 0.805
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.4598,
+          "exactTargetSetAccuracy": 0.2049,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7772
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3517,
+          "guessRecallAtHumanCount": 0.5549,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5642,
+          "exactTargetSetAccuracy": 0.1375,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7728
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.41,
+          "guessRecallAtHumanCount": 0.5886,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6133,
+          "exactTargetSetAccuracy": 0.1775,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7909
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.2799,
+          "guessRecallAtHumanCount": 0.3304,
+          "goodWordRateAtHumanCount": 0.6342,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "historicalGate": false
+    },
+    "static512": {
+      "encoder": {
+        "inputHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "provider": "local",
+        "model": "static512",
+        "dimensions": 512,
+        "runtime": "ONNX Runtime CPU 3 threads",
+        "revision": "c18167b8f244c1bc6de21ce9b710bac8a29c4615",
+        "latencyMs": {
+          "1": [
+            0.0137,
+            0.0178
+          ],
+          "25": [
+            0.1152,
+            0.1235
+          ]
+        },
+        "loadSec": 0.081,
+        "termsSec": 0.147,
+        "bytes": [
+          5104874,
+          103200965
+        ],
+        "hash": "cde44d41d196037aac98ad16aa39689374d6c96b867931ef1ab71e7fcc908851"
+      },
+      "analysis": {
+        "3000": {
+          "median": 49.68,
+          "samples": [
+            49.05,
+            50,
+            49.26,
+            50.02,
+            49.68,
+            51.11,
+            49.08,
+            50.68,
+            49.57
+          ]
+        },
+        "10000": {
+          "median": 161.06,
+          "samples": [
+            160.37,
+            159.57,
+            165.37,
+            161.06,
+            158.41,
+            162.25,
+            159.65,
+            166.8,
+            166.53
+          ]
+        },
+        "30000": {
+          "median": 475.87,
+          "samples": [
+            478.65,
+            472.63,
+            468.4,
+            475.87,
+            476.68,
+            471.41,
+            474,
+            476.29,
+            476.89
+          ]
+        }
+      },
+      "centered": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.4951,
+          "guessRecallAtHumanCount": 0.486,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5529,
+          "exactTargetSetAccuracy": 0.492,
+          "avoidWordRate": 0.1028,
+          "pairwiseTargetAccuracy": 0.8126
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.4831,
+          "exactTargetSetAccuracy": 0.196,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.784
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4071,
+          "guessRecallAtHumanCount": 0.5834,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.58,
+          "exactTargetSetAccuracy": 0.13,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7786
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.434,
+          "guessRecallAtHumanCount": 0.5968,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6208,
+          "exactTargetSetAccuracy": 0.175,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8002
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.298,
+          "guessRecallAtHumanCount": 0.3394,
+          "goodWordRateAtHumanCount": 0.6705,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "raw": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.4942,
+          "guessRecallAtHumanCount": 0.4858,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5537,
+          "exactTargetSetAccuracy": 0.4929,
+          "avoidWordRate": 0.1031,
+          "pairwiseTargetAccuracy": 0.8128
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.4818,
+          "exactTargetSetAccuracy": 0.1991,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7834
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4018,
+          "guessRecallAtHumanCount": 0.5844,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5783,
+          "exactTargetSetAccuracy": 0.13,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7785
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4383,
+          "guessRecallAtHumanCount": 0.5979,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6233,
+          "exactTargetSetAccuracy": 0.18,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8012
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.2912,
+          "guessRecallAtHumanCount": 0.3383,
+          "goodWordRateAtHumanCount": 0.6642,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "historicalGate": false
+    },
+    "static1024": {
+      "encoder": {
+        "inputHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "provider": "local",
+        "model": "static1024",
+        "dimensions": 1024,
+        "runtime": "ONNX Runtime CPU 3 threads",
+        "revision": "c18167b8f244c1bc6de21ce9b710bac8a29c4615",
+        "latencyMs": {
+          "1": [
+            0.0156,
+            0.0184
+          ],
+          "25": [
+            0.1341,
+            0.145
+          ]
+        },
+        "loadSec": 0.131,
+        "termsSec": 0.178,
+        "bytes": [
+          5104874,
+          205600965
+        ],
+        "hash": "44c004ea9a8418172c9d5b89557ead89a35a090c47dbc19a1885f9ffde2d7969"
+      },
+      "analysis": {
+        "3000": {
+          "median": 71.35,
+          "samples": [
+            71.14,
+            70.5,
+            71.55,
+            71.59,
+            71.26,
+            72.02,
+            70.65,
+            71.47,
+            71.35
+          ]
+        },
+        "10000": {
+          "median": 237.24,
+          "samples": [
+            233.29,
+            239.31,
+            238.21,
+            234.24,
+            233.96,
+            234.04,
+            244.91,
+            237.24,
+            239.15
+          ]
+        },
+        "30000": {
+          "median": 704.45,
+          "samples": [
+            701.78,
+            714.45,
+            714.38,
+            704.45,
+            724.46,
+            701.55,
+            700.31,
+            701.11,
+            707.29
+          ]
+        }
+      },
+      "centered": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.5115,
+          "guessRecallAtHumanCount": 0.5005,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5707,
+          "exactTargetSetAccuracy": 0.5092,
+          "avoidWordRate": 0.1007,
+          "pairwiseTargetAccuracy": 0.8202
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5129,
+          "exactTargetSetAccuracy": 0.2289,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7925
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4033,
+          "guessRecallAtHumanCount": 0.6003,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6033,
+          "exactTargetSetAccuracy": 0.17,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7936
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4521,
+          "guessRecallAtHumanCount": 0.6145,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6358,
+          "exactTargetSetAccuracy": 0.195,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8166
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.2867,
+          "guessRecallAtHumanCount": 0.3494,
+          "goodWordRateAtHumanCount": 0.6991,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "raw": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.5128,
+          "guessRecallAtHumanCount": 0.5013,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5723,
+          "exactTargetSetAccuracy": 0.5107,
+          "avoidWordRate": 0.1007,
+          "pairwiseTargetAccuracy": 0.8201
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5113,
+          "exactTargetSetAccuracy": 0.2293,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7932
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4056,
+          "guessRecallAtHumanCount": 0.5997,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6033,
+          "exactTargetSetAccuracy": 0.1725,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7945
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4482,
+          "guessRecallAtHumanCount": 0.6134,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.635,
+          "exactTargetSetAccuracy": 0.1975,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8165
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.2867,
+          "guessRecallAtHumanCount": 0.3563,
+          "goodWordRateAtHumanCount": 0.7019,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "historicalGate": false
+    },
+    "a8m": {
+      "encoder": {
+        "inputHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "provider": "local",
+        "model": "a8m",
+        "dimensions": 384,
+        "runtime": "ONNX Runtime CPU 3 threads",
+        "revision": "c721113d59a1d91b447450324f51c4b3332c924a",
+        "latencyMs": {
+          "1": [
+            0.5355,
+            0.5858
+          ],
+          "25": [
+            2.7217,
+            3.1351
+          ]
+        },
+        "loadSec": 0.311,
+        "termsSec": 3.017,
+        "bytes": [
+          34363442,
+          130099079
+        ],
+        "hash": "f677c8ac938ffc35150f509fdee116c14f01c0d9ec48c422d34ce4df8ad39761"
+      },
+      "analysis": {
+        "3000": {
+          "median": 63.45,
+          "samples": [
+            63.78,
+            74.33,
+            59.28,
+            66.68,
+            58.92,
+            63.45,
+            69.48,
+            61.03,
+            61.76
+          ]
+        },
+        "10000": {
+          "median": 168.5,
+          "samples": [
+            168.5,
+            184.21,
+            166.79,
+            184.95,
+            164.15,
+            167.19,
+            187.16,
+            168.95,
+            166.5
+          ]
+        },
+        "30000": {
+          "median": 456.97,
+          "samples": [
+            447.02,
+            466.63,
+            460.61,
+            456.97,
+            450.71,
+            452.74,
+            478.68,
+            453.77,
+            458.3
+          ]
+        }
+      },
+      "centered": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.5158,
+          "guessRecallAtHumanCount": 0.5151,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5916,
+          "exactTargetSetAccuracy": 0.5308,
+          "avoidWordRate": 0.0983,
+          "pairwiseTargetAccuracy": 0.8659
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5431,
+          "exactTargetSetAccuracy": 0.2982,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8365
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4031,
+          "guessRecallAtHumanCount": 0.6075,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6283,
+          "exactTargetSetAccuracy": 0.195,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8217
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4435,
+          "guessRecallAtHumanCount": 0.6372,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6575,
+          "exactTargetSetAccuracy": 0.2325,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8438
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3431,
+          "guessRecallAtHumanCount": 0.4108,
+          "goodWordRateAtHumanCount": 0.7269,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "raw": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.5031,
+          "guessRecallAtHumanCount": 0.5026,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5757,
+          "exactTargetSetAccuracy": 0.5155,
+          "avoidWordRate": 0.107,
+          "pairwiseTargetAccuracy": 0.8602
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.542,
+          "exactTargetSetAccuracy": 0.2933,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8303
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3687,
+          "guessRecallAtHumanCount": 0.5823,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6008,
+          "exactTargetSetAccuracy": 0.1875,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7889
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4263,
+          "guessRecallAtHumanCount": 0.6088,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6242,
+          "exactTargetSetAccuracy": 0.1975,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8022
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3341,
+          "guessRecallAtHumanCount": 0.394,
+          "goodWordRateAtHumanCount": 0.7035,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "historicalGate": false
+    },
+    "a8m-128": {
+      "encoder": {
+        "inputHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "provider": "local",
+        "model": "a8m-128",
+        "dimensions": 128,
+        "runtime": "ONNX Runtime CPU 3 threads",
+        "revision": "c721113d59a1d91b447450324f51c4b3332c924a",
+        "latencyMs": {
+          "1": [
+            0.5355,
+            0.5858
+          ],
+          "25": [
+            2.7217,
+            3.1351
+          ]
+        },
+        "loadSec": 0.311,
+        "termsSec": 3.017,
+        "bytes": [
+          34363442,
+          130099079
+        ],
+        "hash": "ee5223c7e6a9364612d38a55411e146b28ef30318c3675e5349e72fa40e3be46"
+      },
+      "analysis": {
+        "3000": {
+          "median": 56.67,
+          "samples": [
+            56.67,
+            66.6,
+            52.86,
+            59.58,
+            50.45,
+            57.62,
+            61.35,
+            55.03,
+            52.53
+          ]
+        },
+        "10000": {
+          "median": 136.49,
+          "samples": [
+            136.49,
+            153.63,
+            134,
+            150.59,
+            132.06,
+            134.53,
+            145,
+            148.97,
+            133.25
+          ]
+        },
+        "30000": {
+          "median": 358.22,
+          "samples": [
+            345.23,
+            364.48,
+            366.18,
+            368.58,
+            356.18,
+            347.83,
+            358.22,
+            351.65,
+            358.35
+          ]
+        }
+      },
+      "centered": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.4946,
+          "guessRecallAtHumanCount": 0.4951,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5698,
+          "exactTargetSetAccuracy": 0.5077,
+          "avoidWordRate": 0.1035,
+          "pairwiseTargetAccuracy": 0.8611
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5362,
+          "exactTargetSetAccuracy": 0.2911,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.827
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3846,
+          "guessRecallAtHumanCount": 0.5845,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5983,
+          "exactTargetSetAccuracy": 0.1575,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8055
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4431,
+          "guessRecallAtHumanCount": 0.6142,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6317,
+          "exactTargetSetAccuracy": 0.195,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8344
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3093,
+          "guessRecallAtHumanCount": 0.3987,
+          "goodWordRateAtHumanCount": 0.7203,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "raw": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.4834,
+          "guessRecallAtHumanCount": 0.4847,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5587,
+          "exactTargetSetAccuracy": 0.4984,
+          "avoidWordRate": 0.1065,
+          "pairwiseTargetAccuracy": 0.8569
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5167,
+          "exactTargetSetAccuracy": 0.2751,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.822
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3796,
+          "guessRecallAtHumanCount": 0.5586,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5725,
+          "exactTargetSetAccuracy": 0.1675,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7822
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4087,
+          "guessRecallAtHumanCount": 0.5902,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6042,
+          "exactTargetSetAccuracy": 0.1675,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7998
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.307,
+          "guessRecallAtHumanCount": 0.3853,
+          "goodWordRateAtHumanCount": 0.7041,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "historicalGate": false
+    },
+    "a8m-256": {
+      "encoder": {
+        "inputHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "provider": "local",
+        "model": "a8m-256",
+        "dimensions": 256,
+        "runtime": "ONNX Runtime CPU 3 threads",
+        "revision": "c721113d59a1d91b447450324f51c4b3332c924a",
+        "latencyMs": {
+          "1": [
+            0.5355,
+            0.5858
+          ],
+          "25": [
+            2.7217,
+            3.1351
+          ]
+        },
+        "loadSec": 0.311,
+        "termsSec": 3.017,
+        "bytes": [
+          34363442,
+          130099079
+        ],
+        "hash": "dd31beecec4c420294c4abeb1802ab738e08f2339a060faeb10a982e6285df79"
+      },
+      "analysis": {
+        "3000": {
+          "median": 59.16,
+          "samples": [
+            59.16,
+            70.37,
+            54.86,
+            64.22,
+            53.99,
+            60.31,
+            65.33,
+            58.34,
+            56.56
+          ]
+        },
+        "10000": {
+          "median": 156.42,
+          "samples": [
+            156.42,
+            173.66,
+            147.58,
+            158.31,
+            147.86,
+            149.81,
+            158.33,
+            157.54,
+            148.51
+          ]
+        },
+        "30000": {
+          "median": 401.1,
+          "samples": [
+            392.99,
+            423.52,
+            395.83,
+            425.01,
+            400.6,
+            401.1,
+            401.99,
+            399.49,
+            427.07
+          ]
+        }
+      },
+      "centered": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.5136,
+          "guessRecallAtHumanCount": 0.5124,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.586,
+          "exactTargetSetAccuracy": 0.5262,
+          "avoidWordRate": 0.0988,
+          "pairwiseTargetAccuracy": 0.8634
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5404,
+          "exactTargetSetAccuracy": 0.296,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8352
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4016,
+          "guessRecallAtHumanCount": 0.6051,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6217,
+          "exactTargetSetAccuracy": 0.2,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8182
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4366,
+          "guessRecallAtHumanCount": 0.6311,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6583,
+          "exactTargetSetAccuracy": 0.2275,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.845
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3273,
+          "guessRecallAtHumanCount": 0.4076,
+          "goodWordRateAtHumanCount": 0.7181,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "raw": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.4997,
+          "guessRecallAtHumanCount": 0.4997,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5728,
+          "exactTargetSetAccuracy": 0.5128,
+          "avoidWordRate": 0.1052,
+          "pairwiseTargetAccuracy": 0.8588
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5256,
+          "exactTargetSetAccuracy": 0.272,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8286
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3824,
+          "guessRecallAtHumanCount": 0.579,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.595,
+          "exactTargetSetAccuracy": 0.1775,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.7903
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.422,
+          "guessRecallAtHumanCount": 0.6081,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.615,
+          "exactTargetSetAccuracy": 0.175,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8041
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3205,
+          "guessRecallAtHumanCount": 0.3974,
+          "goodWordRateAtHumanCount": 0.7039,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "historicalGate": false
+    },
+    "a25m": {
+      "encoder": {
+        "inputHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "provider": "local",
+        "model": "a25m",
+        "dimensions": 384,
+        "runtime": "ONNX Runtime CPU 3 threads",
+        "revision": "44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c",
+        "latencyMs": {
+          "1": [
+            1.9108,
+            1.967
+          ],
+          "25": [
+            8.3336,
+            10.0175
+          ]
+        },
+        "loadSec": 0.382,
+        "termsSec": 10.081,
+        "bytes": [
+          34363442,
+          199300251
+        ],
+        "hash": "9633b7dd01c37c18efb4e66dabcad0966c31f02675f1366ed63a57e89e7f9375"
+      },
+      "analysis": {
+        "3000": {
+          "median": 60.6,
+          "samples": [
+            55.61,
+            67.42,
+            61.3,
+            68.77,
+            55.76,
+            59.24,
+            68.72,
+            60.6,
+            57.07
+          ]
+        },
+        "10000": {
+          "median": 173.3,
+          "samples": [
+            170.46,
+            189.77,
+            174.85,
+            179.27,
+            166.96,
+            166.96,
+            176.57,
+            173.3,
+            167.74
+          ]
+        },
+        "30000": {
+          "median": 471.8,
+          "samples": [
+            455.4,
+            476.41,
+            471.8,
+            477.34,
+            474.29,
+            463.32,
+            471.47,
+            462.84,
+            483.99
+          ]
+        }
+      },
+      "centered": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.5121,
+          "guessRecallAtHumanCount": 0.5134,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5883,
+          "exactTargetSetAccuracy": 0.5269,
+          "avoidWordRate": 0.0945,
+          "pairwiseTargetAccuracy": 0.8666
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5253,
+          "exactTargetSetAccuracy": 0.2849,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8337
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3991,
+          "guessRecallAtHumanCount": 0.6271,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6425,
+          "exactTargetSetAccuracy": 0.2,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8402
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4486,
+          "guessRecallAtHumanCount": 0.6495,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6833,
+          "exactTargetSetAccuracy": 0.2625,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8636
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3273,
+          "guessRecallAtHumanCount": 0.4312,
+          "goodWordRateAtHumanCount": 0.7331,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "raw": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.4973,
+          "guessRecallAtHumanCount": 0.5009,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.572,
+          "exactTargetSetAccuracy": 0.5094,
+          "avoidWordRate": 0.1015,
+          "pairwiseTargetAccuracy": 0.8591
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.4927,
+          "exactTargetSetAccuracy": 0.2231,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8195
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3816,
+          "guessRecallAtHumanCount": 0.5927,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6092,
+          "exactTargetSetAccuracy": 0.175,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8177
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4327,
+          "guessRecallAtHumanCount": 0.6344,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6567,
+          "exactTargetSetAccuracy": 0.2225,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8285
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.307,
+          "guessRecallAtHumanCount": 0.4274,
+          "goodWordRateAtHumanCount": 0.7114,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "historicalGate": true
+    },
+    "a25m-128": {
+      "encoder": {
+        "inputHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "provider": "local",
+        "model": "a25m-128",
+        "dimensions": 128,
+        "runtime": "ONNX Runtime CPU 3 threads",
+        "revision": "44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c",
+        "latencyMs": {
+          "1": [
+            1.9108,
+            1.967
+          ],
+          "25": [
+            8.3336,
+            10.0175
+          ]
+        },
+        "loadSec": 0.382,
+        "termsSec": 10.081,
+        "bytes": [
+          34363442,
+          199300251
+        ],
+        "hash": "ee244138d976811249107a0576480fd1199f27e2aee34774c841efde20a9d84a"
+      },
+      "analysis": {
+        "3000": {
+          "median": 55.84,
+          "samples": [
+            53.07,
+            62.45,
+            55.59,
+            62.18,
+            49.87,
+            55.37,
+            61.3,
+            56.54,
+            55.84
+          ]
+        },
+        "10000": {
+          "median": 142.88,
+          "samples": [
+            141.7,
+            154.38,
+            143.98,
+            149.27,
+            135.54,
+            137.92,
+            143.46,
+            142.88,
+            140.83
+          ]
+        },
+        "30000": {
+          "median": 364.54,
+          "samples": [
+            362.62,
+            370.34,
+            364.54,
+            381.04,
+            378.84,
+            362.72,
+            364.24,
+            411.02,
+            361.02
+          ]
+        }
+      },
+      "centered": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.497,
+          "guessRecallAtHumanCount": 0.4965,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5714,
+          "exactTargetSetAccuracy": 0.5085,
+          "avoidWordRate": 0.1013,
+          "pairwiseTargetAccuracy": 0.8633
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5313,
+          "exactTargetSetAccuracy": 0.3053,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8337
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3881,
+          "guessRecallAtHumanCount": 0.6076,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6292,
+          "exactTargetSetAccuracy": 0.1675,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.824
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4529,
+          "guessRecallAtHumanCount": 0.6419,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6592,
+          "exactTargetSetAccuracy": 0.225,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8536
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3431,
+          "guessRecallAtHumanCount": 0.4127,
+          "goodWordRateAtHumanCount": 0.7044,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "raw": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.4889,
+          "guessRecallAtHumanCount": 0.4902,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5605,
+          "exactTargetSetAccuracy": 0.4985,
+          "avoidWordRate": 0.1005,
+          "pairwiseTargetAccuracy": 0.8574
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5016,
+          "exactTargetSetAccuracy": 0.2556,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8204
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3687,
+          "guessRecallAtHumanCount": 0.5775,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5967,
+          "exactTargetSetAccuracy": 0.155,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.806
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4138,
+          "guessRecallAtHumanCount": 0.6128,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.63,
+          "exactTargetSetAccuracy": 0.1925,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8197
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3183,
+          "guessRecallAtHumanCount": 0.4088,
+          "goodWordRateAtHumanCount": 0.7013,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "historicalGate": false
+    },
+    "a25m-256": {
+      "encoder": {
+        "inputHash": "024a60e98f3128c315e32d9511ca3c083cf64a3cc8b3f917befe175fa22577d6",
+        "provider": "local",
+        "model": "a25m-256",
+        "dimensions": 256,
+        "runtime": "ONNX Runtime CPU 3 threads",
+        "revision": "44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c",
+        "latencyMs": {
+          "1": [
+            1.9108,
+            1.967
+          ],
+          "25": [
+            8.3336,
+            10.0175
+          ]
+        },
+        "loadSec": 0.382,
+        "termsSec": 10.081,
+        "bytes": [
+          34363442,
+          199300251
+        ],
+        "hash": "9247d9772d1129dc54a1c2bb45d0fee0b742a1f7a86cce14fb98cdf200f80d20"
+      },
+      "analysis": {
+        "3000": {
+          "median": 57.05,
+          "samples": [
+            53.43,
+            65.34,
+            57.05,
+            65.23,
+            53.7,
+            56.21,
+            64.03,
+            57.79,
+            56.19
+          ]
+        },
+        "10000": {
+          "median": 156.35,
+          "samples": [
+            151.45,
+            166.33,
+            157.47,
+            162.21,
+            156.35,
+            152.14,
+            158.52,
+            155.71,
+            155.13
+          ]
+        },
+        "30000": {
+          "median": 422.39,
+          "samples": [
+            407.89,
+            422.39,
+            417.16,
+            438.02,
+            422.95,
+            407.14,
+            425.75,
+            414.25,
+            422.92
+          ]
+        }
+      },
+      "centered": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.5078,
+          "guessRecallAtHumanCount": 0.5092,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5823,
+          "exactTargetSetAccuracy": 0.521,
+          "avoidWordRate": 0.0979,
+          "pairwiseTargetAccuracy": 0.8643
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5256,
+          "exactTargetSetAccuracy": 0.2916,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8316
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4041,
+          "guessRecallAtHumanCount": 0.6243,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6458,
+          "exactTargetSetAccuracy": 0.2025,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.836
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4538,
+          "guessRecallAtHumanCount": 0.6442,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6758,
+          "exactTargetSetAccuracy": 0.2475,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8557
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3476,
+          "guessRecallAtHumanCount": 0.4245,
+          "goodWordRateAtHumanCount": 0.7179,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "raw": {
+        "culturalCodes": {
+          "scoredGuessTurns": 7625,
+          "scoredTargetTurns": 7703,
+          "firstGuessAccuracy": 0.496,
+          "guessRecallAtHumanCount": 0.498,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.57,
+          "exactTargetSetAccuracy": 0.508,
+          "avoidWordRate": 0.1015,
+          "pairwiseTargetAccuracy": 0.8569
+        },
+        "connector": {
+          "scoredGuessTurns": 0,
+          "scoredTargetTurns": 2250,
+          "firstGuessAccuracy": null,
+          "guessRecallAtHumanCount": null,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.5064,
+          "exactTargetSetAccuracy": 0.2538,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8195
+        },
+        "strategyHumanClues": {
+          "scoredGuessTurns": 4009,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.3804,
+          "guessRecallAtHumanCount": 0.5858,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6067,
+          "exactTargetSetAccuracy": 0.175,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8138
+        },
+        "strategyGptClues": {
+          "scoredGuessTurns": 2327,
+          "scoredTargetTurns": 400,
+          "firstGuessAccuracy": 0.4435,
+          "guessRecallAtHumanCount": 0.632,
+          "goodWordRateAtHumanCount": null,
+          "targetRecallAtCount": 0.6517,
+          "exactTargetSetAccuracy": 0.2275,
+          "avoidWordRate": 0,
+          "pairwiseTargetAccuracy": 0.8283
+        },
+        "cooccurrence": {
+          "scoredGuessTurns": 443,
+          "scoredTargetTurns": 0,
+          "firstGuessAccuracy": 0.3251,
+          "guessRecallAtHumanCount": 0.4082,
+          "goodWordRateAtHumanCount": 0.7035,
+          "targetRecallAtCount": null,
+          "exactTargetSetAccuracy": null,
+          "avoidWordRate": null,
+          "pairwiseTargetAccuracy": null
+        }
+      },
+      "historicalGate": false
+    }
+  },
+  "play": {
+    "base": {
+      "fingerprint": "f9bf434cf1bef684fda7e7f6c76813a46ec8b5db04d846c5a2ca3872dec1c3fd",
+      "calibration": {
+        "scale": 1,
+        "offset": 0
+      },
+      "correctCardsPerTurn": 1,
+      "wrongTeamHits": 7,
+      "neutralHits": 22,
+      "assassinHits": 2,
+      "forcedProgressGuesses": 0,
+      "meanTurnsPerGame": 14.35,
+      "multiClueRate": 0.547038
+    },
+    "a8m": {
+      "fingerprint": "91a2cc87b3443ea0e6ea4c58acb4496566c8b9542f989d1a463c2349faad8ca3",
+      "calibration": {
+        "scale": 1.1693953,
+        "offset": 0.01105821
+      },
+      "correctCardsPerTurn": 0.568807,
+      "wrongTeamHits": 43,
+      "neutralHits": 56,
+      "assassinHits": 9,
+      "forcedProgressGuesses": 8,
+      "meanTurnsPerGame": 16.35,
+      "multiClueRate": 0.559633,
+      "pairedDelta": {
+        "estimate": -0.431193,
+        "lower": -0.527221,
+        "upper": -0.331594
+      },
+      "verdict": "block"
+    },
+    "a8m-128": {
+      "fingerprint": "706cbcddcf55a760112954e66692a2c4239de4aa5eb7e3624c3e239ee7e8f72b",
+      "calibration": {
+        "scale": 0.84130868,
+        "offset": 0.01230911
+      },
+      "correctCardsPerTurn": 0.617647,
+      "wrongTeamHits": 34,
+      "neutralHits": 60,
+      "assassinHits": 10,
+      "forcedProgressGuesses": 3,
+      "meanTurnsPerGame": 17,
+      "multiClueRate": 0.494118,
+      "pairedDelta": {
+        "estimate": -0.382353,
+        "lower": -0.452703,
+        "upper": -0.301863
+      },
+      "verdict": "block"
+    },
+    "static256": {
+      "fingerprint": "10ecdd9efee1a3c231157acc8eace16265f964f4eb198949416d817941431cac",
+      "calibration": {
+        "scale": 1.31172168,
+        "offset": 0.01268417
+      },
+      "correctCardsPerTurn": 0.765472,
+      "wrongTeamHits": 27,
+      "neutralHits": 43,
+      "assassinHits": 5,
+      "forcedProgressGuesses": 1,
+      "meanTurnsPerGame": 15.35,
+      "multiClueRate": 0.361564,
+      "pairedDelta": {
+        "estimate": -0.234528,
+        "lower": -0.307517,
+        "upper": -0.155104
+      },
+      "verdict": "block"
+    },
+    "a25m": {
+      "fingerprint": "0a527d58088f67b663a953a8aff08fdd9b20878a4af5d2292c69a9f47bc188eb",
+      "calibration": {
+        "scale": 1.26843285,
+        "offset": 0.02386901
+      },
+      "correctCardsPerTurn": 0.585209,
+      "wrongTeamHits": 55,
+      "neutralHits": 58,
+      "assassinHits": 8,
+      "forcedProgressGuesses": 3,
+      "meanTurnsPerGame": 15.55,
+      "multiClueRate": 0.813505,
+      "pairedDelta": {
+        "estimate": -0.414791,
+        "lower": -0.492936,
+        "upper": -0.330714
+      },
+      "verdict": "block"
+    }
+  }
+}
