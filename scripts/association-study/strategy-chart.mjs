@@ -23,6 +23,19 @@ const links = read("combination").results.openings;
 const earlier = read("strategy-games").duel;
 const fresh = read("cohere-duels").competition.matched;
 const planner = read("partner-games").duel;
+const screen = read("clue-screen");
+assert.deepEqual(screen.diagnostic.names, ["cohere-v4", "mpnet-base", "voyage-4-large"]);
+assert.equal(screen.boards, 256);
+const ownerNames = {four:"Four", hybrid:"Hybrid", standalone:"Standalone", union:"Both lists"};
+const clueRows = Object.fromEntries(screen.diagnostic.names.map(id => {
+  const {profiles, comparisons} = screen.games[id];
+  return [id, Object.entries(ownerNames).map(([key, name]) => {
+    const {rate, vet, multi, early, meanTurns, games} = profiles[key];
+    assert.equal(games, screen.boards);
+    const difference = key === "four" ? null : comparisons[key+"-four"].deltas.correctCardsPerTurn;
+    return {name, rate, vet, multi, early, meanTurns, difference, ms:screen.timings[key].median};
+  })];
+}));
 const policies = ["bge-small", "plan-greedy", "plan-wide"];
 const partners = ["mpnet-base", "voyage-4-large-1024-expanded", "cohere/embed-v4.0"];
 const sizes = Object.keys(sweep.measured).map(Number);
@@ -231,6 +244,61 @@ function render(d) {
   showWins();
 }
 
+function renderClues(rows) {
+  const $ = id => document.getElementById(id);
+  const percent = x => (100*x).toFixed(1)+"%";
+  const metrics = {
+    rate:[1.2, x=>x.toFixed(3)],
+    meanTurns:[18, x=>x.toFixed(2)],
+    multi:[1, percent],
+    early:[1, percent],
+  };
+  const signed = n => (n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(4);
+  function draw() {
+    const metric = $("clueMetric").value;
+    const [max,format] = metrics[metric];
+    const group = rows[$("cluePartner").value];
+    $("clueResults").innerHTML=group.map(({name,vet,...row},i) =>
+      '<div class="clueRow"><span>'+name+'</span><div class="track" aria-hidden="true">'+
+      '<i class="bar" style="background:var(--'+["best","mid","base","best"][i]+');width:'+
+      (row[metric]*100/max)+'%"></i></div><b>'+format(row[metric])+'</b><strong>'+vet+'</strong></div>'
+    ).join("");
+    $("clueDiffs").innerHTML=group.map(({name,difference,ms})=>
+      '<tr><th scope="row">'+name+'</th><td>'+(difference?signed(difference.estimate):"Base")+
+      '</td><td>'+(difference?signed(difference.lower)+" to "+signed(difference.upper):"n/a")+
+      '</td><td>'+ms.toFixed(2)+'</td></tr>'
+    ).join("");
+    $("clueScale").textContent="0 to "+(max===1?"100%":max);
+    const delta=group[1].difference;
+    $("clueLead").textContent=delta.upper>=0
+      ? "With MPNet guessing, Four and hybrid were too close to call."
+      : "Four gained "+(-delta.estimate).toFixed(3)+" correct cards per turn over hybrid.";
+    $("clueRisk").textContent="Standalone lost "+group[2].vet+" games to the Vet, compared with "+group[0].vet+" for Four.";
+  }
+  $("cluePartner").onchange=draw;
+  $("clueMetric").onchange=draw;
+  draw();
+}
+
+const clueSection = `<section id="clues">
+<header><h2>2a · Who should choose the clue?</h2>
+<select id="cluePartner" aria-label="Simulated guesser"><option value="cohere-v4">Cohere v4</option><option value="mpnet-base">MPNet</option><option value="voyage-4-large">Voyage 4</option></select></header>
+<p class="intro">Hybrid lets Combined + SWOW suggest clues and Four judge them. Standalone uses Combined + SWOW for both steps.</p>
+<div class="clueAxis"><select id="clueMetric" aria-label="Clue generation metric"><option value="rate">Correct cards per turn</option><option value="multi">Multi-card clues</option><option value="early">Early passes</option><option value="meanTurns">Turns per game</option></select><span id="clueScale"></span><span>Vet losses</span></div>
+<div id="clueResults" class="rows" aria-live="polite"></div>
+<p class="intro" aria-live="polite"><strong id="clueLead"></strong> <span id="clueRisk"></span></p>
+<p>30,000 clues · 256 paired games per row. Both teams used the selected guesser. A Vet loss ends the game early, so fewer turns can mean more mistakes.</p>
+<details class="trial"><summary>How the strategies work</summary>
+<p><b>Four</b> finds clues and checks them against four predicted guessers. Each model can flag a dangerous link to the Vet.</p>
+<p><b>Hybrid</b> uses Combined + SWOW to suggest clues and target groups. Four makes the final call. Only two of 512 opening clues came from outside Four’s shortlist.</p>
+<p><b>Standalone</b> uses Combined + SWOW for both decisions. Its scores combine the two Google embeddings, word links, a learned correction and human associations. A good match to one card can still lead to an unsafe group.</p>
+<p><b>Both lists</b> gives Four both sets of suggestions. It chose the same opening clues and counts as Four on all 512 boards. Searching both took nearly twice as long.</p></details>
+<details class="trial"><summary>Paired changes and search time</summary>
+<table aria-label="Correct cards per turn relative to Four and warm search latency"><thead><tr><th>Strategy</th><th>Change</th><th>95% interval</th><th>ms</th></tr></thead><tbody id="clueDiffs"></tbody></table>
+<p>Change in correct cards per turn versus Four. Intervals use 10,000 resamples of the same boards. Time measures the median warm opening search on 64 boards with precomputed tables, excluding startup.</p></details>
+</section>
+<script>(${renderClues.toString()})(${JSON.stringify(clueRows).replaceAll("<","\\u003c")});</script>`;
+
 const style = `
 :root{color-scheme:light dark;--base:var(--chart-3,#697486);--mid:var(--chart-2,#8471bf);--best:var(--chart-1,#107f73);--loss:var(--destructive,#c34844);--hair:var(--border,rgba(130,138,150,.29));--dim:var(--muted-foreground,#606d7a)}
 @media(prefers-color-scheme:dark){:root{--dim:var(--muted-foreground,#a7b3c2);--base:var(--chart-3,#90a2b9);--mid:var(--chart-2,#bba4fa);--best:var(--chart-1,#59c9ad)}}
@@ -238,7 +306,7 @@ const style = `
 body{margin:0;color:var(--foreground,CanvasText);font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
 main{max-width:866px;margin:auto}
 section{padding:10px 0 15px}
-section+section{border-top:1px solid var(--hair);padding-top:17px}
+main>section:not(:first-child){border-top:1px solid var(--hair);padding-top:17px}
 h2{font-size:16px;line-height:1.35;letter-spacing:-.3px;font-weight:650;margin:0}
 p,small,.fine{color:var(--dim);font-size:12px;line-height:1.45;margin:6px 0 0}
 .intro{font-size:13px;color:inherit;margin:7px 0 10px}
@@ -282,6 +350,20 @@ table{width:100%;font-size:12px;border-collapse:collapse;font-variant-numeric:ta
 th,td{text-align:right;font-weight:550;padding:6px 3px;border-bottom:1px solid var(--hair)}
 th:first-child{text-align:left;padding-left:0}td:last-child{font-weight:750}
 thead th,tbody small{color:var(--dim);font-size:11px}tbody small{display:block;font-weight:450;margin:0}
+.clueAxis,.clueRow{display:grid;align-items:center;gap:8px;grid-template-columns:89px 1fr 54px 60px;font-size:13px}
+.clueAxis{font-size:11px;color:var(--dim)}
+.clueAxis select{grid-column:span 2;justify-self:start;max-width:100%;color:var(--foreground,CanvasText)}
+.clueRow .track{height:9px}
+.clueRow strong,.clueRow b,.clueAxis span{text-align:right}
+.clueRow strong{font-weight:550}
+#clueResults{gap:14px}
+#clueScale{white-space:nowrap}
+#clues .trial summary{line-height:1.45;min-height:44px;padding:12px 0}
+#clues .trial{border-top:1px solid var(--hair);margin:8px 0 0}
+#clues .trial+.trial{margin-top:0}
+#clues .trial[open]{padding-bottom:10px}
+#clues .trial p{margin:0 0 8px;max-width:76ch}
+@media(max-width:480px){.clueAxis,.clueRow{grid-template-columns:75px 1fr 51px 44px;gap:5px;font-size:12px}.clueAxis{font-size:11px}.clueAxis select{font-size:12px}#clueScale{font-size:10px}.clueAxis span{white-space:normal}#clues table{font-size:11px}}
 .scale{display:flex;justify-content:space-between;font-size:10px;color:var(--dim)}
 #winAxis,#humanAxis{margin:12px 0 -7px}
 .contest{grid-template-columns:minmax(104px,23%) 1fr 60px 110px}
@@ -315,6 +397,7 @@ const html = `<!doctype html>
 <p>1,024 games per row, swapping colors on 512 boards. The center mark is 50%. Ranges show 95% intervals by board.</p>
 <p id="duelScope"></p>
 </section>
+${clueSection}
 <section id="interpretation">
 <header><h2>3 · Interpreting recorded human clues</h2>
 <select id="peopleMetric" aria-label="Human replay metric"><option value="recall">Target recall</option><option value="multi">Multi-target recall</option><option value="firstAgreement">First guess agreement</option><option value="avoid">Black card in top picks</option></select></header>

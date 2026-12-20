@@ -119,7 +119,7 @@ These are forced opening turns. Error counts sum over 1,536 decisions per method
 
 The [frozen screen](clue-protocol.json) separated finding a clue from deciding whether to give it. Each search considered the same 30,000 English clues. It excluded illegal and repeated clues before retaining 64 candidates for each number from one through four. A candidate includes its intended cards. For the same board state and history, both new policies saw the same proposals before any safety veto. Later turns could diverge. The judge estimates how many friendly cards a Pet will pick before a miss. Any of its models can veto a clue that looks too close to the Vet.
 
-**2e.1. Complete games** · Cohere was the primary guesser. Each row covers the same 256 fresh boards with one strategy playing both teams. Wrong, neutral and Vet are counts. A pass before the declared number counts once per turn.
+**2e.1. Complete games** · Cohere was the primary guesser. Each row covers the same 256 fresh boards with one strategy playing both teams. Wrong, neutral and Vet are counts. A pass before the declared number counts once per turn. [Change the guesser or metric in the interactive chart](strategy-results.html#clues).
 
 | Proposes → judges | Correct/turn ↑ | Paired change vs Four, 95% interval | Turns/game | Multi-card | Early pass | Wrong | Neutral | Vet |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -142,6 +142,8 @@ With the same Combined + SWOW proposals, switching to Four's judge gained **0.07
 | Four proposes, Combined + SWOW judges | 1.127 | 0.949 | 1.151 | 1.079 |
 | Combined alone without SWOW | 1.040 | 0.880 | 1.097 | 0.932 |
 | Combined without SWOW proposes, Four judges | 1.130 | 1.056 | 1.139 | 1.187 |
+
+Hybrid trailed Four by 0.018 correct cards per turn with Voyage [0.008, 0.028]. MPNet’s gap of 0.003 [−0.007, +0.012] was too small to call.
 
 Pooling the three external partners gives **1.123, 1.108 and 1.010** correct/turn for Four, hybrid and standalone. With normal passing, hybrid beat standalone by 0.099 [0.085, 0.112]. Their Vet counts were **4, 6 and 94** per 768 games. The standalone games that ended on the Vet averaged 8.70 turns. Its games ending by clearing cards averaged 13.86 turns versus Four's 13.62. This descriptive split explains why counting all short games as a success is misleading.
 

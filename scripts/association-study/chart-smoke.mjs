@@ -6,6 +6,7 @@ import { chromium, webkit } from "playwright";
 const directory = new URL("../../docs/evaluations/association-study/", import.meta.url);
 const file = new URL("strategy-results.html",directory);
 const { measured } = JSON.parse(readFileSync(new URL("vocabulary-games.json",directory)));
+const screen = JSON.parse(readFileSync(new URL("clue-screen.json",directory)));
 for (const engine of [chromium,webkit]) {
   const b = await engine.launch();
   try {
@@ -44,6 +45,27 @@ for (const engine of [chromium,webkit]) {
           }
         }
       }
+      await p.locator("#clues summary").first().click();
+      await p.locator("#clues summary").last().click();
+      const modes = ["four", "hybrid", "standalone", "union"];
+      for (const name of screen.diagnostic.names) {
+        await p.selectOption("#cluePartner", name);
+        const { profiles, comparisons } = screen.games[name];
+        for (const metric of ["multi", "early", "meanTurns", "rate"]) {
+          await p.selectOption("#clueMetric", metric);
+          await fits();
+          const format = x => ["multi","early"].includes(metric)
+            ? (x*100).toFixed(1)+"%" : x.toFixed(metric === "rate" ? 3 : 2);
+          assert.deepEqual(await p.locator("#clueResults b").allTextContents(),
+            modes.map(key=>format(profiles[key][metric])));
+          assert.deepEqual(await p.locator("#clueResults strong").allTextContents(),
+            modes.map(key=>String(profiles[key].vet)));
+        }
+        const diff = comparisons["hybrid-four"].deltas.correctCardsPerTurn;
+        const cell = p.locator("#clueDiffs tr").nth(1).locator("td").first();
+        assert.equal(await cell.innerText(),diff.estimate.toFixed(4).replace("-","−"));
+        assert.equal(await p.locator("#clueDiffs tr").count(),4);
+      }
       for (const metric of ["firstAgreement","multi","avoid","recall"]) {
         await p.selectOption("#peopleMetric",metric);
         await fits();
@@ -56,7 +78,7 @@ for (const engine of [chromium,webkit]) {
         assert.equal(await p.locator("#stops .row b").nth(2).innerText(),value);
       }
       assert.equal(await p.locator("#fallback").innerText(),"74.82%");
-      const toggle=p.locator(".trial summary");
+      const toggle=p.locator("#decisions .trial summary");
       await toggle.click();
       for (const [clue,answer] of Object.entries({apple:"PIE",orbit:"SATELLITE",bat:"PITCH",royal:"CROWN"})) {
         await p.selectOption("#trialClue",clue);
@@ -77,7 +99,7 @@ for (const engine of [chromium,webkit]) {
       await p.selectOption("#role","owner");
       assert.equal(await p.locator("#duels .row").count(),5);
       assert.deepEqual(errors,[]);
-      console.log(engine.name(),width,"7 metrics, all tiers, 4 human and 4 decision measures OK");
+      console.log(engine.name(),width,"7 metrics, all tiers, 3 clue partners, 4 human and 4 decision measures OK");
       await ctx.close();
     }
   } finally {await b.close();}

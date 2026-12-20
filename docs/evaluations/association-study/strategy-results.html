@@ -7,7 +7,7 @@
 body{margin:0;color:var(--foreground,CanvasText);font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
 main{max-width:866px;margin:auto}
 section{padding:10px 0 15px}
-section+section{border-top:1px solid var(--hair);padding-top:17px}
+main>section:not(:first-child){border-top:1px solid var(--hair);padding-top:17px}
 h2{font-size:16px;line-height:1.35;letter-spacing:-.3px;font-weight:650;margin:0}
 p,small,.fine{color:var(--dim);font-size:12px;line-height:1.45;margin:6px 0 0}
 .intro{font-size:13px;color:inherit;margin:7px 0 10px}
@@ -51,6 +51,20 @@ table{width:100%;font-size:12px;border-collapse:collapse;font-variant-numeric:ta
 th,td{text-align:right;font-weight:550;padding:6px 3px;border-bottom:1px solid var(--hair)}
 th:first-child{text-align:left;padding-left:0}td:last-child{font-weight:750}
 thead th,tbody small{color:var(--dim);font-size:11px}tbody small{display:block;font-weight:450;margin:0}
+.clueAxis,.clueRow{display:grid;align-items:center;gap:8px;grid-template-columns:89px 1fr 54px 60px;font-size:13px}
+.clueAxis{font-size:11px;color:var(--dim)}
+.clueAxis select{grid-column:span 2;justify-self:start;max-width:100%;color:var(--foreground,CanvasText)}
+.clueRow .track{height:9px}
+.clueRow strong,.clueRow b,.clueAxis span{text-align:right}
+.clueRow strong{font-weight:550}
+#clueResults{gap:14px}
+#clueScale{white-space:nowrap}
+#clues .trial summary{line-height:1.45;min-height:44px;padding:12px 0}
+#clues .trial{border-top:1px solid var(--hair);margin:8px 0 0}
+#clues .trial+.trial{margin-top:0}
+#clues .trial[open]{padding-bottom:10px}
+#clues .trial p{margin:0 0 8px;max-width:76ch}
+@media(max-width:480px){.clueAxis,.clueRow{grid-template-columns:75px 1fr 51px 44px;gap:5px;font-size:12px}.clueAxis{font-size:11px}.clueAxis select{font-size:12px}#clueScale{font-size:10px}.clueAxis span{white-space:normal}#clues table{font-size:11px}}
 .scale{display:flex;justify-content:space-between;font-size:10px;color:var(--dim)}
 #winAxis,#humanAxis{margin:12px 0 -7px}
 .contest{grid-template-columns:minmax(104px,23%) 1fr 60px 110px}
@@ -81,6 +95,58 @@ thead th,tbody small{color:var(--dim);font-size:11px}tbody small{display:block;f
 <p>1,024 games per row, swapping colors on 512 boards. The center mark is 50%. Ranges show 95% intervals by board.</p>
 <p id="duelScope"></p>
 </section>
+<section id="clues">
+<header><h2>2a · Who should choose the clue?</h2>
+<select id="cluePartner" aria-label="Simulated guesser"><option value="cohere-v4">Cohere v4</option><option value="mpnet-base">MPNet</option><option value="voyage-4-large">Voyage 4</option></select></header>
+<p class="intro">Hybrid lets Combined + SWOW suggest clues and Four judge them. Standalone uses Combined + SWOW for both steps.</p>
+<div class="clueAxis"><select id="clueMetric" aria-label="Clue generation metric"><option value="rate">Correct cards per turn</option><option value="multi">Multi-card clues</option><option value="early">Early passes</option><option value="meanTurns">Turns per game</option></select><span id="clueScale"></span><span>Vet losses</span></div>
+<div id="clueResults" class="rows" aria-live="polite"></div>
+<p class="intro" aria-live="polite"><strong id="clueLead"></strong> <span id="clueRisk"></span></p>
+<p>30,000 clues · 256 paired games per row. Both teams used the selected guesser. A Vet loss ends the game early, so fewer turns can mean more mistakes.</p>
+<details class="trial"><summary>How the strategies work</summary>
+<p><b>Four</b> finds clues and checks them against four predicted guessers. Each model can flag a dangerous link to the Vet.</p>
+<p><b>Hybrid</b> uses Combined + SWOW to suggest clues and target groups. Four makes the final call. Only two of 512 opening clues came from outside Four’s shortlist.</p>
+<p><b>Standalone</b> uses Combined + SWOW for both decisions. Its scores combine the two Google embeddings, word links, a learned correction and human associations. A good match to one card can still lead to an unsafe group.</p>
+<p><b>Both lists</b> gives Four both sets of suggestions. It chose the same opening clues and counts as Four on all 512 boards. Searching both took nearly twice as long.</p></details>
+<details class="trial"><summary>Paired changes and search time</summary>
+<table aria-label="Correct cards per turn relative to Four and warm search latency"><thead><tr><th>Strategy</th><th>Change</th><th>95% interval</th><th>ms</th></tr></thead><tbody id="clueDiffs"></tbody></table>
+<p>Change in correct cards per turn versus Four. Intervals use 10,000 resamples of the same boards. Time measures the median warm opening search on 64 boards with precomputed tables, excluding startup.</p></details>
+</section>
+<script>(function renderClues(rows) {
+  const $ = id => document.getElementById(id);
+  const percent = x => (100*x).toFixed(1)+"%";
+  const metrics = {
+    rate:[1.2, x=>x.toFixed(3)],
+    meanTurns:[18, x=>x.toFixed(2)],
+    multi:[1, percent],
+    early:[1, percent],
+  };
+  const signed = n => (n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(4);
+  function draw() {
+    const metric = $("clueMetric").value;
+    const [max,format] = metrics[metric];
+    const group = rows[$("cluePartner").value];
+    $("clueResults").innerHTML=group.map(({name,vet,...row},i) =>
+      '<div class="clueRow"><span>'+name+'</span><div class="track" aria-hidden="true">'+
+      '<i class="bar" style="background:var(--'+["best","mid","base","best"][i]+');width:'+
+      (row[metric]*100/max)+'%"></i></div><b>'+format(row[metric])+'</b><strong>'+vet+'</strong></div>'
+    ).join("");
+    $("clueDiffs").innerHTML=group.map(({name,difference,ms})=>
+      '<tr><th scope="row">'+name+'</th><td>'+(difference?signed(difference.estimate):"Base")+
+      '</td><td>'+(difference?signed(difference.lower)+" to "+signed(difference.upper):"n/a")+
+      '</td><td>'+ms.toFixed(2)+'</td></tr>'
+    ).join("");
+    $("clueScale").textContent="0 to "+(max===1?"100%":max);
+    const delta=group[1].difference;
+    $("clueLead").textContent=delta.upper>=0
+      ? "With MPNet guessing, Four and hybrid were too close to call."
+      : "Four gained "+(-delta.estimate).toFixed(3)+" correct cards per turn over hybrid.";
+    $("clueRisk").textContent="Standalone lost "+group[2].vet+" games to the Vet, compared with "+group[0].vet+" for Four.";
+  }
+  $("cluePartner").onchange=draw;
+  $("clueMetric").onchange=draw;
+  draw();
+})({"cohere-v4":[{"name":"Four","rate":1.156138,"vet":1,"multi":0.470501,"early":0.284565,"meanTurns":13.109375,"difference":null,"ms":10.520021},{"name":"Hybrid","rate":1.130637,"vet":3,"multi":0.384347,"early":0.222287,"meanTurns":13.425781,"difference":{"estimate":-0.025501,"lower":-0.036275,"upper":-0.015188},"ms":10.233875},{"name":"Standalone","rate":1.05378,"vet":36,"multi":0.883581,"early":0.601392,"meanTurns":12.347656,"difference":{"estimate":-0.102358,"lower":-0.125479,"upper":-0.079739},"ms":6.249188},{"name":"Both lists","rate":1.155887,"vet":1,"multi":0.472131,"early":0.285246,"meanTurns":13.105469,"difference":{"estimate":-0.000252,"lower":-0.002581,"upper":0.002236},"ms":19.990771}],"mpnet-base":[{"name":"Four","rate":1.060027,"vet":2,"multi":0.45648,"early":0.345157,"meanTurns":14.316406,"difference":null,"ms":10.520021},{"name":"Hybrid","rate":1.057321,"vet":2,"multi":0.386851,"early":0.284434,"meanTurns":14.378906,"difference":{"estimate":-0.002706,"lower":-0.011969,"upper":0.006816},"ms":10.233875},{"name":"Standalone","rate":0.891951,"vet":42,"multi":0.887858,"early":0.665484,"meanTurns":14.316406,"difference":{"estimate":-0.168076,"lower":-0.189243,"upper":-0.146797},"ms":6.249188},{"name":"Both lists","rate":1.059128,"vet":2,"multi":0.457493,"early":0.346866,"meanTurns":14.335938,"difference":{"estimate":-0.000899,"lower":-0.002037,"upper":-0.000033},"ms":19.990771}],"voyage-4-large":[{"name":"Four","rate":1.157833,"vet":1,"multi":0.450659,"early":0.28082,"meanTurns":13.339844,"difference":null,"ms":10.520021},{"name":"Hybrid","rate":1.140225,"vet":1,"multi":0.371149,"early":0.219119,"meanTurns":13.566406,"difference":{"estimate":-0.017608,"lower":-0.027636,"upper":-0.00808},"ms":10.233875},{"name":"Standalone","rate":1.097451,"vet":16,"multi":0.872864,"early":0.648876,"meanTurns":13.027344,"difference":{"estimate":-0.060382,"lower":-0.081172,"upper":-0.039558},"ms":6.249188},{"name":"Both lists","rate":1.157356,"vet":1,"multi":0.449254,"early":0.280491,"meanTurns":13.355469,"difference":{"estimate":-0.000477,"lower":-0.002142,"upper":0.001077},"ms":19.990771}]});</script>
 <section id="interpretation">
 <header><h2>3 · Interpreting recorded human clues</h2>
 <select id="peopleMetric" aria-label="Human replay metric"><option value="recall">Target recall</option><option value="multi">Multi-target recall</option><option value="firstAgreement">First guess agreement</option><option value="avoid">Black card in top picks</option></select></header>
