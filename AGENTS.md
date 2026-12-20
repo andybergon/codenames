@@ -45,6 +45,7 @@ Local-first Vite application for embedding-powered word-association clue recomme
 
 ## Embedding Model Evaluation
 
+- Use Vercel AI Gateway or the OpenAI API for new language model work, including precomputing word associations. Preserve browser-local Play and Train.
 - [Association experiments](docs/evaluations/association-study/README.md) keep local model vectors and unlicensed source rows under `.cache`. Use fresh matched controls. The historical development baseline predates the tolerance change. The optional `--gemma-review` Owner experiment only reranks legal equal-count candidates in offline comparison runs. Never feed intended targets or card roles to a guesser.
 - [Public-board studies](docs/evaluations/association-study/strategies.md) must rank all `remaining` cards before revealing the scoring key. Historical Cultural Codes target pools omitted other goal cards. Keep target recovery, matching recorded guesses, and full-game play separate. Report overlap by initial board, clue family, and card vocabulary.
 - [Experimental Owner search](docs/evaluations/association-study/strategy-reproduction.md) uses `--listener-search` only on custom offline English Core comparisons. Freeze the search, table and adapter hashes, keep survey keys, private tables and fitted weights out of the web bundle, and rerun the original BGE partner. Transfer gains alone cannot replace BGE bot pairs.
