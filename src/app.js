@@ -1,5 +1,8 @@
 import {
+  ArrowLeft,
+  BookOpen,
   Check,
+  ChevronRight,
   Dices,
   Monitor,
   Moon,
@@ -185,6 +188,13 @@ const RISK_SORT_VALUE = {
   risky: 1,
 };
 
+// A guide link cannot start a shared game or import a training board.
+if (readAppMode() === "guide") {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("g");
+  url.searchParams.delete("b");
+  window.history.replaceState(window.history.state, "", url);
+}
 const initialBoardState = readInitialBoardState();
 let board = cloneBoard(initialBoardState.cards);
 let boardCollapsed = false;
@@ -276,6 +286,9 @@ const elements = {
   calibrationMode: document.querySelector("#calibration-mode"),
   analyticsReviewMode: document.querySelector("#analytics-review-mode"),
   benchmarkMode: document.querySelector("#benchmark-mode"),
+  guide: document.querySelector("#guide-mode"),
+  openGuide: document.querySelector("#open-strategy-guide"),
+  closeGuide: document.querySelector("#close-strategy-guide"),
   trainModeLoading: document.querySelector("#train-mode-loading"),
   trainerWorkspace: document.querySelector("#trainer-workspace"),
   modelLab: document.querySelector("#model-lab"),
@@ -285,6 +298,7 @@ const elements = {
 const playMode = createPlayMode({
   ...(import.meta.env.DEV ? window.__codenamesPlayModeOptions : undefined),
   initialLanguage: appLanguage,
+  deferSession: appMode === "guide",
   onLanguageChange: (language) => {
     applyLanguageSetting(language);
     renderAppMode();
@@ -294,6 +308,7 @@ const calibrationMode = createCalibrationMode();
 const analyticsReviewMode = createAnalyticsReviewMode();
 let benchmarkMode = null;
 let benchmarkModePromise = null;
+let guideMode;
 let localDevelopmentNavigation = null;
 
 if (import.meta.env.DEV) {
@@ -326,7 +341,10 @@ const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 
 createIcons({
   icons: {
+    ArrowLeft,
+    BookOpen,
     Check,
+    ChevronRight,
     Dices,
     Monitor,
     Moon,
@@ -342,6 +360,20 @@ createIcons({
 for (const button of elements.appModeButtons) {
   button.addEventListener("click", () => setAppMode(button.dataset.appMode));
 }
+
+for (const link of [elements.openGuide, elements.closeGuide]) {
+  link.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link === elements.openGuide) setAppMode("guide");
+    else if (window.history.state?.fromPlaySetup) window.history.back();
+    else setAppMode("play");
+  });
+}
+window.addEventListener("popstate", () => {
+  // The guide entry may have since been replaced by Play or Train.
+  setAppMode(readAppMode(), true);
+});
 
 for (const button of elements.themeButtons) {
   button.addEventListener("click", () => setTheme(button.dataset.themeValue));
@@ -747,27 +779,33 @@ function render() {
 
 function readAppMode() {
   const mode = new URL(window.location.href).searchParams.get("mode");
+  if (mode === "guide") return "guide";
   if (mode === "calibrate") return "calibrate";
   if (mode === "analytics") return "analytics";
   if (mode === "benchmarks") return "benchmarks";
   return mode === "train" ? "train" : "play";
 }
 
-function setAppMode(nextMode) {
-  if (nextMode !== "train" && nextMode !== "play") {
+function setAppMode(nextMode, fromHistory = false) {
+  if (nextMode !== "train" && nextMode !== "play" && nextMode !== "guide") {
     return;
   }
   if (appMode === nextMode) {
     return;
   }
+  const leavingGuide = appMode === "guide";
   appMode = nextMode;
-  const url = new URL(window.location.href);
-  if (appMode === "train") {
-    url.searchParams.set("mode", "train");
-  } else {
-    url.searchParams.delete("mode");
+  if (!fromHistory) {
+    if (appMode === "guide") {
+      window.history.pushState({ fromPlaySetup: true }, "", elements.openGuide.href);
+    } else {
+      const url = new URL(window.location.href);
+      if (leavingGuide) url.searchParams.delete("section");
+      if (appMode === "train") url.searchParams.set("mode", "train");
+      else url.searchParams.delete("mode");
+      window.history.replaceState(null, "", url);
+    }
   }
-  window.history.replaceState(null, "", url);
   if (appMode === "train" && boardLanguage !== appLanguage) {
     loadBoardState(
       createGeneratedBoardState(
@@ -783,6 +821,8 @@ function setAppMode(nextMode) {
   }
   renderAppMode();
   playMode.setActive(appMode === "play");
+  if (appMode === "guide") document.querySelector("#guide-title").focus();
+  if (leavingGuide && appMode === "play") elements.openGuide.focus();
   if (appMode === "train") {
     if (trainerInitialized) {
       if (!hasAnalysis) {
@@ -812,6 +852,8 @@ function renderAppMode() {
   elements.trainerWorkspace.hidden = !isTrain || isTrainerLoading;
   elements.modelLab.hidden = !isTrain || isTrainerLoading;
   elements.playMode.hidden = !isPlay;
+  elements.guide.hidden = appMode !== "guide";
+  if (!elements.guide.hidden) void renderGuide();
   const localDevelopmentMode = elements.appModeSwitch.querySelector(
     "[data-local-development-mode]",
   );
@@ -822,13 +864,36 @@ function renderAppMode() {
     isHiddenMode && !hasLocalDevelopmentMode;
   elements.appLanguageSwitch.hidden = isHiddenMode;
   elements.appTitle.textContent = APP_NAME;
-  document.title = APP_NAME;
+  document.title = appMode === "guide"
+    ? `${translate(appLanguage, "guideTitle")} · ${APP_NAME}`
+    : APP_NAME;
   void calibrationMode.setActive(isCalibration);
   void analyticsReviewMode.setActive(isAnalytics);
   void setBenchmarkModeActive(isBenchmark);
   for (const button of elements.appModeButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.appMode === appMode));
   }
+}
+
+async function renderGuide() {
+  const status = document.querySelector("#guide-status");
+  if (!guideMode) {
+    status.dataset.i18n = "guideLoading";
+    status.textContent = translate(appLanguage, status.dataset.i18n);
+    try {
+      const { createGuide } = await import("./guide/mode.js");
+      guideMode ??= createGuide(elements.guide);
+    } catch (error) {
+      status.dataset.i18n = "guideUnavailablePage";
+      status.textContent = translate(appLanguage, status.dataset.i18n);
+      console.warn("Unable to load the strategy guide.", error);
+      return;
+    }
+  }
+  if (appMode !== "guide") return;
+  guideMode.render(playMode.getSetupSnapshot());
+  status.hidden = true;
+  document.querySelector("#guide-tabs").hidden = false;
 }
 
 async function setBenchmarkModeActive(active) {

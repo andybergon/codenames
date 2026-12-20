@@ -729,6 +729,13 @@
             </div>
           </details>
 
+          <a class="strategy-link" id="open-strategy-guide" href="?mode=guide">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            <span data-i18n="guideTitle">How the bots play</span>
+            <span class="strategy-link-note" data-i18n="guideHint">See how clues, guesses and strategy tests work</span>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </a>
+
           <details id="completed-play-games" class="completed-play-games" hidden>
             <summary>
               <span>
@@ -1073,6 +1080,28 @@
         aria-label="Play analytics review"
         hidden
       ></section>
+
+      <section id="guide-mode" class="strategy-guide" aria-labelledby="guide-title" hidden>
+        <header class="guide-heading">
+          <h2 id="guide-title" tabindex="-1" data-i18n="guideTitle">How the bots play</h2>
+          <a class="guide-back" id="close-strategy-guide" href="./">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span data-i18n="guideBack">Play setup</span>
+          </a>
+        </header>
+        <p id="guide-status" role="status" data-i18n="guideLoading">Loading the guide…</p>
+        <div id="guide-tabs" role="tablist" data-i18n-label="guideTitle" aria-label="How the bots play" hidden>
+          <button type="button" role="tab" id="guide-setup" aria-controls="guide-setup-panel"
+            aria-selected="true" data-i18n="guideSetup">Your setup</button>
+          <button type="button" role="tab" id="guide-turn" aria-controls="guide-turn-panel"
+            aria-selected="false" tabindex="-1" data-i18n="guideTurn">Try a turn</button>
+          <button type="button" role="tab" id="guide-strategies" aria-controls="guide-strategies-panel"
+            aria-selected="false" tabindex="-1" data-i18n="guideResearch">Strategies</button>
+        </div>
+        <section id="guide-setup-panel" role="tabpanel" aria-labelledby="guide-setup" tabindex="0" hidden></section>
+        <section id="guide-turn-panel" role="tabpanel" aria-labelledby="guide-turn" tabindex="0" hidden></section>
+        <section id="guide-strategies-panel" role="tabpanel" aria-labelledby="guide-strategies" tabindex="0" hidden></section>
+      </section>
 
       <section
         id="benchmark-mode"

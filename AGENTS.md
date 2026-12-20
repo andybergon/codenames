@@ -75,6 +75,7 @@ Local-first Vite application for embedding-powered word-association clue recomme
 
 - Train and Play are separate UI modes. Preserve Train recommendation/apply behavior when changing Play.
 - Bare app URLs default to Play. Use `?mode=train` for Train, including board-only share links that rely on Train's shared-board decoder.
+- The bilingual `?mode=guide` page reads the next Play setup only. Keep it independent of game keys, saved sessions, inference and the developer Lab. Regenerate its aggregate figures with `node scripts/association-study/guide-results.mjs`, verify with `--check` and run `npx playwright test tests/strategy-guide.spec.js` after changing the explanation or source reports.
 - Play defaults to the preserved table order. Spymasters can switch to a team-grouped key view; operatives must remain in the preserved table order so sorting never reveals hidden roles.
 - `src/play/game-state.js` is the pure rules and event-history owner. Keep clue, guess, pass, turn-end, assassin, final-agent, and history-restoration behavior out of UI event handlers.
 - Reconstruct clue turns from ordered event history. Normal games completion-gate replay and operative score overlays so live operative views never expose intended targets, hidden roles, or analysis. Marked developer games may opt into the same turn review during play. Keep selected and hovered review treatment spanning the clue plus every guess, pass, and outcome row in that turn.

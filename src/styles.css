@@ -877,7 +877,8 @@ button {
   margin-bottom: 18px;
 }
 
-.app-shell:has(#play-mode:not([hidden]) #play-setup:not([hidden])) .topbar {
+.app-shell:has(#play-mode:not([hidden]) #play-setup:not([hidden])) .topbar,
+.app-shell:has(#guide-mode:not([hidden])) .topbar {
   width: min(1040px, 100%);
   margin-inline: auto;
 }
@@ -3693,6 +3694,49 @@ h3 {
   background: var(--subtle-fill-soft);
 }
 
+.strategy-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--control-fill);
+  color: var(--blue-text);
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 720;
+}
+
+.strategy-link:hover {
+  background: var(--blue-soft);
+}
+
+.strategy-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.strategy-link svg {
+  flex: none;
+}
+
+.strategy-link svg:last-child {
+  margin-left: auto;
+}
+
+.strategy-link-note {
+  font-size: .76rem;
+  font-weight: 450;
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .strategy-link-note { display: none; }
+}
+
 .play-settings summary {
   display: flex;
   align-items: center;
@@ -5884,6 +5928,10 @@ button.play-card:not(:disabled):hover {
 }
 
 @media (max-width: 420px) {
+  .app-mode-switch button {
+    padding-inline: 8px;
+  }
+
   h1 {
     max-width: 205px;
     font-size: 1.7rem;
@@ -7110,4 +7158,19 @@ button.play-card:not(:disabled):hover {
   .benchmark-split-list dd span {
     text-align: left;
   }
+}
+
+/* Keep the Italian mode names clear of the language and theme switches. */
+@media (max-width: 374px) {
+  .topbar {
+    grid-template-areas:
+      "title controls"
+      "mode mode";
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .topbar h1 { grid-area: title; }
+  .app-mode-switch { justify-self: stretch; }
+  .app-mode-switch button { flex: 1; }
 }

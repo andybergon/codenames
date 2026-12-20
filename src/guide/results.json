@@ -1,0 +1,180 @@
+{
+  "games": 256,
+  "partners": {
+    "cohere-v4": {
+      "four": {
+        "rate": 1.156138,
+        "vet": 1,
+        "multi": 0.470501,
+        "meanTurns": 13.109375,
+        "early": 0.284565,
+        "wrong": 50,
+        "neutral": 72
+      },
+      "hybrid": {
+        "rate": 1.130637,
+        "vet": 3,
+        "multi": 0.384347,
+        "meanTurns": 13.425781,
+        "early": 0.222287,
+        "wrong": 47,
+        "neutral": 70
+      },
+      "standalone": {
+        "rate": 1.05378,
+        "vet": 36,
+        "multi": 0.883581,
+        "meanTurns": 12.347656,
+        "early": 0.601392,
+        "wrong": 193,
+        "neutral": 301
+      },
+      "union": {
+        "rate": 1.155887,
+        "vet": 1,
+        "multi": 0.472131,
+        "meanTurns": 13.105469,
+        "early": 0.285246,
+        "wrong": 50,
+        "neutral": 73
+      }
+    },
+    "mpnet-base": {
+      "four": {
+        "rate": 1.060027,
+        "vet": 2,
+        "multi": 0.45648,
+        "meanTurns": 14.316406,
+        "early": 0.345157,
+        "wrong": 41,
+        "neutral": 80
+      },
+      "hybrid": {
+        "rate": 1.057321,
+        "vet": 2,
+        "multi": 0.386851,
+        "meanTurns": 14.378906,
+        "early": 0.284434,
+        "wrong": 38,
+        "neutral": 73
+      },
+      "standalone": {
+        "rate": 0.891951,
+        "vet": 42,
+        "multi": 0.887858,
+        "meanTurns": 14.316406,
+        "early": 0.665484,
+        "wrong": 231,
+        "neutral": 387
+      },
+      "union": {
+        "rate": 1.059128,
+        "vet": 2,
+        "multi": 0.457493,
+        "meanTurns": 14.335938,
+        "early": 0.346866,
+        "wrong": 41,
+        "neutral": 80
+      }
+    },
+    "voyage-4-large": {
+      "four": {
+        "rate": 1.157833,
+        "vet": 1,
+        "multi": 0.450659,
+        "meanTurns": 13.339844,
+        "early": 0.28082,
+        "wrong": 22,
+        "neutral": 54
+      },
+      "hybrid": {
+        "rate": 1.140225,
+        "vet": 1,
+        "multi": 0.371149,
+        "meanTurns": 13.566406,
+        "early": 0.219119,
+        "wrong": 14,
+        "neutral": 55
+      },
+      "standalone": {
+        "rate": 1.097451,
+        "vet": 16,
+        "multi": 0.872864,
+        "meanTurns": 13.027344,
+        "early": 0.648876,
+        "wrong": 121,
+        "neutral": 229
+      },
+      "union": {
+        "rate": 1.157356,
+        "vet": 1,
+        "multi": 0.449254,
+        "meanTurns": 13.355469,
+        "early": 0.280491,
+        "wrong": 21,
+        "neutral": 53
+      }
+    }
+  },
+  "vsFour": {
+    "cohere-v4": {
+      "estimate": -0.025501,
+      "lower": -0.036275,
+      "upper": -0.015188
+    },
+    "mpnet-base": {
+      "estimate": -0.002706,
+      "lower": -0.011969,
+      "upper": 0.006816
+    },
+    "voyage-4-large": {
+      "estimate": -0.017608,
+      "lower": -0.027636,
+      "upper": -0.00808
+    }
+  },
+  "openings": 512,
+  "outside": 2,
+  "knownGames": 512,
+  "known": {
+    "bge-small": 1.625051,
+    "plan-greedy": 2.007108,
+    "plan-wide": 2.146102
+  },
+  "sweepGames": 512,
+  "sweep": {
+    "3000": {
+      "bge-small": 1.331266,
+      "plan-greedy": 1.596111,
+      "plan-wide": 1.729335
+    },
+    "10000": {
+      "bge-small": 1.532861,
+      "plan-greedy": 1.887964,
+      "plan-wide": 2.024743
+    },
+    "20000": {
+      "bge-small": 1.618615,
+      "plan-greedy": 1.987466,
+      "plan-wide": 2.124965
+    },
+    "30000": {
+      "bge-small": 1.633883,
+      "plan-greedy": 2.010914,
+      "plan-wide": 2.142857
+    },
+    "100000": {
+      "bge-small": 1.659425,
+      "plan-greedy": 2.048554,
+      "plan-wide": 2.190585
+    }
+  },
+  "humanClues": 7703,
+  "recall": {
+    "gemma": 0.682208,
+    "gemini": 0.702495,
+    "local": 0.739519,
+    "mobile": 0.747094,
+    "mobileNorms": 0.751415
+  }
+}

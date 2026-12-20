@@ -554,7 +554,8 @@ export function createPlayMode(options = {}) {
   let wordReuseState = loadWordReuseState();
   let developerSettings = loadDeveloperSettings();
   let completedGames = loadCompletedPlayGames();
-  if (savedGame?.phase === GAME_PHASE.COMPLETE) {
+  let deferredSession = Boolean(options.deferSession);
+  if (!deferredSession && savedGame?.phase === GAME_PHASE.COMPLETE) {
     completedGames = archiveCompletedPlayGame(savedGame);
   }
   const sharedPlayGame = readSharedPlayGame();
@@ -576,7 +577,7 @@ export function createPlayMode(options = {}) {
       game.language,
     );
   }
-  if (savedGame) {
+  if (savedGame && !deferredSession) {
     analyticsSync.record(savedGame, { flush: true });
   }
   let analysis = { [SIDE.BLUE]: null, [SIDE.RED]: null };
@@ -844,12 +845,31 @@ export function createPlayMode(options = {}) {
   renderSetup();
 
   return {
+    // The guide describes the next game. Never expose a board, key or history.
+    getSetupSnapshot() {
+      return {
+        language: selectedLanguage,
+        seat: { ...selectedHumanSeat },
+        wordSet: selectedWordSet,
+        settings: { ...selectedBotSettings },
+        hostModel: serverAvailable ? hostModel : null,
+        bridges: hasConceptBridges(selectedBotSettings, selectedLanguage),
+        labels: settingsLabels(selectedWordSet, wordReuseState.policy, selectedBotSettings, selectedLanguage),
+      };
+    },
     setActive(nextActive) {
       active = nextActive;
       if (!active) {
         window.clearTimeout(botTimer);
         clearBotWaitDetail();
         return;
+      }
+      if (deferredSession) {
+        deferredSession = false;
+        if (savedGame?.phase === GAME_PHASE.COMPLETE) {
+          completedGames = archiveCompletedPlayGame(savedGame);
+        }
+        if (savedGame) analyticsSync.record(savedGame, { flush: true });
       }
       if (game) {
         onLanguageChange(game.language ?? LANGUAGE.ENGLISH);
@@ -3857,7 +3877,13 @@ function formatRelativeWork(count) {
     : `~${Number(relative.toFixed(1))}×`;
 }
 
-function settingsLabel(
+function hasConceptBridges(settings, language) {
+  return language === LANGUAGE.ENGLISH &&
+    settings.modelId === CONCEPT_RANKING_MODEL_ID &&
+    settings.operativeConcepts === PLAY_CONCEPT_RANKING.GUARDED;
+}
+
+function settingsLabels(
   wordSet,
   wordReusePolicy,
   settings,
@@ -3906,9 +3932,7 @@ function settingsLabel(
   ).toLocaleLowerCase(language);
   const operativeConcepts = translate(
     language,
-    language === LANGUAGE.ENGLISH &&
-      settings.modelId === CONCEPT_RANKING_MODEL_ID &&
-      settings.operativeConcepts === PLAY_CONCEPT_RANKING.GUARDED
+    hasConceptBridges(settings, language)
       ? "conceptBridges"
       : "directSimilarity",
   ).toLocaleLowerCase(language);
@@ -3924,7 +3948,14 @@ function settingsLabel(
     wordReusePolicy === PLAY_WORD_REUSE_POLICY.AVOID_RECENT
       ? translate(language, "avoidRecent").toLocaleLowerCase(language)
       : translate(language, "fullyRandom").toLocaleLowerCase(language);
-  return `${words}, ${reuse}, ${model.label}, ${settings.candidateCount / 1000}k, ${style}, ${clueReuse}, ${missedTargets}, ${aggression}, ${operativeConcepts}, ${operativeNoise}, ${bonus}`;
+  return {
+    words, reuse, model: model.label, vocabulary: `${settings.candidateCount / 1000}k`,
+    style, clueReuse, missedTargets, aggression, operativeConcepts, operativeNoise, bonus,
+  };
+}
+
+function settingsLabel(...args) {
+  return Object.values(settingsLabels(...args)).join(", ");
 }
 
 function localizePlayError(message, language) {

@@ -7,6 +7,7 @@ A local-first word-association trainer and one-human game. Cat Owners give clues
 ## Current product
 
 - 🎮 **Modes** · Play is the default · Train keeps the complete analysis workflow at `?mode=train`
+- 📖 **How the bots play** · Open the guide below Play settings to see the next game's clue giver and guesser, or visit `?mode=guide` for the setup on this device. Try a turn with the bot's confidence rule. The [strategy comparisons](docs/evaluations/association-study/strategy-followup.md#2e-can-human-associations-find-better-clues) at `?mode=guide&section=strategies` describe experiments separate from live Play.
 - 🌍 **Languages** · English remains the default · Italian Extended is available as a Train and Play beta
 - 🤖 **Play bots** · configurable model, vocabulary, clue policy, missed-target timing, pet confidence, local concept bridges, guess variation, and bonus guesses
 - ☁️ **[Cloud Play](docs/cloud-play.md)** · optional Vercel scoring with a private 30k index and Google or Cloudflare for uncached human clues. [Comparison and measurements](docs/evaluations/association-study/cloud.md).
