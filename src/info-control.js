@@ -66,27 +66,27 @@ export function closeInfoPopovers(exceptControl = null) {
 }
 
 function positionInfoPopover(button, popover) {
-  requestAnimationFrame(() => {
-    const buttonBounds = button.getBoundingClientRect();
-    const popoverBounds = popover.getBoundingClientRect();
-    const gutter = 12;
-    const gap = 8;
-    const viewportWidth =
-      document.documentElement.clientWidth || window.innerWidth;
-    const viewportHeight =
-      document.documentElement.clientHeight || window.innerHeight;
-    const left = Math.max(
-      gutter,
-      Math.min(buttonBounds.left, viewportWidth - popoverBounds.width - gutter),
-    );
-    const below = buttonBounds.bottom + gap;
-    const top =
-      below + popoverBounds.height <= viewportHeight - gutter
-        ? below
-        : Math.max(gutter, buttonBounds.top - popoverBounds.height - gap);
-    popover.style.setProperty("--info-left", `${left}px`);
-    popover.style.setProperty("--info-top", `${top}px`);
-  });
+  // A reopened tooltip may still have coordinates from a taller viewport.
+  // Measure it as soon as the control reveals it, before the next paint.
+  const buttonBounds = button.getBoundingClientRect();
+  const popoverBounds = popover.getBoundingClientRect();
+  const gutter = 12;
+  const gap = 8;
+  const viewportWidth =
+    document.documentElement.clientWidth || window.innerWidth;
+  const viewportHeight =
+    document.documentElement.clientHeight || window.innerHeight;
+  const left = Math.max(
+    gutter,
+    Math.min(buttonBounds.left, viewportWidth - popoverBounds.width - gutter),
+  );
+  const below = buttonBounds.bottom + gap;
+  const top =
+    below + popoverBounds.height <= viewportHeight - gutter
+      ? below
+      : Math.max(gutter, buttonBounds.top - popoverBounds.height - gap);
+  popover.style.setProperty("--info-left", `${left}px`);
+  popover.style.setProperty("--info-top", `${top}px`);
 }
 
 function createInfoTable(definition) {
