@@ -1,15 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { preview } from "vite";
-import { createInference, inferenceHandler } from "../server/play-inference.js";
+import { createInference, inferenceHandler, privatePlayPage } from "../server/play-inference.js";
 import { loadPartnerEngine } from "../server/partner-engine.js";
 import { partnerHandler } from "../server/partner-inference.js";
-import { PARTNER_VERSION, SERVER_MODEL_ID } from "../src/play/inference-models.js";
+import { SERVER_MODEL_ID } from "../src/play/inference-models.js";
 
 // Serve the compiled app only. Private model caches stay outside the web root.
 await readFile("dist/index.html");
 const partner = process.env.TREATS_HUMAN_PLAY === "1" ? await loadPartnerEngine(".") : null;
-const capabilities = '<meta name="treats-inference" content="' + SERVER_MODEL_ID + '">' +
-  (partner ? '<meta name="treats-partner" content="' + PARTNER_VERSION + '">' : "");
 const engine = await createInference();
 const server = await preview({
   configFile: false,
@@ -30,7 +28,7 @@ const server = await preview({
         if (!page) return res.writeHead(503).end();
         res.setHeader("Cache-Control", "no-store");
         res.setHeader("Content-Type", "text/html; charset=utf-8");
-        res.end(page.replace("<head>", "<head>" + capabilities));
+        res.end(privatePlayPage(page, partner));
       });
     },
   }],

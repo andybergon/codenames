@@ -142,9 +142,12 @@ confirmation.
 
 The archive permits up to 262,144 characters for one developer record and
 keeps at most 3,000,000 encoded characters across its 32-entry count limit.
-Developer records retain their full diagnostic traces locally. Copying an
-archived game's link produces the compact replay-only form without those
-traces.
+Developer records retain their full diagnostic traces locally. A clue with a
+ranked list can use up to 48 KiB and 3,072 values in the local archive to fit
+the recommendations and 25 operative scores. A completed partner game with
+all scores saved can display them offline, including the original provider for
+fallback guesses. Copying an archived game's link produces the compact
+replay-only form without those traces.
 
 The archive and active session remain in that browser profile. Clearing site
 data or using another device removes access unless the link was copied

@@ -13,3 +13,4 @@ test-results/
 .vercel
 
 /server/assets/play.bin
+/server/partner-assets/

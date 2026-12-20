@@ -5,7 +5,8 @@
       "maxDuration": 30
     },
     "api/play-partner.js": {
-      "includeFiles": "server/partner-assets/.cache/strategy-study/**",
+      "includeFiles": "server/partner-assets/.cache/strategy-study/{owner/{manifest.json,bge.f32,gemini.f32,gemma.f32,mini.f32},mobile/norms/{decision.bin,decision.json,lookup.json}}",
+      "excludeFiles": "{.cache/**,.cache/**/.cache/**}",
       "maxDuration": 30
     }
   }

@@ -4,7 +4,17 @@ import { createPlayGame } from "../src/play/game-state.js";
 import { decodePlayGame, encodePlayGame } from "../src/play/game-share.js";
 import { normalizePlayBotSettings, SERVER_MODEL_ID } from "../src/play/settings.js";
 import { createTurnGuesser, serverGuesses } from "../src/play/server-inference.js";
-import { validInferenceRequest } from "../server/play-inference.js";
+import { privatePlayPage, validInferenceRequest } from "../server/play-inference.js";
+
+const reused = '<head><meta name="treats-inference" content="cloud">' +
+  '<meta name="treats-partner" content="old"><meta name="theme-color" content="white"></head>';
+const local = privatePlayPage(reused, false);
+assert.ok(!local.includes("cloud") && !local.includes("treats-partner"));
+assert.ok(local.includes(SERVER_MODEL_ID) && local.includes("theme-color"));
+const enabled = privatePlayPage(reused, true);
+assert.equal(privatePlayPage(enabled, true), enabled);
+assert.equal(privatePlayPage(enabled, false), local);
+assert.ok(enabled.includes("four-swow-v1"));
 
 const { cards, wordSet } = createSampleBoardState();
 const game = createPlayGame({

@@ -1,7 +1,9 @@
 import {
   CLOUD_MODELS, PARTNER_VERSION, isPartnerModel, isServerModel, partnerModel,
 } from "./inference-models.js";
-import { needsFour, partnerGuess, remainingAtClue, supportsPartner } from "./human-partner.js";
+import {
+  needsFour, partnerGuess, prefersLocalBots, remainingAtClue, rememberLocalBots, supportsPartner,
+} from "./human-partner.js";
 import { MessageCircle, Share2, createIcons } from "lucide";
 import { createRandomSeed } from "../board-share.js";
 import {
@@ -542,7 +544,7 @@ export function createPlayMode(options = {}) {
   const partnerId = document.querySelector('meta[name="treats-partner"]')?.content === PARTNER_VERSION
     ? partnerModel(hostModel) : null;
   if (!partnerId) elements.partner.remove();
-  let preferredRuntime = partnerId ? "partner" : "local";
+  let preferredRuntime = partnerId && !prefersLocalBots() ? "partner" : "local";
   const partnerPrivacy = hostModel === CLOUD_MODELS.google ? "partnerGooglePrivacy"
     : hostModel === CLOUD_MODELS.cloudflare ? "partnerCloudflarePrivacy" : "partnerPrivatePrivacy";
   const privacyKey = hostModel === CLOUD_MODELS.google ? "googlePrivacy"
@@ -595,6 +597,7 @@ export function createPlayMode(options = {}) {
       game.botSettings,
       game.language,
     );
+    syncSetupRuntime();
   }
   if (savedGame && !deferredSession) {
     analyticsSync.record(savedGame, { flush: true });
@@ -775,19 +778,26 @@ export function createPlayMode(options = {}) {
       }, selectedLanguage);
     }
   }
-  elements.inference.addEventListener("change", () => {
-    preferredRuntime = elements.inference.value;
+  // Only the active game inherits its provider. The setup and guide reflect
+  // this device's preference and the capabilities of the current host.
+  function syncSetupRuntime() {
+    if (serverGame() && !canServeGame()) selectedBotSettings = normalizePlayBotSettings(undefined, selectedLanguage);
+    if (partnerId) applyRuntime();
+  }
+  function chooseRuntime(value) {
+    preferredRuntime = value;
+    if (partnerId) rememberLocalBots(value === "local");
     applyRuntime();
     renderSetup();
-  });
+  }
+  elements.inference.addEventListener("change", () => chooseRuntime(elements.inference.value));
   elements.useLocal.addEventListener("click", () => {
-    preferredRuntime = "local";
-    applyRuntime();
-    renderSetup();
+    chooseRuntime("local");
     elements.startGame.focus();
   });
   elements.serverAllow.addEventListener("click", () => {
     if (!canServeGame()) return;
+    if (serverFailed) guessTurn = createTurnGuesser();
     serverAllowed = true;
     serverFailed = false;
     statusMessageIsError = false;
@@ -1178,7 +1188,7 @@ export function createPlayMode(options = {}) {
 
   function renderModelSettings() {
     const server = isServerModel(selectedBotSettings.modelId);
-    const partner = isPartnerModel(selectedBotSettings.modelId);
+    const partner = Boolean(partnerAvailable()) && selectedBotSettings.modelId === partnerId;
     elements.partner.hidden = !partner;
     const actions = partner ? elements.partnerActions : elements.primaryActions;
     if (elements.startGame.parentElement !== actions) actions.append(elements.startGame);
@@ -1299,7 +1309,7 @@ export function createPlayMode(options = {}) {
     guessTurn = createTurnGuesser();
     serverFailed = false;
     if (!canServeGame()) serverAllowed = false;
-    if (serverGame() && !canServeGame()) selectedBotSettings = normalizePlayBotSettings();
+    syncSetupRuntime();
     analysisRun += 1;
     clearBotWaitDetail();
     analysis = { [SIDE.BLUE]: null, [SIDE.RED]: null };
@@ -1337,12 +1347,11 @@ export function createPlayMode(options = {}) {
   function showSetup() {
     serverAllowed = false;
     elements.serverAccess.hidden = true;
-    if (!canServeGame() && serverGame()) selectedBotSettings = normalizePlayBotSettings();
+    syncSetupRuntime();
     window.clearTimeout(botTimer);
     clearBotWaitDetail();
     botBusy = false;
     game = null;
-    if (partnerId) applyRuntime();
     botActionAfterHistoryMove = false;
     forwardHistory = [];
     resetPostGameAnalysis();
@@ -1514,7 +1523,7 @@ export function createPlayMode(options = {}) {
     return saved;
   }
 
-  function commitGame() {
+  function persistAction() {
     savedGame = game;
     persistPlayGame(game, {
       flush:
@@ -1523,10 +1532,14 @@ export function createPlayMode(options = {}) {
     });
     if (game.phase === GAME_PHASE.COMPLETE) {
       completedGames = archiveCompletedPlayGame(game);
+      resetPostGameAnalysis();
     }
+  }
+
+  function commitGame() {
+    persistAction();
     renderGame();
     if (game.phase === GAME_PHASE.COMPLETE) {
-      resetPostGameAnalysis();
       ensurePostGameAnalysis();
       return;
     }
@@ -1717,6 +1730,9 @@ export function createPlayMode(options = {}) {
   function preparePostGameTurns() {
     if (game?.phase === GAME_PHASE.COMPLETE && postGameTurns.length === 0) {
       postGameTurns = replayCompletedClueTurns(game);
+      if (game.developerMode && isPartnerModel(game.botSettings.modelId)) {
+        restoreTurnScores(postGameTurns);
+      }
       if (Number.isInteger(selectedPostGameTurn)) {
         selectedPostGameTurn = Math.max(
           0,
@@ -1741,43 +1757,44 @@ export function createPlayMode(options = {}) {
               0,
               Math.min(selectedPostGameTurn, nextTurns.length - 1),
             );
-      const savedScores = nextTurns.map((turn) =>
-        Object.fromEntries(
-          (turn.developerDiagnostics?.operativeScores ?? []).map(
-            ({ layoutId, similarity }) => [layoutId, similarity],
-          ),
-        ),
-      );
-      const savedConceptBridges = nextTurns.map((turn) =>
-        conceptBridgeMap(
-          turn.developerDiagnostics?.operativeScores ?? [],
-        ),
-      );
-      const hasCompleteSavedScores =
-        savedScores.length > 0 &&
-        savedScores.every(
-          (scores) => Object.keys(scores).length === game.cards.length,
-        );
       if (latestClueChanged) {
         selectedHistorySelection = null;
         feedbackSelectionScope = { type: "game" };
         postGameAnalysisState = "idle";
       }
-      if (hasCompleteSavedScores) {
-        postGameScores = savedScores;
-        postGameSources = nextTurns.map(turn => turn.developerDiagnostics?.partnerSource);
-        postGameConceptBridges = savedConceptBridges;
-        postGameAnalysisState = "ready";
-      } else if (postGameAnalysisState !== "ready") {
-        postGameScores = savedScores;
-        postGameConceptBridges = savedConceptBridges;
-      }
+      restoreTurnScores(nextTurns);
     }
+  }
+
+  function restoreTurnScores(nextTurns) {
+    // A completed developer game may be reviewed on a different host.
+    // Keep every saved row paired with its own scoring method.
+    const rows = nextTurns.map((turn) => {
+      const row = turn.developerDiagnostics?.operativeScores;
+      return Array.isArray(row)
+        ? row.filter((item) => Number.isInteger(item?.layoutId) && Number.isFinite(item.similarity))
+        : [];
+    });
+    const savedScores = rows.map((row) =>
+      Object.fromEntries(row.map(({ layoutId, similarity }) => [layoutId, similarity])),
+    );
+    const complete = savedScores.length > 0 && savedScores.every((scores) =>
+      game.cards.every(({ layoutId }) => Object.hasOwn(scores, layoutId)),
+    );
+    if (!complete && postGameAnalysisState === "ready") return;
+    postGameScores = savedScores;
+    postGameSources = nextTurns.map((turn) => turn.developerDiagnostics?.partnerSource);
+    postGameConceptBridges = rows.map(conceptBridgeMap);
+    if (complete) postGameAnalysisState = "ready";
   }
 
   function ensurePostGameAnalysis() {
     if (serverGame() && (!serverAllowed || serverFailed)) return;
     preparePostGameTurns();
+    // The active turn already has one scoring request. Let its owner save
+    // the row before asking for any missing historical scores.
+    if (serverGame() && game.phase === GAME_PHASE.AWAITING_GUESS &&
+        !game.currentTurn?.developerDiagnostics?.operativeScores?.length) return;
     if (
       !active ||
       !game ||
@@ -2041,25 +2058,30 @@ export function createPlayMode(options = {}) {
             )
           : await buildBotGuessCandidates(game.currentTurn.clue);
         if (game !== gameAtStart || !active) return;
+        // Validate the plan before changing game identity. A failed
+        // decision must leave the saved turn intact and retryable.
+        const planned = partnerGuess(candidates, game.currentTurn.guesses.length);
+        let scoredGame = game;
         if (game.developerMode) {
-          game = recordCurrentClueDeveloperDiagnostics(game, {
+          const operativeScores = serializeOperativeScores(allCandidates);
+          const source = partnerSource(allCandidates);
+          scoredGame = recordCurrentClueDeveloperDiagnostics(game, {
             diagnosticsVersion: 1,
             modelId: activeModelId ?? game.botSettings.modelId,
-            ...(partnerSource(allCandidates) && {partnerSource: partnerSource(allCandidates)}),
-            operativeScores: serializeOperativeScores(allCandidates),
+            ...(source && { partnerSource: source }),
+            operativeScores,
           });
           liveDiagnosticsState = {
-            candidates: serializeOperativeScores(allCandidates),
+            candidates: operativeScores,
             key: currentClueDiagnosticsKey(),
             status: "ready",
           };
         }
-        const canTakeAnotherGuess = shouldBotTakeAnotherGuess({
-            bonusGuesses: game.botSettings.bonusGuesses,
-            clueNumber: game.currentTurn.number,
-            guessesMade: game.currentTurn.guesses.length,
-          });
-        const planned = partnerGuess(candidates, game.currentTurn.guesses.length);
+        const canTakeAnotherGuess = !planned && shouldBotTakeAnotherGuess({
+          bonusGuesses: game.botSettings.bonusGuesses,
+          clueNumber: game.currentTurn.number,
+          guessesMade: game.currentTurn.guesses.length,
+        });
         const guessDecision = planned ?? (canTakeAnotherGuess
           ? evaluateBotGuess({
               aggression: game.botSettings.operativeAggression,
@@ -2110,7 +2132,7 @@ export function createPlayMode(options = {}) {
             }
           : null;
         if (layoutId === null) {
-          game = passTurn(game, {
+          game = passTurn(scoredGame, {
             actor: "bot",
             developerDiagnostics: operativeDiagnostics,
           });
@@ -2119,7 +2141,7 @@ export function createPlayMode(options = {}) {
           });
         } else {
           const word = game.cards.find((card) => card.layoutId === layoutId)?.word;
-          game = guessCard(game, {
+          game = guessCard(scoredGame, {
             layoutId,
             actor: "bot",
             developerDiagnostics: operativeDiagnostics,
@@ -2132,12 +2154,7 @@ export function createPlayMode(options = {}) {
         statusMessageIsError = false;
       }
       forwardHistory = [];
-      savedGame = game;
-      persistPlayGame(game, {
-        flush:
-          game.phase === GAME_PHASE.AWAITING_CLUE ||
-          game.phase === GAME_PHASE.COMPLETE,
-      });
+      persistAction();
     } catch (error) {
       if (game !== gameAtStart) return;
       statusMessage = error instanceof Error ? error.message : String(error);
@@ -2267,7 +2284,9 @@ export function createPlayMode(options = {}) {
     if (!game) {
       return;
     }
-    elements.serverAccess.hidden = !serverGame() || (serverAllowed && !serverFailed);
+    preparePostGameTurns();
+    const savedReview = game.phase === GAME_PHASE.COMPLETE && postGameAnalysisState === "ready";
+    elements.serverAccess.hidden = !serverGame() || savedReview || (serverAllowed && !serverFailed);
     if (!elements.serverAccess.hidden) {
       elements.serverMessage.textContent = translate(gameLanguage(),
         canServeGame() ? (serverFailed ? "serverFailed" :
@@ -2277,7 +2296,6 @@ export function createPlayMode(options = {}) {
     }
     if (serverGame()) elements.clueInput.maxLength = 80;
     else elements.clueInput.removeAttribute("maxlength");
-    preparePostGameTurns();
     const selectedTurn = turnAnalysisEnabled()
       ? postGameTurns[selectedPostGameTurn] ?? null
       : null;
@@ -2736,6 +2754,9 @@ export function createPlayMode(options = {}) {
       return;
     }
     if (serverGame() && (!serverAllowed || serverFailed)) return;
+    // A server bot records the same scores with its action. A competing
+    // diagnostics write would replace the game while that action awaits I/O.
+    if (serverGame() && actorForSeat(game, game.activeSide, PLAYER_ROLE.OPERATIVE) === "bot") return;
     if (!serverGame() && !guessCandidateExecutor && (!boardVectors || !clueIndex)) {
       return;
     }
@@ -2799,9 +2820,10 @@ export function createPlayMode(options = {}) {
         ensurePostGameAnalysis();
       })
       .catch(() => {
-        if (runId !== liveDiagnosticsRun) {
+        if (runId !== liveDiagnosticsRun || currentClueDiagnosticsKey() !== key) {
           return;
         }
+        if (serverGame()) serverFailed = true;
         liveDiagnosticsState = {
           candidates: [],
           key,
@@ -2961,7 +2983,8 @@ export function createPlayMode(options = {}) {
       elements.postGameAnalysisStatus.hidden = false;
       elements.postGameAnalysisStatus.textContent = translate(gameLanguage(),
         source === "combined" ? "partnerWeight" : source === "fallback" ? "partnerFallback" : "partnerBge",
-        { model: hostModel === CLOUD_MODELS.google ? "Gemini Embedding 2" : "EmbeddingGemma 2" });
+        { model: game.botSettings.modelId === partnerModel(CLOUD_MODELS.google)
+            ? "Gemini Embedding 2" : "EmbeddingGemma 2" });
     }
     renderConceptBridges(selectedTurn);
     elements.postGameOutcome.textContent =
@@ -3769,7 +3792,9 @@ function serializeSuggestionDiagnostics(suggestion, playScore) {
     ...(suggestion.closestDanger
       ? {
           closestDanger: {
-            layoutId: suggestion.closestDanger.layoutId,
+            ...(Number.isInteger(suggestion.closestDanger.layoutId)
+              ? { layoutId: suggestion.closestDanger.layoutId }
+              : {}),
             word: suggestion.closestDanger.word,
             team: suggestion.closestDanger.team,
             similarity: suggestion.closestDanger.sim,

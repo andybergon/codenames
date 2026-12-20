@@ -14,7 +14,10 @@ export default defineConfig(async ({ mode, command }) => {
   const modelId = command === "build" ? await stagePlayPack(env) : null;
   const partner = command === "build" && await stagePartnerPack(env, modelId);
   return {
-    server: { fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/server/assets/**", "**/.cache/**"] } },
+    server: { fs: { deny: [
+      ".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/server/assets/**",
+      "**/server/partner-assets/**", "**/.cache/**",
+    ] } },
     plugins: [
       modelId && {
         name: "play-inference",

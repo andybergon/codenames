@@ -37,6 +37,11 @@ const MAX_ACTIONS = 512;
 const MAX_DIAGNOSTIC_BYTES = 12_288;
 const MAX_DIAGNOSTIC_DEPTH = 8;
 const MAX_DIAGNOSTIC_ITEMS = 512;
+// In a local archive a single clue can contain six BGE suggestions for
+// each of nine possible sizes, the chosen clue and all 25 operative scores.
+// Shared links and all other actions keep the smaller bounds above.
+const MAX_ARCHIVED_CLUE_BYTES = 49_152;
+const MAX_ARCHIVED_CLUE_ITEMS = 3_072;
 const MISSED_TARGET_TIMINGS = new Set([
   "late",
   "balanced",
@@ -129,7 +134,10 @@ export function encodePlayGame(
     }
     const developerDiagnostics =
       validated.developerMode && includeDeveloperDiagnostics
-      ? validatedDeveloperDiagnostics(event.developerDiagnostics)
+      ? validatedDeveloperDiagnostics(
+          event.developerDiagnostics,
+          maxLength > MAX_SHARE_LENGTH && event.type === "clue-given",
+        )
       : null;
     if (event.type === "clue-given") {
       return [[
@@ -236,10 +244,10 @@ export function decodePlayGame(
     throw new Error("Invalid Play-game code.");
   }
 
-  return decodeParsedCompletedGame(parseCompletedPayload(payload));
+  return decodeParsedCompletedGame(parseCompletedPayload(payload), maxLength > MAX_SHARE_LENGTH);
 }
 
-function decodeParsedCompletedGame(parsed) {
+function decodeParsedCompletedGame(parsed, localArchive) {
   const {
     actions: rawActions,
     boardCode,
@@ -284,7 +292,7 @@ function decodeParsedCompletedGame(parsed) {
     throw new Error("Partner Play needs an English Core board.");
   }
   const actions = rawActions.map((action) =>
-    decodeAction(action, parsed.actionVersion, developerMode),
+    decodeAction(action, parsed.actionVersion, developerMode, localArchive),
   );
   if (
     !isReplayablePlayRulesVersion(parsed.rulesVersion) ||
@@ -612,7 +620,7 @@ function decodeSettings(rawSettings, settingsVersion) {
   };
 }
 
-function decodeAction(action, actionVersion, developerMode) {
+function decodeAction(action, actionVersion, developerMode, localArchive) {
   if (!Array.isArray(action) || action.length === 0) {
     throw new Error("Invalid Play-game action.");
   }
@@ -636,6 +644,7 @@ function decodeAction(action, actionVersion, developerMode) {
       developerDiagnostics: decodeActionDiagnostics(
         action[7],
         developerMode,
+        localArchive,
       ),
     };
   }
@@ -728,14 +737,14 @@ function decodeLegacyAction(action, developerMode) {
   throw new Error("Invalid Play-game action.");
 }
 
-function decodeActionDiagnostics(value, developerMode) {
+function decodeActionDiagnostics(value, developerMode, archivedClue = false) {
   if (value === undefined) {
     return null;
   }
   if (!developerMode) {
     throw new Error("Normal game contains developer diagnostics.");
   }
-  return validatedDeveloperDiagnostics(value);
+  return validatedDeveloperDiagnostics(value, archivedClue);
 }
 
 function validateReplayContext(action, game, role) {
@@ -934,7 +943,7 @@ export function completedGameIdentity(game, boardCode) {
   )}`;
 }
 
-function validatedDeveloperDiagnostics(value) {
+function validatedDeveloperDiagnostics(value, archivedClue = false) {
   if (value === undefined || value === null) {
     return null;
   }
@@ -947,25 +956,24 @@ function validatedDeveloperDiagnostics(value) {
     throw new Error("Unsupported developer diagnostics.");
   }
   const serialized = JSON.stringify(value);
+  const ranked = value.spymasterDecision?.ranked;
+  const fullTrace = archivedClue && Array.isArray(ranked) && ranked.length <= 54;
+  const limit = fullTrace ? MAX_ARCHIVED_CLUE_ITEMS : MAX_DIAGNOSTIC_ITEMS;
   if (
     new TextEncoder().encode(serialized).length >
-      MAX_DIAGNOSTIC_BYTES ||
-    !validateDiagnosticValue(value)
+      (fullTrace ? MAX_ARCHIVED_CLUE_BYTES : MAX_DIAGNOSTIC_BYTES) ||
+    !validateDiagnosticValue(value, 0, { items: 0, limit })
   ) {
     throw new Error("Developer diagnostics are too large or deeply nested.");
   }
   return structuredClone(value);
 }
 
-function validateDiagnosticValue(
-  value,
-  depth = 0,
-  counter = { items: 0 },
-) {
+function validateDiagnosticValue(value, depth, counter) {
   counter.items += 1;
   if (
     depth > MAX_DIAGNOSTIC_DEPTH ||
-    counter.items > MAX_DIAGNOSTIC_ITEMS
+    counter.items > counter.limit
   ) {
     return false;
   }

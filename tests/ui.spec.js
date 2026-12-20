@@ -1581,6 +1581,7 @@ test("switching modes keeps shared layout positions stable", async ({ page }) =>
 
 test("header centers the mode switch across responsive layouts", async ({ page }) => {
   await page.goto("/?mode=play");
+  await expect(page.locator("#play-setup")).toBeVisible();
 
   for (const viewport of [
     { width: 390, height: 844, compact: true },

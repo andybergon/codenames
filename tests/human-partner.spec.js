@@ -1,6 +1,11 @@
 import { test, expect } from "@playwright/test";
 import { BOARD_ORDER, createGeneratedBoardState } from "../src/board-share.js";
-import { createPlayGame, giveClue, guessCard } from "../src/play/game-state.js";
+import {
+  createPlayGame,
+  giveClue,
+  guessCard,
+  markPlayGameAsDeveloper,
+} from "../src/play/game-state.js";
 import { encodePlayGame, decodePlayGame } from "../src/play/game-share.js";
 import {
   SERVER_MODEL_ID,
@@ -61,6 +66,9 @@ async function setupHost(page) {
     if (partner) expect(validPartnerRequest(body)).toBe(true);
     host.calls.push(body);
     if (host.fail) return route.fulfill({ status: 503, json: {} });
+    if (host.delay && body.action === "interpret") {
+      await new Promise((resolve) => setTimeout(resolve, host.delay));
+    }
     if (body.action === "four") {
       const targets = body.cards.filter((c) => c.team === "friendly" && !c.done).slice(0, 2);
       const selected = {
@@ -91,9 +99,12 @@ async function setupHost(page) {
           };
         }),
       });
+    if (body.action === "analyze" && host.analysis) return route.fulfill({ json: host.analysis(body) });
     if (body.action === "analyze")
       return route.fulfill({ json: { blue: { suggestions: [] }, red: { suggestions: [] } } });
     expect(Object.keys(body).sort()).toEqual(["action", "clues", "words"]);
+    if (body.action === "bot-guess" && host.botRow)
+      return route.fulfill({ json: body.clues.map(() => host.botRow) });
     return route.fulfill({ json: body.clues.map(() => body.words.map(() => 0.01)) });
   });
   return host;
@@ -142,6 +153,9 @@ test("new Core games select the human teammate by seat, preserve Local and keep 
   await page.keyboard.press("Enter");
   await expect(page.locator(start)).toBeFocused();
   await expect(page.locator(bank)).toHaveValue("local");
+  await page.reload();
+  await expect(page.locator(bank)).toHaveValue("local");
+  await page.locator(".play-settings summary").click();
   await page.locator("#play-bot-candidates").selectOption("3000");
   await page.locator(bank).selectOption("partner");
   await expect(page.locator("#play-bot-candidates")).toHaveValue("30000");
@@ -151,6 +165,9 @@ test("new Core games select the human teammate by seat, preserve Local and keep 
   await page.locator('[data-play-word-set="extended"]').click();
   await page.locator('[data-play-word-set="official"]').click();
   await expect(page.locator(bank)).toHaveValue("local");
+  await page.locator(bank).selectOption("partner");
+  await page.reload();
+  await expect(page.locator(bank)).toHaveValue("partner");
   expect(host.calls).toEqual([]);
   expect(host.errors).toEqual([]);
 });
@@ -220,6 +237,31 @@ test("a resumed human clue uses its original public mask, picks the second card 
   expect(host.errors).toEqual([]);
 });
 
+test("a conflicting plan on resume pauses and retries without losing the previous pick", async ({
+  page,
+}) => {
+  const host = await setupHost(page);
+  const game = markPlayGameAsDeveloper(gameFor("spymaster"));
+  const targets = game.cards.filter((card) => card.team === "friendly").slice(0, 2);
+  const ranking = targets.map((card) => game.cards.indexOf(card));
+  const resumed = guessCard(giveClue(game, { actor: "human", clue: "ocean", number: 2 }), {
+    actor: "bot",
+    layoutId: targets[0].layoutId,
+  });
+  host.ranking = [...ranking].reverse();
+  await page.goto("/?mode=play&g=" + encodePlayGame(resumed));
+  await page.locator(allow).click();
+  await expect(page.locator(allow)).toHaveText("Retry server", { timeout: 4000 });
+  expect((await session(page)).currentTurn.guesses).toHaveLength(1);
+  host.ranking = ranking;
+  await page.locator(allow).click();
+  await expect.poll(async () => (await session(page)).turnNumber).toBe(2);
+  expect(host.calls.map((c) => c.action)).toEqual(["interpret", "interpret", "analyze"]);
+  const picked = (await session(page)).history.filter((event) => event.type === "card-guessed");
+  expect(picked.map((event) => event.layoutId)).toEqual(targets.map((target) => target.layoutId));
+  expect(host.errors).toEqual([]);
+});
+
 test("fallback requires a bank miss and consent stays tied to the provider and version", async ({
   page,
 }) => {
@@ -256,6 +298,129 @@ test("fallback requires a bank miss and consent stays tied to the provider and v
   await expect(page.locator(allow)).toBeHidden();
   await expect(page.locator("#play-server-message")).toContainText("original inference server");
   expect(host.calls.map((c) => c.action)).toEqual(["interpret", "interpret", "guess", "analyze"]);
+  expect(host.errors).toEqual([]);
+});
+
+test("slow human clue analysis completes exactly one action while Developer mode is open", async ({
+  page,
+}) => {
+  const host = await setupHost(page);
+  host.delay = 1400;
+  host.attempts = 0;
+  await page.goto("/");
+  await page.locator(seat("blue:spymaster")).click();
+  await page.locator(".play-settings summary").click();
+  await page.locator("#play-developer-mode").check();
+  await page.locator(start).click();
+  await page.locator("#play-live-diagnostics").check();
+  await page.locator("#play-clue-input").fill("orbitality");
+  await page.locator("#play-clue-form button[type=submit]").click();
+  await expect.poll(async () => (await session(page)).turnNumber, { timeout: 5000 }).toBe(2);
+  const current = await session(page);
+  expect(current.history.filter((e) => e.type === "turn-passed")).toHaveLength(1);
+  expect(current.history.some((e) => e.type === "card-guessed")).toBe(false);
+  expect(host.calls.filter((c) => c.action === "interpret")).toHaveLength(1);
+  expect(host.errors).toEqual([]);
+});
+
+test("a shared game on an incompatible host leaves the local setup and guide usable", async ({
+  page,
+}) => {
+  const host = await setupHost(page);
+  host.version = "unsupported";
+  const game = gameFor("operative");
+  await page.goto("/?mode=play&g=" + encodePlayGame(game));
+  await expect(page.locator("#play-server-message")).toContainText("original inference server");
+  await expect(page.locator(start)).toBeAttached();
+  await expect(page.locator(bank)).toHaveValue("local");
+  expect((await session(page)).botSettings.modelId).toBe(game.botSettings.modelId);
+  await page.locator("#leave-play-game").click();
+  await expect(page.locator(start)).toBeVisible();
+  await page.locator("#open-strategy-guide").click();
+  const setup = page.locator("#guide-setup-panel");
+  await expect(setup).toContainText("On this device");
+  await expect(setup).not.toContainText("Four");
+  expect(host.calls).toEqual([]);
+  expect(host.errors).toEqual([]);
+});
+
+test("saved Google fallback scores keep their label on the private host without a new request", async ({
+  page,
+}) => {
+  const host = await setupHost(page);
+  const game = markPlayGameAsDeveloper(gameFor("spymaster", CLOUD_MODELS.google));
+  const opened = giveClue(game, {
+    actor: "human",
+    clue: "zorbglimmer",
+    number: 1,
+    developerDiagnostics: {
+      diagnosticsVersion: 1,
+      partnerSource: "fallback",
+      operativeScores: game.cards.map(({ layoutId }) => ({ layoutId, similarity: 0.3 })),
+    },
+  });
+  const done = guessCard(opened, {
+    actor: "bot",
+    layoutId: game.cards.find((c) => c.team === "assassin").layoutId,
+  });
+  await page.goto("/");
+  await page.evaluate(
+    (g) => localStorage.setItem("codenames-play-session-v1", JSON.stringify(g)),
+    done,
+  );
+  await page.reload();
+  await page.locator("#resume-play-session").click();
+  await page.locator("#play-history-list .play-history-turn-review").first().click();
+  await expect(page.locator("#play-board-grid [data-operative-score]")).toHaveCount(25);
+  await expect(page.locator("#play-post-game-analysis-status")).toContainText("Gemini Embedding 2");
+  await expect(page.locator(allow)).toBeHidden();
+  expect(host.calls).toEqual([]);
+  expect(host.errors).toEqual([]);
+});
+
+test("a bot finishing a developer game archives every opponent suggestion immediately", async ({
+  page,
+}) => {
+  const host = await setupHost(page);
+  host.analysis = ({ cards }) => {
+    const targets = cards
+      .filter((c) => c.team === "friendly")
+      .slice(0, 3)
+      .map((c) => ({ ...c, sim: 0.42 }));
+    const hazard = cards.find((c) => c.team === "assassin");
+    // Simulate a bad opening guess to exercise the terminal bot action.
+    host.botRow = cards.map((c) => (c === hazard ? 0.99 : 0));
+    const suggestions = Array.from({ length: 24 }, (_, i) => ({
+      clue: "orbitality" + String.fromCharCode(97 + i),
+      number: 3,
+      targets,
+      risk: "safe",
+      success: 0.9,
+      expectedNet: 2,
+      worth: 90,
+      margin: 0.2,
+      closestDanger: { word: hazard.word, team: hazard.team, sim: 0.1, weighted: 0.12 },
+    }));
+    return { blue: { suggestions }, red: { suggestions: [] } };
+  };
+  await page.goto("/");
+  await page.locator(seat("red:operative")).click();
+  await page.locator(".play-settings summary").click();
+  await page.locator("#play-developer-mode").check();
+  await page.locator(start).click();
+  await expect.poll(async () => (await session(page)).phase).toBe("complete");
+  const [record] = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("codenames-play-completed-v1") ?? "[]"),
+  );
+  expect(record).toBeDefined();
+  const archive = decodePlayGame(record.code, { maxLength: 262144 });
+  const diagnostics = archive.history.find((e) => e.type === "clue-given").developerDiagnostics;
+  expect(diagnostics.spymasterDecision.ranked).toHaveLength(24);
+  expect(diagnostics.operativeScores).toHaveLength(25);
+  expect(diagnostics.spymasterDecision.selected.closestDanger).toMatchObject({ team: "assassin" });
+  const code = encodePlayGame(archive);
+  expect(code.length).toBeLessThan(12000);
+  expect(decodePlayGame(code).history.some((e) => e.developerDiagnostics)).toBe(false);
   expect(host.errors).toEqual([]);
 });
 

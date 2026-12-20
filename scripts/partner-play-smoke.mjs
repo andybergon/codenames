@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { BOARD_ORDER, createGeneratedBoardState } from "../src/board-share.js";
 import { boardForSide } from "../src/gameplay.js";
 import { buildClueLegalityFilter } from "../src/model.js";
@@ -23,7 +25,8 @@ import {
 import { SERVER_MODEL_ID, CLOUD_MODELS, partnerModel } from "../src/play/inference-models.js";
 import { createTurnGuesser, serverGuesses } from "../src/play/server-inference.js";
 import { chooseFour, loadPartnerEngine, validPartnerRequest } from "../server/partner-engine.js";
-import { cloudPartnerHandler } from "../server/partner-inference.js";
+import { cloudPartnerHandler, PARTNER_ROOT } from "../server/partner-inference.js";
+import { stagePartnerPack } from "./stage-partner-pack.mjs";
 import { loadSearch } from "./association-study/listener-search.mjs";
 import { createDecisionReader } from "./association-study/decision-reader.mjs";
 
@@ -124,6 +127,16 @@ const ended = guessCard(opened, {
   layoutId: cards.find((c) => c.team === "assassin").layoutId,
 });
 assert.equal(decodePlayGame(encodePlayGame(ended)).phase, "complete");
+// Preserve the historical-review contract for unsupported completed exports.
+// The same mismatch is never playable, even with working server credentials.
+for (const version of [4, 5, 6, 99]) {
+  const completed = JSON.parse(Buffer.from(encodePlayGame(ended), "base64url"));
+  completed[2] = version;
+  if (version === 6) completed[7][0] = SERVER_MODEL_ID;
+  const historical = decodePlayGame(Buffer.from(JSON.stringify(completed)).toString("base64url"));
+  assert.equal(historical.reviewCompatibility, "history-only");
+  assert.deepEqual(historical.shareMetadata.rawSettings, completed[7]);
+}
 
 const single = { number: 1, utility: 1, targets: [friendly[0]] };
 const pair = { number: 2, utility: 0.94, targets: friendly };
@@ -242,7 +255,65 @@ try {
 } finally {
   globalThis.fetch = originalFetch;
 }
-console.log("Partner seats, settings v6, replay, projection, stopping, cache and admission passed.");
+// Simulate a private Blob build without reading any real data or credentials.
+// Check packaging permissions and remove all partial output on a failed fetch.
+const cwd = process.cwd();
+const scratch = await mkdtemp(join(tmpdir(), "treats-partner-"));
+try {
+  process.chdir(scratch);
+  const hosted = { TREATS_HUMAN_PLAY: "1", VERCEL: "1" };
+  await assert.rejects(stagePartnerPack(hosted, null), /configured Play provider/);
+  await assert.rejects(stagePartnerPack(hosted, CLOUD_MODELS.google), /Missing private/);
+  const configured = { ...hosted, BLOB_READ_WRITE_TOKEN: "test" };
+  for (const prefix of ["../raw", "a/../b", "/root", "https://example.org", "a\\b"]) {
+    await assert.rejects(
+      stagePartnerPack(
+        {
+          ...configured,
+          TREATS_PARTNER_BLOB_PREFIX: prefix,
+        },
+        CLOUD_MODELS.google,
+        () => assert.fail("Invalid prefix reached Blob"),
+      ),
+      /Blob pathname/,
+    );
+  }
+  const target = join(PARTNER_ROOT, ".cache/strategy-study/owner/manifest.json");
+  let fetched = 0;
+  const blob = async (path, options) => {
+    assert.equal(options.access, "private");
+    if (++fetched === 1) {
+      assert.equal(path, "fixture/owner/manifest.json");
+      return { statusCode: 200, stream: new Response("mock").body };
+    }
+    if (process.platform !== "win32") {
+      assert.equal((await stat(target)).mode & 0o777, 0o644);
+      for (const dir of ["", ".cache", ".cache/strategy-study", ".cache/strategy-study/owner"]) {
+        assert.equal((await stat(join(PARTNER_ROOT, dir))).mode & 0o777, 0o755);
+      }
+    }
+    return null;
+  };
+  await assert.rejects(
+    stagePartnerPack(
+      {
+        ...configured,
+        TREATS_PARTNER_BLOB_PREFIX: "fixture/",
+      },
+      CLOUD_MODELS.google,
+      blob,
+    ),
+    /file unavailable/,
+  );
+  assert.equal(fetched, 2);
+  await assert.rejects(stat(target), { code: "ENOENT" });
+} finally {
+  process.chdir(cwd);
+  await rm(scratch, { recursive: true, force: true });
+}
+console.log(
+  "Partner seats, settings v6, replay, projection, stopping, cache, admission and staging passed.",
+);
 
 if (process.argv.includes("--private")) {
   const engine = await loadPartnerEngine(".");

@@ -11,7 +11,7 @@ A local-first word-association trainer and one-human game. Cat Owners give clues
 - 🌍 **Languages** · English remains the default · Italian Extended is available as a Train and Play beta
 - 🤖 **Play bots** · configurable model, vocabulary, clue policy, missed-target timing, pet confidence, local concept bridges, guess variation, and bonus guesses
 - ☁️ **[Cloud Play](docs/cloud-play.md)** · optional Vercel scoring with a private 30k index and Google or Cloudflare for uncached human clues. [Comparison and measurements](docs/evaluations/association-study/cloud.md).
-- 🐾 **[Human teammates](docs/clue-engine.md#human-teammates)** · On a host with both private tables, English Core starts with Four giving you clues or Combined + SWOW guessing yours. The opposing bots use BGE-small. Choose **Use local bots** to play on your device.
+- 🐾 **[Human teammates](docs/clue-engine.md#human-teammates)** · On a host with both private tables, English Core starts with Four giving you clues or Combined + SWOW guessing yours. The opposing bots use BGE-small. **Use local bots** remembers your choice on this device. To switch back, choose the pairing in **Settings → All bots → Run bots**.
 - 🖥️ **Private server** · The optional [English Play host](docs/clue-engine.md#private-server-play) can also run the original BGE and EmbeddingGemma 2 pairing.
 - 🧠 **Train model** · MiniLM-L6 for English · Multilingual E5 small for Italian · browser-local inference
 - 📚 **Clue index** · selectable 3k, 10k, 30k, and experimental 100k tiers

@@ -46,7 +46,7 @@ The [English association study](evaluations/association-study/strategy-followup.
 
 ## Human teammates
 
-When a host advertises both a supported provider and `treats-partner=four-swow-v1`, new English Core games offer **Start on server** and **Use local bots**. Starting on the server uses the pairing below. Local, Extended and Italian games retain their existing models. Server games reopened from a save or link require fresh consent. Train is independent.
+When a host advertises both a supported provider and `treats-partner=four-swow-v1`, new English Core games default to the pairing below. **Start on server** authorizes inference for that game. **Use local bots** saves a device preference until you choose a server option in **Settings → All bots → Run bots**. Local, Extended and Italian games retain their existing models. Starting a saved or shared game requires fresh consent before any server inference. Train is independent.
 
 | Who plays | How Play decides |
 |---|---|

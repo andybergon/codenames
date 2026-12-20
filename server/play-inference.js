@@ -5,7 +5,17 @@ import { env } from "@huggingface/transformers";
 import { hydrateClueShards } from "../src/clue-index.js";
 import { centerEmbeddings, embedTerms } from "../src/embeddings.js";
 import { analyzeEmbeddedBoardPair } from "../src/model.js";
+import { PARTNER_VERSION, SERVER_MODEL_ID } from "../src/play/inference-models.js";
 export { inferenceHandler, validInferenceRequest } from "./inference-http.js";
+
+// A cloud build can be reused locally. Advertise only mounted handlers.
+export function privatePlayPage(html, partner) {
+  const capabilities = '<meta name="treats-inference" content="' + SERVER_MODEL_ID + '">' +
+    (partner ? '<meta name="treats-partner" content="' + PARTNER_VERSION + '">' : "");
+  return html
+    .replace(/<meta\b[^>]*\bname=["']treats-(?:inference|partner)["'][^>]*>/gi, "")
+    .replace("<head>", "<head>" + capabilities);
+}
 
 async function openGuesser() {
   const child = spawn(".cache/treats-study/env/bin/python", ["server/gemma-guess.py"], {
