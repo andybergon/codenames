@@ -1,4 +1,5 @@
 import * as oidc from "openid-client";
+import { playQuotaKey } from "./play-quota.js";
 import {
   CHALLENGE, SESSION, clearCookie, playCookie, playOrigin, readPlayCookie,
 } from "./play-session.js";
@@ -77,8 +78,8 @@ export function playAuth(env, fetchImpl) {
         expectedNonce: challenge.nonce,
         idTokenExpected: true,
       });
-      if (!tokens.claims()?.sub) throw Error("Missing Google identity");
-      cookies.push(await playCookie(env, origin, SESSION));
+      const quota = playQuotaKey(env, tokens.claims()?.sub);
+      cookies.push(await playCookie(env, origin, SESSION, { quota }));
     } catch {
       return redirect("/?mode=play&login=failed", cookies);
     }

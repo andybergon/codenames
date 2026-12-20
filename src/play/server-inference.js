@@ -1,5 +1,12 @@
 import { partnerModel } from "./inference-models.js";
 
+export class PlayQuotaError extends Error {
+  constructor(period) {
+    super("Play request limit reached");
+    this.period = ["minute", "hour", "day"].includes(period) ? period : "busy";
+  }
+}
+
 // Send an explicit projection. In particular, never attach the shared-game URL,
 // hidden teams, intended targets or Owner recommendations to a guess.
 async function request(body, partner = false) {
@@ -16,6 +23,10 @@ async function request(body, partner = false) {
     signal: AbortSignal.timeout(30_000),
   });
   if (response.status === 401) globalThis.window?.dispatchEvent(new Event("treats-session-ended"));
+  if (response.status === 429) {
+    const details = await response.json().catch(() => null);
+    if (details?.code === "play_rate_limited") throw new PlayQuotaError(details.period);
+  }
   if (!response.ok) throw new Error("Inference unavailable");
   return response.json();
 }

@@ -3,7 +3,8 @@ import { randomBytes } from "node:crypto";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import { calculatePKCECodeChallenge } from "openid-client";
 import { playAuth } from "../server/play-auth.js";
-import { CHALLENGE, SESSION, playOrigins, signedInOnly } from "../server/play-session.js";
+import { CHALLENGE, SESSION, playOrigins, readPlayCookie, signedInOnly } from "../server/play-session.js";
+import { playQuotaKey } from "../server/play-quota.js";
 
 const origin = "https://play.example.org";
 const env = {
@@ -88,6 +89,7 @@ for (const [query, cookie] of [[callback, ""], [callback, challengeCookie + "x"]
 assert.equal(exchanged, 0);
 const validClaims = { iss: issuer, aud: env.TREATS_GOOGLE_CLIENT_ID, nonce, sub: "only-for-verification" };
 for (const [failure, override] of [["nonce", { nonce: "different" }], ["subject", { sub: undefined }],
+  ["empty subject", { sub: "" }], ["oversized subject", { sub: "a".repeat(256) }],
   ["issuer", { iss: origin }], ["audience", { aud: "another" }], ["expired"], ["signature"], ["network"]]) {
   claims = { ...validClaims, ...override };
   error = failure;
@@ -108,19 +110,46 @@ const cookie = issued.split(";")[0];
 assert.deepEqual(await status(cookie), { signedIn: true });
 assert.deepEqual(await status(cookie + "; " + cookie), { signedIn: false });
 assert.deepEqual(await status(CHALLENGE + cookie.slice(SESSION.length)), { signedIn: false });
-const payload = JSON.parse(Buffer.from(cookie.split(".")[1], "base64url"));
-assert.deepEqual(Object.keys(payload).sort(), ["aud", "exp", "iat", "iss", "jti"]);
+const sessionPayload = c => readPlayCookie({ headers: { cookie: c } }, env, origin, SESSION);
+const payload = await sessionPayload(cookie);
+assert.deepEqual(Object.keys(payload).sort(), ["aud", "exp", "iat", "iss", "jti", "quota"]);
+assert.equal(payload.quota, playQuotaKey(env, validClaims.sub));
+assert.ok(!JSON.stringify(payload).includes(validClaims.sub));
+assert.equal(cookie.split(".").length, 5, "encrypted cookie");
+assert.ok(!cookie.includes(payload.quota));
+assert.notEqual(playQuotaKey({ ...env, TREATS_PLAY_SESSION_SECRET: "x".repeat(48) }, validClaims.sub), payload.quota);
+
+// A new sign-in has a fresh browser session but the same quota across hosts.
+const again = await call(auth, callback, challengeCookie, cross);
+const otherSession = again.headers["set-cookie"][1].split(";")[0];
+assert.notEqual(cookie, otherSession);
+assert.notEqual((await sessionPayload(otherSession)).jti, payload.jti);
+assert.equal((await sessionPayload(otherSession)).quota, payload.quota);
+claims = { ...validClaims, sub: "second-account" };
+const other = await call(auth, callback, challengeCookie, cross);
+const otherCookie = other.headers["set-cookie"][1].split(";")[0];
+assert.notEqual((await sessionPayload(otherCookie)).quota, payload.quota);
+
+// Old validly signed anonymous cookies must not create a shared fallback bucket.
+const legacy = SESSION + "=" + await new SignJWT({}).setProtectedHeader({ alg: "HS256" })
+  .setIssuer(origin).setAudience(env.TREATS_GOOGLE_CLIENT_ID + "/" + SESSION)
+  .setIssuedAt().setExpirationTime("1h").sign(new TextEncoder().encode(env.TREATS_PLAY_SESSION_SECRET));
+assert.deepEqual(await status(legacy), { signedIn: false });
 let work = 0;
-const endpoint = signedInOnly(env, (_req, res) => { work++; res.end(); });
+const endpoint = signedInOnly(env, (_req, res, quota) => {
+  assert.equal(quota, payload.quota);
+  work++;
+  res.end();
+});
 const request = (c, h) => call(endpoint, "", c, h, "POST");
-for (const c of ["", challengeCookie, cookie + "x", SESSION + "=" + challengeCookie.split("=")[1]]) {
+for (const c of ["", legacy, challengeCookie, cookie + "x", SESSION + "=" + challengeCookie.split("=")[1]]) {
   assert.equal((await request(c)).code, 401);
 }
 assert.equal((await request(cookie, cross)).code, 403);
 assert.equal((await request(cookie, { origin: "https://other.example.org" })).code, 403);
 assert.equal((await request(cookie, { host: "play.example.net", origin: "https://play.example.net" })).code, 401);
 assert.equal(work, 0);
-assert.equal((await request(cookie)).code, 200);
+assert.equal((await request(cookie, { "x-treats-user": "second-account" })).code, 200);
 assert.equal(work, 1);
 // Check the actual Vercel entry points too. A missing session must be
 // rejected even before body/model validation or a database connection.

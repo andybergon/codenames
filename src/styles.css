@@ -4009,6 +4009,7 @@ h3 {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 10px;
   padding: 10px;
   border: 1px solid var(--input-line);
   border-radius: 8px;

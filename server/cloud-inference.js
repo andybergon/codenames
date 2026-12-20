@@ -55,5 +55,5 @@ export function cloudHandler(env, {
       )).catch(error => { active = null; throw error; });
       return (await active).run(body);
     },
-  }, { modelId, acquire: () => admission().acquire("play_inference") });
+  }, { modelId, acquire: quota => admission().acquire("play_inference", 1, quota) });
 }

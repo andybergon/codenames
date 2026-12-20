@@ -39,7 +39,7 @@ import {
   modelOption,
 } from "../model-lab.js";
 import { analyzeEmbeddedBoardPair } from "../model.js";
-import { createTurnGuesser, serverAnalysis, serverFour, serverGuesses } from "./server-inference.js";
+import { createTurnGuesser, PlayQuotaError, serverAnalysis, serverFour, serverGuesses } from "./server-inference.js";
 import { createRecommendationExplanationControl } from "../recommendation-explanation-control.js";
 import { translate } from "../locales.js";
 import { LANGUAGE, WORD_SET } from "../word-data.js";
@@ -553,7 +553,7 @@ export function createPlayMode(options = {}) {
   const privacyKey = hostModel === CLOUD_MODELS.google ? "googlePrivacy"
     : hostModel === CLOUD_MODELS.cloudflare ? "cloudflarePrivacy" : "serverPrivacy";
   let serverAllowed = false;
-  let serverFailed = false;
+  let serverFailure = null;
   let guessTurn = createTurnGuesser();
   let localSettings = null;
   const serverGame = () => isServerModel(game?.botSettings.modelId);
@@ -809,9 +809,9 @@ export function createPlayMode(options = {}) {
   });
   elements.serverAllow.addEventListener("click", () => {
     if (!canServeGame()) return;
-    if (serverFailed) guessTurn = createTurnGuesser();
+    if (serverFailure) guessTurn = createTurnGuesser();
     serverAllowed = true;
-    serverFailed = false;
+    serverFailure = null;
     statusMessageIsError = false;
     statusMessage = "";
     if (postGameAnalysisState === "error") postGameAnalysisState = "idle";
@@ -1341,7 +1341,7 @@ export function createPlayMode(options = {}) {
 
   function resetRuntimeState(message) {
     guessTurn = createTurnGuesser();
-    serverFailed = false;
+    serverFailure = null;
     if (!canServeGame()) serverAllowed = false;
     syncSetupRuntime();
     analysisRun += 1;
@@ -1589,7 +1589,7 @@ export function createPlayMode(options = {}) {
   }
 
   function ensureAnalysis() {
-    if (!game || (serverGame() && (!serverAllowed || serverFailed))) {
+    if (!game || (serverGame() && (!serverAllowed || serverFailure))) {
       return;
     }
     if (game.phase === GAME_PHASE.COMPLETE) {
@@ -1754,11 +1754,24 @@ export function createPlayMode(options = {}) {
       if (runId !== analysisRun || game !== gameAtStart) {
         return;
       }
-      if (serverGame()) serverFailed = true;
-      statusMessage = error instanceof Error ? error.message : String(error);
+      statusMessage = inferenceFailure(error);
       statusMessageIsError = true;
       renderGame();
     }
+  }
+
+  function inferenceFailure(error) {
+    if (serverGame()) {
+      if (error instanceof PlayQuotaError) {
+        serverFailure = {
+          minute: "serverQuotaMinute", hour: "serverQuotaHour",
+          day: "serverQuotaDay", busy: "serverQuotaBusy",
+        }[error.period];
+        return translate(gameLanguage(), "serverPaused");
+      }
+      serverFailure = "serverFailed";
+    }
+    return error instanceof Error ? error.message : String(error);
   }
 
   function preparePostGameTurns() {
@@ -1823,7 +1836,7 @@ export function createPlayMode(options = {}) {
   }
 
   function ensurePostGameAnalysis() {
-    if (serverGame() && (!serverAllowed || serverFailed)) return;
+    if (serverGame() && (!serverAllowed || serverFailure)) return;
     preparePostGameTurns();
     // The active turn already has one scoring request. Let its owner save
     // the row before asking for any missing historical scores.
@@ -1965,9 +1978,7 @@ export function createPlayMode(options = {}) {
         return;
       }
       postGameAnalysisState = "error";
-      if (serverGame()) serverFailed = true;
-      postGameAnalysisMessage =
-        error instanceof Error ? error.message : String(error);
+      postGameAnalysisMessage = inferenceFailure(error);
     }
     renderGame();
   }
@@ -1976,7 +1987,7 @@ export function createPlayMode(options = {}) {
     delay = botActionAfterHistoryMove ? BOT_ACTION_AFTER_UNDO_DELAY : BOT_ACTION_DELAY,
   ) {
     window.clearTimeout(botTimer);
-    if (serverGame() && (!serverAllowed || serverFailed)) return;
+    if (serverGame() && (!serverAllowed || serverFailure)) return;
     if (!active || !game || game.phase === GAME_PHASE.COMPLETE || botBusy) {
       return;
     }
@@ -2191,12 +2202,9 @@ export function createPlayMode(options = {}) {
       persistAction();
     } catch (error) {
       if (game !== gameAtStart) return;
-      statusMessage = error instanceof Error ? error.message : String(error);
+      statusMessage = inferenceFailure(error);
       statusMessageIsError = true;
-      if (serverGame()) {
-        serverFailed = true;
-        return;
-      }
+      if (serverGame()) return;
     } finally {
       botBusy = false;
       renderGame();
@@ -2223,7 +2231,7 @@ export function createPlayMode(options = {}) {
     } = {},
   ) {
     if (serverGame()) {
-      if (!serverAllowed || serverFailed) throw new Error(translate(gameLanguage(), "serverUnavailable"));
+      if (!serverAllowed || serverFailure) throw new Error(translate(gameLanguage(), "serverUnavailable"));
       const cards = game.cards.map(({ word, layoutId, done }) => ({ word, layoutId, done }));
       const turn = { clue, actor: game.currentTurn.actor };
       const partner = isPartnerModel(game.botSettings.modelId) && turn.actor === "human";
@@ -2320,16 +2328,16 @@ export function createPlayMode(options = {}) {
     }
     preparePostGameTurns();
     const savedReview = game.phase === GAME_PHASE.COMPLETE && postGameAnalysisState === "ready";
-    elements.serverAccess.hidden = !serverGame() || savedReview || (serverAllowed && !serverFailed);
+    elements.serverAccess.hidden = !serverGame() || savedReview || (serverAllowed && !serverFailure);
     if (!elements.serverAccess.hidden) {
       const needsLogin = account?.enabled && !serverAvailable && hostMatches();
       elements.serverMessage.hidden = Boolean(needsLogin);
       if (account?.enabled) account.render(gameLanguage(), needsLogin ? elements.serverAccess : null);
       elements.serverMessage.textContent = translate(gameLanguage(),
-        canServeGame() ? (serverFailed ? "serverFailed" :
-          isPartnerModel(game.botSettings.modelId) ? partnerPrivacy : privacyKey) : "serverUnavailable");
+        canServeGame() ? serverFailure ??
+          (isPartnerModel(game.botSettings.modelId) ? partnerPrivacy : privacyKey) : "serverUnavailable");
       elements.serverAllow.hidden = !canServeGame();
-      elements.serverAllow.textContent = translate(gameLanguage(), serverFailed ? "serverRetry" : "serverAllow");
+      elements.serverAllow.textContent = translate(gameLanguage(), serverFailure ? "serverRetry" : "serverAllow");
     }
     if (serverGame()) elements.clueInput.maxLength = 80;
     else elements.clueInput.removeAttribute("maxlength");
@@ -2652,7 +2660,7 @@ export function createPlayMode(options = {}) {
       turnAction.textContent =
         currentActor === "human"
           ? translate(gameLanguage(), "giveClue")
-          : translate(gameLanguage(), "turnInProgress");
+          : translate(gameLanguage(), serverFailure ? "turnPaused" : "turnInProgress");
       turnNote.textContent =
         currentActor === "human"
           ? translate(gameLanguage(), "oneWordNumber")
@@ -2790,7 +2798,7 @@ export function createPlayMode(options = {}) {
     ) {
       return;
     }
-    if (serverGame() && (!serverAllowed || serverFailed)) return;
+    if (serverGame() && (!serverAllowed || serverFailure)) return;
     // A server bot records the same scores with its action. A competing
     // diagnostics write would replace the game while that action awaits I/O.
     if (serverGame() && actorForSeat(game, game.activeSide, PLAYER_ROLE.OPERATIVE) === "bot") return;
@@ -2856,11 +2864,11 @@ export function createPlayMode(options = {}) {
         renderGame();
         ensurePostGameAnalysis();
       })
-      .catch(() => {
+      .catch((error) => {
         if (runId !== liveDiagnosticsRun || currentClueDiagnosticsKey() !== key) {
           return;
         }
-        if (serverGame()) serverFailed = true;
+        inferenceFailure(error);
         liveDiagnosticsState = {
           candidates: [],
           key,

@@ -91,6 +91,9 @@ async function setupHost(page) {
     expect(req.headers()["x-treats-model"]).toBe(partner ? partnerModel(host.id) : host.id);
     if (partner) expect(validPartnerRequest(body)).toBe(true);
     host.calls.push(body);
+    if (host.limited && (!host.limitAction || host.limitAction === body.action)) return route.fulfill({
+      status: 429, json: { code: "play_rate_limited", period: host.limited },
+    });
     if (host.fail) return route.fulfill({ status: 503, json: {} });
     if (host.delay && body.action === "interpret") {
       await new Promise((resolve) => setTimeout(resolve, host.delay));
@@ -301,6 +304,62 @@ test("new Core games select the human teammate by seat, preserve Local and keep 
   await page.reload();
   await expect(page.locator(bank)).toHaveValue("partner");
   expect(host.calls).toEqual([]);
+  expect(host.errors).toEqual([]);
+});
+
+test("an account limit pauses server play and a manual retry resumes the same board", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const host = await setupHost(page);
+  host.id = CLOUD_MODELS.cloudflare;
+  host.account = host.signedIn = true;
+  host.limited = "day";
+  await page.goto("/");
+  await expect(page.locator("#play-logout")).toBeVisible();
+  await page.locator(seat("blue:operative")).click();
+  await page.locator(start).click();
+  const message = page.locator("#play-server-message");
+  await expect(message).toContainText("This Google account");
+  await expect(message).toContainText("00:00 UTC");
+  await expect(page.locator("#play-server-access #play-login")).toBeHidden();
+  await expect(page.locator(allow)).toHaveText("Retry server");
+  const before = await session(page);
+  expect(host.calls).toHaveLength(1);
+  for (const [period, copy] of [["minute", "Retry in a minute"], ["hour", "next UTC hour"], ["busy", "a few seconds"]]) {
+    host.limited = period;
+    await page.locator(allow).click();
+    await expect(message).toContainText(copy);
+    await expect(message).not.toContainText("00:00");
+  }
+  host.limited = false;
+  await page.locator(allow).click();
+  await expect(page.locator("#pass-play-turn")).toBeVisible();
+  await expect(message).toBeHidden();
+  expect(host.calls).toEqual(Array(5).fill(host.calls[0]));
+  expect((await session(page)).seed).toBe(before.seed);
+  expect(host.errors).toEqual([]);
+});
+
+test("a limited fallback retains the human clue without making a guess", async ({ page }) => {
+  const host = await setupHost(page);
+  host.id = CLOUD_MODELS.cloudflare;
+  host.account = host.signedIn = true;
+  host.limitAction = "guess";
+  host.limited = "hour";
+  const game = giveClue(gameFor("spymaster", host.id), {
+    actor: "human", clue: "zorbglimmer", number: 1,
+  });
+  await page.goto("/?mode=play&g=" + encodePlayGame(game));
+  await page.locator(allow).click();
+  await expect(page.locator("#play-server-message")).toContainText("hourly bot limit");
+  expect(host.calls.map(c => c.action)).toEqual(["interpret", "guess"]);
+  const paused = await session(page);
+  expect(paused.currentTurn.clue).toBe(game.currentTurn.clue);
+  expect(paused.currentTurn.guesses).toEqual([]);
+  host.limited = false;
+  await page.locator(allow).click();
+  await expect.poll(() => host.calls.length).toBeGreaterThanOrEqual(4);
+  expect(host.calls.slice(2, 4)).toEqual(host.calls.slice(0, 2));
+  await expect(page.locator("#play-server-access")).toBeHidden();
   expect(host.errors).toEqual([]);
 });
 

@@ -7,6 +7,7 @@ import EmbeddedPostgres from "embedded-postgres";
 import { ADMISSION_SCHEMA, createAdmissionStore, ensureAdmissionSchema } from "../server/resource-admission.js";
 import { handleRecommendationExplanationRequest } from "../server/recommendation-explanation-service.js";
 import { handlePlayAnalyticsRequest } from "../server/play-analytics-service.js";
+import { checkPlayAdmission } from "./play-admission-cases.mjs";
 
 // No environment database or provider credentials are used by this test.
 const port = await new Promise((resolve, reject) => {
@@ -54,10 +55,7 @@ try {
   const stores = clients.map((client) => createAdmissionStore(async (sql, params) => (await client.query(sql, params)).rows));
   const reset = () => clients[0].query("TRUNCATE resource_admission");
 
-  const play = await Promise.all(stores.map(store => store.acquire("play_inference")));
-  assert.equal(play.filter(Boolean).length, 6);
-  assert.ok(await stores[0].acquire("semantic", 3), "cloud Play has a separate budget");
-  await Promise.all(play.filter(Boolean).map(lease => lease.release()));
+  await checkPlayAdmission(clients, stores);
   await reset();
 
   const leases = await Promise.all(stores.map((store) => store.acquire("semantic", 3)));
@@ -174,7 +172,7 @@ try {
   assert.equal(feedbackLimited.status, 429);
   await Promise.all(feedbackLeases.filter(Boolean).map((lease) => lease.release()));
   assert.equal((await clients[0].query("SELECT count(*)::int AS n FROM resource_admission")).rows[0].n, 2);
-  console.log(JSON.stringify({ postgresVersion, connections: 12, recoveredSchemaRaces, semanticRequests: 12, mockedProviderCalls: providerCalls, partialFailureProviderCalls: partialCalls, rejectedSemanticRequests: 10, snapshotConcurrency: 8, feedbackConcurrency: 4, replayReads, realProviderCalls: 0, result: "passed" }));
+  console.log(JSON.stringify({ postgresVersion, connections: 12, recoveredSchemaRaces, playAccounts: 2, playConcurrencyPerAccount: 6, semanticRequests: 12, mockedProviderCalls: providerCalls, partialFailureProviderCalls: partialCalls, rejectedSemanticRequests: 10, snapshotConcurrency: 8, feedbackConcurrency: 4, replayReads, realProviderCalls: 0, result: "passed" }));
 } finally {
   await Promise.all(clients.map((client) => client.end()));
   await database.stop();

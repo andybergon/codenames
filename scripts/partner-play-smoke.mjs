@@ -150,6 +150,7 @@ const headers = {
   "x-treats-model": partnerModel(CLOUD_MODELS.google),
 };
 const env = { TREATS_HUMAN_PLAY: "1", TREATS_CLOUD_INFERENCE: "google", GEMINI_API_KEY: "test" };
+const account = "a".repeat(64);
 async function send(handler, request = {}) {
   const res = {
     code: 200,
@@ -160,7 +161,7 @@ async function send(handler, request = {}) {
     setHeader() {},
     end() {},
   };
-  await handler({ method: "POST", body: guess, headers, ...request }, res);
+  await handler({ method: "POST", body: guess, headers, ...request }, res, account);
   return res.code;
 }
 assert.equal(await send(cloudPartnerHandler({})), 404);
@@ -177,8 +178,8 @@ let loaded = 0,
   released = 0;
 const handler = cloudPartnerHandler(env, {
   admission: () => ({
-    acquire: async (scope) => {
-      assert.equal(scope, "play_inference");
+    acquire: async (...args) => {
+      assert.deepEqual(args, ["play_inference", 1, account]);
       return { release: async () => released++ };
     },
   }),

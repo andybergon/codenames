@@ -78,7 +78,7 @@ The same-origin Owner request includes words, roles, reveal flags, layout IDs an
 
 ## Public resource budgets
 
-`server/resource-admission.js` enforces shared PostgreSQL admission for public semantic explanations, cloud Play and analytics ingestion. See [resource admission](resource-admission.md) for budgets, failure behavior, testing, and rollout requirements. Public guest access does not require an account.
+Cloud Play limits apply per signed-in Google account across both scoring routes. Public semantic explanations and analytics ingestion retain separate service-wide budgets. Guests can play locally. See [resource admission](resource-admission.md) for limits, failure behavior, tests and rollout.
 
 ## ⚖️ Candidate legality
 

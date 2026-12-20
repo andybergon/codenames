@@ -1,7 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
+import { PlayLimitError, validPlayQuotaKey } from "./play-quota.js";
 
-// Global budgets cover all public aliases and do not rely on client identities.
+// Each Play account has these limits across aliases and both scoring routes.
+// Anonymous analytics and paid explanations retain their service-wide limits.
 export const RESOURCE_LIMITS = Object.freeze({
   semantic: { minute: 30, hour: 120, day: 1000, concurrent: 6 },
   play_inference: { minute: 60, hour: 600, day: 3000, concurrent: 6 },
@@ -17,7 +19,7 @@ export const ADMISSION_SCHEMA = `CREATE TABLE IF NOT EXISTS resource_admission (
 )`;
 
 // ON CONFLICT locks and tests the current row, including after a concurrent wait.
-// Only three server-owned scope rows exist. Rejection never allocates a row/key.
+// The server supplies the entire row key. Rejected requests create no row.
 export const ADMISSION_SQL = `
   INSERT INTO resource_admission AS budget
     (scope, minute, hour, day, minute_used, hour_used, day_used, leases)
@@ -39,12 +41,41 @@ export const ADMISSION_SQL = `
     AND (SELECT COALESCE(sum((lease->>'cost')::int), 0)
       FROM jsonb_array_elements(budget.leases) AS lease
       WHERE (lease->>'expires')::numeric > extract(epoch FROM now())) + $2 <= $7
-  RETURNING scope`;
+  RETURNING scope, day_used`;
+
+// Report the longest exhausted window without another database round trip.
+// Only the upsert decides admission. If another transaction used the last
+// slot after our snapshot, give the same short retry as a busy account.
+const PLAY_ADMISSION_SQL = `WITH admitted AS (${ADMISSION_SQL}), blocked AS (
+  SELECT CASE
+    WHEN day_used >= $6 AND day >= floor(extract(epoch FROM now()) / 86400) THEN 86400
+    WHEN hour_used >= $5 AND hour >= floor(extract(epoch FROM now()) / 3600) THEN 3600
+    WHEN minute_used >= $4 AND minute >= floor(extract(epoch FROM now()) / 60) THEN 60
+  END AS seconds
+  FROM resource_admission WHERE scope = $1 AND NOT EXISTS (SELECT FROM admitted)
+)
+SELECT day_used, NULL::int AS seconds, NULL::int AS retry_after FROM admitted
+UNION ALL
+SELECT NULL, seconds, coalesce(ceil(seconds - mod(extract(epoch FROM now()), seconds))::int, 5)
+FROM blocked`;
 
 export const RELEASE_SQL = `UPDATE resource_admission SET leases = (
   SELECT COALESCE(jsonb_agg(lease), '[]'::jsonb)
   FROM jsonb_array_elements(leases) AS lease WHERE lease->>'id' <> $2
 ) WHERE scope = $1`;
+
+// Piggyback on the first release of each account's UTC day. Only touch old
+// Play rows, long past any 90-second lease. Never wait on an active account.
+const PLAY_RELEASE_AND_PRUNE_SQL = `WITH expired AS (
+  SELECT scope FROM resource_admission
+  WHERE starts_with(scope, 'play_inference:') AND scope <> $1
+    AND day < floor(extract(epoch FROM now()) / 86400) - 1
+  LIMIT 32 FOR UPDATE SKIP LOCKED
+), pruned AS (
+  DELETE FROM resource_admission USING expired
+  WHERE resource_admission.scope = expired.scope
+)
+${RELEASE_SQL}`;
 
 const ready = new Map();
 
@@ -79,18 +110,26 @@ export function createResourceAdmission(databaseUrl) {
 
 export function createAdmissionStore(query, ensureReady = async () => {}) {
   return {
-    async acquire(scope, cost = 1) {
+    async acquire(scope, cost = 1, quota) {
       const limits = RESOURCE_LIMITS[scope];
-      if (!limits || !Number.isSafeInteger(cost) || cost < 1 ||
+      const play = scope === "play_inference";
+      if (typeof scope !== "string" || !Object.hasOwn(RESOURCE_LIMITS, scope) ||
+          (play ? !validPlayQuotaKey(quota) || cost !== 1 : quota !== undefined) ||
+          !Number.isSafeInteger(cost) || cost < 1 ||
           cost > Math.min(limits.minute, limits.hour, limits.day, limits.concurrent)) {
         throw new Error("Invalid resource admission request.");
       }
       await ensureReady();
+      const rowKey = play ? scope + ":" + quota : scope;
       const id = randomUUID();
-      const rows = await query(ADMISSION_SQL, [scope, cost, id,
+      const rows = await query(play ? PLAY_ADMISSION_SQL : ADMISSION_SQL, [rowKey, cost, id,
         limits.minute, limits.hour, limits.day, limits.concurrent, ADMISSION_LEASE_SECONDS]);
+      if (play && !rows[0]?.day_used) {
+        throw new PlayLimitError(rows[0]?.seconds, rows[0]?.retry_after ?? 5);
+      }
       if (!rows.length) return null;
-      return { async release() { await query(RELEASE_SQL, [scope, id]); } };
+      const release = play && rows[0].day_used === 1 ? PLAY_RELEASE_AND_PRUNE_SQL : RELEASE_SQL;
+      return { async release() { await query(release, [rowKey, id]); } };
     },
   };
 }

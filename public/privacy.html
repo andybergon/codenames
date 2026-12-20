@@ -31,8 +31,11 @@
         <h1>Privacy di Treats</h1>
         <p>Puoi giocare senza un account. Come ospite, il dispositivo calcola le mosse dei bot. Le statistiche delle partite funzionano anche senza accesso.</p>
         <h2>Accesso con Google</h2>
-        <p>Per usare i bot sul server, Treats verifica con Google che tu abbia effettuato l’accesso. Richiede solo il permesso <code>openid</code>. Verifica l’identificativo ricevuto, poi scarta i token. Non conserva un profilo Google e non collega il tuo account alle statistiche di gioco.</p>
+        <p>Per usare i bot sul server, Treats verifica con Google che tu abbia effettuato l’accesso. Richiede solo il permesso <code>openid</code>. Dall’identificativo verificato ricava un codice per contare le richieste ai bot, poi scarta l’identificativo e i token. Non conserva un profilo Google e non collega il tuo account alle statistiche di gioco.</p>
         <p>Un cookie temporaneo protegge l’accesso per dieci minuti. Un secondo cookie di sessione dura sette giorni. Entrambi sono protetti e accessibili solo al server. Seleziona <strong>Esci</strong> nella schermata di scelta del ruolo per rimuoverli da questo browser. L’accesso non sincronizza le partite.</p>
+        <h2>Limiti per account</h2>
+        <p>Lo stesso account può inviare ai bot sul server 60 richieste al minuto, 600 all’ora e 3.000 al giorno, con un massimo di sei richieste simultanee. I limiti valgono su tutti i dispositivi. Uscire e accedere di nuovo non azzera i contatori. Il giorno inizia a mezzanotte UTC.</p>
+        <p>Il cookie di sessione contiene il codice cifrato. Neon conserva il codice e i contatori separatamente dalle partite. Se l’account non ha usato i bot sul server né oggi né ieri secondo l’ora UTC, Treats può eliminare questi dati. La pulizia avviene a piccoli gruppi quando i giocatori usano il servizio.</p>
         <h2>Bot e servizi esterni</h2>
         <p>Vercel ospita Treats. Per generare un indizio, i bot sul server ricevono la griglia e la soluzione. Per interpretarlo ricevono solo le informazioni pubbliche della partita. Cloudflare elabora gli indizi umani assenti dal vocabolario insieme a una parola di controllo. Se richiedi una spiegazione semantica in allenamento, OpenAI riceve gli indizi e le parole pertinenti.</p>
         <h2>Partite e statistiche</h2>
@@ -46,8 +49,11 @@
         <h1>Treats privacy policy</h1>
         <p>You can play without an account. Guests run bots on their device. Game analytics also run when you play as a guest.</p>
         <h2>Google sign-in</h2>
-        <p>To unlock server bots, Treats asks Google to confirm that you signed in. It requests only the <code>openid</code> scope, checks your Google account identifier and discards the Google tokens. Treats keeps no Google profile and does not link your Google account to game analytics.</p>
+        <p>To unlock server bots, Treats asks Google to confirm that you signed in. It requests only the <code>openid</code> scope. Treats converts your verified Google account ID into a code for counting bot requests and discards the original ID and Google tokens. Treats keeps no Google profile and does not link your account to game analytics.</p>
         <p>A temporary cookie protects the sign-in flow for ten minutes. A separate session cookie lasts seven days. Both are secure, server-only cookies. Select <strong>Sign out</strong> on the seat selection screen to clear them from this browser. Sign-in does not sync your games.</p>
+        <h2>Account limits</h2>
+        <p>Each account can make 60 server bot requests per minute, 600 per hour and 3,000 per day, with up to six at once. All your devices share these limits. Signing out and back in keeps the same counts. The daily limit resets at midnight UTC.</p>
+        <p>The session cookie holds the encrypted code. Neon stores the code and request counters separately from your games. Once your account has had no server bot activity today or yesterday in UTC, those records qualify for deletion. Treats removes them in small batches as players use the service.</p>
         <h2>Bots and external services</h2>
         <p>Vercel hosts Treats. Server bots receive the board and its hidden key to generate clues. To guess a clue they receive only public game information. Cloudflare processes human clues outside the vocabulary along with a fixed check word. When you request a semantic explanation in Train, OpenAI processes the relevant clues and words.</p>
         <h2>Game saves and analytics</h2>

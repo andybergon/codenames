@@ -1,6 +1,7 @@
 import { assertAnalysisBudget } from "../src/model.js";
 import { DEFAULT_BOARD, EXTENDED_WORDS, TEAMS } from "../src/word-data.js";
 import { boardForSide, SIDE } from "../src/gameplay.js";
+import { PlayLimitError } from "./play-quota.js";
 
 const words = new Set([...EXTENDED_WORDS, ...DEFAULT_BOARD.map(({ word }) => word)]);
 const validWords = (list) => Array.isArray(list) && list.length === 25 &&
@@ -34,7 +35,7 @@ export function validInferenceRequest(body) {
 export function inferenceHandler(engine, { modelId, acquire, validate = validInferenceRequest } = {}) {
   let pending = 0;
   let tail = Promise.resolve();
-  return async (req, res) => {
+  return async (req, res, quota) => {
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("Content-Type", "application/json");
     const fail = (status) => res.writeHead(status).end("{}");
@@ -65,7 +66,7 @@ export function inferenceHandler(engine, { modelId, acquire, validate = validInf
       if (!validate(body)) return fail(400);
       const result = tail.then(async () => {
         if (!acquire) return engine.run(body);
-        const lease = await acquire();
+        const lease = await acquire(quota);
         if (!lease) return null;
         try {
           return await engine.run(body);
@@ -77,7 +78,11 @@ export function inferenceHandler(engine, { modelId, acquire, validate = validInf
       const output = await result;
       if (output === null) return fail(429);
       res.end(JSON.stringify(output));
-    } catch {
+    } catch (error) {
+      if (error instanceof PlayLimitError) {
+        res.setHeader("Retry-After", String(error.retryAfter));
+        return res.writeHead(429).end(JSON.stringify({ code: "play_rate_limited", period: error.period }));
+      }
       fail(503);
     } finally {
       pending--;

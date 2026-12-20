@@ -1,40 +1,65 @@
 # Public resource admission
 
-Public explanations and anonymous analytics retain their existing guest policy.
-Before paid calls or analytics replay, `server/resource-admission.js` atomically
-claims capacity in the configured `DATABASE_URL` database. All aliases and
-workers sharing that database share the same four server-owned budget rows.
-No IP address, new browser identifier, clue, or feedback content is stored here.
+[Resource admission](../server/resource-admission.js) checks capacity in the configured
+PostgreSQL database before model work or analytics replay. Time windows start on
+UTC minute, hour and day boundaries according to the database clock.
 
-The conservative source defaults are:
+| Operation | Scope | Unit | Per minute | Per hour | Per day | In flight |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Cloud Play | Google account | Scoring request | 60 | 600 | 3,000 | 6 |
+| Semantic explanations | Service | Provider chunk | 30 | 120 | 1,000 | 6 |
+| Analytics snapshots | Service | Request | 120 | 1,000 | 10,000 | 8 |
+| Player feedback | Service | Request | 20 | 100 | 500 | 4 |
 
-- Semantic: 30 provider chunks/minute, 120/hour, 1,000/day, six concurrent chunks.
-- Cloud Play (`play_inference`) allows 60 requests per minute, 600 per hour, 3,000 per day and six concurrent. Each validated request costs one unit before pack loading or scoring. Only a human guess request may make a provider call, at most one batch per request.
-- Analytics snapshots: 120 requests/minute, 1,000/hour, 10,000/day, eight concurrent requests.
-- Player feedback: 20 requests/minute, 100/hour, 500/day, four concurrent requests.
+## Cloud Play
 
-Windows follow database UTC time. A semantic request consumes one unit for each
-up-to-five-recommendation chunk, including failed provider requests. A request
-with 15 recommendations consumes three units atomically, before fan-out.
-These are request/resource caps, not estimates of incurred USD. They bound
-aggregate abuse across cookie rotation, not fairness between players. An abusive
-guest can exhaust shared capacity, so edge controls can still improve fairness.
-Adjust defaults in source after reviewing normal traffic requirements, not from
-client fields. Existing analytics retention and collection policy are unchanged.
+[Standard scoring](../api/play-inference.js) and [human teammates](../api/play-partner.js)
+share one allowance per verified account across sessions, devices, origins and workers.
+Each admitted request costs one unit before pack loading or scoring, even if it fails.
+A lookup miss followed by a fallback costs two requests. Only the fallback for
+an uncached human clue can call an external embedding provider, once per batch.
+Local bots consume no server allowance. Total possible spend grows with the number
+of active accounts. Infrastructure and provider limits still apply.
+
+[Sign-in](cloud-play.md#google-sign-in) derives a [key](../server/play-quota.js) from
+the validated Google subject using HMAC-SHA256 and the session secret. Only the
+server can supply this key from the encrypted session. The table stores
+`play_inference:<key>`, time windows, counters and temporary leases. It contains
+no raw Google ID, IP address, clue or game ID. Never join these keys to analytics.
+On the first lease release for each account each UTC day, the database removes
+up to 32 unlocked Play rows last used before yesterday UTC. Cleanup depends on traffic.
+
+Missing or legacy sessions require sign-in (401). An exhausted account receives
+429 with `play_rate_limited`, the longest exhausted period (`minute`, `hour` or
+`day`) and a `Retry-After` delay in seconds until the next boundary. A concurrency
+limit or a race for the final slot can return `busy` with a five-second delay.
+The browser pauses for manual retry. A separate four-request queue protects
+each worker and can return a generic 429 even when an account has capacity.
+
+## Shared services
+
+Public explanations and anonymous analytics each use their own service-wide
+rows. A semantic request consumes one unit per chunk of up to five recommendations,
+including failed provider requests. A request with 15 recommendations claims
+three units atomically before fan-out. These budgets limit aggregate work across
+cookie rotation. A guest can exhaust shared capacity. Adjust defaults in source
+after reviewing traffic requirements.
+
+## Admission and recovery
 
 PostgreSQL `INSERT ... ON CONFLICT ... WHERE` serializes admission on the budget
 row. Releasing a lease removes only its random ID and never refunds spent quota.
 Semantic batches await every provider attempt before releasing, even if one
 chunk fails early. Provider requests retain their 30-second timeout. Leases
 expire after 90 seconds to recover crashed workers. Admission database requests
-have a five-second client timeout; unavailable admission fails closed with 503.
+time out after five seconds. Unavailable admission fails closed with 503.
 Concurrent first-use table creation recovers catalog conflicts only after
 verifying that the committed table exposes the required columns.
 Expired leases are pruned on successful admission and rejected requests do not
-create additional rows. Limits apply to admitted work; they cannot prevent the
+create additional rows. Limits apply to admitted work. They cannot prevent the
 cost of receiving HTTP traffic or querying the limiter itself.
 
-Exhausted capacity returns 429 with `Retry-After: 60`. Semantic explanation
+Exhausted shared budgets return 429 with `Retry-After: 60`. Semantic explanation
 controls keep their existing explicit Retry action and per-clue single-flight
 guard. They do not automatically retry paid work. Analytics retains the newest
 pending snapshot, respects backoff across flush/interval/beacon paths, and stops
@@ -45,13 +70,17 @@ Feedback errors preserve the existing user-visible retry flow and ownership gate
 
 ## Setup and rollout
 
-`OPENAI_API_KEY` alone no longer enables semantic calls: `DATABASE_URL` is also
-required, including local paid development. Keyless gameplay remains local.
+Semantic calls require both `OPENAI_API_KEY` and `DATABASE_URL`, including
+local paid development. Keyless gameplay remains local.
 The application creates the small `resource_admission` table on first use, using
 the existing database setup convention. Deployment therefore needs database
 permissions to create that table. No existing analytics rows are migrated or
-deleted. Review these source defaults and confirm aliases share one database
-before rollout. Source tests do not verify production edge controls or exposure.
+deleted. Both scoring routes use the existing table without a migration. The old
+global `play_inference` row stays unused. All aliases must share one database and
+the same `TREATS_PLAY_SESSION_SECRET`. Rotating it expires sessions and starts
+fresh allowances. The change to encrypted sessions requires one new sign-in
+for existing users. Saved games stay on the device. Source tests do not verify
+production edge controls or exposure.
 
 ### Legacy deployment fence
 
@@ -112,8 +141,9 @@ uses `--ignore-scripts`, run that installed platform package's
 OS-user creation are not supported. Synthetic database files remain in the
 named temporary directory for inspection; no existing service is modified.
 
-The checks cover concurrent cold schema creation, weighted contention, quotas
-and rollover, lease expiry, stale release, provider request counts, partial
+The checks cover concurrent cold schema creation, weighted contention, quota
+rollover, account isolation across both Play routes, cross-origin session rejection,
+inactive row cleanup, lease expiry, stale release, provider request counts, partial
 provider failure, failure-closed admission, and rejection before
 analytics replay. `npm run check` includes scoring work counts, exact paired
 outputs, existing API/ownership checks, and analytics lifecycle tests.

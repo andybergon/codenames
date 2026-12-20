@@ -33,6 +33,6 @@ export function cloudPartnerHandler(
       },
     },
     provider,
-    () => admission().acquire("play_inference"),
+    quota => admission().acquire("play_inference", 1, quota),
   );
 }

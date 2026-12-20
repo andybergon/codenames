@@ -20,12 +20,13 @@ const pack = { human: vectors, bge: vectors, index: { clues: ["cat"] },
 const common = { TREATS_CLOUD_INFERENCE: "google", GEMINI_API_KEY: "test" };
 const headers = { "content-type": "application/json", "sec-fetch-site": "same-origin",
   "x-treats-model": CLOUD_MODELS.google };
+const account = "a".repeat(64);
 async function send(handler, request) {
   const res = {
     code: 200, writeHead(status) { this.code = status; return this; },
     setHeader() {}, end() {},
   };
-  await handler({ method: "POST", headers, body, ...request }, res);
+  await handler({ method: "POST", headers, body, ...request }, res, account);
   return res.code;
 }
 assert.equal(await send(cloudHandler({})), 404);
@@ -38,8 +39,8 @@ assert.equal(await send(blocked, { body: { ...body, cards } }), 400);
 assert.equal(await send(blocked, { body: "a".repeat(33_000) }), 413);
 assert.equal(await send(blocked, { headers: {} }), 403);
 const broken = cloudHandler(common, {
-  admission: () => ({ acquire: async scope => {
-    assert.equal(scope, "play_inference");
+  admission: () => ({ acquire: async (...args) => {
+    assert.deepEqual(args, ["play_inference", 1, account]);
     return { release: async () => released++ };
   } }), load: async () => Buffer.alloc(0),
 });

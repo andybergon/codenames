@@ -1,8 +1,10 @@
-import { randomUUID } from "node:crypto";
-import { SignJWT, jwtVerify } from "jose";
+import { hkdfSync, randomUUID } from "node:crypto";
+import { EncryptJWT, SignJWT, jwtDecrypt, jwtVerify } from "jose";
+import { validPlayQuotaKey } from "./play-quota.js";
 
 // These are distinct from analytics, calibration and shared game identifiers.
-// A Google account proves eligibility. Its profile and ID need no persistence.
+// Login challenges stay signed. Encrypt sessions so even decoding a cookie
+// cannot reveal the reusable quota key. There is no Google profile or token.
 export const SESSION = "__Host-treats-play";
 export const CHALLENGE = "__Host-treats-google";
 const durations = { [SESSION]: 7 * 86400, [CHALLENGE]: 600 };
@@ -30,15 +32,19 @@ function cookie(name, value, ttl) {
 }
 
 const key = env => new TextEncoder().encode(env.TREATS_PLAY_SESSION_SECRET);
+const sessionKey = env => new Uint8Array(hkdfSync("sha256", key(env), "", "treats/play-session/v2", 32));
 const audience = (env, name) => env.TREATS_GOOGLE_CLIENT_ID + "/" + name;
 
-export async function playCookie(env, origin, name, values = {}) {
+export async function playCookie(env, origin, name, values) {
   const ttl = durations[name];
-  const value = await new SignJWT(values)
-    .setProtectedHeader({ alg: "HS256" })
-    .setIssuer(origin).setAudience(audience(env, name)).setJti(randomUUID())
-    .setIssuedAt().setExpirationTime(Math.floor(Date.now() / 1000) + ttl)
-    .sign(key(env));
+  const session = name === SESSION;
+  if (session && !validPlayQuotaKey(values?.quota)) throw Error("Missing Play quota key");
+  const token = session
+    ? new EncryptJWT({ quota: values.quota }).setProtectedHeader({ alg: "dir", enc: "A256GCM" })
+    : new SignJWT(values).setProtectedHeader({ alg: "HS256" });
+  token.setIssuer(origin).setAudience(audience(env, name)).setJti(randomUUID())
+    .setIssuedAt().setExpirationTime(Math.floor(Date.now() / 1000) + ttl);
+  const value = session ? await token.encrypt(sessionKey(env)) : await token.sign(key(env));
   return cookie(name, value, ttl);
 }
 
@@ -49,9 +55,19 @@ export async function readPlayCookie(req, env, origin, name) {
     .filter(s => s.startsWith(prefix));
   if (matches.length !== 1 || matches[0].length > 2048) return null;
   try {
-    const { payload } = await jwtVerify(matches[0].slice(prefix.length), key(env), {
-      algorithms: ["HS256"], issuer: origin, audience: audience(env, name),
+    const token = matches[0].slice(prefix.length);
+    const options = {
+      issuer: origin, audience: audience(env, name),
       maxTokenAge: durations[name], requiredClaims: ["exp", "iat"],
+    };
+    if (name === SESSION) {
+      const { payload } = await jwtDecrypt(token, sessionKey(env), {
+        ...options, keyManagementAlgorithms: ["dir"], contentEncryptionAlgorithms: ["A256GCM"],
+      });
+      return validPlayQuotaKey(payload.quota) ? payload : null;
+    }
+    const { payload } = await jwtVerify(token, key(env), {
+      ...options, algorithms: ["HS256"],
     });
     return payload;
   } catch {
@@ -68,7 +84,8 @@ export function signedInOnly(env, handler) {
     const origin = playOrigin(req, env);
     if (!origin || req.headers.origin !== origin || req.headers["sec-fetch-site"] !== "same-origin")
       return res.writeHead(403).end();
-    if (!await readPlayCookie(req, env, origin, SESSION)) return res.writeHead(401).end();
-    return handler(req, res);
+    const session = await readPlayCookie(req, env, origin, SESSION);
+    if (!session) return res.writeHead(401).end();
+    return handler(req, res, session.quota);
   };
 }
