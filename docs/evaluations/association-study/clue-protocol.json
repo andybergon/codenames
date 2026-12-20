@@ -1,0 +1,148 @@
+{
+  "frozen": "2026-12-20",
+  "factor": "Which bank proposes and which judges English Core clues? No change to Play, no paid calls, no human test. Private precomputed research tables only.",
+  "preflight": [
+    16001,
+    16004
+  ],
+  "timings": [
+    16005,
+    16068
+  ],
+  "openings": [
+    16101,
+    16612
+  ],
+  "screen": [
+    16701,
+    16956
+  ],
+  "confirm": [
+    17001,
+    17512
+  ],
+  "duels": [
+    17601,
+    18112
+  ],
+  "workers": 6,
+  "draws": 10000,
+  "arms": {
+    "four": {
+      "source": "four",
+      "judge": "four"
+    },
+    "hybrid": {
+      "source": "swow",
+      "judge": "four"
+    },
+    "standalone": {
+      "source": "swow",
+      "judge": "swow"
+    },
+    "union": {
+      "source": "union",
+      "judge": "four"
+    },
+    "wide": {
+      "source": "wide",
+      "judge": "four"
+    },
+    "reversed": {
+      "source": "four",
+      "judge": "swow"
+    },
+    "noNorms": {
+      "source": "combined",
+      "judge": "combined"
+    },
+    "noNormsHybrid": {
+      "source": "combined",
+      "judge": "four"
+    }
+  },
+  "games": [
+    "four",
+    "hybrid",
+    "standalone",
+    "union",
+    "wide",
+    "reversed",
+    "noNorms",
+    "noNormsHybrid"
+  ],
+  "panel": {
+    "cohere-v4": {
+      "manifest": "2ec0633b8f11a3b9a7d44d7904470b9acc3c2d15bba9c4afaf52d2f192477033",
+      "transform": {
+        "scale": 1.625039,
+        "offset": 0.000886
+      },
+      "scale": 127,
+      "dimensions": 1536,
+      "cards": "92169979b9f29fab13ca23ec1a5d8c21722b53c0735497c1d0f0710729efa1b9",
+      "clues": "cddb8f1153345d0a7d813cd3b7f5386e82aa634413df55a3b3fb07ec46e6065d"
+    },
+    "mpnet-base": {
+      "manifest": "f2bc903b32885da591bc7c2ad02ee538567d92cbbc9eebd49d4b284c3fe692a0",
+      "transform": {
+        "scale": 1.200219,
+        "offset": -0.001823
+      },
+      "scale": 127,
+      "dimensions": 768,
+      "cards": "65d843388faf0c63a411b4b264aa75a8cb2cd878df833080eb9d72fa1ea2b709",
+      "clues": "6519003a0642f51f67db86b7b7129643b3532391dcaf5ffacb974ae0dc22fe27"
+    },
+    "voyage-4-large": {
+      "manifest": "0ffdd42fc3a86903d186a5ed6517293f665c6721f996b75a3156d33a5cc30edd",
+      "transform": {
+        "scale": 1.047077,
+        "offset": 0.001326
+      },
+      "scale": 127,
+      "dimensions": 1024,
+      "cards": "2b20db8b7e9dbc9b73efa11b7b9ce59e70c1b09afb76c391a2cc0830bfcd1735",
+      "clues": "6cfba943aa350cd5a28fbe9299d95bbc4da2c801e1308fc01d6ced42a2b0c457"
+    },
+    "same": {
+      "manifest": "df9997658cb028aac476db5291b03d2fb88a7923304036c651da7206968da8fb",
+      "transform": null,
+      "table": "50b04c55bcc63ba61cde9514d92f1f3adb8bdafd7bfb6c7ea8c97773b1ece45e"
+    }
+  },
+  "primary": "cohere-v4",
+  "eligible": [
+    "hybrid",
+    "standalone",
+    "union"
+  ],
+  "method": "All 30,000 clues, team exclusions, legality before limiting to 64 per count, counts 1 to 4, Four sharpness 1.65, 0.7 gap or 2.5% Vet veto per judge, ten-point multi tolerance, late recovery, original worst/mean mix. Use the same fallback to the single with least Vet risk if all vetoed. No fifth vote. The union merges exact (clue, count, target set) tuples, original order first. Wide scores up to 128 per count. NoNorms retrains the existing Combined fit without the three SWOW features.",
+  "controls": "Four uses the four-legal baseline. Check complete original suggestions during preflight, reproduce all 16 canonical game summaries, compare historical late legality on openings. For direct guesses use the exact matched transforms on the frozen benchmark indexes and the original dynamic pass rule with the declared maximum, no noise or bonuses, two-pass progress, 100 actions. BGE is correlated and kept separate. Neither an evaluator nor its outcomes may enter search.",
+  "outcomes": "The primary screen is friendly cards per turn in complete paired Cohere games. Include all planned games and count any stalls. Report other partners separately and pooled compulsory opening metrics over three non-input partners with ties ordered by visible word. Pair within board before a 10,000-draw bootstrap. Secondary contrasts explain retrieval, scoring, widening and association data. Time each selector independently, after warmup. No post-screen tuning.",
+  "advance": "Compare hybrid, standalone and union to Four. Only expand a candidate above +0.02 in primary correct/turn with positive mean across both other non-input partners, no additional pooled Vet games, stalls or failed safety gates. Union must also beat wide on the primary. Do not select mechanistic controls. If any pass, test only qualifying arms and Four on separate confirmation seeds plus paired color-swapped Cohere contests.",
+  "confirmation": "Require positive lower bound in new paired games, all safety checks, a lower win-rate bound over half and no extra pooled Vet games. Treat intervals as nominal, not multiple-test adjusted. No simulator evidence suffices for deployment or human efficacy.",
+  "hashes": {
+    "src/model.js": "8a6a5e0085e51208add5a1f604e6db653d098c4b2f1e017fde5cad35816c6f0a",
+    "src/board-share.js": "c5760a235e45c17296f801e8b15d2562ed64ef1b87d18d63f8bcd7e1f6f9aaf7",
+    "src/word-data.js": "154154502bbbc69414a9f99f77e0bc403a514399aca027084c532ab33fd70133",
+    "src/gameplay.js": "50d579cd2d9196722e0d86621025946b28439ce86a8811599010ea72ee2fb8f1",
+    "src/clue-index.js": "296a0739d438a75dc40aabdfbdc50aed87a85cfd0dabd8a0c3734d562dd2fccc",
+    "src/embeddings.js": "9a1ed10d867ccde86802fb645b2ef9667c422536b82fc6f3871b84a4cde5058f",
+    "src/play/bots.js": "832c6a9b89f7c8749973edd7a45e5d05bdcb1d8e69b83e2ed42b21ef28a56736",
+    "src/play/game-state.js": "c65ffa69648aeb6e95948323f7f381268a1c11f696e57661920d42f87be4995a",
+    "src/play/settings.js": "b2b8263fee9ed2778a2e5ac63f0471edb392d3e15c543ca2c2fe479e0f122e70",
+    "scripts/benchmark-play-policy.mjs": "235c749a11660bb8cd2023290275fa4cf40b7313260f744a74aa7f61dbb6b176",
+    "scripts/benchmark-configuration.mjs": "77ee0759c460f7c26161fc667c8cd87b6baa352fb80a1166b01b12ec2264b619",
+    "scripts/benchmark-statistics.mjs": "3c2011cdb0e2fbfda31109876394dc3eee18bd4b27bb6fc5c250d3de0f9a320b",
+    "scripts/association-study/clue-games.mjs": "626283b7c911a93d7b18a61d07a24d2210f465fec3cba805bc6f909af6929b73",
+    "scripts/association-study/combined-clues.mjs": "6be5658b0ac041e4799341d07beb8df99af2ca95e1917fd4db95a3f6ebcc91e4",
+    "scripts/association-study/prepare-clue-partners.mjs": "81eaf93dcaa451d0555bdfe11b76053ea767d17f6e044800a57fa7706b5bb47a",
+    "scripts/association-study/listener-search.mjs": "bb06162a2dbf56a3268650360ee981a2a3e84fa8954a60bc7290833a1822b4d4",
+    ".cache/strategy-study/owner/manifest.json": "6b1eadfd693dea37870c7e57fa65eb064da32c3e17aa580378db66f04dcfd2f9",
+    ".cache/strategy-study/partner/manifest.json": "457cf14854cbb5769d7d62b32cc5a1dbd1b32fdbf28cf33eb246fdc2dd9ba56d",
+    ".cache/strategy-study/mobile/decision.json": "dc0006d926f974a80aeff7780596c5c5e339fcf924111834b4f223b5e57727d3",
+    ".cache/strategy-study/mobile/norms/decision.json": "7188e63b62fe6b4289fd035903a926ae8821eab414c87c216728b75974820f71",
+    ".cache/strategy-study/mobile/norms/lookup.json": "095397db3efba4b107963edaa14d5593f2b4388fedf71eaf1741eb52cf4ac41b"
+  }
+}
