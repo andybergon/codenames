@@ -505,6 +505,19 @@
               </button>
             </div>
           </div>
+          <div id="play-account" hidden>
+            <div class="play-account-copy">
+              <span id="play-account-status" role="status"></span>
+              <a href="/privacy.html" data-i18n="playPrivacy" referrerpolicy="no-referrer">Privacy</a>
+            </div>
+            <a id="play-login" href="/api/play-auth?action=login" referrerpolicy="no-referrer" hidden>
+              <img src="/google-sign-in.svg" alt="" width="20" height="20" />
+              <span data-i18n="playGoogleLogin">Sign in with Google</span>
+            </a>
+            <button type="button" class="button ghost" id="play-logout" data-i18n="playLogout" hidden>
+              Sign out
+            </button>
+          </div>
           <details class="play-settings">
             <summary>
               <span class="play-settings-copy">

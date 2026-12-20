@@ -10,7 +10,7 @@ A local-first word-association trainer and one-human game. Cat Owners give clues
 - 📖 **How the bots play** · Open the guide below Play settings to see the next game's clue giver and guesser, or visit `?mode=guide` for the setup on this device. Try a turn with the standard guesser’s confidence rule. The [strategy comparisons](docs/evaluations/association-study/strategy-followup.md#2e-can-human-associations-find-better-clues) at `?mode=guide&section=strategies` describe experiments separate from live Play.
 - 🌍 **Languages** · English remains the default · Italian Extended is available as a Train and Play beta
 - 🤖 **Play bots** · configurable model, vocabulary, clue policy, missed-target timing, pet confidence, local concept bridges, guess variation, and bonus guesses
-- ☁️ **[Cloud Play](docs/cloud-play.md)** · optional Vercel scoring with a private 30k index and Google or Cloudflare for uncached human clues. [Comparison and measurements](docs/evaluations/association-study/cloud.md).
+- ☁️ **[Cloud Play](docs/cloud-play.md)** · Guests use local bots. Select **Sign in with Google** in [Play](https://treats.andybergon.me/) to use Vercel bots. Any Google account can sign in. The server uses a private 30k index and Cloudflare's EmbeddingGemma 2 for uncached human clues. [Comparison and measurements](docs/evaluations/association-study/cloud.md).
 - 🐾 **[Human teammates](docs/clue-engine.md#human-teammates)** · On a host with both private tables, English Core starts with Four giving you clues or Combined + SWOW guessing yours. The opposing bots use BGE-small. **Use local bots** remembers your choice on this device. To switch back, choose the pairing in **Settings → All bots → Run bots**.
 - 🖥️ **Private server** · The optional [English Play host](docs/clue-engine.md#private-server-play) can also run the original BGE and EmbeddingGemma 2 pairing.
 - 🧠 **Train model** · MiniLM-L6 for English · Multilingual E5 small for Italian · browser-local inference
@@ -21,7 +21,7 @@ A local-first word-association trainer and one-human game. Cat Owners give clues
 - 🔁 **New boards** · fully random or avoid words from recent local games
 - 🔗 **Sharing** · board-only `?b=` links · resumable Play `?g=` links
 - 🎨 **Appearance** · system, light, and dark modes
-- 🔒 **Privacy** · Server inference needs the key for clues and only public information for guesses. Play links and [analytics snapshots](docs/play-analytics.md) contain the key and history.
+- 🔒 **[Privacy](public/privacy.html)** · Sign-in lasts seven days on this browser. Saves stay on the device. Server inference needs the key for clues and only public information for guesses. Play links and [analytics snapshots](docs/play-analytics.md) contain the key and history, including when you play as a guest.
 
 The first model load is cached by the browser. Italian Train and Play load about 123.6 MB on a cold browser, primarily the 118.3 MB E5 model. Training progress is session-local. Play progress, including language, is saved after every event and can be resumed or discarded from setup. During an active game, history can move backward and forward. Board-only links open Train without Play history. Play links reopen the current phase, revealed cards, and complete history so far. Completed games are also kept in a bounded local archive.
 

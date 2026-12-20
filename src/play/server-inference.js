@@ -10,10 +10,12 @@ async function request(body, partner = false) {
     headers: { "Content-Type": "application/json", "X-Treats-Model": model ?? "" },
     body: JSON.stringify(body),
     referrerPolicy: "no-referrer",
-    credentials: "omit",
+    credentials: globalThis.document?.querySelector('meta[name="treats-google"]')
+      ? "same-origin" : "omit",
     redirect: "error",
     signal: AbortSignal.timeout(30_000),
   });
+  if (response.status === 401) globalThis.window?.dispatchEvent(new Event("treats-session-ended"));
   if (!response.ok) throw new Error("Inference unavailable");
   return response.json();
 }

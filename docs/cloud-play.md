@@ -2,11 +2,35 @@
 
 ## 1. What runs where
 
-The standard build defaults to **Local**. A configured host adds **Settings → All bots → Run bots → Server**. The optional [human teammate pairing](#4-enable-human-teammates-on-a-private-host) becomes the default for new English Core games on hosts that validate both tables. Train and Italian Play stay local.
+Guests play locally. **Sign in with Google** on the Play screen unlocks **Settings → All bots → Run bots** on a cloud host. Any Google account can sign in. The optional [human teammate pairing](#4-enable-human-teammates-on-a-private-host) becomes the default for new English Core games when both tables are installed, unless the device remembers a local preference. Train and Italian Play stay local. The private Mac preview uses its own network access boundary.
 
 The standard Node function receives the key for clue selection. Guess requests contain public words and clues grouped by author. It scores both teams with the existing 30,000-clue BGE-small index, uses BGE-small for bot clues and looks up human clues in a separate 768-dimensional bank. The pack includes the 800 English board words plus the extra sample word, MARS. It includes no Python runtime, neural network weights, user history or secret. Each warm instance keeps the parsed data in memory.
 
 Only uncached human clues and one fixed public control word go to the configured provider. The control must match its centered reference at cosine similarity of at least 0.99. The handler rejects incompatible vectors, unknown bot clues, mismatched hosts and failed requests. It never switches providers. The app asks for fresh consent when reopening a game. Shared links identify the host type but carry no authorization or provider endpoints.
+
+### Google sign-in
+
+The Google Auth Platform project `treats-andybergon` uses an external audience and the **Treats web** web application client. Register each exact HTTPS callback for the production aliases.
+
+- `https://treats.andybergon.me/api/play-auth`
+- `https://codenames.andybergon.me/api/play-auth`
+- `https://treats-game.vercel.app/api/play-auth`
+
+Set `TREATS_PLAY_ORIGINS` to those origins separated by commas, without paths or trailing slashes. Other aliases stay local-only. Configure the [privacy page](https://treats.andybergon.me/privacy.html) in Google Auth Platform. The brand icon comes from [Google](https://www.gstatic.com/images/branding/productlogos/googleg/v6/24px.svg).
+
+Use the following server variables in Vercel Production. Copy only the matching Doppler values from `apps/shared`. Never expose them as Vite variables.
+
+| Doppler | Vercel |
+|---|---|
+| `CODENAMES_GOOGLE_CLIENT_ID` | `TREATS_GOOGLE_CLIENT_ID` |
+| `CODENAMES_GOOGLE_CLIENT_SECRET` | `TREATS_GOOGLE_CLIENT_SECRET` |
+| `CODENAMES_PLAY_SESSION_SECRET` | `TREATS_PLAY_SESSION_SECRET` |
+
+Use a dedicated random session key with at least 32 bytes of entropy, encoded as base64url. The build checks configuration before fetching data. Only the registered origins are published in `treats-google`. A standard build with cloud inference off needs no sign-in configuration.
+
+`/api/play-auth` uses the Google OpenID Connect authorization code flow with PKCE, state and nonce. A ten-minute, host-only HttpOnly cookie binds the return to this browser. After validating the ID token and its signature, the handler discards the Google tokens and account identifier. A separate signed, host-only session cookie grants access for seven days. Sign out clears both cookies in this browser. No Google account data is written to the game database. Other devices sign in separately.
+
+The two hosted scoring handlers verify the session and origin before taking an admission lease. A missing or expired session returns 401 on a registered same-origin request. The client pauses a server game for sign-in and still requires **Use server** before resuming. Keep the current board and setup in the browser throughout login. Sign-in never syncs games or authorizes a shared position.
 
 ## 2. Prepare a private pack
 
@@ -35,7 +59,7 @@ Before enabling traffic, exercise an uncached human clue on the target provider 
 
 ## 4. Enable human teammates on a private host
 
-The optional [Four and Combined + SWOW pairing](clue-engine.md#human-teammates) uses private study artifacts. Keep the host access-controlled. Source and fitted-data rights need review before public distribution. A provider configuration alone never enables these tables.
+The optional [Four and Combined + SWOW pairing](clue-engine.md#human-teammates) uses private study artifacts. Require Google sign-in on Vercel and keep the raw data, fitted weights and tables private. Source and fitted-data rights need review before any distribution of those files. A provider configuration alone never enables these tables.
 
 1. Prepare and verify the tables on the study machine with `node scripts/partner-play-smoke.mjs --private`. Use the same version of the 30,000-word dictionary as the direct provider.
 2. For a private hosted build, put just the following files from `.cache/strategy-study/` under one versioned prefix in private Blob storage. Preserve the relative directories. Set `TREATS_PARTNER_BLOB_PREFIX` to a relative Blob pathname such as `treats/four-swow-v1` and `TREATS_HUMAN_PLAY=1` for both build and runtime. Keep the base provider and admission settings above. A local build without this prefix uses the files on disk.

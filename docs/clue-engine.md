@@ -46,7 +46,7 @@ The [English association study](evaluations/association-study/strategy-followup.
 
 ## Human teammates
 
-When a host advertises both a supported provider and `treats-partner=four-swow-v1`, new English Core games default to the pairing below. **Start on server** authorizes inference for that game. **Use local bots** saves a device preference until you choose a server option in **Settings → All bots → Run bots**. Local, Extended and Italian games retain their existing models. Starting a saved or shared game requires fresh consent before any server inference. Train is independent.
+New English Core games default to the pairing below after [Google sign-in](cloud-play.md#google-sign-in) on Vercel or on an authorized private host. The host must advertise a supported provider and `treats-partner=four-swow-v1`. **Start on server** authorizes inference for that game. **Use local bots** saves a device preference until you choose a server option in **Settings → All bots → Run bots**. Local, Extended and Italian games retain their existing models. Starting a saved or shared game requires fresh consent before any server inference. Train is independent.
 
 | Who plays | How Play decides |
 |---|---|
@@ -58,7 +58,7 @@ Four uses the [legality-first search](../scripts/association-study/listener-sear
 
 Combined + SWOW uses the [fixed decision reader](../scripts/association-study/decision-reader.mjs). Each request projects the public board words, the indices still in play at declaration, the clue and its number. The reader receives only the remaining words, clue and number. A single plan determines ranking and how many guesses to attempt. It can pass immediately. It never uses the hidden key, intended targets, extra guesses, guess noise or current scores. Review displays association weights relative to the strongest card on the full board. A bot-authored clue shows the BGE guesser's perspective.
 
-An out-of-bank human clue alone returns a miss and takes the ordinary provider path with its regular guess settings. A transport or pack failure pauses play for retry. The private Mac uses EmbeddingGemma 2 for misses. [Cloud Play](cloud-play.md) uses its configured provider. Inference requests omit cookies and referrers. [Game analytics](play-analytics.md) has its own separate full-game data boundary.
+An out-of-bank human clue alone returns a miss and takes the ordinary provider path with its regular guess settings. A transport or pack failure pauses play for retry. The private Mac uses EmbeddingGemma 2 for misses. [Cloud Play](cloud-play.md) uses its configured provider. Inference requests omit referrers. Vercel requires the same-origin Play session cookie. The private Mac host omits cookies. [Game analytics](play-analytics.md) has its own separate full-game data boundary.
 
 On the private host, prepare the [study tables through section 3h](evaluations/association-study/strategy-reproduction.md#3h-try-the-12-mb-table) and the standard private server prerequisites below. Run `node scripts/partner-play-smoke.mjs --private`, then `npm run build` and `TREATS_HUMAN_PLAY=1 npm run serve:gemma`. Startup verifies both manifests, all payload digests, the 30,000 clues and the Core columns before enabling the capability. No study data belongs in Git or the browser bundle.
 

@@ -1,6 +1,7 @@
 import {
   CLOUD_MODELS, PARTNER_VERSION, isPartnerModel, isServerModel, partnerModel,
 } from "./inference-models.js";
+import { playAccount } from "./account.js";
 import {
   needsFour, partnerGuess, prefersLocalBots, remainingAtClue, rememberLocalBots, supportsPartner,
 } from "./human-partner.js";
@@ -539,11 +540,13 @@ export function createPlayMode(options = {}) {
   const analyticsSync =
     options.analyticsSync ?? createPlayAnalyticsSync();
   let selectedLanguage = initialLanguage;
+  const account = playAccount();
   const hostModel = document.querySelector('meta[name="treats-inference"]')?.content;
-  const serverAvailable = Boolean(partnerModel(hostModel));
-  const partnerId = document.querySelector('meta[name="treats-partner"]')?.content === PARTNER_VERSION
+  const configuredPartner = document.querySelector('meta[name="treats-partner"]')?.content === PARTNER_VERSION
     ? partnerModel(hostModel) : null;
-  if (!partnerId) elements.partner.remove();
+  let serverAvailable = !account && Boolean(partnerModel(hostModel));
+  let partnerId = serverAvailable ? configuredPartner : null;
+  if (!configuredPartner) elements.partner.remove();
   let preferredRuntime = partnerId && !prefersLocalBots() ? "partner" : "local";
   const partnerPrivacy = hostModel === CLOUD_MODELS.google ? "partnerGooglePrivacy"
     : hostModel === CLOUD_MODELS.cloudflare ? "partnerCloudflarePrivacy" : "partnerPrivatePrivacy";
@@ -554,20 +557,27 @@ export function createPlayMode(options = {}) {
   let guessTurn = createTurnGuesser();
   let localSettings = null;
   const serverGame = () => isServerModel(game?.botSettings.modelId);
-  const canServeGame = () => serverAvailable && game && (game.botSettings.modelId === hostModel ||
-    (partnerId && game.botSettings.modelId === partnerId &&
+  const hostMatches = () => game && (game.botSettings.modelId === hostModel ||
+    (configuredPartner && game.botSettings.modelId === configuredPartner &&
       supportsPartner(game.language, game.wordSet, game.cards)));
+  const canServeGame = () => serverAvailable && hostMatches();
   let savedGame = loadPlaySession();
   let selectedHumanSeat = savedGame
     ? { ...savedGame.humanSeat }
     : randomHumanSeat();
-  let selectedEnglishWordSet = WORD_SET.OFFICIAL;
+  if (elements.seatButtons.some(button => button.dataset.playSeat === account?.previous.seat)) {
+    const [side, role] = account.previous.seat.split(":");
+    selectedHumanSeat = { side, role };
+  }
+  let selectedEnglishWordSet = account?.previous.wordSet === WORD_SET.EXTENDED
+    ? WORD_SET.EXTENDED : WORD_SET.OFFICIAL;
   let selectedWordSet =
     selectedLanguage === LANGUAGE.ITALIAN
       ? WORD_SET.EXTENDED
       : selectedEnglishWordSet;
+  const previousSettings = account?.previous.settings;
   let selectedBotSettings = normalizePlayBotSettings(
-    undefined,
+    previousSettings && !isServerModel(previousSettings.modelId) ? previousSettings : undefined,
     selectedLanguage,
   );
   const partnerAvailable = () => partnerId && supportsPartner(selectedLanguage, selectedWordSet);
@@ -580,13 +590,15 @@ export function createPlayMode(options = {}) {
     completedGames = archiveCompletedPlayGame(savedGame);
   }
   const sharedPlayGame = readSharedPlayGame();
-  let game = sharedPlayGame?.game ?? null;
+  const returning = account?.previous.resume && savedGame &&
+    account.previous.resume === completedGameIdentity(savedGame);
+  let game = returning ? structuredClone(savedGame) : sharedPlayGame?.game ?? null;
   if (game) {
     if (game.phase === GAME_PHASE.COMPLETE) {
       completedGames = archiveCompletedPlayGame(game, {
-        sourceCode: sharedPlayGame.code,
+        sourceCode: sharedPlayGame?.code,
       });
-    } else {
+    } else if (!returning) {
       savedGame = game;
       persistPlayGame(game);
     }
@@ -887,6 +899,26 @@ export function createPlayMode(options = {}) {
   });
 
   renderSetup();
+  account?.watch(signedIn => {
+    serverAvailable = signedIn && Boolean(partnerModel(hostModel));
+    partnerId = serverAvailable ? configuredPartner : null;
+    preferredRuntime = partnerId && !prefersLocalBots() ? "partner" : "local";
+    if (!serverAvailable) serverAllowed = false;
+    applyRuntime();
+    if (!game) renderSetup();
+    else if (serverGame()) renderGame();
+    options.onAccessChange?.();
+  }, () => ({
+    seat: selectedHumanSeat.side + ":" + selectedHumanSeat.role,
+    wordSet: selectedEnglishWordSet,
+    settings: selectedBotSettings,
+    resume: game && game.phase !== GAME_PHASE.COMPLETE ? completedGameIdentity(game) : null,
+    // The URL may predate any number of moves. Carry the current shared
+    // position through Google without replacing local saves with old links.
+    game: game && new URL(location.href).searchParams.has("g")
+      ? game.phase === GAME_PHASE.COMPLETE ? completedGameShareCode(game) : encodePlayGame(game)
+      : null,
+  }));
 
   return {
     // The guide describes the next game. Never expose a board, key or history.
@@ -897,6 +929,7 @@ export function createPlayMode(options = {}) {
         wordSet: selectedWordSet,
         settings: { ...selectedBotSettings },
         hostModel: serverAvailable ? hostModel : null,
+        loginRequired: Boolean(account?.enabled && !serverAvailable),
         bridges: hasConceptBridges(selectedBotSettings, selectedLanguage),
         labels: settingsLabels(selectedWordSet, wordReuseState.policy, selectedBotSettings, selectedLanguage),
       };
@@ -951,6 +984,7 @@ export function createPlayMode(options = {}) {
   };
 
   function renderSetup() {
+    account?.render(selectedLanguage);
     elements.developerModeInfo.replaceChildren(
       createInfoControl(
         {
@@ -2288,6 +2322,9 @@ export function createPlayMode(options = {}) {
     const savedReview = game.phase === GAME_PHASE.COMPLETE && postGameAnalysisState === "ready";
     elements.serverAccess.hidden = !serverGame() || savedReview || (serverAllowed && !serverFailed);
     if (!elements.serverAccess.hidden) {
+      const needsLogin = account?.enabled && !serverAvailable && hostMatches();
+      elements.serverMessage.hidden = Boolean(needsLogin);
+      if (account?.enabled) account.render(gameLanguage(), needsLogin ? elements.serverAccess : null);
       elements.serverMessage.textContent = translate(gameLanguage(),
         canServeGame() ? (serverFailed ? "serverFailed" :
           isPartnerModel(game.botSettings.modelId) ? partnerPrivacy : privacyKey) : "serverUnavailable");

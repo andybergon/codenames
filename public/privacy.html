@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Privacy | Treats</title>
+    <link rel="icon" href="/favicon.ico" />
+    <style>
+      :root { color-scheme: light dark; font: 106%/1.6 system-ui, sans-serif;
+        background: light-dark(#f5f2ea, #1b1b1e); color: light-dark(#202022, #f8f6f1); }
+      body { width: min(42rem, 90%); margin: 0 auto; padding: 1.25rem 0 3rem; }
+      nav { display: flex; justify-content: space-between; align-items: center; }
+      nav a { display: inline-flex; align-items: center; min-height: 44px; margin-right: .4rem; }
+      a { color: inherit; text-underline-offset: .22em; }
+      h1, h2 { line-height: 1.22; letter-spacing: -.03em; margin: 1.4em 0 .4em; }
+      h1 { font-size: clamp(2rem, 6vw, 2.7rem); margin-top: .65em; }
+      h2 { font-size: 1.22rem; }
+      p { margin: .6em 0; }
+      #it:not(:target), #it:target ~ #en { display: none; }
+      :target { scroll-margin-block-start: 6rem; }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Navigation">
+      <a href="/">← Treats</a>
+      <span><a href="#en">English</a> <a href="#it" lang="it">Italiano</a></span>
+    </nav>
+    <main>
+      <article id="it" lang="it">
+        <h1>Privacy di Treats</h1>
+        <p>Puoi giocare senza un account. Come ospite, il dispositivo calcola le mosse dei bot. Le statistiche delle partite funzionano anche senza accesso.</p>
+        <h2>Accesso con Google</h2>
+        <p>Per usare i bot sul server, Treats verifica con Google che tu abbia effettuato l’accesso. Richiede solo il permesso <code>openid</code>. Verifica l’identificativo ricevuto, poi scarta i token. Non conserva un profilo Google e non collega il tuo account alle statistiche di gioco.</p>
+        <p>Un cookie temporaneo protegge l’accesso per dieci minuti. Un secondo cookie di sessione dura sette giorni. Entrambi sono protetti e accessibili solo al server. Seleziona <strong>Esci</strong> nella schermata di scelta del ruolo per rimuoverli da questo browser. L’accesso non sincronizza le partite.</p>
+        <h2>Bot e servizi esterni</h2>
+        <p>Vercel ospita Treats. Per generare un indizio, i bot sul server ricevono la griglia e la soluzione. Per interpretarlo ricevono solo le informazioni pubbliche della partita. Cloudflare elabora gli indizi umani assenti dal vocabolario insieme a una parola di controllo. Se richiedi una spiegazione semantica in allenamento, OpenAI riceve gli indizi e le parole pertinenti.</p>
+        <h2>Partite e statistiche</h2>
+        <p>Le impostazioni, la partita corrente e fino a 32 partite concluse restano nel browser. I link di condivisione includono la soluzione e la cronologia. Inviali solo a persone di fiducia.</p>
+        <p>Dopo il primo turno, Treats salva automaticamente sul server le partite iniziate sul dispositivo per analizzare e migliorare il gioco. Include la soluzione, gli indizi, le scelte, le impostazioni e gli eventuali commenti. Le partite aperte da un link condiviso sono escluse. Un cookie casuale valido per un anno identifica il browser per gli aggiornamenti. I dati sono conservati in Neon senza una scadenza automatica. Evita dati personali negli indizi e nei commenti.</p>
+        <h2>Controllo dei dati</h2>
+        <p>Cancellare i dati del sito rimuove i salvataggi e i cookie dal dispositivo. Le copie delle partite sul server restano separate. Per domande o richieste di cancellazione, usa il contatto di assistenza di Treats indicato nella schermata Google. Non inviare password o cookie.</p>
+        <small>Aggiornamento del 2026-12-20</small>
+      </article>
+      <article id="en">
+        <h1>Treats privacy policy</h1>
+        <p>You can play without an account. Guests run bots on their device. Game analytics also run when you play as a guest.</p>
+        <h2>Google sign-in</h2>
+        <p>To unlock server bots, Treats asks Google to confirm that you signed in. It requests only the <code>openid</code> scope, checks your Google account identifier and discards the Google tokens. Treats keeps no Google profile and does not link your Google account to game analytics.</p>
+        <p>A temporary cookie protects the sign-in flow for ten minutes. A separate session cookie lasts seven days. Both are secure, server-only cookies. Select <strong>Sign out</strong> on the seat selection screen to clear them from this browser. Sign-in does not sync your games.</p>
+        <h2>Bots and external services</h2>
+        <p>Vercel hosts Treats. Server bots receive the board and its hidden key to generate clues. To guess a clue they receive only public game information. Cloudflare processes human clues outside the vocabulary along with a fixed check word. When you request a semantic explanation in Train, OpenAI processes the relevant clues and words.</p>
+        <h2>Game saves and analytics</h2>
+        <p>The browser stores your preferences, current game and up to 32 completed games. Shared links include the hidden key and game history. Share them only with people you trust.</p>
+        <p>After the first turn, Treats automatically saves snapshots of games started on this device to analyze and improve play. These include the board key, clues, moves, settings and any feedback you submit. Games opened from shared links are excluded. A random one-year cookie identifies the browser for updates. Neon stores the records without automatic expiry. Please keep personal information out of clues and feedback.</p>
+        <h2>Your choices</h2>
+        <p>Clearing site data removes local saves and cookies from your browser. Server snapshots remain separate. For privacy questions or deletion requests, use the Treats support address on the Google consent screen. Never send passwords or cookies.</p>
+        <small>Updated 2026-12-20</small>
+      </article>
+    </main>
+  </body>
+</html>

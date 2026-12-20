@@ -23,7 +23,7 @@ const facts = (...rows) => element("dl", "guide-facts", ...rows);
 const details = (summary, ...children) =>
   element("details", "guide-disclosure", element("summary", "", summary), ...children);
 
-function setupPanel({ language, seat, wordSet, settings, labels, hostModel, bridges }, t, format) {
+function setupPanel({ language, seat, wordSet, settings, labels, hostModel, bridges, loginRequired }, t, format) {
   const isOwner = seat.role === PLAYER_ROLE.SPYMASTER;
   const server = isServerModel(settings.modelId);
   const partner = isPartnerModel(settings.modelId);
@@ -35,7 +35,7 @@ function setupPanel({ language, seat, wordSet, settings, labels, hostModel, brid
     : (partner ? hostModel : settings.modelId) === CLOUD_MODELS.google
       ? "Gemini Embedding 2"
       : "EmbeddingGemma 2";
-  const hostNote = !hostModel
+  const hostNote = loginRequired ? "guideSignIn" : !hostModel
     ? "guideUnavailable"
     : hostModel === CLOUD_MODELS.google
       ? "guideGoogle"

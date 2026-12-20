@@ -77,6 +77,9 @@ revealed. A version 5 game keeps its original pairing even on a v6 host.
 
 The game code carries neither server credentials nor consent. Shared and
 resumed games wait for **Use server** on a host advertising the same model ID.
+On Vercel, [Google sign-in](cloud-play.md#google-sign-in) is also required.
+Returning from Google preserves the current position in the browser, including
+any moves made since opening the link.
 Format version 2 keeps its required final outcome.
 Format version 3 permits a `null` outcome only when replay ends in an active
 phase.

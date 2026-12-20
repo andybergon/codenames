@@ -40,6 +40,28 @@ async function setupHost(page) {
   await page.route("**/*", async (route) => {
     const req = route.request(),
       url = new URL(req.url());
+    if (url.pathname === "/api/play-auth") {
+      const action = url.searchParams.get("action");
+      if (action === "login") {
+        expect(req.headers().referer).toBeUndefined();
+        host.signedIn = true;
+        // A navigation starts a fresh intercepted request. Playwright skips
+        // route handlers on HTTP redirects, including the test host metadata.
+        return route.fulfill({
+          contentType: "text/html",
+          body: '<script>location.replace("/?mode=play&login=success")</script>',
+        });
+      }
+      if (action === "logout") {
+        expect(req.method()).toBe("POST");
+        expect(req.headers().origin).toBe(url.origin);
+        host.signedIn = false;
+        return route.fulfill({ status: 204 });
+      }
+      if (host.offline) return route.abort();
+      expect(action).toBe("session");
+      return route.fulfill({ json: { signedIn: Boolean(host.signedIn) } });
+    }
     if (req.resourceType() === "document") {
       const response = await route.fetch();
       const meta =
@@ -47,7 +69,7 @@ async function setupHost(page) {
         host.id +
         '"><meta name="treats-partner" content="' +
         host.version +
-        '">';
+        '">' + (host.account ? '<meta name="treats-google" content="' + url.origin + '">' : "");
       return route.fulfill({
         response,
         body: (await response.text()).replace("<head>", "<head>" + meta),
@@ -61,6 +83,10 @@ async function setupHost(page) {
     if (!["/api/play-partner", "/api/play-inference"].includes(url.pathname)) return route.continue();
     const body = req.postDataJSON();
     const partner = url.pathname === "/api/play-partner";
+    if (host.account) {
+      expect(req.headers().origin).toBe(url.origin);
+      if (!host.signedIn) return route.fulfill({ status: 401 });
+    }
     expect(req.headers().referer).toBeUndefined();
     expect(req.headers()["x-treats-model"]).toBe(partner ? partnerModel(host.id) : host.id);
     if (partner) expect(validPartnerRequest(body)).toBe(true);
@@ -109,6 +135,112 @@ async function setupHost(page) {
   });
   return host;
 }
+
+test("Google sign-in unlocks both human seats and sign-out restores local play", async ({ page }) => {
+  const host = await setupHost(page);
+  host.account = true;
+  host.id = CLOUD_MODELS.cloudflare;
+  await page.goto("/");
+  await expect(page.locator("#play-login")).toBeVisible();
+  await expect(page.locator("#play-partner")).toBeHidden();
+  await page.locator(".play-settings summary").click();
+  await expect(page.locator(bank)).toBeHidden();
+  await expect(page.locator(bank)).toHaveValue("local");
+  await expect(page.locator("#play-logout")).toBeHidden();
+  for (const [width, height] of [[320, 700], [360, 800], [390, 844], [768, 1024], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    const box = await page.locator("#play-login").boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    if (width <= 390) expect(box.y + box.height).toBeLessThanOrEqual(height);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.locator(seat("blue:operative")).click();
+  await page.locator("#play-login").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#play-partner-role")).toContainText("Four");
+  await expect(page.locator("#play-logout")).toBeVisible();
+  await expect(page.locator(bank)).toHaveValue("partner");
+  await expect(page.locator("#play-partner-privacy")).toContainText("Cloudflare");
+  await expect(page).not.toHaveURL(/login=/);
+  await page.locator(seat("red:spymaster")).click();
+  await expect(page.locator("#play-partner-role")).toContainText("Combined + SWOW");
+  await page.locator('[data-language-value="it"]').click();
+  await expect(page.locator("#play-partner")).toBeHidden();
+  await expect(page.locator("#play-logout")).toHaveText("Esci");
+  await page.locator('[data-language-value="en"]').click();
+  await page.locator("#play-logout").click();
+  await expect(page.locator("#play-login")).toBeFocused();
+  await expect(page.locator("#play-partner")).toBeHidden();
+  await expect(page.locator(bank)).toHaveValue("local");
+  await expect(page.locator(start)).toHaveAccessibleName("Start new game");
+  expect(host.calls).toEqual([]);
+  expect(host.errors).toEqual([]);
+});
+
+test("a guest can sign in from a shared board without waiving consent, then reauthenticate", async ({ page }) => {
+  const host = await setupHost(page);
+  host.id = CLOUD_MODELS.cloudflare;
+  host.account = true;
+  const code = encodePlayGame(gameFor("operative", host.id));
+  await page.goto("/?mode=play&g=" + code);
+  await expect(page.locator("#play-server-access #play-login")).toBeVisible();
+  await expect(page.locator(allow)).toBeHidden();
+  await page.locator("#play-login").click();
+  await expect(page.locator(allow)).toBeVisible();
+  expect(new URL(page.url()).searchParams.get("g")).toBe(code);
+  expect(host.calls).toEqual([]);
+  host.signedIn = false;
+  await page.locator(allow).click();
+  await expect(page.locator("#play-server-access #play-login")).toBeVisible();
+  await expect(page.locator(allow)).toBeHidden();
+  await page.locator("#play-login").click();
+  await page.locator(allow).click();
+  await expect(page.locator("#pass-play-turn")).toBeVisible();
+  expect(host.calls[0].action).toBe("four");
+  const first = (await session(page)).currentTurn.intendedLayoutIds[0];
+  const card = page.locator('.play-card[data-layout-id="' + first + '"]');
+  await card.click();
+  await expect(card).toHaveClass(/is-done/);
+  host.signedIn = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("treats-session-ended")));
+  await page.locator("#play-login").click();
+  await expect(page.locator(allow)).toBeVisible();
+  await expect(card).toHaveClass(/is-done/, { timeout: 2000 });
+  expect((await session(page)).currentTurn.guesses).toHaveLength(1);
+  expect(host.errors).toEqual([]);
+});
+
+test("Google sign-in preserves the chosen deck and custom local settings", async ({ page }) => {
+  const host = await setupHost(page);
+  host.id = CLOUD_MODELS.cloudflare;
+  host.account = true;
+  await page.goto("/");
+  await page.locator(".play-settings summary").click();
+  await page.locator('[data-play-word-set="extended"]').click();
+  await page.locator("#play-bot-candidates").selectOption("3000");
+  await page.locator("#play-login").click();
+  await expect(page.locator("#play-logout")).toBeVisible();
+  await expect(page.locator('[data-play-word-set="extended"]')).toHaveAttribute("aria-pressed", "true",
+    { timeout: 2000 });
+  await expect(page.locator(bank)).toHaveValue("local");
+  await expect(page.locator("#play-bot-candidates")).toHaveValue("3000");
+});
+
+test("session checks fail locally and a cancelled login can be retried", async ({ page }) => {
+  const host = await setupHost(page);
+  host.account = true;
+  host.id = CLOUD_MODELS.cloudflare;
+  host.offline = true;
+  await page.goto("/");
+  await expect(page.locator("#play-account-status")).toContainText("Local play");
+  await expect(page.locator(bank)).toHaveValue("local");
+  host.offline = false;
+  await page.goto("/?mode=play&login=failed");
+  await expect(page.locator("#play-account-status")).toContainText("didn’t finish");
+  await expect(page.locator("#play-login")).toBeVisible();
+  await expect(page.locator(bank)).toHaveValue("local");
+  expect(host.calls).toEqual([]);
+});
 
 test("new Core games select the human teammate by seat, preserve Local and keep the guide offline", async ({
   page,

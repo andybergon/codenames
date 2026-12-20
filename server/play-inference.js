@@ -13,7 +13,7 @@ export function privatePlayPage(html, partner) {
   const capabilities = '<meta name="treats-inference" content="' + SERVER_MODEL_ID + '">' +
     (partner ? '<meta name="treats-partner" content="' + PARTNER_VERSION + '">' : "");
   return html
-    .replace(/<meta\b[^>]*\bname=["']treats-(?:inference|partner)["'][^>]*>/gi, "")
+    .replace(/<meta\b[^>]*\bname=["']treats-(?:inference|partner|google)["'][^>]*>/gi, "")
     .replace("<head>", "<head>" + capabilities);
 }
 

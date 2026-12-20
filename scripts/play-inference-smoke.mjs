@@ -7,6 +7,7 @@ import { createTurnGuesser, serverGuesses } from "../src/play/server-inference.j
 import { privatePlayPage, validInferenceRequest } from "../server/play-inference.js";
 
 const reused = '<head><meta name="treats-inference" content="cloud">' +
+  '<meta name="treats-google" content="cloud">' +
   '<meta name="treats-partner" content="old"><meta name="theme-color" content="white"></head>';
 const local = privatePlayPage(reused, false);
 assert.ok(!local.includes("cloud") && !local.includes("treats-partner"));

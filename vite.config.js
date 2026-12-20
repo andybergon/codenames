@@ -1,6 +1,7 @@
 import { stagePlayPack } from "./scripts/stage-play-pack.mjs";
 import { stagePartnerPack } from "./scripts/stage-partner-pack.mjs";
 import { PARTNER_VERSION } from "./src/play/inference-models.js";
+import { playOrigins } from "./server/play-session.js";
 import { defineConfig, loadEnv } from "vite";
 import {
   handleCalibrationSyncRequest,
@@ -11,6 +12,10 @@ import { handleRecommendationExplanationRequest } from "./server/recommendation-
 
 export default defineConfig(async ({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), "");
+  const origins = playOrigins(env);
+  if (command === "build" && env.TREATS_CLOUD_INFERENCE && !origins.length) {
+    throw Error("Cloud Play requires Google sign-in and explicit HTTPS origins");
+  }
   const modelId = command === "build" ? await stagePlayPack(env) : null;
   const partner = command === "build" && await stagePartnerPack(env, modelId);
   return {
@@ -23,7 +28,7 @@ export default defineConfig(async ({ mode, command }) => {
         name: "play-inference",
         transformIndexHtml() {
           const meta = (name, content) => ({ tag: "meta", attrs: { name, content }, injectTo: "head" });
-          const tags = [meta("treats-inference", modelId)];
+          const tags = [meta("treats-inference", modelId), meta("treats-google", origins.join(","))];
           if (partner) tags.push(meta("treats-partner", PARTNER_VERSION));
           return tags;
         },

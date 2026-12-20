@@ -299,6 +299,9 @@ const playMode = createPlayMode({
   ...(import.meta.env.DEV ? window.__codenamesPlayModeOptions : undefined),
   initialLanguage: appLanguage,
   deferSession: appMode === "guide",
+  onAccessChange: () => {
+    if (appMode === "guide") void renderGuide();
+  },
   onLanguageChange: (language) => {
     applyLanguageSetting(language);
     renderAppMode();

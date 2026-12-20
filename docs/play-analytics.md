@@ -61,8 +61,8 @@ Analytics content tables use the `analytics_` prefix:
   scoped to a validated game, turn, or action. Feedback inserts never rewrite
   the game row.
 
-The shared `resource_admission` table holds three aggregate budget rows, not
-player data. Admission precedes replay and writes, including for new cookie-less
+The shared `resource_admission` table holds four aggregate budget rows. These
+contain no player data. Admission precedes replay and writes, including for new cookie-less
 guests. See [resource admission](resource-admission.md) for limits and verification.
 
 `first_seen_at` and `last_seen_at` are server receipt times. An unfinished row

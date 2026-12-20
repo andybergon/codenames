@@ -3545,6 +3545,63 @@ h3 {
   margin: 0 auto;
 }
 
+#play-account:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+#play-server-access #play-account {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.play-account-copy a {
+  color: inherit;
+  margin-inline-start: 6px;
+  text-underline-offset: 3px;
+}
+
+#play-login:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 1px solid #747775;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: white;
+  color: #1f1f1f;
+  text-decoration: none;
+  font: 500 14px/20px Roboto, system-ui, sans-serif;
+}
+
+#play-login:hover {
+  background: #f2f6fc;
+}
+
+#play-account :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+#play-logout {
+  min-height: 44px;
+}
+
+@media (max-width: 700px) {
+  #play-login {
+    width: 100%;
+  }
+}
+
 .play-partner:not([hidden]) {
   display: flex;
   align-items: center;
@@ -3583,19 +3640,19 @@ h3 {
 }
 
 @media (max-width: 700px) {
-  .play-setup:has(.play-partner:not([hidden])) .seat-grid {
-    margin: 14px 0;
+  .play-setup:has(:is(.play-partner, #play-account):not([hidden])) .seat-grid {
+    margin: 10px 0;
   }
 
-  .play-setup:has(.play-partner:not([hidden])) .seat-grid > button {
+  .play-setup:has(:is(.play-partner, #play-account):not([hidden])) .seat-grid > button {
     min-height: 0;
     padding: 9px;
     gap: 3px;
   }
 
-  .play-setup:has(.play-partner:not([hidden])) .seat-art {
-    width: clamp(72px, 13svh, 115px);
-    height: clamp(72px, 13svh, 115px);
+  .play-setup:has(:is(.play-partner, #play-account):not([hidden])) .seat-art {
+    width: clamp(58px, 32svh - 155px, 115px);
+    height: clamp(58px, 32svh - 155px, 115px);
   }
 
   #play-partner-actions {
@@ -3606,6 +3663,21 @@ h3 {
     flex: 1 0 auto;
     padding-inline: 8px;
     font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 355px) {
+  .play-partner:not([hidden]) {
+    padding: 8px;
+  }
+
+  #play-partner-actions .button {
+    padding-inline: 5px;
+    font-size: 0.8rem;
+  }
+
+  #play-partner-actions svg {
+    display: none;
   }
 }
 
