@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combined + SWOW alone versus Four</title>
+  <style>
+    :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; background: Canvas; color: CanvasText; }
+    body { margin: 0; padding: 24px; }
+    main { max-width: 1200px; margin: 0 auto; }
+    h1 { margin: 0 0 16px; font-size: clamp(1.5rem, 3vw, 2.25rem); }
+    h2 { margin-top: 28px; font-size: 1.2rem; }
+    p { max-width: 78ch; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, CanvasText 18%, transparent); text-align: left; vertical-align: top; }
+    thead th { font-weight: 650; white-space: nowrap; }
+    tbody th { font-weight: 550; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { overflow-wrap: anywhere; }
+    pre { overflow-x: auto; padding: 12px; background: color-mix(in srgb, CanvasText 7%, Canvas); border-radius: 8px; }
+    .decision { border-left: 4px solid LinkText; padding-left: 14px; margin: 16px 0 20px; }
+    .level-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+    .level-button { border: 1px solid color-mix(in srgb, CanvasText 28%, transparent); border-radius: 999px; background: Canvas; color: CanvasText; padding: 7px 11px; font: inherit; cursor: pointer; }
+    .level-button[aria-pressed="true"] { border-color: Highlight; background: Highlight; color: HighlightText; }
+    .level-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .level-preview p { margin: 0; }
+    .level-preview span { display: block; margin-top: 3px; }
+    .level-plan-row.is-selected { background: color-mix(in srgb, Highlight 12%, transparent); }
+    .plan-warning { display: block; margin-top: 4px; color: light-dark(#8a5200, #ffd18a); font-weight: 650; }
+    .level-placeholder { color: color-mix(in srgb, CanvasText 56%, transparent); white-space: nowrap; }
+    .metric-label { display: inline-flex; align-items: center; gap: 6px; }
+    .metric-info { width: 1.3rem; height: 1.3rem; border: 1px solid color-mix(in srgb, CanvasText 35%, transparent); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 0.78rem; line-height: 1; cursor: help; padding: 0; }
+    .metric-info:hover, .metric-info:focus-visible, .metric-info[aria-expanded="true"] { background: Highlight; color: HighlightText; border-color: Highlight; }
+    .metric-tooltip { position: fixed; z-index: 1000; max-width: min(320px, calc(100vw - 16px)); padding: 9px 11px; border-radius: 7px; background: CanvasText; color: Canvas; box-shadow: 0 6px 24px color-mix(in srgb, CanvasText 24%, transparent); font-size: 0.86rem; line-height: 1.4; }
+    .delta-benefit { background: light-dark(#e7f6eb, #12371f); color: light-dark(#125c2a, #a8e6b8); }
+    .delta-harm { background: light-dark(#fdebea, #451b1b); color: light-dark(#9f2424, #ffb4b0); }
+    .delta-value, .delta-meaning { display: block; white-space: nowrap; }
+    .delta-meaning { margin-top: 2px; font-size: 0.72rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.03em; }
+    .status { white-space: nowrap; }
+    details { border-top: 1px solid color-mix(in srgb, CanvasText 18%, transparent); padding-top: 12px; margin-top: 18px; }
+    summary { cursor: pointer; font-weight: 650; }
+    @media (max-width: 600px) { body { padding: 14px; } th, td { padding: 8px; } .level-preview { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main id="benchmark-report">
+  <h1>Combined + SWOW alone versus Four</h1>
+  <div class="table-wrap">
+    <table aria-label="Benchmark decision summary">
+      <thead><tr><th>🧾 Run</th><th>🧪 Level</th><th>🔬 Factor</th><th>🚦 Status</th><th>💵 Estimate</th><th>💳 Actual</th></tr></thead>
+      <tbody><tr><td>2026-12-20-treats-clue-standalone</td><td>2 · Screen</td><td>Owner proposal and evaluation rule</td><td>complete</td><td>$0</td><td>$0</td></tr></tbody>
+    </table>
+  </div>
+  <div class="decision"><p>Combined + SWOW gave ambitious clues, but the Cohere partner reached the Vet in 36 games out of 256, compared with one for Four.</p><p><strong>Recommendation:</strong> Retain Four as the research reference for unfamiliar partners. The screen does not warrant a confirmation run or a change to Play.</p></div>
+
+
+  <h2>🧪 Evidence level plan</h2>
+  <div class="level-switcher" role="group" aria-label="Preview evidence level"><button type="button" class="level-button" data-level="1" aria-pressed="false">1 · Contract</button><button type="button" class="level-button" data-level="2" aria-pressed="true">2 · Screen</button><button type="button" class="level-button" data-level="3" aria-pressed="false">3 · Deep</button><button type="button" class="level-button" data-level="4" aria-pressed="false">4 · Promotion</button></div>
+  <div class="level-preview" aria-live="polite">
+    <p><strong id="level-view-title">2 · Screen</strong><span id="level-view-state">Exact · complete</span></p>
+    <p><strong>Confidence</strong><span id="level-view-confidence">Directional, high variance</span></p>
+    <p><strong>Scope</strong><span id="level-view-scope">Smallest complete balanced fixture prefix with one repeat</span></p>
+  </div>
+  <div class="table-wrap">
+    <table aria-label="Four-level benchmark run plan">
+      <thead><tr><th>🧪 Level</th><th>🏃 Run plan</th><th>🧮 Estimate</th><th>🎯 Confidence</th><th>💵 Workloads</th><th>💳 Stage</th><th>∑ Worst case</th><th>🛑 Stop</th><th>⬆️ Escalate</th><th>🚦 Action</th></tr></thead>
+      <tbody><tr data-plan-level="1" class="level-plan-row"><th>1 · Contract</th><td>Compare original suggestions and 16 full games. Repeat all eight methods locally., 0 provider calls</td><td>Exact</td><td>Plausibility only</td><td>Provider calls $0</td><td>$0</td><td>$0</td><td>Invalid contract, implausible mechanism, or excessive estimate</td><td>The harness is valid and the candidate could matter</td><td>✅ Complete</td></tr><tr data-plan-level="2" class="level-plan-row is-selected"><th>2 · Screen</th><td>512 openings and 256 paired games per partner with eight frozen search settings on English Core., 0 provider calls</td><td>Exact</td><td>Directional, high variance</td><td>Local computation $0</td><td>$0</td><td>$0</td><td>Neutral primary signal, reliability regression, or incomplete pairs</td><td>A useful positive signal could change a decision</td><td>✅ Complete</td></tr><tr data-plan-level="3" class="level-plan-row"><th>3 · Deep</th><td>Conditional only. No arm met the criteria to run the reserved games., 0 provider calls</td><td>Exact</td><td>Comparative within the frozen domain</td><td>Local computation $0</td><td>$0</td><td>$0</td><td>A required interval or gate fails, or instability persists</td><td>Evidence supports a high-consequence promotion check</td><td>🟠 Blocked: pricing</td></tr><tr data-plan-level="4" class="level-plan-row"><th>4 · Promotion</th><td>Prospective blinded human play would require an independently reviewed protocol. No new human responses or publishing permission.</td><td>Unavailable</td><td>High within the frozen domain, not universal</td><td>Incremental promotion evidence Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>The promotion decision is resolved or any hard gate fails</td><td>No automatic escalation</td><td>⚪ Planning only</td></tr></tbody>
+    </table>
+  </div>
+  <h2>💱 Pricing verification</h2>
+  <p>Pricing unavailable. Monetary estimates cannot support a paid request.</p>
+  <h2>📊 Evidence ledger</h2>
+  <p>Every delta is Combined + SWOW alone minus Four. Green marks an explicitly beneficial direction, red marks harm, and uncolored deltas are neutral or unavailable. Evidence families remain separate.</p>
+  <div class="table-wrap">
+    <table aria-label="Benchmark evidence ledger">
+      <thead><tr><th>📚 Family</th><th>📏 Metric</th><th>📌 Baseline</th><th>🧪 Candidate</th><th>Δ Paired</th><th>📐 Uncertainty</th><th>🚦 Status</th></tr></thead>
+      <tbody><tr data-required-level="2" data-measured-level="2"><th>💵 Cost</th><th><span class="metric-label">New paid inference<button type="button" class="metric-info" aria-label="Explain New paid inference" aria-expanded="false" data-definition="No paid requests in this stage. Previously cached artifacts retain their original costs.">i</button></span></th><td class="level-value"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">cohere-v4 · Correct cards per turn<button type="button" class="metric-info" aria-label="Explain cohere-v4 · Correct cards per turn" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">1.16</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.05</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">-0.1024</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.1255, -0.0797]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">cohere-v4 · Mean turns per game<button type="button" class="metric-info" aria-label="Explain cohere-v4 · Mean turns per game" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">13.11</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">12.35</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">-0.7617</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-1.18, -0.3594]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">cohere-v4 · Games ending on the Vet<button type="button" class="metric-info" aria-label="Explain cohere-v4 · Games ending on the Vet" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">0.0039</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.1406</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">0.1367</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.0938, 0.1836]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">cohere-v4 · Opponent hits per game<button type="button" class="metric-info" aria-label="Explain cohere-v4 · Opponent hits per game" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">0.1953</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.7539</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">0.5586</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.4453, 0.668]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">cohere-v4 · Neutral hits per game<button type="button" class="metric-info" aria-label="Explain cohere-v4 · Neutral hits per game" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">0.2812</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.18</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">0.8945</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.7539, 1.04]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">cohere-v4 · Fraction of clues covering two or more cards<button type="button" class="metric-info" aria-label="Explain cohere-v4 · Fraction of clues covering two or more cards" aria-expanded="false" data-definition="Fractions over all turns in the same 256 games.">i</button></span></th><td class="level-value"><span class="measured-value">0.4705</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.8836</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0.4131</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">cohere-v4 · Turns on which the guesser passed before the declared number<button type="button" class="metric-info" aria-label="Explain cohere-v4 · Turns on which the guesser passed before the declared number" aria-expanded="false" data-definition="Fractions over all turns in the same 256 games.">i</button></span></th><td class="level-value"><span class="measured-value">0.2846</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.6014</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0.3168</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">mpnet-base · Correct cards per turn<button type="button" class="metric-info" aria-label="Explain mpnet-base · Correct cards per turn" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">1.06</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.892</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">-0.1681</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.1892, -0.1468]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">mpnet-base · Mean turns per game<button type="button" class="metric-info" aria-label="Explain mpnet-base · Mean turns per game" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">14.32</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">14.32</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.4805, 0.4728]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">mpnet-base · Games ending on the Vet<button type="button" class="metric-info" aria-label="Explain mpnet-base · Games ending on the Vet" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">0.0078</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.1641</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">0.1562</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.1094, 0.2031]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">mpnet-base · Opponent hits per game<button type="button" class="metric-info" aria-label="Explain mpnet-base · Opponent hits per game" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">0.1602</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.9023</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">0.7422</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.625, 0.8594]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">mpnet-base · Neutral hits per game<button type="button" class="metric-info" aria-label="Explain mpnet-base · Neutral hits per game" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">0.3125</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.51</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">1.2</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [1.04, 1.36]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">mpnet-base · Fraction of clues covering two or more cards<button type="button" class="metric-info" aria-label="Explain mpnet-base · Fraction of clues covering two or more cards" aria-expanded="false" data-definition="Fractions over all turns in the same 256 games.">i</button></span></th><td class="level-value"><span class="measured-value">0.4565</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.8879</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0.4314</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">mpnet-base · Turns on which the guesser passed before the declared number<button type="button" class="metric-info" aria-label="Explain mpnet-base · Turns on which the guesser passed before the declared number" aria-expanded="false" data-definition="Fractions over all turns in the same 256 games.">i</button></span></th><td class="level-value"><span class="measured-value">0.3452</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.6655</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0.3203</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">voyage-4-large · Correct cards per turn<button type="button" class="metric-info" aria-label="Explain voyage-4-large · Correct cards per turn" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">1.16</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.1</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">-0.0604</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0812, -0.0396]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">voyage-4-large · Mean turns per game<button type="button" class="metric-info" aria-label="Explain voyage-4-large · Mean turns per game" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">13.34</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">13.03</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">-0.3125</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.6055, -0.0195]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">voyage-4-large · Games ending on the Vet<button type="button" class="metric-info" aria-label="Explain voyage-4-large · Games ending on the Vet" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">0.0039</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.0625</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">0.0586</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.0312, 0.0898]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">voyage-4-large · Opponent hits per game<button type="button" class="metric-info" aria-label="Explain voyage-4-large · Opponent hits per game" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">0.0859</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.4727</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">0.3867</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.3008, 0.4766]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">voyage-4-large · Neutral hits per game<button type="button" class="metric-info" aria-label="Explain voyage-4-large · Neutral hits per game" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">0.2109</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.8945</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">0.6836</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.5742, 0.7969]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">voyage-4-large · Fraction of clues covering two or more cards<button type="button" class="metric-info" aria-label="Explain voyage-4-large · Fraction of clues covering two or more cards" aria-expanded="false" data-definition="Fractions over all turns in the same 256 games.">i</button></span></th><td class="level-value"><span class="measured-value">0.4507</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.8729</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0.4222</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">voyage-4-large · Turns on which the guesser passed before the declared number<button type="button" class="metric-info" aria-label="Explain voyage-4-large · Turns on which the guesser passed before the declared number" aria-expanded="false" data-definition="Fractions over all turns in the same 256 games.">i</button></span></th><td class="level-value"><span class="measured-value">0.2808</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.6489</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0.3681</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">same · Correct cards per turn<button type="button" class="metric-info" aria-label="Explain same · Correct cards per turn" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">1.23</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.9583</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">-0.2668</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.2901, -0.2441]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">same · Mean turns per game<button type="button" class="metric-info" aria-label="Explain same · Mean turns per game" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">12.73</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">13.21</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0.4766</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.0117, 0.9219]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">same · Games ending on the Vet<button type="button" class="metric-info" aria-label="Explain same · Games ending on the Vet" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.1328</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">0.1328</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.0938, 0.1758]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">same · Opponent hits per game<button type="button" class="metric-info" aria-label="Explain same · Opponent hits per game" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">0.0078</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.03</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">1.02</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.8945, 1.16]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">same · Neutral hits per game<button type="button" class="metric-info" aria-label="Explain same · Neutral hits per game" aria-expanded="false" data-definition="Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.">i</button></span></th><td class="level-value"><span class="measured-value">0.0391</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.54</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">1.5</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [1.36, 1.65]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">same · Fraction of clues covering two or more cards<button type="button" class="metric-info" aria-label="Explain same · Fraction of clues covering two or more cards" aria-expanded="false" data-definition="Fractions over all turns in the same 256 games.">i</button></span></th><td class="level-value"><span class="measured-value">0.4479</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.8785</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0.4306</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">same · Turns on which the guesser passed before the declared number<button type="button" class="metric-info" aria-label="Explain same · Turns on which the guesser passed before the declared number" aria-expanded="false" data-definition="Fractions over all turns in the same 256 games.">i</button></span></th><td class="level-value"><span class="measured-value">0.2442</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.6053</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0.3611</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🛡️ Reliability</th><th><span class="metric-label">Games completed<button type="button" class="metric-info" aria-label="Explain Games completed" aria-expanded="false" data-definition="All four guessers, 256 boards each. Completion includes Vet endings.">i</button></span></th><td class="level-value"><span class="measured-value">1024.0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1024.0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎲 Generation stability</th><th><span class="metric-label">Repeatable game trace<button type="button" class="metric-info" aria-label="Explain Repeatable game trace" aria-expanded="false" data-definition="One complete Cohere preflight game replayed twice per method with identical actions and score. Cached models only.">i</button></span></th><td class="level-value"><span class="measured-value">1</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Correct opening cards<button type="button" class="metric-info" aria-label="Explain Correct opening cards" aria-expanded="false" data-definition="Correct picks over three evaluators averaged within each of 512 paired boards. Compulsory until the declared count or first error.">i</button></span></th><td class="level-value"><span class="measured-value">2.05</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">2.1</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.0488</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.015, 0.112]</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">median opening search<button type="button" class="metric-info" aria-label="Explain median opening search" aria-expanded="false" data-definition="Warm single-process search with resident tables, rotating order over 64 boards and no network or data load.">i</button></span></th><td class="level-value"><span class="measured-value">10.52 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">6.25 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-4.27 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">p95 opening search<button type="button" class="metric-info" aria-label="Explain p95 opening search" aria-expanded="false" data-definition="Warm single-process search with resident tables, rotating order over 64 boards and no network or data load.">i</button></span></th><td class="level-value"><span class="measured-value">11.37 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">6.56 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-4.81 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="4" data-measured-level="0" hidden><th>👥 Human alignment</th><th><span class="metric-label">Human alignment<button type="button" class="metric-info" aria-label="Explain Human alignment" aria-expanded="false" data-definition="No people guessed the new clues. Human target recall evaluated elsewhere does not establish clue quality.">i</button></span></th><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden><span class="status">unavailable</span></span><span class="level-placeholder">Not collected</span></td></tr><tr id="level-empty" hidden><th colspan="7">No task outcome rows are required at this level.</th></tr></tbody>
+    </table>
+  </div>
+  <div id="metric-tooltip" class="metric-tooltip" role="tooltip" hidden></div>
+  <details>
+    <summary>🔐 Configurations and fingerprints</summary>
+    <div class="table-wrap"><table><thead><tr><th>🔐 Identity</th><th>📌 SHA-256</th></tr></thead><tbody>
+      <tr><th>📌 Baseline configuration</th><td><code>3e5aad1a1770ccc67ebc334cbb2ff344975191370f82e3c48111cc939dc64bfa</code></td></tr>
+      <tr><th>🧪 Candidate configuration</th><td><code>1fc8f22fa4163ede3f7d154c71db978238c8951f8535c06360f8c8d7135204af</code></td></tr>
+      <tr><th>🧰 Test configuration</th><td><code>aac127fbfcc5f243ed3d35c790b429ba381c433404e687af387caadfe2864877</code></td></tr>
+      <tr><th>🔗 Comparison control</th><td><code>f2c777fc308cbcb6102afc3ae83248c7530a5afb86d1425cc317484cfb7a7b2c</code></td></tr>
+      <tr><th>💳 Budget approval scope</th><td><code>453891275bf5d2c29dad0a02ceb455910ea45c433a4f229d6390b83cde8a7e0b</code></td></tr>
+    </tbody></table></div>
+    <h2>📌 Baseline configuration</h2><pre><code>{
+  &quot;model&quot;: {
+    &quot;id&quot;: &quot;four&quot;,
+    &quot;judge&quot;: &quot;four&quot;,
+    &quot;source&quot;: &quot;four&quot;
+  }
+}</code></pre>
+    <h2>🧪 Candidate configuration</h2><pre><code>{
+  &quot;model&quot;: {
+    &quot;id&quot;: &quot;standalone&quot;,
+    &quot;judge&quot;: &quot;swow&quot;,
+    &quot;source&quot;: &quot;swow&quot;
+  }
+}</code></pre>
+    <h2>🧰 Test configuration</h2><pre><code>{
+  &quot;context&quot;: {
+    &quot;engine&quot;: &quot;v26.15.1&quot;,
+    &quot;locale&quot;: &quot;en&quot;,
+    &quot;noise&quot;: &quot;none&quot;,
+    &quot;panel&quot;: {
+      &quot;cohere-v4&quot;: {
+        &quot;cards&quot;: &quot;92169979b9f29fab13ca23ec1a5d8c21722b53c0735497c1d0f0710729efa1b9&quot;,
+        &quot;clues&quot;: &quot;cddb8f1153345d0a7d813cd3b7f5386e82aa634413df55a3b3fb07ec46e6065d&quot;,
+        &quot;dimensions&quot;: 1536,
+        &quot;manifest&quot;: &quot;2ec0633b8f11a3b9a7d44d7904470b9acc3c2d15bba9c4afaf52d2f192477033&quot;,
+        &quot;scale&quot;: 127,
+        &quot;transform&quot;: {
+          &quot;offset&quot;: 0.000886,
+          &quot;scale&quot;: 1.625039
+        }
+      },
+      &quot;mpnet-base&quot;: {
+        &quot;cards&quot;: &quot;65d843388faf0c63a411b4b264aa75a8cb2cd878df833080eb9d72fa1ea2b709&quot;,
+        &quot;clues&quot;: &quot;6519003a0642f51f67db86b7b7129643b3532391dcaf5ffacb974ae0dc22fe27&quot;,
+        &quot;dimensions&quot;: 768,
+        &quot;manifest&quot;: &quot;f2bc903b32885da591bc7c2ad02ee538567d92cbbc9eebd49d4b284c3fe692a0&quot;,
+        &quot;scale&quot;: 127,
+        &quot;transform&quot;: {
+          &quot;offset&quot;: -0.001823,
+          &quot;scale&quot;: 1.200219
+        }
+      },
+      &quot;same&quot;: {
+        &quot;manifest&quot;: &quot;df9997658cb028aac476db5291b03d2fb88a7923304036c651da7206968da8fb&quot;,
+        &quot;table&quot;: &quot;50b04c55bcc63ba61cde9514d92f1f3adb8bdafd7bfb6c7ea8c97773b1ece45e&quot;,
+        &quot;transform&quot;: null
+      },
+      &quot;voyage-4-large&quot;: {
+        &quot;cards&quot;: &quot;2b20db8b7e9dbc9b73efa11b7b9ce59e70c1b09afb76c391a2cc0830bfcd1735&quot;,
+        &quot;clues&quot;: &quot;6cfba943aa350cd5a28fbe9299d95bbc4da2c801e1308fc01d6ced42a2b0c457&quot;,
+        &quot;dimensions&quot;: 1024,
+        &quot;manifest&quot;: &quot;0ffdd42fc3a86903d186a5ed6517293f665c6721f996b75a3156d33a5cc30edd&quot;,
+        &quot;scale&quot;: 127,
+        &quot;transform&quot;: {
+          &quot;offset&quot;: 0.001326,
+          &quot;scale&quot;: 1.047077
+        }
+      }
+    },
+    &quot;partners&quot;: &quot;Four uses the four-legal baseline. Check complete original suggestions during preflight, reproduce all 16 canonical game summaries, compare historical late legality on openings. For direct guesses use the exact matched transforms on the frozen benchmark indexes and the original dynamic pass rule with the declared maximum, no noise or bonuses, two-pass progress, 100 actions. BGE is correlated and kept separate. Neither an evaluator nor its outcomes may enter search.&quot;,
+    &quot;primary&quot;: &quot;cohere-v4&quot;,
+    &quot;protocol&quot;: &quot;64d7e0864a73d6d7b706ca6357bddb1241c0b71cdbbe5d88c533ec3b27940dd4&quot;,
+    &quot;provider&quot;: null,
+    &quot;retries&quot;: 0,
+    &quot;retrieval&quot;: &quot;All 30,000 clues, team exclusions, legality before limiting to 64 per count, counts 1 to 4, Four sharpness 1.65, 0.7 gap or 2.5% Vet veto per judge, ten-point multi tolerance, late recovery, original worst/mean mix. Use the same fallback to the single with least Vet risk if all vetoed. No fifth vote. The union merges exact (clue, count, target set) tuples, original order first. Wide scores up to 128 per count. NoNorms retrains the existing Combined fit without the three SWOW features.&quot;,
+    &quot;roles&quot;: [
+      &quot;bot clue giver&quot;,
+      &quot;bot guesser&quot;
+    ],
+    &quot;source&quot;: {
+      &quot;.cache/strategy-study/mobile/decision.json&quot;: &quot;dc0006d926f974a80aeff7780596c5c5e339fcf924111834b4f223b5e57727d3&quot;,
+      &quot;.cache/strategy-study/mobile/norms/decision.json&quot;: &quot;7188e63b62fe6b4289fd035903a926ae8821eab414c87c216728b75974820f71&quot;,
+      &quot;.cache/strategy-study/mobile/norms/lookup.json&quot;: &quot;095397db3efba4b107963edaa14d5593f2b4388fedf71eaf1741eb52cf4ac41b&quot;,
+      &quot;.cache/strategy-study/owner/manifest.json&quot;: &quot;6b1eadfd693dea37870c7e57fa65eb064da32c3e17aa580378db66f04dcfd2f9&quot;,
+      &quot;.cache/strategy-study/partner/manifest.json&quot;: &quot;457cf14854cbb5769d7d62b32cc5a1dbd1b32fdbf28cf33eb246fdc2dd9ba56d&quot;,
+      &quot;scripts/association-study/clue-games.mjs&quot;: &quot;626283b7c911a93d7b18a61d07a24d2210f465fec3cba805bc6f909af6929b73&quot;,
+      &quot;scripts/association-study/combined-clues.mjs&quot;: &quot;6be5658b0ac041e4799341d07beb8df99af2ca95e1917fd4db95a3f6ebcc91e4&quot;,
+      &quot;scripts/association-study/listener-search.mjs&quot;: &quot;bb06162a2dbf56a3268650360ee981a2a3e84fa8954a60bc7290833a1822b4d4&quot;,
+      &quot;scripts/association-study/prepare-clue-partners.mjs&quot;: &quot;81eaf93dcaa451d0555bdfe11b76053ea767d17f6e044800a57fa7706b5bb47a&quot;,
+      &quot;scripts/benchmark-configuration.mjs&quot;: &quot;77ee0759c460f7c26161fc667c8cd87b6baa352fb80a1166b01b12ec2264b619&quot;,
+      &quot;scripts/benchmark-play-policy.mjs&quot;: &quot;235c749a11660bb8cd2023290275fa4cf40b7313260f744a74aa7f61dbb6b176&quot;,
+      &quot;scripts/benchmark-statistics.mjs&quot;: &quot;3c2011cdb0e2fbfda31109876394dc3eee18bd4b27bb6fc5c250d3de0f9a320b&quot;,
+      &quot;src/board-share.js&quot;: &quot;c5760a235e45c17296f801e8b15d2562ed64ef1b87d18d63f8bcd7e1f6f9aaf7&quot;,
+      &quot;src/clue-index.js&quot;: &quot;296a0739d438a75dc40aabdfbdc50aed87a85cfd0dabd8a0c3734d562dd2fccc&quot;,
+      &quot;src/embeddings.js&quot;: &quot;9a1ed10d867ccde86802fb645b2ef9667c422536b82fc6f3871b84a4cde5058f&quot;,
+      &quot;src/gameplay.js&quot;: &quot;50d579cd2d9196722e0d86621025946b28439ce86a8811599010ea72ee2fb8f1&quot;,
+      &quot;src/model.js&quot;: &quot;8a6a5e0085e51208add5a1f604e6db653d098c4b2f1e017fde5cad35816c6f0a&quot;,
+      &quot;src/play/bots.js&quot;: &quot;832c6a9b89f7c8749973edd7a45e5d05bdcb1d8e69b83e2ed42b21ef28a56736&quot;,
+      &quot;src/play/game-state.js&quot;: &quot;c65ffa69648aeb6e95948323f7f381268a1c11f696e57661920d42f87be4995a&quot;,
+      &quot;src/play/settings.js&quot;: &quot;b2b8263fee9ed2778a2e5ac63f0471edb392d3e15c543ca2c2fe479e0f122e70&quot;,
+      &quot;src/word-data.js&quot;: &quot;154154502bbbc69414a9f99f77e0bc403a514399aca027084c532ab33fd70133&quot;
+    },
+    &quot;stopping&quot;: &quot;Compare hybrid, standalone and union to Four. Only expand a candidate above +0.02 in primary correct/turn with positive mean across both other non-input partners, no additional pooled Vet games, stalls or failed safety gates. Union must also beat wide on the primary. Do not select mechanistic controls. If any pass, test only qualifying arms and Four on separate confirmation seeds plus paired color-swapped Cohere contests.&quot;,
+    &quot;tokenLimits&quot;: null,
+    &quot;transport&quot;: &quot;Node, on-device cached research files&quot;,
+    &quot;vocabulary&quot;: 30000
+  },
+  &quot;domain&quot;: &quot;Treats English research&quot;,
+  &quot;fixtures&quot;: {
+    &quot;boards&quot;: &quot;CODE with big-endian suffix&quot;,
+    &quot;games&quot;: [
+      16701,
+      16956
+    ],
+    &quot;openings&quot;: [
+      16101,
+      16612
+    ],
+    &quot;sha256&quot;: &quot;64d7e0864a73d6d7b706ca6357bddb1241c0b71cdbbe5d88c533ec3b27940dd4&quot;,
+    &quot;split&quot;: &quot;screen&quot;,
+    &quot;timings&quot;: [
+      16005,
+      16068
+    ],
+    &quot;unit&quot;: &quot;Paired board&quot;
+  },
+  &quot;outcomeContract&quot;: &quot;Local replay and simulation only. No human promotion evidence.&quot;,
+  &quot;requiredContextDimensions&quot;: [
+    &quot;transport&quot;,
+    &quot;roles&quot;,
+    &quot;source&quot;,
+    &quot;protocol&quot;,
+    &quot;vocabulary&quot;,
+    &quot;panel&quot;,
+    &quot;primary&quot;,
+    &quot;retrieval&quot;,
+    &quot;partners&quot;,
+    &quot;stopping&quot;,
+    &quot;engine&quot;,
+    &quot;retries&quot;,
+    &quot;provider&quot;,
+    &quot;tokenLimits&quot;,
+    &quot;locale&quot;,
+    &quot;noise&quot;
+  ],
+  &quot;scoring&quot;: {
+    &quot;contract&quot;: &quot;The primary screen is friendly cards per turn in complete paired Cohere games. Include all planned games and count any stalls. Report other partners separately and pooled compulsory opening metrics over three non-input partners with ties ordered by visible word. Pair within board before a 10,000-draw bootstrap. Secondary contrasts explain retrieval, scoring, widening and association data. Time each selector independently, after warmup. No post-screen tuning.&quot;
+  }
+}</code></pre>
+  </details>
+  <details>
+    <summary>📦 Artifacts</summary>
+    <div class="table-wrap"><table><thead><tr><th>📦 Kind</th><th>🔗 Path</th><th>🔐 SHA-256</th></tr></thead><tbody><tr><th>Frozen protocol</th><td><code>docs/evaluations/association-study/clue-protocol.json</code></td><td><code>64d7e0864a73d6d7b706ca6357bddb1241c0b71cdbbe5d88c533ec3b27940dd4</code></td></tr><tr><th>Paired results and ablations</th><td><code>docs/evaluations/association-study/clue-screen.json</code></td><td><code>74830a233aa9805b9d734a77c04a7b274cdbdad8ecd76e35d1b3fe713b12c268</code></td></tr></tbody></table></div>
+  </details>
+  <details>
+    <summary>🛠️ Harness and flow recommendations</summary>
+    <p>No benchmark-harness changes were recommended from this evidence.</p>
+  </details>
+</main>
+<script>
+(() => {
+  const root = document.getElementById("benchmark-report");
+  const tooltip = document.getElementById("metric-tooltip");
+  const infoButtons = [...root.querySelectorAll(".metric-info")];
+  const levelButtons = [...root.querySelectorAll(".level-button")];
+  const evidenceRows = [...root.querySelectorAll("tr[data-required-level]")];
+  const planRows = [...root.querySelectorAll("tr[data-plan-level]")];
+  const emptyRow = document.getElementById("level-empty");
+  const levelData = {"1": {"confidence": "Plausibility only", "scope": "Static checks, local fixtures, cached artifacts, and estimate-only work", "cost": "Exact estimate with $0 provider spend", "stop": "Invalid contract, implausible mechanism, or excessive estimate", "escalate": "The harness is valid and the candidate could matter", "label": "Contract", "estimateKind": "exact", "actionability": "complete"}, "2": {"confidence": "Directional, high variance", "scope": "Smallest complete balanced fixture prefix with one repeat", "cost": "Exact conservative screen estimate under a new cap", "stop": "Neutral primary signal, reliability regression, or incomplete pairs", "escalate": "A useful positive signal could change a decision", "label": "Screen", "estimateKind": "exact", "actionability": "complete"}, "3": {"confidence": "Comparative within the frozen domain", "scope": "Screen survivors only, incremental clustered fixtures, fresh rerun, and latency sample", "cost": "Recalculated survivor-only estimate, usually Batch plus a small synchronous sample", "stop": "A required interval or gate fails, or instability persists", "escalate": "Evidence supports a high-consequence promotion check", "label": "Deep", "estimateKind": "exact", "actionability": "blocked: pricing"}, "4": {"confidence": "High within the frozen domain, not universal", "scope": "Deep survivors only, incremental held-out evidence, production path, and blinded humans", "cost": "Recalculated survivor-only held-out, rerun, review, and latency estimate", "stop": "The promotion decision is resolved or any hard gate fails", "escalate": "No automatic escalation", "label": "Promotion", "estimateKind": "unavailable", "actionability": "planning only"}};
+  let active = null;
+  let pinned = null;
+
+  function hide() {
+    if (active) {
+      active.setAttribute("aria-expanded", "false");
+      active.removeAttribute("aria-describedby");
+    }
+    active = null;
+    tooltip.hidden = true;
+  }
+
+  function clear() {
+    pinned = null;
+    hide();
+  }
+
+  function show(button) {
+    if (active && active !== button) hide();
+    active = button;
+    tooltip.textContent = button.dataset.definition;
+    tooltip.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    button.setAttribute("aria-describedby", "metric-tooltip");
+    const buttonRect = button.getBoundingClientRect();
+    const tooltipRect = tooltip.getBoundingClientRect();
+    const gap = 8;
+    let left = buttonRect.right + gap;
+    if (left + tooltipRect.width > window.innerWidth - gap) {
+      left = buttonRect.left - tooltipRect.width - gap;
+    }
+    left = Math.max(gap, Math.min(left, window.innerWidth - tooltipRect.width - gap));
+    const top = Math.max(gap, Math.min(buttonRect.top, window.innerHeight - tooltipRect.height - gap));
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  }
+
+  for (const button of infoButtons) {
+    button.addEventListener("pointerenter", () => show(button));
+    button.addEventListener("pointerleave", () => {
+      if (pinned !== button && document.activeElement !== button) hide();
+    });
+    button.addEventListener("focus", () => show(button));
+    button.addEventListener("blur", () => { if (pinned !== button) hide(); });
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (pinned === button) clear();
+      else { pinned = button; show(button); }
+    });
+  }
+
+  function selectLevel(level) {
+    const data = levelData[String(level)];
+    for (const button of levelButtons) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.level) === level));
+    }
+    for (const row of planRows) {
+      row.classList.toggle("is-selected", Number(row.dataset.planLevel) === level);
+    }
+    document.getElementById("level-view-title").textContent = `${level} · ${data.label}`;
+    document.getElementById("level-view-state").textContent = `${data.estimateKind[0].toUpperCase() + data.estimateKind.slice(1)} · ${data.actionability}`;
+    document.getElementById("level-view-confidence").textContent = data.confidence;
+    document.getElementById("level-view-scope").textContent = data.scope;
+    let visibleRows = 0;
+    for (const row of evidenceRows) {
+      const visible = Number(row.dataset.requiredLevel) <= level;
+      row.hidden = !visible;
+      if (!visible) continue;
+      visibleRows += 1;
+      const available = Number(row.dataset.measuredLevel) > 0 && Number(row.dataset.measuredLevel) <= level;
+      for (const cell of row.querySelectorAll(".level-value")) {
+        cell.querySelector(".measured-value").hidden = !available;
+        cell.querySelector(".level-placeholder").hidden = available;
+        if (cell.classList.contains("delta")) {
+          cell.classList.remove("delta-benefit", "delta-harm");
+          const outcome = cell.dataset.deltaOutcome;
+          cell.classList.add(available && outcome !== "neutral" ? `delta-${outcome}` : "delta-neutral");
+        }
+      }
+    }
+    emptyRow.hidden = visibleRows !== 0;
+  }
+
+  for (const button of levelButtons) {
+    button.addEventListener("click", () => selectLevel(Number(button.dataset.level)));
+  }
+  const requestedLevel = Number(new URLSearchParams(window.location.search).get("level"));
+  selectLevel(levelData[String(requestedLevel)] ? requestedLevel : 2);
+  document.addEventListener("click", clear);
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") clear(); });
+  window.addEventListener("resize", clear);
+  window.addEventListener("scroll", clear, true);
+})();
+</script>
+</body>
+</html>

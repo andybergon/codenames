@@ -67,3 +67,26 @@ The two forms under `.cache/treats-study/blind/` contain the same boards, one cl
 ## 3. Read the outputs
 
 The JSON files in this directory capture the measured study. The linked ledger is a frozen single-factor record of the MiniLM-L6 calibration comparison. The simulator retains each source artifact and the smoke comparator output in the ignored cache. The terms, vector chunks, generated indexes and raw source rows are private local inputs. Rerunning the retrieval and opening scorers against the same vectors yielded identical metrics. No fresh-model stability or interactive browser latency claim follows from that repeat.
+
+## 4. Replay the clue search screen
+
+Use the [strategy study caches](strategy-reproduction.md) with the 30k BGE partner table, the two portable decision tables, the private Voyage and Cohere indexes and local MPNet weights. The [protocol](clue-protocol.json) pins inputs and code. Use Node 26.15.1 for exact replay. The scripts run from the project root and write private files under `.cache/strategy-study/combined-clues`. Historical code is available at the protocol commit `44ba679`. Use the later summary script with it.
+
+```bash
+set -eu
+S=scripts/association-study
+node "$S/prepare-clue-partners.mjs"
+node "$S/clue-games.mjs" preflight
+node "$S/clue-games.mjs" timings
+jobs=()
+for worker in 0 1 2 3 4 5; do
+  node "$S/clue-games.mjs" screen "$worker" &
+  jobs+=($!)
+done
+for job in "${jobs[@]}"; do wait "$job"; done
+node "$S/summarize-clue-games.mjs" screen
+```
+
+The preflight compares 16 game summaries and the full Four suggestion list on every control turn against the earlier implementation. Direct BGE uses the direct ranking option. The default BGE partner in the older harness can invoke WordNet and changes the winner on board 16001. Other partners retain their frozen matched transforms. The separate timing sample measures warm search including selection and the legality check, excluding index loads. Expect timing and worker file hashes containing elapsed times to vary.
+
+Only summary rates, counts, diagnostics and identities belong in the tracked [screen](clue-screen.json). Keep the input tables, lookup dictionaries, histories and raw board rows private. The confirm stage requires a qualifying strategy. This screen had none.

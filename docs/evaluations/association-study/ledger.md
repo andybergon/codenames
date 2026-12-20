@@ -44,3 +44,12 @@
 <!-- llm-benchmark:2026-12-19-treats-games:start -->
 | 2026-12-19 | 2026-12-19-treats-games | 3 · Deep | Guesser policy including its confidence rule | complete | $0 | $0 | `dd1c994fa00f` | [JSON](games-report.json) · [Markdown](games-report.md) · [HTML](games-report.html) |
 <!-- llm-benchmark:2026-12-19-treats-games:end -->
+<!-- llm-benchmark:2026-12-20-treats-clue-hybrid:start -->
+| 2026-12-20 | 2026-12-20-treats-clue-hybrid | 2 · Screen | Owner proposal and evaluation rule | complete | $0 | $0 | `f2c777fc308c` | [JSON](clue-hybrid-report.json) · [Markdown](clue-hybrid-report.md) · [HTML](clue-hybrid-report.html) |
+<!-- llm-benchmark:2026-12-20-treats-clue-hybrid:end -->
+<!-- llm-benchmark:2026-12-20-treats-clue-standalone:start -->
+| 2026-12-20 | 2026-12-20-treats-clue-standalone | 2 · Screen | Owner proposal and evaluation rule | complete | $0 | $0 | `f2c777fc308c` | [JSON](clue-standalone-report.json) · [Markdown](clue-standalone-report.md) · [HTML](clue-standalone-report.html) |
+<!-- llm-benchmark:2026-12-20-treats-clue-standalone:end -->
+<!-- llm-benchmark:2026-12-20-treats-clue-union:start -->
+| 2026-12-20 | 2026-12-20-treats-clue-union | 2 · Screen | Owner proposal and evaluation rule | complete | $0 | $0 | `f2c777fc308c` | [JSON](clue-union-report.json) · [Markdown](clue-union-report.md) · [HTML](clue-union-report.html) |
+<!-- llm-benchmark:2026-12-20-treats-clue-union:end -->

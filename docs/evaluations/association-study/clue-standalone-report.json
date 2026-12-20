@@ -1,0 +1,823 @@
+{
+  "artifacts": [
+    {
+      "kind": "Frozen protocol",
+      "path": "docs/evaluations/association-study/clue-protocol.json",
+      "sha256": "64d7e0864a73d6d7b706ca6357bddb1241c0b71cdbbe5d88c533ec3b27940dd4"
+    },
+    {
+      "kind": "Paired results and ablations",
+      "path": "docs/evaluations/association-study/clue-screen.json",
+      "sha256": "74830a233aa9805b9d734a77c04a7b274cdbdad8ecd76e35d1b3fe713b12c268"
+    }
+  ],
+  "baselineReuse": null,
+  "budget": {
+    "actualCostUsd": 0.0,
+    "approvedEstimateUsd": null,
+    "approvedMaxSpendUsd": null,
+    "approvedScopeSha256": null,
+    "estimateCorrection": null,
+    "estimateReconfirmationRequired": false,
+    "estimatedCostUsd": 0.0,
+    "maxSpendUsd": null,
+    "paidAuthorizationPricingEligible": false,
+    "paidCallsMade": false,
+    "paidCallsPlanned": false,
+    "pricingSnapshots": [],
+    "reconfirmationThresholdMultiplier": 2.0,
+    "requiredSpendCeilingUsd": null,
+    "spendCapOverrun": null
+  },
+  "comparison": {
+    "allowedDifferences": [
+      "model"
+    ],
+    "baselineLabel": "Four",
+    "candidateLabel": "Combined + SWOW alone",
+    "factor": "Owner proposal and evaluation rule",
+    "observedDifferences": [
+      "model.id",
+      "model.judge",
+      "model.source"
+    ]
+  },
+  "configuration": {
+    "baseline": {
+      "model": {
+        "id": "four",
+        "judge": "four",
+        "source": "four"
+      }
+    },
+    "candidate": {
+      "model": {
+        "id": "standalone",
+        "judge": "swow",
+        "source": "swow"
+      }
+    },
+    "test": {
+      "context": {
+        "engine": "v26.15.1",
+        "locale": "en",
+        "noise": "none",
+        "panel": {
+          "cohere-v4": {
+            "cards": "92169979b9f29fab13ca23ec1a5d8c21722b53c0735497c1d0f0710729efa1b9",
+            "clues": "cddb8f1153345d0a7d813cd3b7f5386e82aa634413df55a3b3fb07ec46e6065d",
+            "dimensions": 1536,
+            "manifest": "2ec0633b8f11a3b9a7d44d7904470b9acc3c2d15bba9c4afaf52d2f192477033",
+            "scale": 127,
+            "transform": {
+              "offset": 0.000886,
+              "scale": 1.625039
+            }
+          },
+          "mpnet-base": {
+            "cards": "65d843388faf0c63a411b4b264aa75a8cb2cd878df833080eb9d72fa1ea2b709",
+            "clues": "6519003a0642f51f67db86b7b7129643b3532391dcaf5ffacb974ae0dc22fe27",
+            "dimensions": 768,
+            "manifest": "f2bc903b32885da591bc7c2ad02ee538567d92cbbc9eebd49d4b284c3fe692a0",
+            "scale": 127,
+            "transform": {
+              "offset": -0.001823,
+              "scale": 1.200219
+            }
+          },
+          "same": {
+            "manifest": "df9997658cb028aac476db5291b03d2fb88a7923304036c651da7206968da8fb",
+            "table": "50b04c55bcc63ba61cde9514d92f1f3adb8bdafd7bfb6c7ea8c97773b1ece45e",
+            "transform": null
+          },
+          "voyage-4-large": {
+            "cards": "2b20db8b7e9dbc9b73efa11b7b9ce59e70c1b09afb76c391a2cc0830bfcd1735",
+            "clues": "6cfba943aa350cd5a28fbe9299d95bbc4da2c801e1308fc01d6ced42a2b0c457",
+            "dimensions": 1024,
+            "manifest": "0ffdd42fc3a86903d186a5ed6517293f665c6721f996b75a3156d33a5cc30edd",
+            "scale": 127,
+            "transform": {
+              "offset": 0.001326,
+              "scale": 1.047077
+            }
+          }
+        },
+        "partners": "Four uses the four-legal baseline. Check complete original suggestions during preflight, reproduce all 16 canonical game summaries, compare historical late legality on openings. For direct guesses use the exact matched transforms on the frozen benchmark indexes and the original dynamic pass rule with the declared maximum, no noise or bonuses, two-pass progress, 100 actions. BGE is correlated and kept separate. Neither an evaluator nor its outcomes may enter search.",
+        "primary": "cohere-v4",
+        "protocol": "64d7e0864a73d6d7b706ca6357bddb1241c0b71cdbbe5d88c533ec3b27940dd4",
+        "provider": null,
+        "retries": 0,
+        "retrieval": "All 30,000 clues, team exclusions, legality before limiting to 64 per count, counts 1 to 4, Four sharpness 1.65, 0.7 gap or 2.5% Vet veto per judge, ten-point multi tolerance, late recovery, original worst/mean mix. Use the same fallback to the single with least Vet risk if all vetoed. No fifth vote. The union merges exact (clue, count, target set) tuples, original order first. Wide scores up to 128 per count. NoNorms retrains the existing Combined fit without the three SWOW features.",
+        "roles": [
+          "bot clue giver",
+          "bot guesser"
+        ],
+        "source": {
+          ".cache/strategy-study/mobile/decision.json": "dc0006d926f974a80aeff7780596c5c5e339fcf924111834b4f223b5e57727d3",
+          ".cache/strategy-study/mobile/norms/decision.json": "7188e63b62fe6b4289fd035903a926ae8821eab414c87c216728b75974820f71",
+          ".cache/strategy-study/mobile/norms/lookup.json": "095397db3efba4b107963edaa14d5593f2b4388fedf71eaf1741eb52cf4ac41b",
+          ".cache/strategy-study/owner/manifest.json": "6b1eadfd693dea37870c7e57fa65eb064da32c3e17aa580378db66f04dcfd2f9",
+          ".cache/strategy-study/partner/manifest.json": "457cf14854cbb5769d7d62b32cc5a1dbd1b32fdbf28cf33eb246fdc2dd9ba56d",
+          "scripts/association-study/clue-games.mjs": "626283b7c911a93d7b18a61d07a24d2210f465fec3cba805bc6f909af6929b73",
+          "scripts/association-study/combined-clues.mjs": "6be5658b0ac041e4799341d07beb8df99af2ca95e1917fd4db95a3f6ebcc91e4",
+          "scripts/association-study/listener-search.mjs": "bb06162a2dbf56a3268650360ee981a2a3e84fa8954a60bc7290833a1822b4d4",
+          "scripts/association-study/prepare-clue-partners.mjs": "81eaf93dcaa451d0555bdfe11b76053ea767d17f6e044800a57fa7706b5bb47a",
+          "scripts/benchmark-configuration.mjs": "77ee0759c460f7c26161fc667c8cd87b6baa352fb80a1166b01b12ec2264b619",
+          "scripts/benchmark-play-policy.mjs": "235c749a11660bb8cd2023290275fa4cf40b7313260f744a74aa7f61dbb6b176",
+          "scripts/benchmark-statistics.mjs": "3c2011cdb0e2fbfda31109876394dc3eee18bd4b27bb6fc5c250d3de0f9a320b",
+          "src/board-share.js": "c5760a235e45c17296f801e8b15d2562ed64ef1b87d18d63f8bcd7e1f6f9aaf7",
+          "src/clue-index.js": "296a0739d438a75dc40aabdfbdc50aed87a85cfd0dabd8a0c3734d562dd2fccc",
+          "src/embeddings.js": "9a1ed10d867ccde86802fb645b2ef9667c422536b82fc6f3871b84a4cde5058f",
+          "src/gameplay.js": "50d579cd2d9196722e0d86621025946b28439ce86a8811599010ea72ee2fb8f1",
+          "src/model.js": "8a6a5e0085e51208add5a1f604e6db653d098c4b2f1e017fde5cad35816c6f0a",
+          "src/play/bots.js": "832c6a9b89f7c8749973edd7a45e5d05bdcb1d8e69b83e2ed42b21ef28a56736",
+          "src/play/game-state.js": "c65ffa69648aeb6e95948323f7f381268a1c11f696e57661920d42f87be4995a",
+          "src/play/settings.js": "b2b8263fee9ed2778a2e5ac63f0471edb392d3e15c543ca2c2fe479e0f122e70",
+          "src/word-data.js": "154154502bbbc69414a9f99f77e0bc403a514399aca027084c532ab33fd70133"
+        },
+        "stopping": "Compare hybrid, standalone and union to Four. Only expand a candidate above +0.02 in primary correct/turn with positive mean across both other non-input partners, no additional pooled Vet games, stalls or failed safety gates. Union must also beat wide on the primary. Do not select mechanistic controls. If any pass, test only qualifying arms and Four on separate confirmation seeds plus paired color-swapped Cohere contests.",
+        "tokenLimits": null,
+        "transport": "Node, on-device cached research files",
+        "vocabulary": 30000
+      },
+      "domain": "Treats English research",
+      "fixtures": {
+        "boards": "CODE with big-endian suffix",
+        "games": [
+          16701,
+          16956
+        ],
+        "openings": [
+          16101,
+          16612
+        ],
+        "sha256": "64d7e0864a73d6d7b706ca6357bddb1241c0b71cdbbe5d88c533ec3b27940dd4",
+        "split": "screen",
+        "timings": [
+          16005,
+          16068
+        ],
+        "unit": "Paired board"
+      },
+      "outcomeContract": "Local replay and simulation only. No human promotion evidence.",
+      "requiredContextDimensions": [
+        "transport",
+        "roles",
+        "source",
+        "protocol",
+        "vocabulary",
+        "panel",
+        "primary",
+        "retrieval",
+        "partners",
+        "stopping",
+        "engine",
+        "retries",
+        "provider",
+        "tokenLimits",
+        "locale",
+        "noise"
+      ],
+      "scoring": {
+        "contract": "The primary screen is friendly cards per turn in complete paired Cohere games. Include all planned games and count any stalls. Report other partners separately and pooled compulsory opening metrics over three non-input partners with ties ordered by visible word. Pair within board before a 10,000-draw bootstrap. Secondary contrasts explain retrieval, scoring, widening and association data. Time each selector independently, after warmup. No post-screen tuning."
+      }
+    }
+  },
+  "fingerprints": {
+    "baselineConfigurationSha256": "3e5aad1a1770ccc67ebc334cbb2ff344975191370f82e3c48111cc939dc64bfa",
+    "budgetApprovalScopeSha256": "453891275bf5d2c29dad0a02ceb455910ea45c433a4f229d6390b83cde8a7e0b",
+    "candidateConfigurationSha256": "1fc8f22fa4163ede3f7d154c71db978238c8951f8535c06360f8c8d7135204af",
+    "comparisonControlSha256": "f2c777fc308cbcb6102afc3ae83248c7530a5afb86d1425cc317484cfb7a7b2c",
+    "testConfigurationSha256": "aac127fbfcc5f243ed3d35c790b429ba381c433404e687af387caadfe2864877"
+  },
+  "levelPlans": [
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0.0,
+      "escalationCondition": "The harness is valid and the candidate could matter",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 1,
+      "providerCallCount": 0,
+      "runPlan": "Compare original suggestions and 16 full games. Repeat all eight methods locally.",
+      "stageTotalUsd": 0.0,
+      "stopCondition": "Invalid contract, implausible mechanism, or excessive estimate",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0.0,
+          "label": "Provider calls"
+        }
+      ]
+    },
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "A useful positive signal could change a decision",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 2,
+      "providerCallCount": 0,
+      "runPlan": "512 openings and 256 paired games per partner with eight frozen search settings on English Core.",
+      "stageTotalUsd": 0,
+      "stopCondition": "Neutral primary signal, reliability regression, or incomplete pairs",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation"
+        }
+      ]
+    },
+    {
+      "actionability": "actionable",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "Evidence supports a high-consequence promotion check",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 3,
+      "providerCallCount": 0,
+      "runPlan": "Conditional only. No arm met the criteria to run the reserved games.",
+      "stageTotalUsd": 0,
+      "stopCondition": "A required interval or gate fails, or instability persists",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation"
+        }
+      ]
+    },
+    {
+      "actionability": "planning-only",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": null,
+      "escalationCondition": "No automatic escalation",
+      "estimateKind": "unavailable",
+      "largeRelativeToScreen": false,
+      "level": 4,
+      "providerCallCount": null,
+      "runPlan": "Prospective blinded human play would require an independently reviewed protocol. No new human responses or publishing permission.",
+      "stageTotalUsd": null,
+      "stopCondition": "The promotion decision is resolved or any hard gate fails",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": null,
+          "label": "Incremental promotion evidence"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "baseline": 0,
+      "benefitDirection": "lower",
+      "candidate": 0,
+      "definition": "No paid requests in this stage. Previously cached artifacts retain their original costs.",
+      "delta": 0,
+      "family": "cost",
+      "label": "New paid inference",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "USD"
+    },
+    {
+      "baseline": 1.156138,
+      "benefitDirection": "higher",
+      "candidate": 1.05378,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": -0.102358,
+      "family": "gameplay",
+      "interval95": [
+        -0.125479,
+        -0.079739
+      ],
+      "label": "cohere-v4 · Correct cards per turn",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 13.109375,
+      "benefitDirection": "neutral",
+      "candidate": 12.347656,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": -0.761719,
+      "family": "gameplay",
+      "interval95": [
+        -1.183594,
+        -0.359375
+      ],
+      "label": "cohere-v4 · Mean turns per game",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.003906,
+      "benefitDirection": "lower",
+      "candidate": 0.140625,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 0.136719,
+      "family": "gameplay",
+      "interval95": [
+        0.09375,
+        0.183594
+      ],
+      "label": "cohere-v4 · Games ending on the Vet",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.195312,
+      "benefitDirection": "lower",
+      "candidate": 0.753906,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 0.558594,
+      "family": "gameplay",
+      "interval95": [
+        0.445313,
+        0.667969
+      ],
+      "label": "cohere-v4 · Opponent hits per game",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.28125,
+      "benefitDirection": "lower",
+      "candidate": 1.175781,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 0.894531,
+      "family": "gameplay",
+      "interval95": [
+        0.753906,
+        1.035156
+      ],
+      "label": "cohere-v4 · Neutral hits per game",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.470501,
+      "benefitDirection": "neutral",
+      "candidate": 0.883581,
+      "definition": "Fractions over all turns in the same 256 games.",
+      "delta": 0.41308,
+      "family": "gameplay",
+      "label": "cohere-v4 · Fraction of clues covering two or more cards",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.284565,
+      "benefitDirection": "neutral",
+      "candidate": 0.601392,
+      "definition": "Fractions over all turns in the same 256 games.",
+      "delta": 0.316827,
+      "family": "gameplay",
+      "label": "cohere-v4 · Turns on which the guesser passed before the declared number",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 1.060027,
+      "benefitDirection": "higher",
+      "candidate": 0.891951,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": -0.168076,
+      "family": "gameplay",
+      "interval95": [
+        -0.189243,
+        -0.146797
+      ],
+      "label": "mpnet-base · Correct cards per turn",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 14.316406,
+      "benefitDirection": "neutral",
+      "candidate": 14.316406,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 0,
+      "family": "gameplay",
+      "interval95": [
+        -0.480469,
+        0.472754
+      ],
+      "label": "mpnet-base · Mean turns per game",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.007812,
+      "benefitDirection": "lower",
+      "candidate": 0.164062,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 0.15625,
+      "family": "gameplay",
+      "interval95": [
+        0.109375,
+        0.203125
+      ],
+      "label": "mpnet-base · Games ending on the Vet",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.160156,
+      "benefitDirection": "lower",
+      "candidate": 0.902344,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 0.742188,
+      "family": "gameplay",
+      "interval95": [
+        0.625,
+        0.859375
+      ],
+      "label": "mpnet-base · Opponent hits per game",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.3125,
+      "benefitDirection": "lower",
+      "candidate": 1.511719,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 1.199219,
+      "family": "gameplay",
+      "interval95": [
+        1.042969,
+        1.355469
+      ],
+      "label": "mpnet-base · Neutral hits per game",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.45648,
+      "benefitDirection": "neutral",
+      "candidate": 0.887858,
+      "definition": "Fractions over all turns in the same 256 games.",
+      "delta": 0.431378,
+      "family": "gameplay",
+      "label": "mpnet-base · Fraction of clues covering two or more cards",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.345157,
+      "benefitDirection": "neutral",
+      "candidate": 0.665484,
+      "definition": "Fractions over all turns in the same 256 games.",
+      "delta": 0.320327,
+      "family": "gameplay",
+      "label": "mpnet-base · Turns on which the guesser passed before the declared number",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 1.157833,
+      "benefitDirection": "higher",
+      "candidate": 1.097451,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": -0.060382,
+      "family": "gameplay",
+      "interval95": [
+        -0.081172,
+        -0.039558
+      ],
+      "label": "voyage-4-large · Correct cards per turn",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 13.339844,
+      "benefitDirection": "neutral",
+      "candidate": 13.027344,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": -0.3125,
+      "family": "gameplay",
+      "interval95": [
+        -0.605469,
+        -0.019531
+      ],
+      "label": "voyage-4-large · Mean turns per game",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.003906,
+      "benefitDirection": "lower",
+      "candidate": 0.0625,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 0.058594,
+      "family": "gameplay",
+      "interval95": [
+        0.03125,
+        0.089844
+      ],
+      "label": "voyage-4-large · Games ending on the Vet",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.085938,
+      "benefitDirection": "lower",
+      "candidate": 0.472656,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 0.386719,
+      "family": "gameplay",
+      "interval95": [
+        0.300781,
+        0.476563
+      ],
+      "label": "voyage-4-large · Opponent hits per game",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.210938,
+      "benefitDirection": "lower",
+      "candidate": 0.894531,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 0.683594,
+      "family": "gameplay",
+      "interval95": [
+        0.574219,
+        0.796875
+      ],
+      "label": "voyage-4-large · Neutral hits per game",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.450659,
+      "benefitDirection": "neutral",
+      "candidate": 0.872864,
+      "definition": "Fractions over all turns in the same 256 games.",
+      "delta": 0.422205,
+      "family": "gameplay",
+      "label": "voyage-4-large · Fraction of clues covering two or more cards",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.28082,
+      "benefitDirection": "neutral",
+      "candidate": 0.648876,
+      "definition": "Fractions over all turns in the same 256 games.",
+      "delta": 0.368056,
+      "family": "gameplay",
+      "label": "voyage-4-large · Turns on which the guesser passed before the declared number",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 1.225153,
+      "benefitDirection": "higher",
+      "candidate": 0.958309,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": -0.266845,
+      "family": "gameplay",
+      "interval95": [
+        -0.290091,
+        -0.244135
+      ],
+      "label": "same · Correct cards per turn",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 12.734375,
+      "benefitDirection": "neutral",
+      "candidate": 13.210938,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 0.476563,
+      "family": "gameplay",
+      "interval95": [
+        0.011719,
+        0.921875
+      ],
+      "label": "same · Mean turns per game",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "lower",
+      "candidate": 0.132812,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 0.132813,
+      "family": "gameplay",
+      "interval95": [
+        0.09375,
+        0.175781
+      ],
+      "label": "same · Games ending on the Vet",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.007812,
+      "benefitDirection": "lower",
+      "candidate": 1.03125,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 1.023438,
+      "family": "gameplay",
+      "interval95": [
+        0.894531,
+        1.15625
+      ],
+      "label": "same · Opponent hits per game",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.039062,
+      "benefitDirection": "lower",
+      "candidate": 1.542969,
+      "definition": "Fixed partner in 256 paired games. Intervals use 10,000 paired board draws.",
+      "delta": 1.503906,
+      "family": "gameplay",
+      "interval95": [
+        1.355469,
+        1.652344
+      ],
+      "label": "same · Neutral hits per game",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.447853,
+      "benefitDirection": "neutral",
+      "candidate": 0.878474,
+      "definition": "Fractions over all turns in the same 256 games.",
+      "delta": 0.430621,
+      "family": "gameplay",
+      "label": "same · Fraction of clues covering two or more cards",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 0.244172,
+      "benefitDirection": "neutral",
+      "candidate": 0.605263,
+      "definition": "Fractions over all turns in the same 256 games.",
+      "delta": 0.361091,
+      "family": "gameplay",
+      "label": "same · Turns on which the guesser passed before the declared number",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 1024,
+      "benefitDirection": "higher",
+      "candidate": 1024,
+      "definition": "All four guessers, 256 boards each. Completion includes Vet endings.",
+      "delta": 0,
+      "family": "reliability",
+      "label": "Games completed",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 1,
+      "benefitDirection": "higher",
+      "candidate": 1,
+      "definition": "One complete Cohere preflight game replayed twice per method with identical actions and score. Cached models only.",
+      "delta": 0,
+      "family": "generation_stability",
+      "label": "Repeatable game trace",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 2.046224,
+      "benefitDirection": "higher",
+      "candidate": 2.095052,
+      "definition": "Correct picks over three evaluators averaged within each of 512 paired boards. Compulsory until the declared count or first error.",
+      "delta": 0.048828,
+      "family": "gameplay",
+      "interval95": [
+        -0.014974,
+        0.111979
+      ],
+      "label": "Correct opening cards",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": null
+    },
+    {
+      "baseline": 10.520021,
+      "benefitDirection": "lower",
+      "candidate": 6.249188,
+      "definition": "Warm single-process search with resident tables, rotating order over 64 boards and no network or data load.",
+      "delta": -4.270833,
+      "family": "latency",
+      "label": "median opening search",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": 11.3745,
+      "benefitDirection": "lower",
+      "candidate": 6.561541,
+      "definition": "Warm single-process search with resident tables, rotating order over 64 boards and no network or data load.",
+      "delta": -4.812959,
+      "family": "latency",
+      "label": "p95 opening search",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": null,
+      "benefitDirection": "neutral",
+      "candidate": null,
+      "definition": "No people guessed the new clues. Human target recall evaluated elsewhere does not establish clue quality.",
+      "delta": null,
+      "family": "human_alignment",
+      "label": "Human alignment",
+      "measuredAtLevel": null,
+      "requiredFromLevel": 4,
+      "status": "unavailable",
+      "unit": null
+    }
+  ],
+  "recommendations": [],
+  "run": {
+    "evidenceLevel": 2,
+    "id": "2026-12-20-treats-clue-standalone",
+    "measuredAt": "2026-12-20",
+    "recommendation": "Retain Four as the research reference for unfamiliar partners. The screen does not warrant a confirmation run or a change to Play.",
+    "status": "complete",
+    "summary": "Combined + SWOW gave ambitious clues, but the Cohere partner reached the Vet in 36 games out of 256, compared with one for Four.",
+    "title": "Combined + SWOW alone versus Four"
+  },
+  "schemaVersion": 1
+}
