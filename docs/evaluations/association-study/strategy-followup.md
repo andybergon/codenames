@@ -117,7 +117,7 @@ These are forced opening turns. Error counts sum over 1,536 decisions per method
 
 **Keep Four for the unfamiliar-partner trial.** Having Combined + SWOW search for clues and Four judge them beat using Combined + SWOW alone. Both lost to Four. These are research policies. The Human-like setting in Play uses a different scoring rule.
 
-The [frozen screen](clue-protocol.json) separated finding a clue from deciding whether to give it. Each search considered the same 30,000 English clues. It excluded illegal and repeated clues before retaining 64 candidates for each number from one through four. A candidate includes its intended cards. Both new policies saw the same proposals before any safety veto. The judge estimates how many friendly cards a Pet will pick before a miss. Any of its models can veto a clue that looks too close to the Vet.
+The [frozen screen](clue-protocol.json) separated finding a clue from deciding whether to give it. Each search considered the same 30,000 English clues. It excluded illegal and repeated clues before retaining 64 candidates for each number from one through four. A candidate includes its intended cards. For the same board state and history, both new policies saw the same proposals before any safety veto. Later turns could diverge. The judge estimates how many friendly cards a Pet will pick before a miss. Any of its models can veto a clue that looks too close to the Vet.
 
 **2e.1. Complete games** · Cohere was the primary guesser. Each row covers the same 256 fresh boards with one strategy playing both teams. Wrong, neutral and Vet are counts. A pass before the declared number counts once per turn.
 
@@ -136,16 +136,16 @@ With the same Combined + SWOW proposals, switching to Four's judge gained **0.07
 |---|---:|---:|---:|---:|
 | Four | 1.156 | 1.060 | 1.158 | 1.225 |
 | Hybrid | 1.131 | 1.057 | 1.140 | 1.192 |
-| Standalone | 1.054 | 0.892 | 1.098 | 0.958 |
+| Standalone | 1.054 | 0.892 | 1.097 | 0.958 |
 | Union | 1.156 | 1.059 | 1.157 | 1.225 |
 | Four with twice the shortlist | 1.156 | 1.060 | 1.155 | 1.225 |
 | Four proposes, Combined + SWOW judges | 1.127 | 0.949 | 1.151 | 1.079 |
 | Combined alone without SWOW | 1.040 | 0.880 | 1.097 | 0.932 |
 | Combined without SWOW proposes, Four judges | 1.130 | 1.056 | 1.139 | 1.187 |
 
-Pooling the three external partners gives **1.123, 1.108 and 1.010** correct/turn for Four, hybrid and standalone. Their Vet counts were **4, 6 and 94** per 768 games. The standalone games that ended on the Vet averaged 8.70 turns. Its games ending by clearing cards averaged 13.86 turns versus Four's 13.62. This descriptive split explains why counting all short games as a success is misleading.
+Pooling the three external partners gives **1.123, 1.108 and 1.010** correct/turn for Four, hybrid and standalone. With normal passing, hybrid beat standalone by 0.099 [0.085, 0.112]. Their Vet counts were **4, 6 and 94** per 768 games. The standalone games that ended on the Vet averaged 8.70 turns. Its games ending by clearing cards averaged 13.86 turns versus Four's 13.62. This descriptive split explains why counting all short games as a success is misleading.
 
-Adding SWOW to Combined changed the pooled rate by +0.008 [−0.003, +0.019] alone and +0.001 [−0.003, +0.004] with the Four judge. Neither isolates a reliable benefit from SWOW. The large loss came from relying on a ranking fitted to human intentions to judge the safety of clues it selected itself.
+Adding SWOW to Combined changed the pooled rate by +0.008 [−0.003, +0.019] alone and +0.001 [−0.003, +0.004] with the Four judge. Neither isolates a reliable benefit from SWOW. The comparison isolates replacing the judge as a whole. It cannot separate how much of the loss came from training on intended cards, rounding, score calibration or having only one model to veto risky clues. The learned pass thresholds from the human-clue guesser never entered the Owner search.
 
 **2e.3. What the search found** · On 512 other boards, require each external partner to guess to the declared number or its first miss. This isolates opening decisions from pass thresholds.
 
@@ -158,7 +158,7 @@ Adding SWOW to Combined changed the pooled rate by +0.008 [−0.003, +0.019] alo
 
 The two lists shared only 75.6 of 256 clue-number pairs on average. Yet the Four judge rarely selected a new clue. The two hybrid exceptions, WOUND 2 and GRAPHIC 2, yielded three fewer friendly picks in total across six partner decisions. The union changed one intended group without changing the public clue or number. Against a wider Four-only list, its pooled full-game difference was +0.0002 [−0.0010, +0.0015].
 
-Standalone called three or four on 434 of 512 openings, versus 131 for Four. Even with compulsory guesses, the standalone opening gain was uncertain at +0.049 [−0.015, +0.112]. Its selected clues carried a mean modeled Vet risk of 0.66%, but 2.34% of forced openings actually hit the Vet. The model's estimate is a search heuristic, not a probability calibrated to these other guessers.
+Standalone called three or four on 434 of 512 openings, versus 131 for Four. With compulsory guesses, standalone gained 0.091 correct picks per opening [0.027, 0.156] against hybrid. It also hit the Vet 36 times versus 7 and finished only half as many declarations. Its opening gain over Four was uncertain at +0.049 [−0.015, +0.112]. Its selected clues carried a mean modeled Vet risk of 0.66%, but 2.34% of forced openings actually hit the Vet. The model's estimate is a search heuristic, not a probability calibrated to these other guessers.
 
 - **Board 16102** · INTERNET 2 got two friendly picks with all three partners. BROADCAST 3 got three with all three. Friendly picks can include cards outside the intended set.
 - **Board 16113** · BRASS 3 got all three picks with every partner. On METAL 4, Cohere picked neutral MAIL first, MPNet picked the Vet SUB third and Voyage found four friendly cards.
