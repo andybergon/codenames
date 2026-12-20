@@ -2,9 +2,9 @@
 
 ## 1. What runs where
 
-English Play defaults to **Local**. An enabled host adds **Settings → All bots → Run bots → Server**. The browser sends the board key to the same-origin function for clue selection. A separate guessing request contains public words and clues grouped by author. The browser applies reveal filtering and guess policy. Train and Italian Play stay local.
+The standard build defaults to **Local**. A configured host adds **Settings → All bots → Run bots → Server**. The optional [human teammate pairing](#4-enable-human-teammates-on-a-private-host) becomes the default for new English Core games on hosts that validate both tables. Train and Italian Play stay local.
 
-The Node function uses one private pack per deployment. It scores both teams with the existing 30,000-clue BGE-small index, uses BGE-small for bot clues and looks up human clues in a separate 768-dimensional bank. The pack includes the 800 English board words plus the extra sample word, MARS. It includes no Python runtime, neural network weights, user history or secret. Each warm instance keeps the parsed data in memory.
+The standard Node function receives the key for clue selection. Guess requests contain public words and clues grouped by author. It scores both teams with the existing 30,000-clue BGE-small index, uses BGE-small for bot clues and looks up human clues in a separate 768-dimensional bank. The pack includes the 800 English board words plus the extra sample word, MARS. It includes no Python runtime, neural network weights, user history or secret. Each warm instance keeps the parsed data in memory.
 
 Only uncached human clues and one fixed public control word go to the configured provider. The control must match its centered reference at cosine similarity of at least 0.99. The handler rejects incompatible vectors, unknown bot clues, mismatched hosts and failed requests. It never switches providers. The app asks for fresh consent when reopening a game. Shared links identify the host type but carry no authorization or provider endpoints.
 
@@ -32,3 +32,15 @@ The Treats Cloudflare credentials live in Doppler project `apps`, config `shared
 Vite stages and checks the file during the build before advertising the provider in HTML. The function includes `server/assets/play.bin`. It stays outside the web root and the app checks the model ID on every request. Outside Vercel, omitting the Blob pathname allows a local build to read the generated pack directly. Use a separate output directory for cloud build checks while the private Mac preview is running. Vite dev and static preview alone do not run Vercel functions.
 
 Before enabling traffic, exercise an uncached human clue on the target provider and check pack compatibility, quota and response time. A denied admission returns 429. A database or provider failure pauses play for retry. The [comparison](evaluations/association-study/cloud.md) describes the evidence behind the 30k choice.
+
+## 4. Enable human teammates on a private host
+
+The optional [Four and Combined + SWOW pairing](clue-engine.md#human-teammates) uses private study artifacts. Keep the host access-controlled. Source and fitted-data rights need review before public distribution. A provider configuration alone never enables these tables.
+
+1. Prepare and verify the tables on the study machine with `node scripts/partner-play-smoke.mjs --private`. Use the same version of the 30,000-word dictionary as the direct provider.
+2. For a private hosted build, put just the following files from `.cache/strategy-study/` under one versioned prefix in private Blob storage. Preserve the relative directories. Set `TREATS_PARTNER_BLOB_PREFIX` to that pathname and `TREATS_HUMAN_PLAY=1` for both build and runtime. Keep the base provider and admission settings above. A local build without this prefix uses the files on disk.
+   - `owner/manifest.json`, `owner/bge.f32`, `owner/gemini.f32`, `owner/mini.f32`, `owner/gemma.f32`
+   - `mobile/norms/decision.json`, `mobile/norms/lookup.json`, `mobile/norms/decision.bin`
+3. Check that the page advertises both the original provider and `treats-partner=four-swow-v1`. Verify each human seat, a bank miss and a resumed game on the target host.
+
+The build stages only those files under `server/partner-assets/.cache/strategy-study/` and checks their digests before advertising the pairing. The separate `/api/play-partner` function carries about 204 MB of tables, independent of the 154 MB base pack. It uses the same admission budget. It receives the key for Four, and only the clue, number, public words and remaining indices for Combined + SWOW. The browser asks the standard function for fallback scores only after an explicit lookup miss. Provider errors, malformed replies, unavailable tables and throttling pause play. Removing the flag disables the endpoint and a fresh build removes the capability and staged files.

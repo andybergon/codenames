@@ -1,4 +1,6 @@
 import { stagePlayPack } from "./scripts/stage-play-pack.mjs";
+import { stagePartnerPack } from "./scripts/stage-partner-pack.mjs";
+import { PARTNER_VERSION } from "./src/play/inference-models.js";
 import { defineConfig, loadEnv } from "vite";
 import {
   handleCalibrationSyncRequest,
@@ -10,13 +12,17 @@ import { handleRecommendationExplanationRequest } from "./server/recommendation-
 export default defineConfig(async ({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const modelId = command === "build" ? await stagePlayPack(env) : null;
+  const partner = command === "build" && await stagePartnerPack(env, modelId);
   return {
     server: { fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/server/assets/**", "**/.cache/**"] } },
     plugins: [
       modelId && {
         name: "play-inference",
         transformIndexHtml() {
-          return [{ tag: "meta", attrs: { name: "treats-inference", content: modelId }, injectTo: "head" }];
+          const meta = (name, content) => ({ tag: "meta", attrs: { name, content }, injectTo: "head" });
+          const tags = [meta("treats-inference", modelId)];
+          if (partner) tags.push(meta("treats-partner", PARTNER_VERSION));
+          return tags;
         },
       },
       semanticExplanationApi(env.OPENAI_API_KEY, env.DATABASE_URL),

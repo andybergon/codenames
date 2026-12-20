@@ -71,7 +71,8 @@ Local-first Vite application for embedding-powered word-association clue recomme
 
 ## Play Mode
 
-- The opt-in private host (`scripts/serve-gemma.mjs`) and [cloud build](docs/cloud-play.md) advertise English Play inference through the `treats-inference` meta tag. Keep the public build local by default. Server games use settings version 5, BGE-small 30k for Owners and bot-authored clues, and either EmbeddingGemma 2 or Gemini Embedding 2 for human clues. Enforce host-specific model IDs and keep private packs out of the web root. Never infer consent from shared or restored state. Keep guess requests limited to public words and clues. Test the transport with `node scripts/play-inference-smoke.mjs` and the private server flow in `tests/play-inference.spec.js`.
+- The private host and [cloud build](docs/cloud-play.md) advertise English Play with `treats-inference`. Hosts without the optional partner tables default to Local. Settings v5 preserves BGE-small 30k for Owners and bot clues plus Gemma or Gemini for human clues. Never infer consent from shared or restored state. Keep provider IDs distinct and all private tables outside the web root.
+- The additional `treats-partner` capability enables [human teammates](docs/clue-engine.md#human-teammates) by default only for new English Core games. Preserve the v6 provider and strategy ID. Four gives clues only to a person. Combined + SWOW reads only public words, remaining indices, clue and number at declaration. Preserve BGE bot pairs. Only a confirmed bank miss uses the original provider. Run `node scripts/partner-play-smoke.mjs --private` on a prepared host and the inference and human-partner Playwright suites.
 
 - Train and Play are separate UI modes. Preserve Train recommendation/apply behavior when changing Play.
 - Bare app URLs default to Play. Use `?mode=train` for Train, including board-only share links that rely on Train's shared-board decoder.

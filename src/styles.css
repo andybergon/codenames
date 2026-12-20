@@ -3545,6 +3545,70 @@ h3 {
   margin: 0 auto;
 }
 
+.play-partner:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--input-line);
+  border-radius: 8px;
+  background: var(--subtle-fill);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.play-partner-copy {
+  flex: 1 1 260px;
+}
+
+#play-partner-privacy {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.play-partner .button {
+  min-height: 44px;
+}
+
+#play-partner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+@media (max-width: 700px) {
+  .play-setup:has(.play-partner:not([hidden])) .seat-grid {
+    margin: 14px 0;
+  }
+
+  .play-setup:has(.play-partner:not([hidden])) .seat-grid > button {
+    min-height: 0;
+    padding: 9px;
+    gap: 3px;
+  }
+
+  .play-setup:has(.play-partner:not([hidden])) .seat-art {
+    width: clamp(72px, 13svh, 115px);
+    height: clamp(72px, 13svh, 115px);
+  }
+
+  #play-partner-actions {
+    width: 100%;
+  }
+
+  #play-partner-actions .button {
+    flex: 1 0 auto;
+    padding-inline: 8px;
+    font-size: 0.84rem;
+  }
+}
+
 .italian-play-note {
   grid-column: 1 / -1;
   margin: 0;

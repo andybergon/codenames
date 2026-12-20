@@ -216,7 +216,7 @@ test("strategy comparisons match the recorded games and the separate human fixtu
   const panel = page.locator("#guide-strategies-panel");
   await expect(panel).toBeVisible();
   await expect(page).toHaveTitle("How the bots play · Treats");
-  await expect(panel).toContainText("Research only");
+  await expect(panel).toContainText("Study results");
   for (const name of screen.diagnostic.names) {
     await panel.locator("select").selectOption(name);
     const profiles = screen.games[name].profiles;

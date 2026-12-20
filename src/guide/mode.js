@@ -1,7 +1,7 @@
 import { playerCopyKey } from "../brand.js";
 import { translate } from "../locales.js";
 import { evaluateBotGuess } from "../play/bots.js";
-import { CLOUD_MODELS, isServerModel } from "../play/inference-models.js";
+import { CLOUD_MODELS, isPartnerModel, isServerModel } from "../play/inference-models.js";
 import { PLAYER_ROLE } from "../play/game-state.js";
 import { getWordsForSet } from "../word-data.js";
 import results from "./results.json" with { type: "json" };
@@ -26,10 +26,13 @@ const details = (summary, ...children) =>
 function setupPanel({ language, seat, wordSet, settings, labels, hostModel, bridges }, t, format) {
   const isOwner = seat.role === PLAYER_ROLE.SPYMASTER;
   const server = isServerModel(settings.modelId);
+  const partner = isPartnerModel(settings.modelId);
+  const four = partner && !isOwner;
+  const combined = partner && isOwner;
   const model = server ? "BGE-small" : labels.model;
   const humanModel = !server
     ? model
-    : settings.modelId === CLOUD_MODELS.google
+    : (partner ? hostModel : settings.modelId) === CLOUD_MODELS.google
       ? "Gemini Embedding 2"
       : "EmbeddingGemma 2";
   const hostNote = !hostModel
@@ -72,20 +75,26 @@ function setupPanel({ language, seat, wordSet, settings, labels, hostModel, brid
     title(true),
     text(t("guideOwnerIntro")),
     facts(
-      pair(t("embeddingModel"), model),
-      pair(t("clueScoring"), labels.style),
+      pair(t(four ? "guideStrategy" : "embeddingModel"), four ? "Four" : model),
+      pair(t("clueScoring"), four ? t("guideConsensus") : labels.style),
       pair(t("preferMulti"), format(settings.multiTolerance) + " " + t("guidePoints")),
       pair(t("clueReuse"), labels.clueReuse),
       pair(t("retryMissedTargets"), labels.missedTargets),
     ),
-    details(t("guideOwnerMore"), text(t("guideOwnerDetail")), text(t("guideOwnerPreference"))),
+    details(t("guideOwnerMore"), text(t(four ? "guideFourDetail" : "guideOwnerDetail")),
+      text(t("guideOwnerPreference"))),
   );
   const pet = element(
     "article",
     "guide-panel",
     title(false),
     text(t("guidePetIntro")),
-    facts(
+    combined ? facts(
+      pair(t("guideHumanClues"), "Combined + SWOW"),
+      pair(t("guideUncached"), humanModel),
+      pair(t("extraGuess"), t("guideStopAtCount")),
+      pair(t("guideBotClues"), model),
+    ) : facts(
       pair(t("guideHumanClues"), humanModel),
       pair(t("guideBotClues"), model),
       pair(t("operativeAggression"), labels.aggression),
@@ -93,7 +102,9 @@ function setupPanel({ language, seat, wordSet, settings, labels, hostModel, brid
       pair(t("operativeNoise"), labels.operativeNoise),
       pair(t("extraGuess"), labels.bonus),
     ),
-    details(t("guidePetMore"), text(t("guideGuesserDetail")), text(t("guideConcept"))),
+    combined ? details(t("guidePetMore"), text(t("guidePartnerPlan")), text(t("guideCombined")),
+      text(t("guideSwow"))) :
+      details(t("guidePetMore"), text(t("guideGuesserDetail")), text(t("guideConcept"))),
   );
   const humanRole = isOwner ? owner : pet;
   humanRole.querySelector("dl").before(element("p", "guide-foot", t("guideSeatNote")));
@@ -103,14 +114,16 @@ function setupPanel({ language, seat, wordSet, settings, labels, hostModel, brid
     details(
       t("guideModelMore"),
       text(t("guideLocalDetail")),
-      text(t("guideServerDetail")),
+      text(t(partner ? "guidePartnerServer" : "guideServerDetail")),
       text(t(hostNote)),
       text(t("guideTraining")),
     ),
     details(t("guideMatch"), text(t("guideEmbedding"))),
     details(t("guideRules"), text(t("guideRuleDetail")), facts(pair(t("newBoardWords"), labels.reuse))),
   );
-  return [top, element("div", "guide-pair", owner, pet), notes];
+  return [top, ...(partner ? [element("div", "guide-intro",
+    badge(t(four ? "partnerFour" : "partnerSwow")), text(t("guideOpponents")))] : []),
+    element("div", "guide-pair", owner, pet), notes];
 }
 
 function turnPanel({ settings, labels }, t, format, demoState) {
@@ -213,7 +226,7 @@ function turnPanel({ settings, labels }, t, format, demoState) {
       heading(t("guideTry")),
       badge(element("span", "", labels.aggression)),
     ),
-    text(t("guideTryDetail")),
+    text(t(isPartnerModel(settings.modelId) ? "guidePartnerTry" : "guideTryDetail")),
     element("div", "guide-exercise", element("div", "guide-slider", control, slider, decision), limits),
   );
   return [board, demo];

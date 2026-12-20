@@ -494,6 +494,17 @@
             </button>
           </div>
 
+          <div id="play-partner" class="play-partner" hidden>
+            <div class="play-partner-copy">
+              <strong id="play-partner-role" aria-live="polite"></strong>
+              <span id="play-partner-privacy"></span>
+            </div>
+            <div id="play-partner-actions">
+              <button type="button" class="button ghost" id="play-use-local" data-i18n="useLocalBots">
+                Use local bots
+              </button>
+            </div>
+          </div>
           <details class="play-settings">
             <summary>
               <span class="play-settings-copy">
@@ -575,6 +586,7 @@
                     <span class="play-setting-label" data-i18n="botRuntime">Run bots</span>
                     <select id="play-inference">
                       <option value="local" data-i18n="localBots">Local · This device</option>
+                      <option value="partner" data-i18n="partnerBots" hidden disabled>Server · Four / Combined + SWOW</option>
                       <option value="server">Server · BGE + Gemma 2</option>
                     </select>
                     <small id="play-inference-note" hidden>This server gets the board key for clues. Gemma sees only public words and clues.</small>

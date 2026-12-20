@@ -62,10 +62,19 @@ Standard operative variation. Version 2 stores clue reuse and retains Standard
 variation. Version 3 stores both clue reuse and the explicit `none` or
 `standard` variation. Version 4 adds the explicit `guarded` or `direct`
 operative concept ranking. Older settings versions retain historical direct
-ranking. Settings version 5 is reserved for English server games.
+ranking. Settings version 5 identifies the original English server games.
 It preserves the ten positions from version 4, with 30,000 clues and direct
 similarity. Model IDs identify the private Mac (`bge-gemma-v1`), Google
 (`bge-gemini-google-v1`) or Cloudflare (`bge-gemma-cloudflare-v1`). Local games still encode version 4.
+
+Settings version 6 keeps those ten fields and prefixes the provider ID with
+`four-swow-v1:`. It requires an English Core board, all 25 words from the
+400-card deck, 30,000 clues and direct ranking for standard turns. The
+[human teammate](clue-engine.md#human-teammates) depends on the seat in
+the game. The guesser reconstructs the original visible cards by adding
+the current turn's picks back to the remaining cards. Previous turns stay
+revealed. A version 5 game keeps its original pairing even on a v6 host.
+
 The game code carries neither server credentials nor consent. Shared and
 resumed games wait for **Use server** on a host advertising the same model ID.
 Format version 2 keeps its required final outcome.

@@ -31,7 +31,7 @@ export function validInferenceRequest(body) {
 }
 
 // Bound outstanding work and keep each response paired with its worker request.
-export function inferenceHandler(engine, { modelId, acquire } = {}) {
+export function inferenceHandler(engine, { modelId, acquire, validate = validInferenceRequest } = {}) {
   let pending = 0;
   let tail = Promise.resolve();
   return async (req, res) => {
@@ -62,7 +62,7 @@ export function inferenceHandler(engine, { modelId, acquire } = {}) {
       } catch {
         return fail(400);
       }
-      if (!validInferenceRequest(body)) return fail(400);
+      if (!validate(body)) return fail(400);
       const result = tail.then(async () => {
         if (!acquire) return engine.run(body);
         const lease = await acquire();

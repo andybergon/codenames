@@ -7,11 +7,12 @@ A local-first word-association trainer and one-human game. Cat Owners give clues
 ## Current product
 
 - 🎮 **Modes** · Play is the default · Train keeps the complete analysis workflow at `?mode=train`
-- 📖 **How the bots play** · Open the guide below Play settings to see the next game's clue giver and guesser, or visit `?mode=guide` for the setup on this device. Try a turn with the bot's confidence rule. The [strategy comparisons](docs/evaluations/association-study/strategy-followup.md#2e-can-human-associations-find-better-clues) at `?mode=guide&section=strategies` describe experiments separate from live Play.
+- 📖 **How the bots play** · Open the guide below Play settings to see the next game's clue giver and guesser, or visit `?mode=guide` for the setup on this device. Try a turn with the standard guesser’s confidence rule. The [strategy comparisons](docs/evaluations/association-study/strategy-followup.md#2e-can-human-associations-find-better-clues) at `?mode=guide&section=strategies` describe experiments separate from live Play.
 - 🌍 **Languages** · English remains the default · Italian Extended is available as a Train and Play beta
 - 🤖 **Play bots** · configurable model, vocabulary, clue policy, missed-target timing, pet confidence, local concept bridges, guess variation, and bonus guesses
 - ☁️ **[Cloud Play](docs/cloud-play.md)** · optional Vercel scoring with a private 30k index and Google or Cloudflare for uncached human clues. [Comparison and measurements](docs/evaluations/association-study/cloud.md).
-- 🖥️ **Private server** · optional [English Play host](docs/clue-engine.md#private-server-play) with 30k BGE clues and EmbeddingGemma 2 for human clues. Browser inference remains the default.
+- 🐾 **[Human teammates](docs/clue-engine.md#human-teammates)** · On a host with both private tables, English Core starts with Four giving you clues or Combined + SWOW guessing yours. The opposing bots use BGE-small. Choose **Use local bots** to play on your device.
+- 🖥️ **Private server** · The optional [English Play host](docs/clue-engine.md#private-server-play) can also run the original BGE and EmbeddingGemma 2 pairing.
 - 🧠 **Train model** · MiniLM-L6 for English · Multilingual E5 small for Italian · browser-local inference
 - 📚 **Clue index** · selectable 3k, 10k, 30k, and experimental 100k tiers
 - 🛡️ **Recommendations** · safe clues for one to three targets · stretch clues for four to nine
@@ -20,7 +21,7 @@ A local-first word-association trainer and one-human game. Cat Owners give clues
 - 🔁 **New boards** · fully random or avoid words from recent local games
 - 🔗 **Sharing** · board-only `?b=` links · resumable Play `?g=` links
 - 🎨 **Appearance** · system, light, and dark modes
-- 🔒 **Privacy** · local by default · Play links contain the full key and history · explanations send only the selected clue and words
+- 🔒 **Privacy** · Server inference needs the key for clues and only public information for guesses. Play links and [analytics snapshots](docs/play-analytics.md) contain the key and history.
 
 The first model load is cached by the browser. Italian Train and Play load about 123.6 MB on a cold browser, primarily the 118.3 MB E5 model. Training progress is session-local. Play progress, including language, is saved after every event and can be resumed or discarded from setup. During an active game, history can move backward and forward. Board-only links open Train without Play history. Play links reopen the current phase, revealed cards, and complete history so far. Completed games are also kept in a bounded local archive.
 
@@ -82,7 +83,7 @@ npm run benchmark:picker
 
 Play defaults to the preserved table order. The top-right EN/IT control selects English or Italian Extended for a new game, while first-time visitors remain on English. Cats and Dogs see only unrevealed words and public card reveals. Cat Owners and Dog Owners see the full key, can switch between table and treat-grouped order, type any one-word clue, and open clue suggestions only when wanted.
 
-Play settings are grouped by ownership: Game controls the board word set and reuse policy, All bots controls the shared embedding model, Owners controls clue generation, and Pets controls guessing behavior. Bot settings remain independent from Train's Model picker and persist with each saved game. English defaults to BGE-small with 30,000 candidates. Italian uses Multilingual E5 small with 3,000 or 10,000 candidates and defaults to 10,000. Both default to hybrid scoring, a ten-point multi-clue tolerance, fresh targets before missed targets, Dynamic pet confidence, deterministic ranking with no guess variation, and no automatic extra guess. English BGE also defaults Concept bridges to On.
+Play settings are grouped by ownership: Game controls the board word set and reuse policy, All bots controls the shared embedding model, Owners controls clue generation, and Pets controls guessing behavior. Bot settings remain independent from Train's Model picker and persist with each saved game. Local English Play defaults to BGE-small with 30,000 candidates. On a partner-enabled server, the human-facing bot uses the strategy shown above the Start button. Italian uses Multilingual E5 small with 3,000 or 10,000 candidates and defaults to 10,000. Both default to hybrid scoring, a ten-point multi-clue tolerance, fresh targets before missed targets, Dynamic pet confidence, deterministic ranking with no guess variation, and no automatic extra guess. English BGE also defaults Concept bridges to On.
 
 Retry missed targets controls when a bot Owner returns to intended fish or bones that remain unrevealed after an earlier clue. Late strongly prefers never-targeted words until few remain, Mid-game applies a lighter early bias, and Immediately leaves clue ranking unchanged. Pet confidence controls whether the guessing bot continues through weaker associations. Conservative passes on doubt, Aggressive pursues the declared clue number, and Dynamic adapts using only public remaining-treat counts. Concept bridges can be switched On or Off. On lets weak multi-card clues with the default English BGE-small model use local WordNet sense definitions to recover an association chain that direct embeddings miss. Off keeps direct similarity only. Other models and stronger direct matches always retain exact direct similarity ranking. Selected turn analysis shows the WordNet sense pairs that actually raised card rankings. Guess variation defaults Off. Standard adds a reproducible adjustment from `-0.0275` to `+0.0275` after association scoring without changing passing thresholds.
 
@@ -100,6 +101,7 @@ The Play implementation keeps rules, bot choices, persistence, and rendering sep
 - `src/play/game-share.js` owns the versioned active and completed Play export and validated replay.
 - `src/play/concept-ranking.js` adds a guarded local WordNet sense bridge for weak English multi-card clues.
 - `src/play/bots.js` chooses bot clues and guesses. The pet-facing API accepts only public association scores and never receives card roles or intended targets.
+- `src/play/human-partner.js` routes turns and applies the guess plan. `server/partner-engine.js` loads the verified Four and Combined + SWOW tables.
 - `src/play/session-store.js` persists the resumable game under `codenames-play-session-v1` and the bounded completed archive under `codenames-play-completed-v1`.
 - `src/play/analytics.js` owns eligible local-game uploads, retry coalescing, and player-feedback submission. `server/play-analytics-service.js` validates replay and owns the `analytics_` tables.
 - `src/developer-settings.js` persists the separate Developer mode preference under `codenames-developer-settings-v1`.

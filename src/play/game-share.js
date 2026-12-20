@@ -1,4 +1,5 @@
-import { isServerModel } from "./inference-models.js";
+import { isPartnerModel, isServerModel } from "./inference-models.js";
+import { OFFICIAL_WORDS, WORD_SET } from "../word-data.js";
 import {
   BOARD_ORDER,
   decodeBoardParam,
@@ -30,6 +31,7 @@ const COMPLETED_SHARE_VERSION = 2;
 const LEGACY_SHARE_VERSION = 1;
 const SETTINGS_VERSION = 4;
 const SERVER_SETTINGS_VERSION = 5;
+const PARTNER_SETTINGS_VERSION = 6;
 const MAX_SHARE_LENGTH = 12_000;
 const MAX_ACTIONS = 512;
 const MAX_DIAGNOSTIC_BYTES = 12_288;
@@ -165,7 +167,8 @@ export function encodePlayGame(
   const payload = [
     SHARE_VERSION,
     rulesVersion,
-    isServerModel(settings.modelId) ? SERVER_SETTINGS_VERSION : SETTINGS_VERSION,
+    isPartnerModel(settings.modelId) ? PARTNER_SETTINGS_VERSION :
+      isServerModel(settings.modelId) ? SERVER_SETTINGS_VERSION : SETTINGS_VERSION,
     gameId,
     board,
     validated.seed,
@@ -275,6 +278,10 @@ function decodeParsedCompletedGame(parsed) {
   );
   if (isServerModel(botSettings?.modelId) && board.language !== "en") {
     throw new Error("Play game contains unsupported settings.");
+  }
+  if (isPartnerModel(botSettings?.modelId) &&
+      (board.wordSet !== WORD_SET.OFFICIAL || !cards.every(c => OFFICIAL_WORDS.includes(c.word)))) {
+    throw new Error("Partner Play needs an English Core board.");
   }
   const actions = rawActions.map((action) =>
     decodeAction(action, parsed.actionVersion, developerMode),
@@ -540,14 +547,16 @@ function validLegacyPayloadShape(payload) {
 }
 
 function decodeSettings(rawSettings, settingsVersion) {
-  if (settingsVersion === SERVER_SETTINGS_VERSION) {
+  if ([SERVER_SETTINGS_VERSION, PARTNER_SETTINGS_VERSION].includes(settingsVersion)) {
+    if (isPartnerModel(rawSettings[0]) !== (settingsVersion === PARTNER_SETTINGS_VERSION)) return null;
     if (!isServerModel(rawSettings[0]) || rawSettings[1] !== 30_000 ||
         rawSettings[9] !== PLAY_CONCEPT_RANKING.DIRECT) return null;
   } else if (isServerModel(rawSettings[0])) {
     return null;
   }
   const currentSettings =
-    [SETTINGS_VERSION, SERVER_SETTINGS_VERSION].includes(settingsVersion) && rawSettings.length === 10;
+    [SETTINGS_VERSION, SERVER_SETTINGS_VERSION, PARTNER_SETTINGS_VERSION].includes(settingsVersion) &&
+    rawSettings.length === 10;
   const versionThreeSettings =
     settingsVersion === 3 && rawSettings.length === 9;
   const versionTwoSettings =

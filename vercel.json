@@ -3,6 +3,10 @@
     "api/play-inference.js": {
       "includeFiles": "server/assets/**",
       "maxDuration": 30
+    },
+    "api/play-partner.js": {
+      "includeFiles": "server/partner-assets/.cache/strategy-study/**",
+      "maxDuration": 30
     }
   }
 }

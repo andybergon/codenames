@@ -42,7 +42,25 @@ Each pair computes the board's forbidden forms once per language and applies eac
 
 ## Research on public observations
 
-The [English association study](evaluations/association-study/strategy-followup.md) evaluates separate Owner policies for known BGE bot pairs and unfamiliar partners. It also compares private precomputed card orders and a small int8 fallback projection for the guesser. Its [offline exercises](evaluations/association-study/strategy-reproduction.md) use local files. The browser, private host and cloud defaults stay unchanged. Use every visible word for retrieval and apply target and danger labels only after sorting.
+The [English association study](evaluations/association-study/strategy-followup.md) evaluates separate Owner policies for known BGE bot pairs and unfamiliar partners. It also compares private precomputed card orders and a small int8 fallback projection for the guesser. Its [offline exercises](evaluations/association-study/strategy-reproduction.md) use local files. Use every visible word for retrieval and apply target and danger labels only after sorting.
+
+## Human teammates
+
+When a host advertises both a supported provider and `treats-partner=four-swow-v1`, new English Core games offer **Start on server** and **Use local bots**. Starting on the server uses the pairing below. Local, Extended and Italian games retain their existing models. Server games reopened from a save or link require fresh consent. Train is independent.
+
+| Who plays | How Play decides |
+|---|---|
+| You guess | Four chooses the clue and number. It searches 30,000 clues using BGE-small, Gemini Embedding 2, MiniLM-L12 and EmbeddingGemma 2. |
+| You give the clue | Combined + SWOW ranks the remaining cards. It combines model scores and learned word associations with Small World of Words responses. |
+| Both are bots | BGE-small generates and interprets clues, using the usual bot settings. BGE also provides the optional hints for a human Owner. |
+
+Four uses the [legality-first search](../scripts/association-study/listener-search.mjs) with the full-precision tables. It screens up to 64 legal clues per number from one through four, balances average and worst expected results, and lets each model veto dangerous clues. If every option is vetoed it chooses the single with the lowest worst Vet risk. The final choice applies the missed-target setting and multi-card tolerance. This pairing follows the [simulations](evaluations/association-study/strategy-followup.md#2e-can-human-associations-find-better-clues). Human preference for the generated clues remains unmeasured.
+
+Combined + SWOW uses the [fixed decision reader](../scripts/association-study/decision-reader.mjs). Each request projects the public board words, the indices still in play at declaration, the clue and its number. The reader receives only the remaining words, clue and number. A single plan determines ranking and how many guesses to attempt. It can pass immediately. It never uses the hidden key, intended targets, extra guesses, guess noise or current scores. Review displays association weights relative to the strongest card on the full board. A bot-authored clue shows the BGE guesser's perspective.
+
+An out-of-bank human clue alone returns a miss and takes the ordinary provider path with its regular guess settings. A transport or pack failure pauses play for retry. The private Mac uses EmbeddingGemma 2 for misses. [Cloud Play](cloud-play.md) uses its configured provider. Inference requests omit cookies and referrers. [Game analytics](play-analytics.md) has its own separate full-game data boundary.
+
+On the private host, prepare the [study tables through section 3h](evaluations/association-study/strategy-reproduction.md#3h-try-the-12-mb-table) and the standard private server prerequisites below. Run `node scripts/partner-play-smoke.mjs --private`, then `npm run build` and `TREATS_HUMAN_PLAY=1 npm run serve:gemma`. Startup verifies both manifests, all payload digests, the 30,000 clues and the Core columns before enabling the capability. No study data belongs in Git or the browser bundle.
 
 ## Cloud server play
 
@@ -52,7 +70,7 @@ The [English association study](evaluations/association-study/strategy-followup.
 
 The private preview is a separate, optional host for English Play. Install dependencies and prepare the [local Gemma checkpoint, Python environment, centering manifest and BGE cache](evaluations/association-study/reproduce.md#1-prepare-and-validate-the-term-list). Use the pinned Gemma revision and the 30k corpus. Run `npm run build` then `npm run serve:gemma` from the repository root. The host binds to loopback on port 3535 by default. Set `PORT` to change it. For a trusted private HTTPS reverse proxy, set `TREATS_HOST` to its exact hostname. Keep this unauthenticated host off the public internet. It serves the compiled app and the inference endpoint only. Paid explanations, analytics ingestion and calibration sync require the normal backend and are unavailable on this host.
 
-Choose **Settings → All bots → Run bots → Server**. Local remains the default. Train and Italian Play keep their browser models. A new server game uses the 30k BGE-small index, direct similarity and the selected gameplay settings. A human Owner's clue goes to a persistent text-only EmbeddingGemma 2 worker for guessing. BGE-small handles bot-authored clues. A player in the pet seat therefore sees BGE-generated clues. These choices follow the [clue transfer screen](evaluations/association-study/scoring.md#2-guesser-selection).
+Without the partner option, Local remains the default. Choose **Settings → All bots → Run bots → Server · BGE + Gemma 2** for the original pairing. This uses the 30k BGE-small index, direct similarity and the selected gameplay settings. A human Owner's clue goes to a persistent text-only EmbeddingGemma 2 worker for guessing. BGE-small handles bot-authored clues. These choices follow the [clue transfer screen](evaluations/association-study/scoring.md#2-guesser-selection).
 
 The same-origin Owner request includes words, roles, reveal flags, layout IDs and each team's excluded clues. The separate guess requests contain the public words and clues grouped by author. The browser removes revealed cards and applies guess policy. The client shares one pending or completed similarity row per turn. The server serializes requests, accepts at most four outstanding, validates board limits, and caps each request at 32 KiB. No model weights or clue index are needed by the phone for server play. The human clue input is limited to 80 characters. An unavailable server pauses the action and exposes a retry. A shared link or resumed session requires a fresh opt-in before inference.
 
