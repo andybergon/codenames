@@ -5,7 +5,7 @@ import {
 } from "./recommendation-explanation-prompt.js";
 import { createResourceAdmission, throttledResult } from "./resource-admission.js";
 
-export const SEMANTIC_EXPLANATION_MODEL = "gpt-5.6-luna";
+export const SEMANTIC_EXPLANATION_MODEL = "gpt-6-luna";
 export const SEMANTIC_EXPLANATION_REASONING = "none";
 const MAX_RECOMMENDATIONS = 15;
 const MAX_WORD_LENGTH = 40;

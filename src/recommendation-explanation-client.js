@@ -1,4 +1,4 @@
-const CACHE_STORAGE_KEY = "codenames-semantic-explanations-p7-gpt-5.6-luna";
+const CACHE_STORAGE_KEY = "codenames-semantic-explanations-p8-gpt-6-luna";
 const MAX_CACHE_ENTRIES = 128;
 const explanationCache = loadStoredCache();
 

@@ -69,7 +69,7 @@ const success = await handleRecommendationExplanationRequest({
 
 assert.equal(success.status, 200);
 assert.equal(success.body.model, SEMANTIC_EXPLANATION_MODEL);
-assert.equal(requestBody.model, "gpt-5.6-luna");
+assert.equal(requestBody.model, "gpt-6-luna");
 assert.deepEqual(requestBody.reasoning, { effort: SEMANTIC_EXPLANATION_REASONING });
 assert.equal(requestBody.store, false);
 assert.match(requestBody.input[0].content, /shared concept/);

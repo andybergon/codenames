@@ -48,7 +48,7 @@ npm install
 npm run dev
 ```
 
-The app makes no semantic explanation request until **Explain** is selected for one recommendation, reviewed clue, or reviewed guess. The explicit action uses GPT-5.6 Luna by default. Selecting a Play analysis row only reveals its action and remains free. `npm run dev` works without a key; to exercise a paid explanation action, provide `OPENAI_API_KEY` or use the app-scoped key in Doppler:
+Selecting **Explain** asks GPT-6 Luna to explain one recommendation, reviewed clue or reviewed guess. Opening a Play analysis row only reveals its action and remains free. `npm run dev` works without a key. For paid explanations, configure `DATABASE_URL` and provide `OPENAI_API_KEY` or load the app’s key from Doppler with the following command.
 
 ```sh
 npm run dev:semantic

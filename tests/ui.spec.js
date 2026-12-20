@@ -546,6 +546,13 @@ test("recommendation headers keep labels and info controls separate", async ({ p
 
 test("recommendations explain one clue only after an uncached click", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
+  // An open tab may still have the same clue cached from the previous model.
+  await page.addInitScript(() => {
+    sessionStorage.setItem(
+      "codenames-semantic-explanations-p7-gpt-5.6-luna",
+      JSON.stringify([["EN|PROVINCE|MICROSCOPE|HOSPITAL|NURSE", "Previous model explanation."]]),
+    );
+  });
   const explanationRequests = [];
   await page.route("**/api/explain-recommendations", async (route) => {
     const request = route.request().postDataJSON();
@@ -553,7 +560,7 @@ test("recommendations explain one clue only after an uncached click", async ({ p
     await route.fulfill({
       contentType: "application/json",
       body: JSON.stringify({
-        model: "gpt-5.4-nano",
+        model: "gpt-6-luna",
         explanations: request.recommendations.map(({ id, clue, targets }) => ({
           id,
           explanation: `These words connect through ${clue.toLowerCase()}: ${targets
@@ -595,7 +602,7 @@ test("unsupported SUMNER explanation stays exact at representative viewports", a
     await route.fulfill({
       contentType: "application/json",
       body: JSON.stringify({
-        model: "gpt-5.4-nano",
+        model: "gpt-6-luna",
         explanations: [
           {
             id: request.recommendations[0].id,
@@ -1837,7 +1844,7 @@ test("Developer mode reuses turn analysis and retains score diagnostics", async 
     await route.fulfill({
       contentType: "application/json",
       body: JSON.stringify({
-        model: "gpt-5.4-nano",
+        model: "gpt-6-luna",
         explanations: [
           {
             id: recommendation.id,
@@ -4192,7 +4199,7 @@ test("completed Play sessions replay turns and explain clues and guesses", async
     await route.fulfill({
       contentType: "application/json",
       body: JSON.stringify({
-        model: "gpt-5.4-nano",
+        model: "gpt-6-luna",
         explanations: [
           {
             id: recommendation.id,
