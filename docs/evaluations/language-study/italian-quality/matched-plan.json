@@ -1,0 +1,11 @@
+{
+  "rationale": "Both 30k strategies can choose different target pairs in the blind extra-word test. The fixed-target checks so far used only embeddings. Measure what happens with Astra and Sol for the very same targets and words.",
+  "boards": [
+    59001,
+    59224
+  ],
+  "selection": "Use the locked 10k strategy to choose the two cards. Hold all 25 visible words fixed. As in the original fixed-target diagnostic, each 30k strategy may use only the last 20k words, and the other friendly cards count as neutral in clue search. Report unassigned boards separately.",
+  "primary": "Exact recovery on all assigned pairs, revised minus previous, including missing offers and invalid answers as zero. Pool Astra and Sol by board. Report the paired 95% interval with the protocol seed and 10,000 resamples. This is a separate follow-up, excluded from selection.",
+  "checks": "Count offers, identical clues, and both-offer and different-clue subsets. Score the three outside embeddings on the identical sample. Reuse the previous clue only when the revised strategy has no offer as a secondary comparison. Keep subset estimates descriptive.",
+  "budget": "Use the original capped resources only. Reuse the blind request builder with shuffled words and no private fields, existing selectors, fresh isolated batches of at most eight, no retries or fallback models. After the development, test and repeat rounds, allow at most 60 additional requests per reader and zero metered spend."
+}

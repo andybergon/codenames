@@ -130,3 +130,15 @@ python3 "$q/repeat.py"
 ```
 
 If a quota query fails before dispatch, wait for the worker process to exit and verify each cached response against the expected batch. Confirm there are no outstanding request markers. The runner reads existing responses and dispatches only unseen batches. A stop marker or unresolved request blocks dispatch.
+
+## 7. Hold the two targets fixed for both blind readers
+
+The [matched comparison](matched.py) gives Astra, Sol and the embedding readers the same fixed-target test. The [plan](../../../docs/evaluations/language-study/italian-quality/matched-plan.json) covers 224 new boards. Both clue givers must describe the 10k strategy's pair using only the extra words. The readers see only the clue, the number two and 25 shuffled public words. A missing clue or invalid guess scores zero. The first command checks the scoring against the original fixed-pair diagnostic.
+
+```sh
+python3 "$q/matched.py" --check
+python3 "$q/matched.py" --plan
+python3 "$q/matched.py"
+```
+
+Only `matched.py --collect` sends new batches. It checks all three earlier stages against the original 300-request allowance per reader. No request goes to a model for the fallback comparison. The script reuses the saved answer to the previous clue if the revised policy found none.
