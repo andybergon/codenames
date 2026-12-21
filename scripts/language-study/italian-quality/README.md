@@ -93,3 +93,15 @@ node "$q/timing.mjs"
 [Full games](simulate.mjs) use the ordinary bot's dynamic pass thresholds or an outside reader that takes the declared guesses until an error. Each duel swaps the two strategies' colors. [Intervals](statistics_it.py) keep both colors and all included readers together when resampling a board. Each primary interval has 97.5% coverage to account for the two primary contrasts. Other intervals are descriptive at 95%.
 
 [Verification](verify.py) reconstructs outside guesses from public card columns, scores both primary outcomes from cached public answers, and checks winners and aggregate denominators. [Timing](timing.mjs) uses the application scorer with an already loaded index. It excludes network and model startup. The revised adapter keeps the old table for the warning floor. The two 640,000-byte tables therefore both count toward its footprint.
+
+## 4. Separate word choice from target choice
+
+The [exposure check](exposure.py) counts how many different extra words each strategy actually used. It also splits word IDs into four bands of 5,000 to show whether the changes reach the end of the vocabulary.
+
+The [fixed-target diagnostic](fixed_pairs.py) reuses the 512 embedding opening boards. The current 10k strategy chooses two intended cards. Both extensions must use the extra words to describe **those same two cards**. The seven other friendly cards become neutral distractors during clue selection. The guesser still sees the same 25 words. The main denominator for this diagnostic is every board where the 10k strategy offered a pair. A missing new clue counts as a failure. The subset on which both extensions find a clue is descriptive. These checks do not affect selection or the primary conclusions.
+
+```sh
+python3 "$q/fixed_pairs.py" dev
+python3 "$q/fixed_pairs.py" test
+python3 "$q/exposure.py"
+```
