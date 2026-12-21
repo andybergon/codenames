@@ -86,6 +86,10 @@ node scripts/language-study/score-italian-rounds.mjs /path/to/answers-a.json /pa
 
 The [Italian comparison](italian-plus/README.md) tests three independent changes and every combination. Its private 30,000-clue index uses the published prefix and the same centering mean. The single-clue guesser uses the ordinary Play embedding path. The historical 62-cue association survey remains reserved for the original study.
 
+#### 1d. Meaning checks for the extra Italian clues
+
+The [20,000-word study](italian-quality/README.md) holds the 10k prefix, live guesser and hazard floors fixed. It compares normal play with a test that requires two targets and a word from the extra 20k. The study also tests how much the result changes when the Owner can only reduce old scores.
+
 ### 2. English
 
 [The sampler](english.py) prepares family-separated public boards from the private fixtures. [The transport](play_cli.py) fingerprints the selector, CLI version, exact instruction, schema, input, effort and repeat index. Paid keys are absent. A cached answer must match the request and checksum. Live submission requires explicit research-mode invocation. The original 180-call cap per selector includes the probe, English tests and Italian screening. Never replay these calls to rebuild a report.

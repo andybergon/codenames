@@ -1,0 +1,50 @@
+{
+  "base": "48aa52507f3ce644e4c9a5a760588213bbf61603",
+  "date": "2026-12-21",
+  "question": "Can the extra 20,000 Italian clue words recover more genuinely intended pairs at fixed exposure, without sacrificing natural openings and full-game play?",
+  "constraint": "Change only clue-giver evidence for zero-based rows 10000 through 29999. Keep all candidates, the entire prefix and centering, 800 cards, vocabulary order, legality, spelling penalties, guesser table and pass policy. Preserve the old danger floor. No edits to Play or production assets.",
+  "sources": {
+    "input": "Single public Italian words or shuffled candidate links to public vocabulary. No board, key, player, held-out example, guess or context from the trial enters the evidence bank.",
+    "openai": "gpt-6.1-terra",
+    "transport": "codex-cli 0.179.0, isolated subscription calls, low effort, no tools",
+    "goals": "Produce isolated everyday English glosses and spontaneous Italian associates. Separately rate likely links with shuffled columns and unconnected controls. Screen each on hand-authored contrasts first. Do not retry malformed calls. Keep gaps explicit and keep a conservative score for unverified links.",
+    "maxCalls": 552,
+    "maximumUsedPercentBeforeCall": 59,
+    "timeoutSeconds": 220,
+    "maxMeteredUsd": 0,
+    "retries": 0,
+    "fallback": null
+  },
+  "boards": {
+    "developmentOpenings": [50101,50260],
+    "developmentGames": [50301,50348],
+    "developmentBlind": [50401,50440],
+    "times": [50501,50532],
+    "openings": [51001,51512],
+    "games": [52001,52256],
+    "duels": [53001,53256],
+    "blind": [54001,54128],
+    "replication": [55001,55256]
+  },
+  "readers": ["itbert","use","m3"],
+  "selection": "Evaluate on development only. Prefer reliable evidence for both cards, improvements in actual interpretation with fixed extra-word exposure, useful natural use of new words and few early passes or hazards. Italian SBERT and DistilUSE plus the known bot may be used for development. Exclude M3 from selection. If using a development model screen keep its boards separate. Never fit a scorer on guesses or targets from this study, including development guesses. Freeze before testing.",
+  "comparisons": "All eight original combinations, enhanced 30k with and without Padova, plus guided Four with old and revised evidence, both with and without Padova. The existing unguided Four is a negative control because it ignores the Owner bank. Use the same players on each side per board and swap colors in duels.",
+  "blind": {
+    "selectors": ["gpt-6.3-astra","gpt-6.2-sol"],
+    "batch": 8,
+    "prompt": "Same isolated public Italian projection as the previous study, shuffled cards, no repeated board in a batch, deduplicate identical public cases. The scorer alone sees the answer key.",
+    "design": "128 paired boards for 10k, old and new 30k. Include natural choices, fixed pairs and forced extra-word pairs before selecting any exploratory comparisons. Add matched guided Four and original combinations as quota permits. Lock the panel before reviewing responses.",
+    "effort": "low",
+    "minimumReservePercent": 35,
+    "maxCallsPerSelector": 300,
+    "maxMeteredUsd": 0,
+    "retries": 0,
+    "fallback": null
+  },
+  "primary": [
+    "Fraction of forced extra-word openings finding both intended cards, fixed number two, pooled over Astra and Sol by board. Missing proposals or invalid responses get zero. Revised vs old 30k.",
+    "Correct cards before the first error on normal openings, pooled over Astra and Sol by board. Revised vs old 30k."
+  ],
+  "secondary": "Compare normal openings to the 10k strategy. Count both friendly and both intended separately. Show usage, number, safety, early passes, pace, turns and win rates per reader. No promotion or human gameplay claim. The conditional rate on chosen extra words is descriptive only.",
+  "bootstrap": {"seed": 20261221, "draws": 10000, "unit": "whole board with all paired readers and both colors", "primary": 0.975, "secondary": 0.95}
+}

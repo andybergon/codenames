@@ -1,0 +1,28 @@
+{
+  "scope": "Supplementary decisions before inspecting improved strategies on confirmation boards. The primary comparisons and seeds in protocol.json take precedence.",
+  "selection": {
+    "controls": [
+      "control",
+      "wide",
+      "uniform",
+      "ratings",
+      "gloss"
+    ],
+    "candidates": [
+      "grounded",
+      "precise",
+      "pace",
+      "bilingual",
+      "consensus"
+    ],
+    "eligibility": "Propose an extra-word pair on at least 95% of development boards. Use new words on at least 15% of ordinary openings. Exceed the current 10k built-in guesser pace minus 0.04. If fewer than three meet all conditions, fill remaining places in descending order of the number met, breaking ties by score.",
+    "ranking": "Use 50% forced exact pair rate, 24% ordinary correct divided by two and 10% unrestricted exact pair rate plus 16% of the average of outside and built-in correct per turn divided by two. Subtract 0.25 times the outside error rate per turn counting a Vet as four errors. Keep the top three. In the final ranking, average the opening scores from the two development embeddings and the 40-board Astra and Sol development screen with equal weight. Retain the same pace and error terms. Break exact ties by candidate ID. No fitting on games or predictions.",
+    "eligibilityOrder": "Prefer candidates that satisfy more eligibility checks in both rounds.",
+    "diagnostics": "Uniform transfer, grades alone, glosses and associates without pair grades, plus a matched score reduction that cannot promote any link or change its slot. All original and guided comparisons take priority if the blind panel reaches its limit.",
+    "lexicalChecks": "On the original extra-word support grid and every treatment, measure retrieval of the same excluded-from-training Padova and GhigliottinAI positive links after the freeze. Report forward, reverse, and puzzle sources separately, with each source cue equally weighted. Do not mix into the blind score."
+  },
+  "danger": "Retain the old warning for each ordinary Owner link. Guided Four uses the greater of old and proposed support for each non-friendly card before the monotone transform. Both its shortlist and utility use the protected rows. Plain Four has no meaning weight.",
+  "stability": "Rotate all twelve positions for a fixed random sample of 1,600 cues. Compare to shuffling response grades within each cue. These 20 counterbalanced prompts fit inside the lexical call cap. They are never used by the scoring or selection algorithms.",
+  "blind": "Development uses the top three policies. Confirmatory readings use disjoint boards with identical board-specific card permutations. No responses or test board results are used to change scores, prompts, grouping or the locked selection.",
+  "duels": "Report both color assignments together by seed. Include draws by board (one win each). Repeat revised vs wide, revised vs control and guidedNew vs guidedOld on additional independent board seeds for every reader, regardless of earlier results."
+}
