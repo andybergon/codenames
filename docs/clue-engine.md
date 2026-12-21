@@ -350,6 +350,8 @@ Italian assets live under `public/data/model-lab/it/multilingual-e5-small/`. The
 
 The [Italian table](../src/italian-associations.js) contains two sets of associations. Each two-byte entry encodes a card index and a score in hundredths. The browser checks the table size, vocabulary, column order and, where Web Crypto is available, the SHA-256 digest. The same decoded table serves Train, Play and turn review.
 
+If the Italian bot has legal clues but none clears the recommendation thresholds, it gives a one-card clue. It chooses the legal pair with the highest target score plus its margin over the strongest weighted hazard. This fallback respects the team's clue exclusions. It stays out of Train and human hints. The game benchmark counts each use separately.
+
 The **guesser** sees only the clue and public cards. Each of 30,000 clues has 24 stored links. Their score is `1.70 × (0.16 × cosine + 0.84 × link)`. An unlisted pairing of a known clue and a deck card gets `1.70 × 0.34 × cosine`. A clue outside the bank or a custom card outside the deck keeps the E5 cosine.
 
 The **Owner** searches the first 3,000 or 10,000 terms. Each has 16 separately scored links. A stored target gets `1.28 × link`, and an unlisted pairing gets `1.28 × 0.32 × cosine`. The spelling guard applies to target scores. For each covered hazard, the Owner takes the largest of the unguarded target score, `1.20 × cosine` and `0.92 × guesser score`. A spelling resemblance can still lure a teammate to that card. For the Vet, add `0.55 × max(0, hazard score)` to the usual danger penalty. Train reuses both matrices but assigns targets and hazards separately for each side. The [study](evaluations/language-study/README.md) explains how the offline models produced the links.

@@ -241,11 +241,19 @@ function analyzeBoard(board, boardVectors, clueIndex, options, workspace, fixed)
   });
 
   const allSuggestions = [...safe, ...stretch];
+  // A sparse table can leave one last card without a high-confidence link.
+  // Keep the emergency single out of safe hints and Train recommendations.
+  const botFallback = !allSuggestions.length && options.language === LANGUAGE.ITALIAN &&
+    clueIndex.italianLinks && limit > 0
+    ? bestItalianSingle(friendlies, preparedCandidates.candidates, candidateSimilarities,
+        boardSimilarities, entries.length)
+    : null;
 
   return {
     safe,
     stretch,
     suggestions: allSuggestions,
+    ...(botFallback && { botFallback }),
     summary: {
       friendlyTotal: friendlies.length,
       candidateTotal: candidateIndices.length,
@@ -257,6 +265,25 @@ function analyzeBoard(board, boardVectors, clueIndex, options, workspace, fixed)
         : 0,
     },
   };
+}
+
+function bestItalianSingle(friendlies, legal, similarities, boardSimilarities, entryCount) {
+  let best = null;
+  for (const target of friendlies) {
+    for (const candidate of legal) {
+      const score = similarities[candidate.candidateIndex * entryCount + target.entryIndex];
+      // Reward strength and margin against the already weighted worst hazard.
+      const priority = 2 * score - candidate.closestDanger.weighted;
+      if (!best || priority > best.priority) best = { target, candidate, priority };
+    }
+  }
+  if (!best) return null;
+  return scoreCandidate({
+    candidate: best.candidate,
+    context: buildTargetContext([best.target], boardSimilarities, entryCount),
+    candidateSimilarities: similarities,
+    entryCount,
+  });
 }
 
 export function applyDangerPenalty(similarity, team) {

@@ -89,6 +89,10 @@ export function evaluateBotClue({
   const suggestions = (analysis?.suggestions ?? []).filter(
     ({ clue }) => !excludedClues.has(clueIdentity(clue)),
   );
+  const backup = analysis?.botFallback;
+  if (!suggestions.length && backup && !excludedClues.has(clueIdentity(backup.clue))) {
+    suggestions.push(backup);
+  }
   if (suggestions.length === 0) {
     return { ranked: [], selected: null, selection: "none" };
   }

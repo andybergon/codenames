@@ -28,7 +28,7 @@ function play(board) {
   let game = createPlayGame({botSettings:{...settings,candidateCount:depth}, cards, seed, language, wordSet,
     humanSeat:{side:SIDE.BLUE,role:PLAYER_ROLE.SPYMASTER}});
   const vectors = cards.map(c=>byWord.get(c.word.toLowerCase()));
-  let actions=0, passes=0, forced=0;
+  let actions=0, passes=0, forced=0, fallback=0;
   let opening;
   while (game.phase!==GAME_PHASE.COMPLETE && actions++<200) {
     const side = game.activeSide;
@@ -47,6 +47,7 @@ function play(board) {
         missedTargetLayoutIds,missedTargetTiming,multiTolerance,teamClues,clueRepeatPolicy,random,
         freshTargetCount:ownRemaining-missedTargetLayoutIds.length});
       assert.ok(picked,"Empty legal set at board "+board+" turn "+game.turnNumber);
+      if (picked===analysis.botFallback) fallback++;
       const {clue,number,targets}=picked;
       opening ??= [clue,number];
       game=giveClue(game,{clue,number,actor:actor(PLAYER_ROLE.SPYMASTER),intendedLayoutIds:targets.map(t=>t.layoutId)});
@@ -83,7 +84,7 @@ function play(board) {
       wrong:hits.filter(e=>e.team===teamForSide(otherSide(e.side))).length,
       neutral:hits.filter(e=>e.team==="neutral").length, vet:hits.filter(e=>e.team==="assassin").length};
   }
-  return {board,winner:game.winner,reason:game.endReason,opening,forced,...stats(),
+  return {board,winner:game.winner,reason:game.endReason,opening,forced,...stats(),...(fallback && {fallback}),
     ...(blue!==red && {blue:stats(SIDE.BLUE),red:stats(SIDE.RED)})};
 }
 

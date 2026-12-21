@@ -824,9 +824,9 @@ async function simulateGame({
           random: clueSelection === "top" ? () => 0 : random,
         });
       }
-      const usedFallback = !suggestion;
+      const usedFallback = !suggestion || suggestion === analysis.botFallback;
       if (usedFallback) {
-        suggestion = chooseFallbackClue(
+        suggestion = analysis.botFallback ?? chooseFallbackClue(
           boardForSide(game.cards, game.activeSide),
           boardVectors,
           activeClueIndex,

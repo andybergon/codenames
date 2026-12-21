@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { decodeItalianAssociations, readItalianAssociations } from "../src/italian-associations.js";
 import { ITALIAN_CANDIDATE_OPTIONS } from "../src/model-lab.js";
 import { buildConceptualGuessCandidates } from "../src/play/concept-ranking.js";
+import { chooseBotClue } from "../src/play/bots.js";
 import { boardForSide, SIDE } from "../src/gameplay.js";
 import {
   BOARD_ORDER,
@@ -371,6 +372,35 @@ try {
   // The key changes across sides. Shared support and risk arrays must give
   // exactly the same decisions as two independent searches.
   const [small] = indices;
+  // Late in the game a weak target can miss the normal scoring threshold
+  // for every clue. Only a bot may use the backup, and it must still be legal.
+  const last = [
+    { layoutId: 0, word: "LUNA", team: "friendly" },
+    { layoutId: 1, word: "GIORNO", team: "assassin" },
+  ];
+  const sparse = {
+    clues: ["luna", "pioggia", "musica", "dolce"],
+    frequencies: [1, 1, 1, 1],
+    quantization: { scale: 100 }, dimensions: 1, vectors: new Int8Array(4),
+    italianLinks: {
+      id: () => 0, clueScore: () => 0.02, score: () => 0.02, warning: () => 0.5,
+    },
+  };
+  const endgame = (excludedClues, language = LANGUAGE.ITALIAN) =>
+    analyzeEmbeddedBoard(last, last.map(() => Float32Array.of(0)), sparse,
+      { language, excludedClues });
+  const weak = endgame(["pioggia"]);
+  assert.deepEqual(weak.suggestions, []);
+  const select = analysis => chooseBotClue({
+    analysis, ownRemaining: 1, opponentRemaining: 1, random: () => 0,
+  });
+  const single = select(weak);
+  assert.equal(single, weak.botFallback);
+  assert.equal(single.number, 1);
+  assert.equal(single.targets[0].word, "LUNA");
+  assert.ok(["musica", "dolce"].includes(single.clue));
+  assert.equal(select(endgame(sparse.clues)), null);
+  assert.equal(endgame([], LANGUAGE.ENGLISH).botFallback, undefined);
   const board = italianBoard.cards;
   const zeroes = board.map(() => new Float32Array(small.dimensions));
   const blue = { language: LANGUAGE.ITALIAN, limit: 3 };
