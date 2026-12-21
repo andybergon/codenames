@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-21",
+  "base": "2bf27f3606de3a5f3b7b694be0d8ac422bb8518a",
+  "question": "Can multiple listeners, another 20,000 clues, or human Italian associations improve the second guess without giving away the game?",
+  "reference": "Italian semrich v1 at 10000 candidates, 800 board words, existing Play policy",
+  "design": {
+    "factors": ["semrich or Italian Four", "10000 or 30000 clues", "native association adjustment off or on"],
+    "ownerInputs": ["multilingual E5-small", "EmbeddingGemma 2", "multilingual MPNet", "multilingual MiniLM-L12"],
+    "readers": ["itbert", "use", "m3"],
+    "roles": "A reader ranks the entire remaining public board. Only the Owner and outcome scorer receive the key.",
+    "depth": "Use the identical prefix at both depths. For semrich the tail lacks generated and graded links. Use the same agreement formula before semantic adjustments and the existing per-hazard warnings. The unadjusted Four depth comparison uses identical scoring on all rows.",
+    "native": "Use Italian participant associations only. Test a translated English SWOW proxy separately if needed. No puzzle, cue-suite or 62-stimulus survey data in the prediction bank.",
+    "selection": "Development only. Check opening correct cards, hazard rates, pair completion, first error, singles and pace. Lock implementation and one configuration per factor before comparing new boards. Keep the 8 factorial arms even if development results are negative."
+  },
+  "boards": {
+    "scheme": "CODE plus uint32 big-endian, Italian extended pool, random display order",
+    "developmentOpenings": [40101, 40228],
+    "developmentGames": [40301, 40332],
+    "openings": [41001, 41512],
+    "games": [42001, 42256],
+    "blind": [43001, 43128],
+    "duels": [44001, 44256]
+  },
+  "endpoints": {
+    "primary": "Mean friendly cards before first error per opening, pooled equally over three non-input encoders and paired by board. Compulsory guesses up to the number. The three isolated contrasts and all-on vs control are primary. Use 98.75% paired intervals for these four comparisons.",
+    "second": "On clues declaring two, report second friendly given first friendly, full intended pair, weaker intended target in top two by lower direct E5, and both friendly per all openings. The conditional subset can differ by policy. Also compare fixed-count twos on the same boards.",
+    "games": "Same-policy games on identical seeds with each non-input reader and with the deployed dynamic guesser. Report cards per turn, turns per game, multi-card rate, neutral, opponent, Vet, passes and rescues. Swap both colors for a selected duel. Development picks the challenger before confirmation.",
+    "external": "On La Ghigliottina use each eligible solution as a clue and the two in-deck prompts as targets with legal distractors. Use clue clusters. Keep 128 authored examples separate. Protect the prior 62-stimulus study.",
+    "gate": "Recommend a trial only if average opening gain clears zero, transfer improves in games, Vet risk does not materially worsen, and the blind check supports a benefit. Evaluate use with the existing bot separately. No production change from these simulations."
+  },
+  "blind": {
+    "selectors": ["gpt-6.3-astra", "gpt-6.2-sol"],
+    "transport": "Existing isolated subscription benchmark, no tools. Only public cards, number and clue. Deduplicate matches and never show the same board twice in a batch.",
+    "effort": "low",
+    "batch": 8,
+    "minimumReservePercent": 35,
+    "maxCallsPerSelector": 128,
+    "maxMeteredUsd": 0,
+    "retries": 0,
+    "fallback": null
+  },
+  "bootstrap": {"seed": 20261221, "draws": 10000, "unit": "board, keeping readers and color swaps together", "secondary": 0.95}
+}

@@ -35,6 +35,8 @@ The public theme maps Cat team to the stable `blue` side and Dog team to `red`. 
 
 ## Docs
 
+- [Italian strategy experiments](scripts/language-study/italian-plus/README.md) compare four embedding models, a larger clue vocabulary and Italian word associations offline.
+
 - [Clue engine](docs/clue-engine.md) explains the embedding pipeline, legality filter, scoring contract, model assets, and evaluation commands.
 - [Association strategies](docs/evaluations/association-study/strategy-followup.md) compares concept links, mobile lookup, BGE planning and clue generation for unfamiliar partners. The [interactive charts](docs/evaluations/association-study/strategy-results.html) cover the vocabulary tiers. The [first public-board study](docs/evaluations/association-study/strategies.md) explains the corrected metric and earlier experiments.
 - [Play game sharing](docs/play-game-sharing.md) defines the portable active and completed game export, local archive, and validation boundary.

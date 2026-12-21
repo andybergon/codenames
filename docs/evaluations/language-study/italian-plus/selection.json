@@ -1,0 +1,280 @@
+{
+  "inputs": {
+    "engines.mjs": "e5b66f8c90ea26952fde2ea364dd3f22d70a2292761e6edb8e6d85634bf0296a",
+    "frozen.mjs": "e51e78f58379294a1861cbfe7d8c27e7d13a61c81419055f6f6a504248d5c47c",
+    "run.mjs": "ff360fa1040c863b8f85fd1d5f05f253f5261e27dbea55ed97be3e330d769a38",
+    "geometry.py": "88302cb64c74a4957120e37bf26878db3b0c5ed7e3132f56ea5a258693482abe",
+    "prepare.mjs": "7f9794109ec71d9be0ea6dd5f64d5853c4376b86eb282a9279dd57c90256b865",
+    "operative.mjs": "59169a34a1c1818edff3f63f99cc60d80f03a5f4a4346a251ba909bbcad7dc47",
+    "human.py": "1ef8570f1875ec1b428d15327ae9cd3a0a599fab6422174b15532ccd23bb11d4",
+    "encode.mjs": "64d6bfd7bd1451622c2fb9771f2112a8169dff449897bef6e4ce2244fec39561",
+    "panel.py": "aada74b769303433a8c16dc656012910cfa94bfb17ff3cc186a77a65db83385e",
+    "metrics.py": "73945e9b1c6b7a13d33a6dffc2d5b23c80a76630a364b09b0fce86ba8c45b0db",
+    "external.py": "c939da0fa9151d9dd458f72753d931fce7758496e4934b62a1c3d8b0ace84c37",
+    "typed.mjs": "be17c07dc31aa539fb3dee0e71af166ccd69f6641dceba918ccecb38a3b11861",
+    "batch.py": "70f4600465cc0b3282b7c5360235956fa40c727d3e6e2df55f7bde2eb159fd53",
+    "switch.py": "174665a15b309f5f20ce6475a56021ba261cebfe4b884fa577dc1f58540a2ea2",
+    "pace.py": "ed27ffb8bf4daf2a5aafad55b6402cdcf21e0c7ce86ad309923d754d987d19e7",
+    "play_cli.py": "d58eb50f26cd08c5b04b41838a36aedde8831b4ee3bf3baa8eb40fe92eb49005",
+    "decision_metrics.py": "18a531bdf42d178c983f11b21a1129aba71d51a5f03648251bccfcacad160d20",
+    "italian-runtime.mjs": "56cdc5b23dd4d7d7b171fb32e501dba2d6938d5ba38ae9af761d219869a4da5e",
+    "generate-italian-data.mjs": "7a7cd011dd2aac0e530d536f7e9bdefb28088c48ec958cea9adf305d7dc4b46b",
+    "model.js": "8fdf9c7f0096ebd13f589fd1bdcd5df1eb8366f0aee65d759bbb64dd7bd2dac4",
+    "bots.js": "7fa986458e82aa7127066a013075d199f44d64b518f4b94db8eb73fa5cfaa251",
+    "game-state.js": "c65ffa69648aeb6e95948323f7f381268a1c11f696e57661920d42f87be4995a",
+    "partner-engine.js": "f1420c1782838443750885caebaf22a968bd702921bbdc3a2e19c4eba8a15de7",
+    "listener-search.mjs": "bb06162a2dbf56a3268650360ee981a2a3e84fa8954a60bc7290833a1822b4d4",
+    "protocol.json": "732fbfab09de5d08770a6087bf6b32b8e936fd84f652292b94105b5dfca61c20",
+    "geometry.json": "a9939f96cca1623c50ad47341971262d4cc31fdf15f443f6df159f204e8bba5a",
+    "human.json": "1f98487ef6e54955c60559782374d6bc274bbc05461e48068ed716250169a655",
+    "filters.json": "c4932b08cdce008c33bfb706c3306d2327ed3feb964e89e357d96e6782dc3d7f",
+    "native.json": "1c3ff36ac7f9960c5d9b0ff2ebe92c17fbf60c8a74f8732ca91b7e86152e394d",
+    "tail.u16": "c9677ac6efa73cfc38e7c84f7d2387767129a384f5fd73546bcf60de4b98a0b3",
+    "operative.f32mat": "b10d3a71cc402e1f4fa24589a3959ebdf87c9ec17ecb8b46a548fb990299f088",
+    "support.f32mat": "2c5ad020443a01bd2da7378c5c383a14c6103c7c79bb18c3da005fa5915f54dd",
+    "warning.f32mat": "59dd6bb1e4efba7306d550a7795ba5813a3218fa083144c05a4cfd7d1d18990a",
+    "guess.f32mat": "67729fbe0539562239bd98b8d959c9316ae68e449a8dad7cd8783c91c907903f"
+  },
+  "development": "f7d01cfb79f1c5649efec5056268f4c1fa70dad9331eadbd116601d7538e01ce",
+  "geometry": {
+    "e5": {
+      "model": "Xenova/multilingual-e5-small",
+      "vectors": "0339bedf5c8d6b4022137ab9a5e9bb3b8c105faceddaf04ed8c8768c41f2ec3b",
+      "cards": "9c1e94619cab1a3ab65901caf5316fc0f42cab44307078c89939a178e682d1f5",
+      "prefix": "5ce9e0583dfd6a7b2dd835ae657edee035d0d52ff89b07b3f0e17d6d18398059",
+      "mean": 0.0014106816379353404,
+      "sd": 0.07191641628742218,
+      "grid": "85a74fd7a0f7f772aeaaedb0cdc71e40ef1c3ccfe9e32b950de37c64de6c14bd"
+    },
+    "gemma": {
+      "model": "google/embeddinggemma-2",
+      "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+      "vectors": "34340cd15f775c7f86838dd7081d3767b353dc1a061a868fee8ed66216dbc7db",
+      "tail": "bbb5c6ecd898de3b24b7dd4731ffe7134316c19cefd51931e835c1d2d28c8174",
+      "prefix": "0b9a7baea19e7ef2a7164ad26a1f4956472a224cd6b7d1e2766cd8f331f8e2b3",
+      "mean": -0.0044965073466300964,
+      "sd": 0.07358960062265396,
+      "grid": "f49d19a25136775fdec8db15607d1cb31ecb759a3a87883a24b29c6fb80f8e28"
+    },
+    "mpnet": {
+      "model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+      "revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
+      "vectors": "1aff05f3c82da8ce364b075bbdec30c3b9d63c031cc97972e733eeeb73e3b0b3",
+      "tail": "d3f3945942d273f839059bde83cdf8d97103c515e8e14a74a6d3f3cf1f561ae9",
+      "prefix": "8c217e4f338f00d5f38fcb1b74be8d2ee2bf691050c5d876ee9cad1dc9f46188",
+      "mean": -0.008374441415071487,
+      "sd": 0.11720385402441025,
+      "grid": "49d2e4c92ddd390706c3aeeace3126aa04db72d135b10e7ec8c72097e4f66f88"
+    },
+    "mini": {
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "2c4055b12046f11709e9df2c122e59ffbdc2f900",
+      "weights": "66fc00f5f29afcaff34092e1bdd20008ca3918265a82fb9695a551e510cc4ebc",
+      "pooling": "mean",
+      "width": 384,
+      "corpus": "a580471c9c0de7f0e0eacfc5c73d6d6dc69c0d7cfdf25d2c3846e1adefd8b544",
+      "vectors": "8932297c12ddc7bc96a34acddbfb59c0c408c04720c8389db46e72df8285d534",
+      "mean": -0.007545961998403072,
+      "sd": 0.12925870716571808,
+      "grid": "aad8adf7fb69aa3ebd43f5da3319417ac340c24956b914f317b2fc44db156eea"
+    },
+    "itbert": {
+      "model": "nickprock/sentence-bert-base-italian-xxl-uncased",
+      "revision": "57f063ec6956120742337470a0d279b8ebf8fd2a",
+      "vectors": "93fdcaec91df054f352700d87db60ba8c1919a2d92fa30e5762d7fdf235f3532",
+      "tail": "4a295b0bf4ff85b6a505954f80ccfa32aaf172ac772563194c4994678551be1b",
+      "prefix": "6503d64c8b95cfdd24d3182c496b0b34dfddb21158169cbbde4fb33710028830",
+      "mean": -0.004991526249796152,
+      "sd": 0.08569487184286118,
+      "grid": "ff8e605de3b758d647feeda1ac6163c56c17080dcda0b9273456872f90ab2781"
+    },
+    "use": {
+      "model": "sentence-transformers/distiluse-base-multilingual-cased-v2",
+      "revision": "bfe45d0732ca50787611c0fe107ba278c7f3f889",
+      "vectors": "ecef0f695530f3e1b5b95c8f47fe3ad0bb82deb93e54a135612c03f38fa699bb",
+      "tail": "7064724c7b901cfc84cac87170199f64832bab7e96273f85576a27e123873f1d",
+      "prefix": "ff62e6eed9c32df589ff664c6ce95bd5f66e774457c2017a13b282790fa0663d",
+      "mean": -0.005280822049826384,
+      "sd": 0.11807577311992645,
+      "grid": "eb1eae81983f40ec1eb3147bce9d0ec83637e80662f0016555579fc1d9b4f516"
+    },
+    "m3": {
+      "model": "Xenova/bge-m3",
+      "revision": "4de13258303883538bd53b696b452bf8099f0858",
+      "weights": "0826f8c1ab9edf1801db86c61919d4d108e8bfc0b809ec823ad366882ff0b77d",
+      "pooling": "cls",
+      "width": 1024,
+      "corpus": "a580471c9c0de7f0e0eacfc5c73d6d6dc69c0d7cfdf25d2c3846e1adefd8b544",
+      "vectors": "da25ecafb4b894c803a1203891568a9b13e72b0d93e2b9fc6da89190d1cc6bf6",
+      "mean": -0.0034547564573585987,
+      "sd": 0.07140984386205673,
+      "grid": "330a70d7ede7d2021600969a330298b1ac86ba471944dbcd76dfdae7400691aa"
+    }
+  },
+  "source": {
+    "url": "https://www.dpss.unipd.it/sites/dpss.unipd.it/files/associations.zip",
+    "sha256": "980486dba9489ae1155265fa448c62ac7b59fea3c4e1abab9fe35d2c81ad2671",
+    "cues": 294,
+    "responses": 12117,
+    "mentions": 26128,
+    "indexed": 203,
+    "summaries": {
+      "direct": {
+        "10000": {
+          "links": 1465,
+          "clues": 165,
+          "cards": 451
+        },
+        "30000": {
+          "links": 1775,
+          "clues": 203,
+          "cards": 478
+        },
+        "sha256": "53b5ee6b8b46b4a464572db15cdc9ea12f4944e2d81399937bc995eedb9f221b"
+      },
+      "back": {
+        "10000": {
+          "links": 3198,
+          "clues": 1245,
+          "cards": 129
+        },
+        "30000": {
+          "links": 4129,
+          "clues": 1846,
+          "cards": 129
+        },
+        "sha256": "c28c737fbed3cf788adcb831f5bc1f0337b927191b407082020d97929a053e3f"
+      },
+      "native": {
+        "10000": {
+          "links": 4566,
+          "clues": 1296,
+          "cards": 488
+        },
+        "30000": {
+          "links": 5788,
+          "clues": 1918,
+          "cards": 508
+        },
+        "sha256": "1c3ff36ac7f9960c5d9b0ff2ebe92c17fbf60c8a74f8732ca91b7e86152e394d"
+      },
+      "profile": {
+        "10000": {
+          "links": 16977,
+          "clues": 1815,
+          "cards": 546
+        },
+        "30000": {
+          "links": 22315,
+          "clues": 2764,
+          "cards": 551
+        },
+        "sha256": "a96633c642c37a791db8d927d3bb517c2463b03ea5c943081f73af1140b656c3"
+      }
+    }
+  },
+  "policies": {
+    "control": {
+      "depth": 10000
+    },
+    "wide": {
+      "depth": 30000
+    },
+    "human": {
+      "depth": 10000,
+      "signal": {
+        "source": "native",
+        "weight": 0.16
+      },
+      "operative": {
+        "source": "native",
+        "weight": 0.12
+      }
+    },
+    "four": {
+      "depth": 10000,
+      "four": true,
+      "scale": 1.13,
+      "policy": {
+        "pairBonus": 0.7,
+        "familiar": 0.4
+      }
+    },
+    "wideHuman": {
+      "depth": 30000,
+      "signal": {
+        "source": "native",
+        "weight": 0.16
+      },
+      "operative": {
+        "source": "native",
+        "weight": 0.12
+      }
+    },
+    "fourHuman": {
+      "depth": 10000,
+      "four": true,
+      "scale": 1.13,
+      "policy": {
+        "pairBonus": 0.7,
+        "familiar": 0.4
+      },
+      "signal": {
+        "source": "native",
+        "weight": 0.16
+      },
+      "operative": {
+        "source": "native",
+        "weight": 0.12
+      }
+    },
+    "fourWide": {
+      "depth": 30000,
+      "four": true,
+      "scale": 1.13,
+      "policy": {
+        "pairBonus": 0.7,
+        "familiar": 0.4
+      }
+    },
+    "all": {
+      "depth": 30000,
+      "four": true,
+      "scale": 1.13,
+      "policy": {
+        "pairBonus": 0.7,
+        "familiar": 0.4
+      },
+      "signal": {
+        "source": "native",
+        "weight": 0.16
+      },
+      "operative": {
+        "source": "native",
+        "weight": 0.12
+      }
+    }
+  },
+  "switch": {
+    "switch1_10": {
+      "depth": 10000,
+      "four": true,
+      "scale": 1.13,
+      "policy": {
+        "pairBonus": 0.7,
+        "familiar": 0.4
+      },
+      "switchAfter": 1
+    }
+  },
+  "duel": "all",
+  "reasons": [
+    "The initial Four was conservative. Rewarding multiple cards and slightly favoring earlier words retained strong first guesses at both depths without semantic scores missing from the last 20k.",
+    "Native responses in either direction at 0.16 improved the development pair measure without increasing opening Vet picks. Score missing links as zero adjustment. Use 0.12 only in the separate operative check.",
+    "All three together had the highest transfer cards per turn among the eight final configurations on development. The prespecified duel compares this team with the published Owner.",
+    "The additional hybrid uses Four 10k once per side. It retained the opening gain with the lowest development Vet rate among the four switches. Treat its duel as exploratory.",
+    "Development used Italian SBERT and DistilUSE. M3 did not enter selection. Earlier studies used related model families. This tests fresh boards, not a population of players."
+  ],
+  "blindDetail": "Both natural offers and forced twos on the same board enter a shared deduplicated batch. A missing legal pair counts as no offer. Report pair coverage and matched-board results.",
+  "operativeDetail": "Use single-clue live E5 with the original pass policy. The arm-level analysis changes the Owner only. Run the operative correction separately in extra games and independent puzzle tests."
+}

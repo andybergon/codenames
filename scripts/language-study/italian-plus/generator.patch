@@ -1,0 +1,67 @@
+diff --git a/scripts/generate-italian-data.mjs b/scripts/generate-italian-data.mjs
+index d4a1e97..6821faa 100644
+--- a/scripts/generate-italian-data.mjs
++++ b/scripts/generate-italian-data.mjs
+@@ -63,5 +63,9 @@ if (candidates.length < CENTERING_COUNT) {
+
+ const vocabulary = candidates.slice(0, CENTERING_COUNT).map(({ word }) => word);
+-if (process.argv.includes("--vocabulary-only")) {
++if (process.argv.includes("--study-30k")) {
++  // Keep the experiment outside the Vite public tree. The first 10k rows must
++  // still match the live index after embedding the entire centering corpus.
++  await writeClueIndex(candidates.slice(0, CENTERING_COUNT), null, true);
++} else if (process.argv.includes("--vocabulary-only")) {
+   // Reuse the exact same pinned ordering for offline association experiments.
+   await writeFile(resolve(CACHE_DIR, "vocabulary.json"), JSON.stringify(vocabulary));
+@@ -245,5 +249,7 @@ export const ITALIAN_WORD_REPORT = Object.freeze(${JSON.stringify(
+ }
+
+-async function writeClueIndex(candidates, associations) {
++async function writeClueIndex(candidates, associations, study = false) {
++  const directory = study ? resolve(ROOT, ".cache/treats-language/italian-plus/index") : OUTPUT_DIR;
++  const cuts = study ? [...CUTS, CENTERING_COUNT] : CUTS;
+   console.log(`Loading ${MODEL_ID} at ${MODEL_REVISION}`);
+   const extractor = await pipeline("feature-extraction", MODEL_ID, {
+@@ -266,8 +272,8 @@ async function writeClueIndex(candidates, associations) {
+   });
+
+-  await mkdir(OUTPUT_DIR, { recursive: true });
++  await mkdir(directory, { recursive: true });
+   const shards = [];
+   let start = 0;
+-  for (const end of CUTS) {
++  for (const end of cuts) {
+     const payload = {
+       clues: candidates.slice(start, end).map(({ word }) => word),
+@@ -279,5 +285,8 @@ async function writeClueIndex(candidates, associations) {
+     const file = `clues-${start}-${end}.json`;
+     const content = `${JSON.stringify(payload)}\n`;
+-    await writeFile(resolve(OUTPUT_DIR, file), content);
++    if (study && end <= CUTS.at(-1) && content !== await readFile(resolve(OUTPUT_DIR, file), "utf8")) {
++      throw new Error(`The study changed published vectors in ${file}`);
++    }
++    await writeFile(resolve(directory, file), content);
+     shards.push({ start, end, file, bytes: Buffer.byteLength(content) });
+     start = end;
+@@ -296,4 +305,7 @@ async function writeClueIndex(candidates, associations) {
+   );
+   const resolvedModelPath = await existingPath(modelPath, fallbackModelPath);
++  if (study && await sha256File(resolvedModelPath) !== MODEL_SHA256) {
++    throw new Error("Unrecognized study embedding model");
++  }
+   const manifest = {
+     version: 3,
+@@ -331,5 +343,5 @@ async function writeClueIndex(candidates, associations) {
+   };
+   await writeFile(
+-    resolve(OUTPUT_DIR, "manifest.json"),
++    resolve(directory, "manifest.json"),
+     `${JSON.stringify(manifest, null, 2)}\n`,
+   );
+@@ -338,5 +350,5 @@ async function writeClueIndex(candidates, associations) {
+   }
+   console.log(
+-    `Wrote Italian Extended ${boardWords.length} words and ${CUTS.at(-1).toLocaleString()} clues`,
++    `Wrote Italian Extended ${boardWords.length} words and ${cuts.at(-1).toLocaleString()} clues`,
+   );
+ }
