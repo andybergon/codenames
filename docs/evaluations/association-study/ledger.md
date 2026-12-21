@@ -53,3 +53,15 @@
 <!-- llm-benchmark:2026-12-20-treats-clue-union:start -->
 | 2026-12-20 | 2026-12-20-treats-clue-union | 2 · Screen | Owner proposal and evaluation rule | complete | $0 | $0 | `f2c777fc308c` | [JSON](clue-union-report.json) · [Markdown](clue-union-report.md) · [HTML](clue-union-report.html) |
 <!-- llm-benchmark:2026-12-20-treats-clue-union:end -->
+<!-- llm-benchmark:2026-12-21-treats-en-astra:start -->
+| 2026-12-21 | 2026-12-21-treats-en-astra | 2 · Screen | Play decision engine | complete | $0 | $0 | `9406f9a36027` | [JSON](../language-study/en-astra-report.json) · [Markdown](../language-study/en-astra-report.md) · [HTML](../language-study/en-astra-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-en-astra:end -->
+<!-- llm-benchmark:2026-12-21-treats-en-sol:start -->
+| 2026-12-21 | 2026-12-21-treats-en-sol | 2 · Screen | Play decision engine | complete | $0 | $0 | `ce6ce2147ec5` | [JSON](../language-study/en-sol-report.json) · [Markdown](../language-study/en-sol-report.md) · [HTML](../language-study/en-sol-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-en-sol:end -->
+<!-- llm-benchmark:2026-12-21-treats-en-terra:start -->
+| 2026-12-21 | 2026-12-21-treats-en-terra | 2 · Screen | Play decision engine | complete | $0 | $0 | `587152638bec` | [JSON](../language-study/en-terra-report.json) · [Markdown](../language-study/en-terra-report.md) · [HTML](../language-study/en-terra-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-en-terra:end -->
+<!-- llm-benchmark:2026-12-21-treats-it-links:start -->
+| 2026-12-21 | 2026-12-21-treats-it-links | 2 · Screen | Play decision engine | complete | $0 | $0 | `b8f801d9466b` | [JSON](../language-study/it-links-report.json) · [Markdown](../language-study/it-links-report.md) · [HTML](../language-study/it-links-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-it-links:end -->

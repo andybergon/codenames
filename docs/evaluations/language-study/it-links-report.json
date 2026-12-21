@@ -1,0 +1,495 @@
+{
+  "artifacts": [
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/protocol.json",
+      "sha256": "0f70bef4eb968b7f9ee4609a48e777a64c0f1b0b746e9f3a5c030f844635dbd2"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/selection.json",
+      "sha256": "e597944f3a65befa919f9a3a489bf347dd68324c56dc496e75a5644ba5757317"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-confirmation.json",
+      "sha256": "cc7e3f0f1ff171a5ed353590161c6947a9f9581e5b0fbfce8b4e5c27299c9783"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-performance.json",
+      "sha256": "040859677cab969e29bf4dc77a528c8b75ce2e386481e32218c156e5def8b5c2"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-development.json",
+      "sha256": "cb632f2302c8f9141d2efd30da6ac5aac2a981688a1cf773dc667d835a4feacb"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-human-plan.json",
+      "sha256": "0ce3c8bb07258d37df43b81682cfd9dd7aea3a2612d5578da806126bb1bd52d0"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-human.json",
+      "sha256": "9e44301e352863c98342867a2253448f8f31312237600d48206dc5b3d38a831b"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/execution.json",
+      "sha256": "d98e347f74decf284a6b1bd418b6f34872829545bf359159ca0904f142cb3130"
+    }
+  ],
+  "baselineReuse": null,
+  "budget": {
+    "actualCostUsd": 0.0,
+    "approvedEstimateUsd": null,
+    "approvedMaxSpendUsd": null,
+    "approvedScopeSha256": null,
+    "estimateCorrection": null,
+    "estimateReconfirmationRequired": false,
+    "estimatedCostUsd": 0.0,
+    "maxSpendUsd": null,
+    "paidAuthorizationPricingEligible": false,
+    "paidCallsMade": false,
+    "paidCallsPlanned": false,
+    "pricingSnapshots": [],
+    "reconfirmationThresholdMultiplier": 2.0,
+    "requiredSpendCeilingUsd": null,
+    "spendCapOverrun": null
+  },
+  "comparison": {
+    "allowedDifferences": [
+      "model"
+    ],
+    "baselineLabel": "Italian E5",
+    "candidateLabel": "Italian E5 with associations",
+    "factor": "Play decision engine",
+    "observedDifferences": [
+      "model.id"
+    ]
+  },
+  "configuration": {
+    "baseline": {
+      "model": {
+        "id": "Italian E5"
+      }
+    },
+    "candidate": {
+      "model": {
+        "id": "Italian E5 with associations"
+      }
+    },
+    "test": {
+      "context": {
+        "appBase": "7f2ba65b3238c5550ad28a4e1d946254b3d496a2",
+        "automaticFallback": false,
+        "candidates": [
+          10000,
+          3000
+        ],
+        "compulsory": "Through declared count in transfer. Dynamic aggression in self-play.",
+        "extra": [
+          "LaBSE",
+          "Qwen3 Embedding 0.6B",
+          "self"
+        ],
+        "freeAssociationParticipants": 56,
+        "indices": {
+          "development": "cb632f2302c8f9141d2efd30da6ac5aac2a981688a1cf773dc667d835a4feacb",
+          "frozenAt": "2026-12-21T15:44:05.182405+00:00",
+          "inputs": {
+            "associates.json": "1bacf1be367365cc32f08dfe9853dab791f94c36f07636efeee07731b65b06f6",
+            "grade.npz": "dafac52dcb958517cc3919f6884452cffe2933041bc1ca4b4c1590841354004b",
+            "matrix-bge3.bin": "fdfc611867ea4937140343cbc559a5f2780cf9d4f23782f966f4d1ac30054daa",
+            "matrix-e5.bin": "5ce9e0583dfd6a7b2dd835ae657edee035d0d52ff89b07b3f0e17d6d18398059",
+            "matrix-gemma-en.bin": "5746c13ccf289c8662f6462aae8f505430117824bfe41987d8b33ffcf6c6533b",
+            "matrix-gemma.bin": "0b9a7baea19e7ef2a7164ad26a1f4956472a224cd6b7d1e2766cd8f331f8e2b3",
+            "matrix-labse.bin": "b832a28d94217def74029dcf16c5b2ebba65c29be934d872fadf6fd78c336348",
+            "matrix-mpnet-en.bin": "d584a3828873b46305193a736f6af587072343dcc07bf4c6983e0a7ce8e33b9d",
+            "matrix-mpnet.bin": "8c217e4f338f00d5f38fcb1b74be8d2ee2bf691050c5d876ee9cad1dc9f46188",
+            "matrix-qwen.bin": "222690c4e06a17c8d9b4aa6b64d464d1d5b5cdcd77a9fda10fe9340270277e64",
+            "translation.json": "85ff875001c46650cde49a0c10fa59bac271fd594ad23381213551ff2a30a797"
+          },
+          "name": "clean30",
+          "protocol": "0f70bef4eb968b7f9ee4609a48e777a64c0f1b0b746e9f3a5c030f844635dbd2",
+          "reason": "Both finalists improved transfers and self-play versus E5. Clean had higher blind opening scores with all three listeners, fewer Vet hits in that panel and stronger Italian meaning contrasts. Speed2 had fewer Vet losses with the development Qwen encoder. Test Clean alone on reserved boards.",
+          "recipe": "clean",
+          "scripts": {
+            "italian-check.py": "04a6950100936835048af19cf0c4ebea22d3f929e0ff3b9c78f9d195dd2164d6",
+            "italian-cues.tsv": "92b09ac0012f19629e723540c292d95e9f583055a646abc8e7ec1b08e9c45a38",
+            "italian-extend.py": "ad95dfd6007923b0525a4ebc55951054112678610e3ae7305981fb11c9bbea73",
+            "italian-games.mjs": "e80b9f1d2ccebba36dce25a0c407317ea7eb0fbced8ae7843b42dfb3bd4a62c0",
+            "italian-links.py": "93de8d5421487e3d997c8e17d706337b5a4a76cb5626f4abc6944a682b07ff2b",
+            "italian-results.py": "3650995a30f14d0c6d2267c746d47baf3d76c8fc1dbe8e34918a16afa7514d1e",
+            "italian-runtime.mjs": "56cdc5b23dd4d7d7b171fb32e501dba2d6938d5ba38ae9af761d219869a4da5e",
+            "italian-typed.mjs": "6eb709691295d20b06da0a058dec8d6aa363a26c08782895a1a1ebb9088a6013"
+          },
+          "settings": {
+            "blend": 0.84,
+            "scale": 1.7,
+            "tail": 0.34,
+            "version": 1,
+            "width": 24
+          },
+          "sha256": "bdcd653e664759614b82e46e4d5ae037cf7d356bc58349646e265561da11154b"
+        },
+        "language": "it",
+        "newPlayers": 0,
+        "primary": "BGE-M3",
+        "retryCount": 0,
+        "roles": [
+          "guesser",
+          "clue giver"
+        ],
+        "subscriptionRequests": 69,
+        "tokenLimits": null,
+        "transport": "Local matrices"
+      },
+      "domain": "Treats",
+      "fixtures": {
+        "execution.json": "d98e347f74decf284a6b1bd418b6f34872829545bf359159ca0904f142cb3130",
+        "italian-confirmation.json": "cc7e3f0f1ff171a5ed353590161c6947a9f9581e5b0fbfce8b4e5c27299c9783",
+        "italian-development.json": "cb632f2302c8f9141d2efd30da6ac5aac2a981688a1cf773dc667d835a4feacb",
+        "italian-human-plan.json": "0ce3c8bb07258d37df43b81682cfd9dd7aea3a2612d5578da806126bb1bd52d0",
+        "italian-human.json": "9e44301e352863c98342867a2253448f8f31312237600d48206dc5b3d38a831b",
+        "italian-performance.json": "040859677cab969e29bf4dc77a528c8b75ce2e386481e32218c156e5def8b5c2",
+        "protocol.json": "0f70bef4eb968b7f9ee4609a48e777a64c0f1b0b746e9f3a5c030f844635dbd2",
+        "selection.json": "e597944f3a65befa919f9a3a489bf347dd68324c56dc496e75a5644ba5757317"
+      },
+      "outcomeContract": "Paired complete games on 256 new boards with BGE-M3 and self-play, with 128 swapped duels and a separate typed diagnostic.",
+      "requiredContextDimensions": [
+        "roles",
+        "language",
+        "candidates",
+        "indices",
+        "primary",
+        "extra",
+        "transport",
+        "compulsory",
+        "newPlayers",
+        "freeAssociationParticipants",
+        "subscriptionRequests",
+        "tokenLimits",
+        "retryCount",
+        "automaticFallback",
+        "appBase"
+      ],
+      "scoring": {
+        "agreement": "Invalid model decisions score zero",
+        "combineSources": false,
+        "method": "10,000 paired resamples by board, or by clue for repeated typed tests"
+      }
+    }
+  },
+  "fingerprints": {
+    "baselineConfigurationSha256": "ddfcb85b681e442a5abca2a4ef771ce953918b147b257a739897fb6210aa725c",
+    "budgetApprovalScopeSha256": "832394845674e9d8717b31c150f57c3f2619a9f8964c2a9babb5a39240d0bbc2",
+    "candidateConfigurationSha256": "ff955d0be93a772ef9ac7e4e0ccd1627da3948fc445e295f4e78e03db6217202",
+    "comparisonControlSha256": "b8f801d9466b5d432e1bd0e4b2d673f4a90a773068c34d679053b0fdb6ad26ab",
+    "testConfigurationSha256": "8386723eecc00dae6395b46a6f2aa93fa45d85c58fc7c7dcb33279cc10a1af2d"
+  },
+  "levelPlans": [
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "The harness is valid and the candidate could matter",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 1,
+      "providerCallCount": 0,
+      "runPlan": "Static contract, fixture, fingerprint, and estimate validation",
+      "stageTotalUsd": 0,
+      "stopCondition": "Invalid contract, implausible mechanism, or excessive estimate",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation and included subscription usage"
+        }
+      ]
+    },
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "A useful positive signal could change a decision",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 2,
+      "providerCallCount": 69,
+      "runPlan": "Paired complete games on 256 new boards with BGE-M3 and self-play, with 128 swapped duels and a separate typed diagnostic.",
+      "stageTotalUsd": 0,
+      "stopCondition": "Neutral primary signal, reliability regression, or incomplete pairs",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation and included subscription usage"
+        }
+      ]
+    },
+    {
+      "actionability": "actionable",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": null,
+      "escalationCondition": "Evidence supports a high-consequence promotion check",
+      "estimateKind": "unavailable",
+      "largeRelativeToScreen": false,
+      "level": 3,
+      "providerCallCount": null,
+      "runPlan": "A new sample with different partners, stability and latency checks. No paid stage planned.",
+      "stageTotalUsd": null,
+      "stopCondition": "A required interval or gate fails, or instability persists",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": null,
+          "label": "Incremental deep evidence"
+        }
+      ]
+    },
+    {
+      "actionability": "planning-only",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": null,
+      "escalationCondition": "No automatic escalation",
+      "estimateKind": "unavailable",
+      "largeRelativeToScreen": false,
+      "level": 4,
+      "providerCallCount": null,
+      "runPlan": "A blinded comparison with new human players before a human quality claim.",
+      "stageTotalUsd": null,
+      "stopCondition": "The promotion decision is resolved or any hard gate fails",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": null,
+          "label": "Incremental promotion evidence"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "baseline": 1.138644,
+      "benefitDirection": "higher",
+      "candidate": 1.077574,
+      "definition": "Both sides combined with the held-out BGE-M3 listener.",
+      "delta": -0.06107,
+      "family": "gameplay",
+      "interval95": [
+        -0.095105,
+        -0.026369
+      ],
+      "label": "Correct cards",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "cards/turn"
+    },
+    {
+      "baseline": 0.084068,
+      "benefitDirection": "lower",
+      "candidate": 0.165074,
+      "definition": "Both sides combined with the held-out BGE-M3 listener.",
+      "delta": 0.081006,
+      "family": "gameplay",
+      "interval95": [
+        0.065353,
+        0.096326
+      ],
+      "label": "Wrong team",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "cards/turn"
+    },
+    {
+      "baseline": 0.147797,
+      "benefitDirection": "lower",
+      "candidate": 0.20625,
+      "definition": "Both sides combined with the held-out BGE-M3 listener.",
+      "delta": 0.058453,
+      "family": "gameplay",
+      "interval95": [
+        0.041546,
+        0.075537
+      ],
+      "label": "Neutral",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "cards/turn"
+    },
+    {
+      "baseline": 0.140625,
+      "benefitDirection": "lower",
+      "candidate": 0.226562,
+      "definition": "Both sides combined with the held-out BGE-M3 listener.",
+      "delta": 0.085937,
+      "family": "gameplay",
+      "interval95": [
+        0.019531,
+        0.148535
+      ],
+      "label": "Vet losses",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of games"
+    },
+    {
+      "baseline": 11.523438,
+      "benefitDirection": "lower",
+      "candidate": 10.625,
+      "definition": "Both sides combined with the held-out BGE-M3 listener.",
+      "delta": -0.898438,
+      "family": "gameplay",
+      "interval95": [
+        -1.390723,
+        -0.394531
+      ],
+      "label": "Game length",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "turns/game"
+    },
+    {
+      "baseline": 0.427458,
+      "benefitDirection": "neutral",
+      "candidate": 0.559191,
+      "definition": "Both sides combined with the held-out BGE-M3 listener.",
+      "delta": 0.131733,
+      "family": "gameplay",
+      "interval95": [
+        0.10599,
+        0.157167
+      ],
+      "label": "Multi-card clues",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of clues"
+    },
+    {
+      "baseline": 0.264974,
+      "benefitDirection": "higher",
+      "candidate": 0.510905,
+      "definition": "Target recall across 128 authored groups, eight boards each.",
+      "delta": 0.245931,
+      "family": "task_quality",
+      "interval95": [
+        0.196777,
+        0.296712
+      ],
+      "label": "Entered clues",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 128,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 0.036462,
+      "benefitDirection": "higher",
+      "candidate": 0.237714,
+      "definition": "Mean top-ten recovery over 62 Italian cues, restricted to eligible deck words. No game outcomes.",
+      "delta": 0.201252,
+      "family": "human_alignment",
+      "interval95": [
+        0.147497,
+        0.257066
+      ],
+      "label": "Free associations",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 62,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 0,
+      "benefitDirection": "lower",
+      "candidate": 0,
+      "definition": "Backup picks after two successive passes in self-play.",
+      "delta": 0,
+      "family": "reliability",
+      "label": "Forced guesses",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "events"
+    },
+    {
+      "baseline": 61.059,
+      "benefitDirection": "lower",
+      "candidate": 61.861,
+      "definition": "Paired runs on the same local Node process, 10k clues.",
+      "delta": 0.802,
+      "family": "latency",
+      "label": "Warm Italian board",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 64,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": 1,
+      "benefitDirection": "higher",
+      "candidate": 1,
+      "definition": "Fraction of unchanged opening clue and number pairs.",
+      "delta": 0,
+      "family": "generation_stability",
+      "label": "Deterministic reruns",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 64,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 0,
+      "benefitDirection": "lower",
+      "candidate": 0,
+      "definition": "No metered calls. Previous embedding costs are excluded. Subscription calls consume allowance.",
+      "delta": 0,
+      "family": "cost",
+      "label": "New metered API spend",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "USD"
+    },
+    {
+      "baseline": null,
+      "benefitDirection": "higher",
+      "candidate": null,
+      "definition": "No new players evaluated generated clues or played the compared versions.",
+      "delta": null,
+      "family": "human_alignment",
+      "label": "New player trials",
+      "measuredAtLevel": null,
+      "requiredFromLevel": 4,
+      "status": "unavailable",
+      "unit": null
+    }
+  ],
+  "recommendations": [],
+  "run": {
+    "evidenceLevel": 2,
+    "id": "2026-12-21-treats-it-links",
+    "measuredAt": "2026-12-21",
+    "recommendation": "Keep E5.",
+    "status": "complete",
+    "summary": "With BGE-M3, -0.061 correct cards per turn. The test used simulated partners.",
+    "title": "Italian E5 with associations versus Italian E5"
+  },
+  "schemaVersion": 1
+}

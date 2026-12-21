@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-21",
+  "cases": "ccff44d8617b5e5f09c5d896916ddd170833b3e9c8b751992ac18115bb4296fe",
+  "seed": 224733,
+  "maxCases": 64,
+  "prior": "ec2829f22b12cf84600f596c49932e6d93d9f79333f8f8013e2dde5ef06ef569",
+  "site": "Strategy and Structure",
+  "level": "secondary",
+  "rule": "Take the first min(64, 8 × (30 − ceil(Italian questions / 8))) rows. One call per eight rows.",
+  "outcome": "Astra minus Combined + SWOW target recall. Sol and Terra are descriptive. No repeats or retries.",
+  "restrictions": "Three targets per clue, packed vocabulary, distinct clue families and public boards from the 272 earlier human clues. No pooled estimate with Cultural Codes."
+}

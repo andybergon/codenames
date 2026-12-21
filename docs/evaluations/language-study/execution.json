@@ -1,0 +1,492 @@
+{
+  "checked": "2026-12-21",
+  "models": {
+    "astra": "gpt-6.3-astra",
+    "sol": "gpt-6.2-sol",
+    "terra": "gpt-6.1-terra"
+  },
+  "order": [
+    "uncached",
+    "cached",
+    "output"
+  ],
+  "actualApiUsd": 0,
+  "method": "Subscription CLI time includes startup and transport. Node timings are warm in-process computations, excluding HTTP, model startup and downloads.",
+  "stages": {
+    "astra": {
+      "owner": {
+        "calls": 64,
+        "cases": 64,
+        "tokens": [
+          849294,
+          55040,
+          3970
+        ],
+        "callSecondsP50P95": [
+          5.438,
+          7.056
+        ],
+        "totalSeconds": 360.7225,
+        "requestDigest": "c0d216deeb1e817866bb9efe14e4ac552b3d4293bf839d3c4006dd78fb3a08f1"
+      },
+      "human": {
+        "calls": 34,
+        "cases": 272,
+        "tokens": [
+          492148,
+          0,
+          4548
+        ],
+        "callSecondsP50P95": [
+          6.2778,
+          7.6441
+        ],
+        "totalSeconds": 219.213,
+        "requestDigest": "931c115c5db8a0881d5de42c145e11ab4786bf68fc3adabc9504db04371099e6"
+      },
+      "panel": {
+        "calls": 35,
+        "cases": 279,
+        "tokens": [
+          510717,
+          0,
+          4905
+        ],
+        "callSecondsP50P95": [
+          6.4909,
+          8.4615
+        ],
+        "totalSeconds": 232.9065,
+        "requestDigest": "9367f1b312648c74cddcc12e04c844d3508f1f3e3ee5a343a844cec45fb969ab"
+      },
+      "alternate": {
+        "calls": 4,
+        "cases": 32,
+        "tokens": [
+          57936,
+          0,
+          572
+        ],
+        "callSecondsP50P95": [
+          6.8253,
+          8.0905
+        ],
+        "totalSeconds": 28.2669,
+        "requestDigest": "9a48b35253ff4da1b0401eecf5d18c106103fd4a28af020c2c78f38e9db686a3"
+      },
+      "repeat": {
+        "calls": 4,
+        "cases": 32,
+        "tokens": [
+          57938,
+          0,
+          558
+        ],
+        "callSecondsP50P95": [
+          6.8191,
+          8.0971
+        ],
+        "totalSeconds": 27.8728,
+        "requestDigest": "ad14ca7723e00e5475f587b43675f716d0be4fc4fa7e7bb507ea79c3f2467932"
+      },
+      "single": {
+        "calls": 8,
+        "cases": 8,
+        "tokens": [
+          89340,
+          23040,
+          299
+        ],
+        "callSecondsP50P95": [
+          4.4668,
+          5.2548
+        ],
+        "totalSeconds": 36.3163,
+        "requestDigest": "0eab0d4cedba83a544917cf7e880eb12237c8028d7acefcdd87c36d5004609ac"
+      },
+      "triples": {
+        "calls": 7,
+        "cases": 56,
+        "tokens": [
+          100425,
+          0,
+          1097
+        ],
+        "callSecondsP50P95": [
+          7.0616,
+          8.0173
+        ],
+        "totalSeconds": 50.6675,
+        "requestDigest": "bda0fcd76d466208cf98ef074cf78b26e1815c6d561aa6ca5d87e99fb4596855"
+      },
+      "italian": {
+        "calls": 23,
+        "cases": 184,
+        "tokens": [
+          328134,
+          11520,
+          3846
+        ],
+        "callSecondsP50P95": [
+          7.398,
+          9.1003
+        ],
+        "totalSeconds": 175.3637,
+        "requestDigest": "bb1e6116eb247bd887b4b2dbe506a7b0f72a8b66316e61715ac61d1a8e8b4d4c"
+      },
+      "probe": {
+        "calls": 1,
+        "cases": 1,
+        "tokens": [
+          14011,
+          0,
+          26
+        ],
+        "callSecondsP50P95": [
+          4.3938,
+          4.3938
+        ],
+        "totalSeconds": 4.3938,
+        "requestDigest": "c9d5338cb754d47374f36f989c0c59025c770306e63b4db91b6bca80ca803644"
+      },
+      "all": {
+        "calls": 180,
+        "cases": 928,
+        "tokens": [
+          2499943,
+          89600,
+          19821
+        ],
+        "callSecondsP50P95": [
+          6.2612,
+          8.2809
+        ],
+        "totalSeconds": 1135.7229,
+        "requestDigest": "611ac47a66362f53b464179b1504323462d51ba53321c5cfdb018c8313005f8e"
+      }
+    },
+    "sol": {
+      "owner": {
+        "calls": 64,
+        "cases": 64,
+        "tokens": [
+          692252,
+          337920,
+          8002
+        ],
+        "callSecondsP50P95": [
+          5.0467,
+          7.6209
+        ],
+        "totalSeconds": 346.568,
+        "requestDigest": "ffaf2cd2cc3cca420d097ed4f4a4a62a14f65f74a26cc2238a6d41878fbe4674"
+      },
+      "human": {
+        "calls": 34,
+        "cases": 272,
+        "tokens": [
+          439014,
+          119808,
+          7320
+        ],
+        "callSecondsP50P95": [
+          7.1344,
+          8.7972
+        ],
+        "totalSeconds": 247.3896,
+        "requestDigest": "bc44cfd539052adb224374eebb08a60f3784d76904a3bf259e357cf229d9b001"
+      },
+      "panel": {
+        "calls": 35,
+        "cases": 279,
+        "tokens": [
+          313124,
+          266240,
+          7940
+        ],
+        "callSecondsP50P95": [
+          7.4083,
+          10.1273
+        ],
+        "totalSeconds": 267.287,
+        "requestDigest": "cec72137a1eefdc285e73368d9e50b91bc889c448a91b6f8030178141480ce34"
+      },
+      "alternate": {
+        "calls": 4,
+        "cases": 32,
+        "tokens": [
+          39154,
+          26624,
+          960
+        ],
+        "callSecondsP50P95": [
+          7.6168,
+          8.2666
+        ],
+        "totalSeconds": 30.3131,
+        "requestDigest": "2d0939cf2d8fda90359df50ef75813f80385b39cb26d9fe0e7a28c23530163fd"
+      },
+      "repeat": {
+        "calls": 4,
+        "cases": 32,
+        "tokens": [
+          12526,
+          53248,
+          971
+        ],
+        "callSecondsP50P95": [
+          8.0515,
+          8.402
+        ],
+        "totalSeconds": 32.3172,
+        "requestDigest": "d4d5fa9172fe93495da0b503fdd89b12cd21e88d0402f1ce002b16b455848acd"
+      },
+      "single": {
+        "calls": 8,
+        "cases": 8,
+        "tokens": [
+          88138,
+          39936,
+          445
+        ],
+        "callSecondsP50P95": [
+          3.8449,
+          5.1805
+        ],
+        "totalSeconds": 32.7794,
+        "requestDigest": "c86dc55fe9c8e0d20df42ace8d80b77895549f8bdc17873f75cffeadc2e4c6aa"
+      },
+      "triples": {
+        "calls": 7,
+        "cases": 56,
+        "tokens": [
+          87520,
+          26624,
+          1857
+        ],
+        "callSecondsP50P95": [
+          8.6094,
+          9.0126
+        ],
+        "totalSeconds": 59.0505,
+        "requestDigest": "599f2fd671735f61d9dd1760633a58dcae983060456085e58e199394808e6f63"
+      },
+      "italian": {
+        "calls": 23,
+        "cases": 184,
+        "tokens": [
+          344833,
+          39936,
+          6766
+        ],
+        "callSecondsP50P95": [
+          9.0326,
+          10.7261
+        ],
+        "totalSeconds": 215.3465,
+        "requestDigest": "19e36db249f97926285fcdbece07e9bc5faac43ddad3ab12f4d016db4232e993"
+      },
+      "probe": {
+        "calls": 1,
+        "cases": 1,
+        "tokens": [
+          15972,
+          0,
+          26
+        ],
+        "callSecondsP50P95": [
+          3.0084,
+          3.0084
+        ],
+        "totalSeconds": 3.0084,
+        "requestDigest": "27b895840843dc334c7f7be8268f5840995d611a117fc945213c435dd3fccbd6"
+      },
+      "all": {
+        "calls": 180,
+        "cases": 928,
+        "tokens": [
+          2032533,
+          910336,
+          34287
+        ],
+        "callSecondsP50P95": [
+          6.8934,
+          9.9684
+        ],
+        "totalSeconds": 1234.0596,
+        "requestDigest": "efc7fe06bb7560f33dd93e78b56c35ec1cbc6e45e282ef1e5b3cbecc201c5010"
+      }
+    },
+    "terra": {
+      "owner": {
+        "calls": 64,
+        "cases": 64,
+        "tokens": [
+          271460,
+          688128,
+          2343
+        ],
+        "callSecondsP50P95": [
+          3.4206,
+          4.2199
+        ],
+        "totalSeconds": 227.1549,
+        "requestDigest": "6eb6d8d4ac12bc368f85368d62404bba2bec82e8c7fbb1517ef0b1da168e8c2c"
+      },
+      "human": {
+        "calls": 34,
+        "cases": 272,
+        "tokens": [
+          181038,
+          340480,
+          3720
+        ],
+        "callSecondsP50P95": [
+          4.7479,
+          5.5344
+        ],
+        "totalSeconds": 165.5905,
+        "requestDigest": "71e1b00119f6757804d5ef8677137b7fc9057d7675c00eac6999335ceb57fe60"
+      },
+      "panel": {
+        "calls": 35,
+        "cases": 279,
+        "tokens": [
+          115353,
+          425600,
+          4032
+        ],
+        "callSecondsP50P95": [
+          4.9652,
+          6.1002
+        ],
+        "totalSeconds": 182.3488,
+        "requestDigest": "13191a46256d216dea02ad8eb83326494cddc0050422f65ad4ab09cf74a34dd2"
+      },
+      "alternate": {
+        "calls": 4,
+        "cases": 32,
+        "tokens": [
+          12752,
+          48640,
+          444
+        ],
+        "callSecondsP50P95": [
+          4.6986,
+          4.8934
+        ],
+        "totalSeconds": 18.7423,
+        "requestDigest": "acf4a91d0e604bc3ed5ce10f4aaec354076a78516d6987fd7fa6ff42dd52a4fa"
+      },
+      "repeat": {
+        "calls": 4,
+        "cases": 32,
+        "tokens": [
+          12756,
+          48640,
+          445
+        ],
+        "callSecondsP50P95": [
+          4.6604,
+          6.7155
+        ],
+        "totalSeconds": 21.0129,
+        "requestDigest": "8d9738d4480b57ca3ec937402c7c193daddb1ad5e4cf5826e4b9afc5a2efebf2"
+      },
+      "single": {
+        "calls": 8,
+        "cases": 8,
+        "tokens": [
+          22020,
+          97280,
+          218
+        ],
+        "callSecondsP50P95": [
+          3.2839,
+          3.792
+        ],
+        "totalSeconds": 26.928,
+        "requestDigest": "e9e06b0d1e261696fb8c50e822f6c2609b39d11ed41a527fd0c3026c66d44580"
+      },
+      "triples": {
+        "calls": 7,
+        "cases": 56,
+        "tokens": [
+          21345,
+          85120,
+          886
+        ],
+        "callSecondsP50P95": [
+          5.5902,
+          5.8661
+        ],
+        "totalSeconds": 38.887,
+        "requestDigest": "06c1797206b95cde6b42d3fbdcb3c038b4f8cfc7e658e19f9cfa5ad52e457d15"
+      },
+      "italian": {
+        "calls": 23,
+        "cases": 184,
+        "tokens": [
+          152804,
+          206720,
+          2859
+        ],
+        "callSecondsP50P95": [
+          5.7081,
+          6.709
+        ],
+        "totalSeconds": 131.5098,
+        "requestDigest": "f5023b312591f65b54cf077417485e81ff251dac084c2327dbc5deac7188312b"
+      },
+      "probe": {
+        "calls": 1,
+        "cases": 1,
+        "tokens": [
+          14873,
+          0,
+          26
+        ],
+        "callSecondsP50P95": [
+          3.1989,
+          3.1989
+        ],
+        "totalSeconds": 3.1989,
+        "requestDigest": "6d16491cecb02466768659f648d75201c1d865eb64aac2370fb52d1da001d9f0"
+      },
+      "all": {
+        "calls": 180,
+        "cases": 928,
+        "tokens": [
+          804401,
+          1940608,
+          14973
+        ],
+        "callSecondsP50P95": [
+          4.6766,
+          5.9671
+        ],
+        "totalSeconds": 815.373,
+        "requestDigest": "16ea04c7fbcde79317b64459c77613c012d27dd0758bce89be4ffbbce015024a"
+      }
+    }
+  },
+  "timing": {
+    "engineLoadMs": 402.1,
+    "node": "v26.15.1",
+    "warmP50P95Ms": {
+      "four": [
+        22.14888,
+        24.30098
+      ],
+      "bge": [
+        217.89552,
+        245.11545
+      ],
+      "combined": [
+        0.04769,
+        0.07987
+      ]
+    }
+  },
+  "version": "codex-cli 0.179.0"
+}

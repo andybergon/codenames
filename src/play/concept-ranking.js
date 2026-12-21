@@ -12,6 +12,7 @@ export async function buildConceptualGuessCandidates({
   clue,
   clueVector: providedClueVector,
   clueNumber,
+  italianLinks,
   definitions,
   loadDefinitions,
   embeddingOptions,
@@ -25,11 +26,15 @@ export async function buildConceptualGuessCandidates({
       await embed([clue], embeddingOptions),
       centeringMean,
     )[0];
-  const directCandidates = cards.map((card, index) => ({
-    layoutId: card.layoutId,
-    done: card.done,
-    similarity: dotVectors(clueVector, boardVectors[index]),
-  }));
+  const row = italianLinks?.id(clue);
+  const directCandidates = cards.map(({ layoutId, done, word }, index) => {
+    const direct = dotVectors(clueVector, boardVectors[index]);
+    return {
+      layoutId,
+      done,
+      similarity: row === undefined ? direct : italianLinks.score(row, italianLinks.id(word), direct),
+    };
+  });
   const activeCandidates = directCandidates.filter(
     ({ done }) => !done,
   );

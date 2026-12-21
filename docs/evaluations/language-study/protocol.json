@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "date": "2026-12-21",
+  "base": "7f2ba65b3238c5550ad28a4e1d946254b3d496a2",
+  "scope": "English records the completed screening design. Italian confirmation is separate from all recipe selection.",
+  "English": {
+    "cases": "One per clue family and opening group, using all remaining words. Public order is seeded. Keep culturalCodes, strategyHumanClues and outside-bank challenges separate.",
+    "guesser": "Compare each model at the declared number on the same fixtures, with zero credit for invalid outputs. Use the actual 30k private pack for covered clues. Give no packed score outside it.",
+    "owner": "Opening board suffixes 21001 to 21064. One clue attempt per model and board. Stop on the first error. Compare with BGE-small and Four, holding the two other GPT listeners fixed within a contrast. Reuse identical questions. Exclude self-votes.",
+    "supplemental": "A second Qwen family with an encoder and an instruction model checks sensitivity to partner choice. No people tried these new clues."
+  },
+  "Italian": {
+    "vocabulary": "Immutable 800-card it:extended-v1. Clue search over 10k or 3k. For a typed clue, also look up rows 10000 through 29999, then fall back to unmodified E5.",
+    "development": {
+      "openings": [
+        22001,
+        22160
+      ],
+      "games": [
+        22001,
+        22064
+      ],
+      "references": [
+        "qwen",
+        "labse"
+      ],
+      "dialogue": "At most three recipes on 72 different boards, 22401 to 22472. Each of Astra, Sol and Terra gets only a clue, number and shuffled remaining words. Treat these judgments as selection data.",
+      "selection": "Prefer a method improving correct picks with both transfer models, avoiding any substantial self-play loss or extra Vet deaths. Prefer stronger blind interpretation and fewer implausible spelling links over extra self-play ambition."
+    },
+    "confirmation": {
+      "primary": "Friendly picks before a miss per turn over complete paired games with an unseen BGE-M3 listener, compulsory up to the number. Freeze a single challenger before inspecting confirmation. No human-game claim.",
+      "accept": "Require a positive lower bound for the primary improvement and a lower point estimate of Vet losses per game. Check wrong-team hits, neutral hits, turns and multi-card rate separately. Keep the existing method if self-play correct picks drop by over 0.02 per turn or the typed-clue diagnostic regresses.",
+      "listener": "bge3",
+      "games": [
+        23001,
+        23256
+      ],
+      "selfGames": [
+        23001,
+        23256
+      ],
+      "otherGames": [
+        23001,
+        23128
+      ],
+      "otherListeners": [
+        "qwen",
+        "labse"
+      ],
+      "duel": [
+        23501,
+        23628
+      ],
+      "duelListener": "bge3",
+      "duelOrder": "Both colors on each seed. The winner by the rules counts, including Vet losses.",
+      "smallGames": [
+        24001,
+        24096
+      ],
+      "smallListeners": [
+        "same",
+        "bge3"
+      ],
+      "typed": "128 original Italian clue groups with eight boards each. Initial E5 results and dictionary overlap known in development. Score the frozen challenger once, preserve all unknown clues and cluster by clue.",
+      "uncertainty": "Paired 10,000-draw percentile bootstrap by board or complete cue group. Per-turn ratios use resampled totals. Development summaries, subgroup differences and safety point estimates are descriptive."
+    }
+  },
+  "transport": "Subscription Codex CLI, low effort, no tools. No retries or alternate model. 180 requests per selector including calibration. No paid inference.",
+  "limitations": "Simulators cannot establish human gameplay quality. The existing Italian native-speaker review and control requirements still apply."
+}

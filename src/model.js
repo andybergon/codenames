@@ -740,12 +740,15 @@ function buildCandidateSimilarities(
   const totals = new Float64Array(entries.length + 3);
   const scale = clueIndex.quantization.scale;
   const useItalianGuard = language === LANGUAGE.ITALIAN;
+  const links = useItalianGuard && clueIndex.italianLinks;
+  const columns = links && entries.map(({ word }) => links.id(word));
   const entryForms = useItalianGuard
     ? entries.map(({ word }) => italianOrthographicForm(word))
     : [];
 
   for (const candidateIndex of candidateIndices) {
     const vectorOffset = candidateIndex * clueIndex.dimensions;
+    const row = links && links.id(clueIndex.clues[candidateIndex]);
     const rowOffset = candidateIndex * entries.length;
     const clueForm = useItalianGuard
       ? italianOrthographicForm(clueIndex.clues[candidateIndex])
@@ -774,7 +777,9 @@ function buildCandidateSimilarities(
         ? adjustItalianOrthographicSimilarity(
             clueForm,
             entryForms[entry.entryIndex],
-            calibratedSimilarity,
+            links
+              ? links.score(row, columns[entry.entryIndex], calibratedSimilarity)
+              : calibratedSimilarity,
           )
         : calibratedSimilarity;
     }

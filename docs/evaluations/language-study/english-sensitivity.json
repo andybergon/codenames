@@ -1,0 +1,229 @@
+{
+  "owners": {
+    "astra": {
+      "bothInPack": {
+        "boards": 60,
+        "candidate": 2.1,
+        "baseline": 2.25,
+        "delta95": [
+          -0.15,
+          -0.4,
+          0.083333
+        ]
+      },
+      "completePeers": {
+        "boards": 53,
+        "candidate": 2.330189,
+        "baseline": 2.075472,
+        "delta95": [
+          0.254717,
+          0.028302,
+          0.481132
+        ]
+      },
+      "sameNumberComplete": {
+        "boards": 24,
+        "candidate": 2.0625,
+        "baseline": 2.041667,
+        "delta95": [
+          0.020833,
+          -0.208333,
+          0.208333
+        ]
+      },
+      "legalPeers": {
+        "boards": 64,
+        "candidate": 2.289062,
+        "baseline": 1.929688,
+        "delta95": [
+          0.359375,
+          0.140625,
+          0.5625
+        ]
+      }
+    },
+    "sol": {
+      "bothInPack": {
+        "boards": 58,
+        "candidate": 2.224138,
+        "baseline": 2.241379,
+        "delta95": [
+          -0.017241,
+          -0.258621,
+          0.224138
+        ]
+      },
+      "completePeers": {
+        "boards": 54,
+        "candidate": 2.342593,
+        "baseline": 2.074074,
+        "delta95": [
+          0.268519,
+          0.037037,
+          0.5
+        ]
+      },
+      "sameNumberComplete": {
+        "boards": 21,
+        "candidate": 2.047619,
+        "baseline": 1.928571,
+        "delta95": [
+          0.119048,
+          -0.119048,
+          0.380952
+        ]
+      },
+      "legalPeers": {
+        "boards": 64,
+        "candidate": 2.34375,
+        "baseline": 1.929688,
+        "delta95": [
+          0.414062,
+          0.1875,
+          0.640625
+        ]
+      }
+    },
+    "terra": {
+      "bothInPack": {
+        "boards": 55,
+        "candidate": 1.672727,
+        "baseline": 2.272727,
+        "delta95": [
+          -0.6,
+          -0.854545,
+          -0.363636
+        ]
+      },
+      "completePeers": {
+        "boards": 57,
+        "candidate": 1.649123,
+        "baseline": 2.087719,
+        "delta95": [
+          -0.438596,
+          -0.701754,
+          -0.184211
+        ]
+      },
+      "sameNumberComplete": {
+        "boards": 29,
+        "candidate": 1.431034,
+        "baseline": 1.931034,
+        "delta95": [
+          -0.5,
+          -0.775862,
+          -0.224138
+        ]
+      },
+      "legalPeers": {
+        "boards": 57,
+        "candidate": 1.649123,
+        "baseline": 2.087719,
+        "delta95": [
+          -0.438596,
+          -0.701754,
+          -0.184211
+        ]
+      }
+    }
+  },
+  "guessers": {
+    "astra": {
+      "validOnly": {
+        "boards": 160,
+        "candidate": 0.648958,
+        "baseline": 0.665625,
+        "delta95": [
+          -0.016667,
+          -0.071875,
+          0.036458
+        ]
+      },
+      "triplesOnlyRoute": {
+        "boards": 160,
+        "candidate": 0.686458,
+        "baseline": 0.665625,
+        "delta95": [
+          0.020833,
+          0.00625,
+          0.0375
+        ]
+      },
+      "replacedOnInvalid": {
+        "boards": 160,
+        "candidate": 0.648958,
+        "baseline": 0.665625,
+        "delta95": [
+          -0.016667,
+          -0.071875,
+          0.036458
+        ]
+      }
+    },
+    "sol": {
+      "validOnly": {
+        "boards": 160,
+        "candidate": 0.6625,
+        "baseline": 0.665625,
+        "delta95": [
+          -0.003125,
+          -0.058333,
+          0.052083
+        ]
+      },
+      "triplesOnlyRoute": {
+        "boards": 160,
+        "candidate": 0.684375,
+        "baseline": 0.665625,
+        "delta95": [
+          0.01875,
+          0.002083,
+          0.035417
+        ]
+      },
+      "replacedOnInvalid": {
+        "boards": 160,
+        "candidate": 0.6625,
+        "baseline": 0.665625,
+        "delta95": [
+          -0.003125,
+          -0.058333,
+          0.052083
+        ]
+      }
+    },
+    "terra": {
+      "validOnly": {
+        "boards": 146,
+        "candidate": 0.658676,
+        "baseline": 0.682648,
+        "delta95": [
+          -0.023973,
+          -0.082192,
+          0.035388
+        ]
+      },
+      "triplesOnlyRoute": {
+        "boards": 160,
+        "candidate": 0.669792,
+        "baseline": 0.665625,
+        "delta95": [
+          0.004167,
+          -0.016667,
+          0.025
+        ]
+      },
+      "replacedOnInvalid": {
+        "boards": 160,
+        "candidate": 0.64375,
+        "baseline": 0.665625,
+        "delta95": [
+          -0.021875,
+          -0.077083,
+          0.032292
+        ]
+      }
+    }
+  },
+  "scope": "Post hoc paired subsets. No promotion evidence."
+}

@@ -1,0 +1,78 @@
+{
+  "sha256": "3667aac25a6c1e1eebbce36217dad307b114b579f00a4b978672c1776d1f4d32",
+  "candidate": "bdcd653e664759614b82e46e4d5ae037cf7d356bc58349646e265561da11154b",
+  "participants": 56,
+  "stimuli": 62,
+  "all": {
+    "observed": 9190,
+    "eligible": 2064,
+    "cues": 62,
+    "coveredCues": 56,
+    "coveredResponses": 1790,
+    "metrics": {
+      "top10": {
+        "baseline": 0.036462,
+        "candidate": 0.237714,
+        "delta": 0.201252,
+        "interval95": [
+          0.147497,
+          0.257066
+        ]
+      },
+      "reciprocalRank": {
+        "baseline": 0.022894,
+        "candidate": 0.121817,
+        "delta": 0.098923,
+        "interval95": [
+          0.064281,
+          0.137291
+        ]
+      },
+      "expectedFirstAmong25": {
+        "baseline": 0.106223,
+        "candidate": 0.303313,
+        "delta": 0.19709,
+        "interval95": [
+          0.148157,
+          0.250104
+        ]
+      }
+    }
+  },
+  "first": {
+    "observed": 3469,
+    "eligible": 823,
+    "cues": 62,
+    "coveredCues": 56,
+    "coveredResponses": 705,
+    "metrics": {
+      "top10": {
+        "baseline": 0.037661,
+        "candidate": 0.256665,
+        "delta": 0.219004,
+        "interval95": [
+          0.147626,
+          0.295895
+        ]
+      },
+      "reciprocalRank": {
+        "baseline": 0.018803,
+        "candidate": 0.130146,
+        "delta": 0.111342,
+        "interval95": [
+          0.066794,
+          0.16279
+        ]
+      },
+      "expectedFirstAmong25": {
+        "baseline": 0.098006,
+        "candidate": 0.318682,
+        "delta": 0.220676,
+        "interval95": [
+          0.158311,
+          0.287661
+        ]
+      }
+    }
+  }
+}

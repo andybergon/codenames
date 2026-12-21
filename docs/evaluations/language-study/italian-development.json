@@ -1,0 +1,4184 @@
+{
+  "first": 22001,
+  "openings": 160,
+  "fullGamesPerPartner": 64,
+  "decisions": {
+    "agree": {
+      "family": "encoder blend",
+      "opening": {
+        "correct": 1.50937,
+        "exact": 0.625,
+        "wrong": 0.175,
+        "neutral": 0.18438,
+        "vet": 0.01562,
+        "recall": 0.71771,
+        "first": 0.9,
+        "multi": 0.91875,
+        "number": 2.01875
+      }
+    },
+    "balanced": {
+      "family": "associations and ratings",
+      "opening": {
+        "correct": 1.50313,
+        "exact": 0.56563,
+        "wrong": 0.2125,
+        "neutral": 0.2,
+        "vet": 0.02187,
+        "recall": 0.6724,
+        "first": 0.87813,
+        "multi": 0.9875,
+        "number": 2.1125
+      },
+      "games": {
+        "same": {
+          "correct": 1.433666,
+          "multi": 0.476462,
+          "turns": 10.953125,
+          "wrong": 0.0,
+          "neutral": 0.001427,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.093352,
+          "multi": 0.49505,
+          "turns": 11.046875,
+          "wrong": 0.127298,
+          "neutral": 0.18529,
+          "vet": 17,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.186111,
+          "multi": 0.4875,
+          "turns": 11.25,
+          "wrong": 0.108333,
+          "neutral": 0.147222,
+          "vet": 5,
+          "forced": 0
+        }
+      }
+    },
+    "bi": {
+      "family": "bilingual",
+      "opening": {
+        "correct": 1.50937,
+        "exact": 0.59062,
+        "wrong": 0.19687,
+        "neutral": 0.19375,
+        "vet": 0.01875,
+        "recall": 0.68958,
+        "first": 0.88438,
+        "multi": 0.975,
+        "number": 2.08125
+      },
+      "games": {
+        "same": {
+          "correct": 1.288288,
+          "multi": 0.406692,
+          "turns": 12.140625,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.058824,
+          "multi": 0.40665,
+          "turns": 12.21875,
+          "wrong": 0.121483,
+          "neutral": 0.150895,
+          "vet": 5,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.143443,
+          "multi": 0.437158,
+          "turns": 11.4375,
+          "wrong": 0.095628,
+          "neutral": 0.142077,
+          "vet": 11,
+          "forced": 0
+        }
+      }
+    },
+    "bicool": {
+      "family": "bilingual",
+      "opening": {
+        "correct": 1.48438,
+        "exact": 0.67188,
+        "wrong": 0.175,
+        "neutral": 0.15,
+        "vet": 0.00313,
+        "recall": 0.73594,
+        "first": 0.89375,
+        "multi": 0.86875,
+        "number": 1.94375
+      }
+    },
+    "bidense": {
+      "family": "bilingual",
+      "opening": {
+        "correct": 1.51875,
+        "exact": 0.54688,
+        "wrong": 0.22187,
+        "neutral": 0.2125,
+        "vet": 0.01875,
+        "recall": 0.68073,
+        "first": 0.87813,
+        "multi": 0.99375,
+        "number": 2.19375
+      }
+    },
+    "bifast": {
+      "family": "bilingual",
+      "opening": {
+        "correct": 1.55,
+        "exact": 0.675,
+        "wrong": 0.16562,
+        "neutral": 0.15625,
+        "vet": 0.00313,
+        "recall": 0.7526,
+        "first": 0.925,
+        "multi": 0.91875,
+        "number": 1.9625
+      },
+      "games": {
+        "same": {
+          "correct": 1.25443,
+          "multi": 0.334177,
+          "turns": 12.34375,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.026415,
+          "multi": 0.333333,
+          "turns": 12.421875,
+          "wrong": 0.095597,
+          "neutral": 0.137107,
+          "vet": 14,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.085234,
+          "multi": 0.330132,
+          "turns": 13.015625,
+          "wrong": 0.064826,
+          "neutral": 0.138055,
+          "vet": 3,
+          "forced": 0
+        }
+      }
+    },
+    "bifull": {
+      "family": "bilingual",
+      "opening": {
+        "correct": 1.525,
+        "exact": 0.55312,
+        "wrong": 0.2,
+        "neutral": 0.21875,
+        "vet": 0.02813,
+        "recall": 0.68333,
+        "first": 0.86562,
+        "multi": 0.99375,
+        "number": 2.1875
+      }
+    },
+    "bimild": {
+      "family": "bilingual",
+      "opening": {
+        "correct": 1.57187,
+        "exact": 0.625,
+        "wrong": 0.175,
+        "neutral": 0.19375,
+        "vet": 0.00625,
+        "recall": 0.71562,
+        "first": 0.8875,
+        "multi": 0.98125,
+        "number": 2.125
+      },
+      "games": {
+        "same": {
+          "correct": 1.284794,
+          "multi": 0.407216,
+          "turns": 12.125,
+          "wrong": 0.0,
+          "neutral": 0.001289,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.086551,
+          "multi": 0.411451,
+          "turns": 11.734375,
+          "wrong": 0.10253,
+          "neutral": 0.158455,
+          "vet": 8,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.20781,
+          "multi": 0.439331,
+          "turns": 11.203125,
+          "wrong": 0.086471,
+          "neutral": 0.11855,
+          "vet": 6,
+          "forced": 0
+        }
+      }
+    },
+    "bipure": {
+      "family": "bilingual",
+      "opening": {
+        "correct": 1.49375,
+        "exact": 0.525,
+        "wrong": 0.24063,
+        "neutral": 0.22187,
+        "vet": 0.0125,
+        "recall": 0.64583,
+        "first": 0.86875,
+        "multi": 0.99375,
+        "number": 2.1625
+      }
+    },
+    "bistrong": {
+      "family": "bilingual",
+      "opening": {
+        "correct": 1.425,
+        "exact": 0.52187,
+        "wrong": 0.22187,
+        "neutral": 0.2375,
+        "vet": 0.01875,
+        "recall": 0.6474,
+        "first": 0.84688,
+        "multi": 0.9875,
+        "number": 2.09375
+      }
+    },
+    "biwide": {
+      "family": "bilingual",
+      "opening": {
+        "correct": 1.51562,
+        "exact": 0.55312,
+        "wrong": 0.20938,
+        "neutral": 0.21875,
+        "vet": 0.01875,
+        "recall": 0.68281,
+        "first": 0.8625,
+        "multi": 1.0,
+        "number": 2.2
+      }
+    },
+    "both": {
+      "family": "bilingual",
+      "opening": {
+        "correct": 1.475,
+        "exact": 0.5625,
+        "wrong": 0.19062,
+        "neutral": 0.23438,
+        "vet": 0.0125,
+        "recall": 0.6875,
+        "first": 0.85,
+        "multi": 0.9625,
+        "number": 2.15
+      }
+    },
+    "cap": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.57187,
+        "exact": 0.57812,
+        "wrong": 0.23125,
+        "neutral": 0.17188,
+        "vet": 0.01875,
+        "recall": 0.68802,
+        "first": 0.87813,
+        "multi": 0.99375,
+        "number": 2.175
+      },
+      "games": {
+        "same": {
+          "correct": 1.420977,
+          "multi": 0.445402,
+          "turns": 10.875,
+          "wrong": 0.0,
+          "neutral": 0.001437,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.052989,
+          "multi": 0.44837,
+          "turns": 11.5,
+          "wrong": 0.118207,
+          "neutral": 0.180707,
+          "vet": 21,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.125874,
+          "multi": 0.45035,
+          "turns": 11.171875,
+          "wrong": 0.097902,
+          "neutral": 0.172028,
+          "vet": 13,
+          "forced": 0
+        }
+      }
+    },
+    "clean": {
+      "family": "associations and ratings",
+      "opening": {
+        "correct": 1.5625,
+        "exact": 0.575,
+        "wrong": 0.225,
+        "neutral": 0.18438,
+        "vet": 0.01562,
+        "recall": 0.67604,
+        "first": 0.89687,
+        "multi": 0.99375,
+        "number": 2.16875
+      },
+      "games": {
+        "same": {
+          "correct": 1.540123,
+          "multi": 0.567901,
+          "turns": 10.125,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.150538,
+          "multi": 0.579109,
+          "turns": 10.171875,
+          "wrong": 0.135177,
+          "neutral": 0.192012,
+          "vet": 16,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.220896,
+          "multi": 0.564179,
+          "turns": 10.46875,
+          "wrong": 0.128358,
+          "neutral": 0.156716,
+          "vet": 8,
+          "forced": 0
+        }
+      }
+    },
+    "clear": {
+      "family": "associations and ratings",
+      "opening": {
+        "correct": 1.4625,
+        "exact": 0.52187,
+        "wrong": 0.23438,
+        "neutral": 0.23125,
+        "vet": 0.0125,
+        "recall": 0.6375,
+        "first": 0.85938,
+        "multi": 0.99375,
+        "number": 2.14375
+      },
+      "games": {
+        "same": {
+          "correct": 1.521472,
+          "multi": 0.532209,
+          "turns": 10.1875,
+          "wrong": 0.0,
+          "neutral": 0.001534,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.125378,
+          "multi": 0.560423,
+          "turns": 10.34375,
+          "wrong": 0.154079,
+          "neutral": 0.179758,
+          "vet": 18,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.177215,
+          "multi": 0.527426,
+          "turns": 11.109375,
+          "wrong": 0.120956,
+          "neutral": 0.178622,
+          "vet": 5,
+          "forced": 0
+        }
+      }
+    },
+    "core": {
+      "family": "scaling",
+      "opening": {
+        "correct": 1.59375,
+        "exact": 0.55937,
+        "wrong": 0.20938,
+        "neutral": 0.22187,
+        "vet": 0.00937,
+        "recall": 0.69297,
+        "first": 0.875,
+        "multi": 1.0,
+        "number": 2.28125
+      },
+      "games": {
+        "same": {
+          "correct": 1.429191,
+          "multi": 0.50289,
+          "turns": 10.8125,
+          "wrong": 0.001445,
+          "neutral": 0.001445,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.1625,
+          "multi": 0.511111,
+          "turns": 11.25,
+          "wrong": 0.115278,
+          "neutral": 0.168056,
+          "vet": 4,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.226929,
+          "multi": 0.515885,
+          "turns": 10.328125,
+          "wrong": 0.104387,
+          "neutral": 0.13767,
+          "vet": 13,
+          "forced": 0
+        }
+      }
+    },
+    "density": {
+      "family": "encoder blend",
+      "opening": {
+        "correct": 1.5375,
+        "exact": 0.6125,
+        "wrong": 0.17188,
+        "neutral": 0.2,
+        "vet": 0.01562,
+        "recall": 0.7151,
+        "first": 0.9125,
+        "multi": 0.93125,
+        "number": 2.04375
+      }
+    },
+    "e5": {
+      "family": "baseline",
+      "opening": {
+        "correct": 1.24063,
+        "exact": 0.42188,
+        "wrong": 0.20312,
+        "neutral": 0.35,
+        "vet": 0.025,
+        "recall": 0.53203,
+        "first": 0.775,
+        "multi": 0.96875,
+        "number": 2.08125
+      },
+      "games": {
+        "same": {
+          "correct": 1.333333,
+          "multi": 0.427041,
+          "turns": 11.671875,
+          "wrong": 0.001339,
+          "neutral": 0.001339,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 0.905995,
+          "multi": 0.452316,
+          "turns": 11.46875,
+          "wrong": 0.182561,
+          "neutral": 0.222071,
+          "vet": 20,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 0.887863,
+          "multi": 0.440633,
+          "turns": 11.84375,
+          "wrong": 0.167546,
+          "neutral": 0.238786,
+          "vet": 24,
+          "forced": 0
+        }
+      }
+    },
+    "easy": {
+      "family": "scaling",
+      "opening": {
+        "correct": 1.525,
+        "exact": 0.57188,
+        "wrong": 0.2,
+        "neutral": 0.21875,
+        "vet": 0.00937,
+        "recall": 0.68906,
+        "first": 0.86562,
+        "multi": 0.9875,
+        "number": 2.1625
+      },
+      "games": {
+        "same": {
+          "correct": 1.458824,
+          "multi": 0.505882,
+          "turns": 10.625,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.119944,
+          "multi": 0.499303,
+          "turns": 11.203125,
+          "wrong": 0.119944,
+          "neutral": 0.177127,
+          "vet": 10,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.214953,
+          "multi": 0.548287,
+          "turns": 10.03125,
+          "wrong": 0.109034,
+          "neutral": 0.168224,
+          "vet": 10,
+          "forced": 0
+        }
+      }
+    },
+    "equal": {
+      "family": "pair ratings",
+      "opening": {
+        "correct": 1.58438,
+        "exact": 0.58125,
+        "wrong": 0.21563,
+        "neutral": 0.19062,
+        "vet": 0.0125,
+        "recall": 0.69818,
+        "first": 0.89062,
+        "multi": 1.0,
+        "number": 2.18125
+      },
+      "games": {
+        "same": {
+          "correct": 1.502262,
+          "multi": 0.532428,
+          "turns": 10.359375,
+          "wrong": 0.0,
+          "neutral": 0.001508,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.157287,
+          "multi": 0.536797,
+          "turns": 10.828125,
+          "wrong": 0.12987,
+          "neutral": 0.163059,
+          "vet": 9,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.253499,
+          "multi": 0.548989,
+          "turns": 10.046875,
+          "wrong": 0.097978,
+          "neutral": 0.1493,
+          "vet": 11,
+          "forced": 0
+        }
+      }
+    },
+    "exact": {
+      "family": "generated associations",
+      "opening": {
+        "correct": 1.6375,
+        "exact": 0.56875,
+        "wrong": 0.24688,
+        "neutral": 0.16562,
+        "vet": 0.01875,
+        "recall": 0.68906,
+        "first": 0.90312,
+        "multi": 1.0,
+        "number": 2.3
+      },
+      "games": {
+        "same": {
+          "correct": 1.5968,
+          "multi": 0.5904,
+          "turns": 9.765625,
+          "wrong": 0.0,
+          "neutral": 0.0016,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.208723,
+          "multi": 0.599688,
+          "turns": 10.03125,
+          "wrong": 0.135514,
+          "neutral": 0.176012,
+          "vet": 12,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.278418,
+          "multi": 0.632619,
+          "turns": 9.484375,
+          "wrong": 0.126853,
+          "neutral": 0.166392,
+          "vet": 14,
+          "forced": 0
+        }
+      }
+    },
+    "firm": {
+      "family": "pair ratings",
+      "opening": {
+        "correct": 1.52188,
+        "exact": 0.58125,
+        "wrong": 0.20625,
+        "neutral": 0.20625,
+        "vet": 0.00625,
+        "recall": 0.6849,
+        "first": 0.88125,
+        "multi": 0.9875,
+        "number": 2.1125
+      },
+      "games": {
+        "same": {
+          "correct": 1.462334,
+          "multi": 0.500739,
+          "turns": 10.578125,
+          "wrong": 0.0,
+          "neutral": 0.001477,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.108183,
+          "multi": 0.474341,
+          "turns": 11.265625,
+          "wrong": 0.112344,
+          "neutral": 0.171983,
+          "vet": 15,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.200577,
+          "multi": 0.49062,
+          "turns": 10.828125,
+          "wrong": 0.102453,
+          "neutral": 0.137085,
+          "vet": 12,
+          "forced": 0
+        }
+      }
+    },
+    "flat": {
+      "family": "encoder blend",
+      "opening": {
+        "correct": 1.41875,
+        "exact": 0.68437,
+        "wrong": 0.14688,
+        "neutral": 0.15313,
+        "vet": 0.01562,
+        "recall": 0.7599,
+        "first": 0.9125,
+        "multi": 0.7625,
+        "number": 1.825
+      }
+    },
+    "fluent": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.52812,
+        "exact": 0.50625,
+        "wrong": 0.22812,
+        "neutral": 0.23125,
+        "vet": 0.03438,
+        "recall": 0.66693,
+        "first": 0.85,
+        "multi": 1.0,
+        "number": 2.33125
+      },
+      "games": {
+        "same": {
+          "correct": 1.655574,
+          "multi": 0.640599,
+          "turns": 9.390625,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.194529,
+          "multi": 0.612462,
+          "turns": 10.28125,
+          "wrong": 0.135258,
+          "neutral": 0.205167,
+          "vet": 13,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.214173,
+          "multi": 0.628346,
+          "turns": 9.921875,
+          "wrong": 0.141732,
+          "neutral": 0.190551,
+          "vet": 12,
+          "forced": 0
+        }
+      }
+    },
+    "forward": {
+      "family": "generated associations",
+      "opening": {
+        "correct": 1.57812,
+        "exact": 0.58125,
+        "wrong": 0.21875,
+        "neutral": 0.18125,
+        "vet": 0.01875,
+        "recall": 0.70729,
+        "first": 0.90312,
+        "multi": 0.98125,
+        "number": 2.18125
+      },
+      "games": {
+        "same": {
+          "correct": 1.471196,
+          "multi": 0.511078,
+          "turns": 10.578125,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.146051,
+          "multi": 0.542474,
+          "turns": 10.484375,
+          "wrong": 0.123696,
+          "neutral": 0.19076,
+          "vet": 21,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.190691,
+          "multi": 0.551051,
+          "turns": 10.40625,
+          "wrong": 0.133634,
+          "neutral": 0.160661,
+          "vet": 10,
+          "forced": 0
+        }
+      }
+    },
+    "gem24": {
+      "family": "encoder blend",
+      "opening": {
+        "correct": 1.52188,
+        "exact": 0.55937,
+        "wrong": 0.16562,
+        "neutral": 0.25,
+        "vet": 0.025,
+        "recall": 0.66615,
+        "first": 0.86875,
+        "multi": 0.98125,
+        "number": 2.16875
+      }
+    },
+    "ground": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.56875,
+        "exact": 0.52812,
+        "wrong": 0.23125,
+        "neutral": 0.21563,
+        "vet": 0.025,
+        "recall": 0.68568,
+        "first": 0.8625,
+        "multi": 1.0,
+        "number": 2.33125
+      },
+      "games": {
+        "same": {
+          "correct": 1.664463,
+          "multi": 0.638017,
+          "turns": 9.453125,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.21519,
+          "multi": 0.618671,
+          "turns": 9.875,
+          "wrong": 0.132911,
+          "neutral": 0.191456,
+          "vet": 16,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.253566,
+          "multi": 0.637084,
+          "turns": 9.859375,
+          "wrong": 0.147385,
+          "neutral": 0.175911,
+          "vet": 9,
+          "forced": 0
+        }
+      }
+    },
+    "heavy": {
+      "family": "generated associations",
+      "opening": {
+        "correct": 1.49063,
+        "exact": 0.49375,
+        "wrong": 0.25625,
+        "neutral": 0.23125,
+        "vet": 0.01875,
+        "recall": 0.64115,
+        "first": 0.86562,
+        "multi": 0.99375,
+        "number": 2.225
+      }
+    },
+    "hinge": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.57187,
+        "exact": 0.575,
+        "wrong": 0.225,
+        "neutral": 0.18438,
+        "vet": 0.01562,
+        "recall": 0.6849,
+        "first": 0.88125,
+        "multi": 0.99375,
+        "number": 2.16875
+      },
+      "games": {
+        "same": {
+          "correct": 1.416905,
+          "multi": 0.439828,
+          "turns": 10.90625,
+          "wrong": 0.0,
+          "neutral": 0.001433,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.05156,
+          "multi": 0.434193,
+          "turns": 11.515625,
+          "wrong": 0.118046,
+          "neutral": 0.17232,
+          "vet": 23,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.134349,
+          "multi": 0.440443,
+          "turns": 11.28125,
+          "wrong": 0.091413,
+          "neutral": 0.16482,
+          "vet": 13,
+          "forced": 0
+        }
+      }
+    },
+    "judged": {
+      "family": "associations and ratings",
+      "opening": {
+        "correct": 1.5125,
+        "exact": 0.57188,
+        "wrong": 0.225,
+        "neutral": 0.19062,
+        "vet": 0.0125,
+        "recall": 0.68281,
+        "first": 0.8875,
+        "multi": 0.9875,
+        "number": 2.11875
+      },
+      "games": {
+        "same": {
+          "correct": 1.448127,
+          "multi": 0.487032,
+          "turns": 10.84375,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.08547,
+          "multi": 0.495726,
+          "turns": 10.96875,
+          "wrong": 0.138177,
+          "neutral": 0.179487,
+          "vet": 16,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.196507,
+          "multi": 0.508006,
+          "turns": 10.734375,
+          "wrong": 0.123726,
+          "neutral": 0.14556,
+          "vet": 7,
+          "forced": 0
+        }
+      }
+    },
+    "light": {
+      "family": "scaling",
+      "opening": {
+        "correct": 1.58125,
+        "exact": 0.65312,
+        "wrong": 0.15937,
+        "neutral": 0.175,
+        "vet": 0.0125,
+        "recall": 0.73125,
+        "first": 0.90312,
+        "multi": 0.9875,
+        "number": 2.03125
+      },
+      "games": {
+        "same": {
+          "correct": 1.334677,
+          "multi": 0.385753,
+          "turns": 11.625,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.06605,
+          "multi": 0.396301,
+          "turns": 11.828125,
+          "wrong": 0.11889,
+          "neutral": 0.143989,
+          "vet": 10,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.141289,
+          "multi": 0.406036,
+          "turns": 11.390625,
+          "wrong": 0.080933,
+          "neutral": 0.135802,
+          "vet": 8,
+          "forced": 0
+        }
+      }
+    },
+    "lightlinks": {
+      "family": "generated associations",
+      "opening": {
+        "correct": 1.49063,
+        "exact": 0.53125,
+        "wrong": 0.24375,
+        "neutral": 0.20625,
+        "vet": 0.01875,
+        "recall": 0.68698,
+        "first": 0.85,
+        "multi": 0.99375,
+        "number": 2.25
+      }
+    },
+    "links": {
+      "family": "generated associations",
+      "opening": {
+        "correct": 1.525,
+        "exact": 0.52812,
+        "wrong": 0.23125,
+        "neutral": 0.225,
+        "vet": 0.01562,
+        "recall": 0.68698,
+        "first": 0.86562,
+        "multi": 0.99375,
+        "number": 2.25
+      },
+      "games": {
+        "same": {
+          "correct": 1.524768,
+          "multi": 0.54644,
+          "turns": 10.09375,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.11782,
+          "multi": 0.56701,
+          "turns": 10.609375,
+          "wrong": 0.150221,
+          "neutral": 0.210604,
+          "vet": 21,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.176471,
+          "multi": 0.589744,
+          "turns": 10.359375,
+          "wrong": 0.12368,
+          "neutral": 0.200603,
+          "vet": 17,
+          "forced": 0
+        }
+      }
+    },
+    "literal": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.58125,
+        "exact": 0.55625,
+        "wrong": 0.23125,
+        "neutral": 0.19375,
+        "vet": 0.01875,
+        "recall": 0.6776,
+        "first": 0.89062,
+        "multi": 0.99375,
+        "number": 2.2
+      },
+      "games": {
+        "same": {
+          "correct": 1.462445,
+          "multi": 0.474227,
+          "turns": 10.609375,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.07767,
+          "multi": 0.459085,
+          "turns": 11.265625,
+          "wrong": 0.126214,
+          "neutral": 0.183079,
+          "vet": 14,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.113445,
+          "multi": 0.456583,
+          "turns": 11.15625,
+          "wrong": 0.137255,
+          "neutral": 0.156863,
+          "vet": 9,
+          "forced": 0
+        }
+      }
+    },
+    "ll": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.45,
+        "exact": 0.7,
+        "wrong": 0.15937,
+        "neutral": 0.13437,
+        "vet": 0.00625,
+        "recall": 0.75885,
+        "first": 0.89687,
+        "multi": 0.81875,
+        "number": 1.8625
+      },
+      "games": {
+        "same": {
+          "correct": 1.173349,
+          "multi": 0.224057,
+          "turns": 13.25,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 0.970621,
+          "multi": 0.213559,
+          "turns": 13.828125,
+          "wrong": 0.079096,
+          "neutral": 0.132203,
+          "vet": 7,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.039216,
+          "multi": 0.226716,
+          "turns": 12.75,
+          "wrong": 0.0625,
+          "neutral": 0.102941,
+          "vet": 10,
+          "forced": 0
+        }
+      }
+    },
+    "ll12": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.4375,
+        "exact": 0.675,
+        "wrong": 0.15625,
+        "neutral": 0.15937,
+        "vet": 0.00937,
+        "recall": 0.7526,
+        "first": 0.89687,
+        "multi": 0.83125,
+        "number": 1.88125
+      }
+    },
+    "llbase": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.54375,
+        "exact": 0.6375,
+        "wrong": 0.17188,
+        "neutral": 0.18438,
+        "vet": 0.00625,
+        "recall": 0.73125,
+        "first": 0.89375,
+        "multi": 0.95625,
+        "number": 2.05
+      },
+      "games": {
+        "same": {
+          "correct": 1.259773,
+          "multi": 0.344262,
+          "turns": 12.390625,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.065823,
+          "multi": 0.348101,
+          "turns": 12.34375,
+          "wrong": 0.096203,
+          "neutral": 0.13038,
+          "vet": 7,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.148198,
+          "multi": 0.360481,
+          "turns": 11.703125,
+          "wrong": 0.080107,
+          "neutral": 0.104139,
+          "vet": 7,
+          "forced": 0
+        }
+      }
+    },
+    "llcal": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.54688,
+        "exact": 0.67812,
+        "wrong": 0.15937,
+        "neutral": 0.15625,
+        "vet": 0.00625,
+        "recall": 0.74792,
+        "first": 0.89687,
+        "multi": 0.925,
+        "number": 1.99375
+      },
+      "games": {
+        "same": {
+          "correct": 1.278416,
+          "multi": 0.300128,
+          "turns": 12.234375,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.031175,
+          "multi": 0.298561,
+          "turns": 13.03125,
+          "wrong": 0.088729,
+          "neutral": 0.139089,
+          "vet": 10,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.073232,
+          "multi": 0.308081,
+          "turns": 12.375,
+          "wrong": 0.082071,
+          "neutral": 0.119949,
+          "vet": 8,
+          "forced": 0
+        }
+      }
+    },
+    "llfast": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.44687,
+        "exact": 0.71875,
+        "wrong": 0.125,
+        "neutral": 0.15313,
+        "vet": 0.00313,
+        "recall": 0.76094,
+        "first": 0.91875,
+        "multi": 0.7875,
+        "number": 1.8125
+      },
+      "games": {
+        "same": {
+          "correct": 1.145497,
+          "multi": 0.207852,
+          "turns": 13.53125,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 0.931767,
+          "multi": 0.205817,
+          "turns": 13.96875,
+          "wrong": 0.076063,
+          "neutral": 0.138702,
+          "vet": 14,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 0.995333,
+          "multi": 0.203034,
+          "turns": 13.390625,
+          "wrong": 0.065344,
+          "neutral": 0.115519,
+          "vet": 12,
+          "forced": 0
+        }
+      }
+    },
+    "llhigh": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.43437,
+        "exact": 0.72188,
+        "wrong": 0.15313,
+        "neutral": 0.11875,
+        "vet": 0.00625,
+        "recall": 0.76302,
+        "first": 0.90625,
+        "multi": 0.7875,
+        "number": 1.81875
+      }
+    },
+    "llmatch": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.55,
+        "exact": 0.68437,
+        "wrong": 0.15,
+        "neutral": 0.15625,
+        "vet": 0.00937,
+        "recall": 0.76354,
+        "first": 0.91563,
+        "multi": 0.8875,
+        "number": 1.96875
+      },
+      "games": {
+        "same": {
+          "correct": 1.220588,
+          "multi": 0.265931,
+          "turns": 12.75,
+          "wrong": 0.0,
+          "neutral": 0.001225,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.048694,
+          "multi": 0.264846,
+          "turns": 13.15625,
+          "wrong": 0.073634,
+          "neutral": 0.111639,
+          "vet": 5,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.088832,
+          "multi": 0.280457,
+          "turns": 12.3125,
+          "wrong": 0.062183,
+          "neutral": 0.104061,
+          "vet": 10,
+          "forced": 0
+        }
+      }
+    },
+    "llnative": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.51562,
+        "exact": 0.73125,
+        "wrong": 0.1125,
+        "neutral": 0.14688,
+        "vet": 0.00937,
+        "recall": 0.78281,
+        "first": 0.90625,
+        "multi": 0.83125,
+        "number": 1.89375
+      }
+    },
+    "llpmi": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.43437,
+        "exact": 0.6625,
+        "wrong": 0.18125,
+        "neutral": 0.15,
+        "vet": 0.00625,
+        "recall": 0.74427,
+        "first": 0.8875,
+        "multi": 0.85625,
+        "number": 1.9
+      }
+    },
+    "llpure": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.45312,
+        "exact": 0.70312,
+        "wrong": 0.15313,
+        "neutral": 0.13437,
+        "vet": 0.00937,
+        "recall": 0.76198,
+        "first": 0.91875,
+        "multi": 0.80625,
+        "number": 1.8375
+      }
+    },
+    "llraw": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.425,
+        "exact": 0.7125,
+        "wrong": 0.13125,
+        "neutral": 0.15313,
+        "vet": 0.00313,
+        "recall": 0.77187,
+        "first": 0.90625,
+        "multi": 0.7625,
+        "number": 1.81875
+      }
+    },
+    "llsafe": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.30937,
+        "exact": 0.7875,
+        "wrong": 0.10938,
+        "neutral": 0.10312,
+        "vet": 0.0,
+        "recall": 0.81875,
+        "first": 0.90938,
+        "multi": 0.58125,
+        "number": 1.60625
+      }
+    },
+    "llsoft": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.52812,
+        "exact": 0.6875,
+        "wrong": 0.16875,
+        "neutral": 0.14375,
+        "vet": 0.0,
+        "recall": 0.74948,
+        "first": 0.91875,
+        "multi": 0.86875,
+        "number": 1.93125
+      },
+      "games": {
+        "same": {
+          "correct": 1.195913,
+          "multi": 0.265625,
+          "turns": 13.0,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.013189,
+          "multi": 0.263789,
+          "turns": 13.03125,
+          "wrong": 0.080336,
+          "neutral": 0.1247,
+          "vet": 10,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.058752,
+          "multi": 0.27295,
+          "turns": 12.765625,
+          "wrong": 0.066095,
+          "neutral": 0.115055,
+          "vet": 10,
+          "forced": 0
+        }
+      }
+    },
+    "llstrong": {
+      "family": "completion likelihood",
+      "opening": {
+        "correct": 1.45,
+        "exact": 0.67812,
+        "wrong": 0.15937,
+        "neutral": 0.15313,
+        "vet": 0.00937,
+        "recall": 0.74115,
+        "first": 0.8875,
+        "multi": 0.84375,
+        "number": 1.9
+      }
+    },
+    "meaning": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.54688,
+        "exact": 0.53438,
+        "wrong": 0.22812,
+        "neutral": 0.21875,
+        "vet": 0.01875,
+        "recall": 0.68516,
+        "first": 0.87187,
+        "multi": 0.99375,
+        "number": 2.2625
+      }
+    },
+    "min": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.54688,
+        "exact": 0.5875,
+        "wrong": 0.22187,
+        "neutral": 0.17813,
+        "vet": 0.0125,
+        "recall": 0.69896,
+        "first": 0.87187,
+        "multi": 0.98125,
+        "number": 2.14375
+      },
+      "games": {
+        "same": {
+          "correct": 1.375522,
+          "multi": 0.404729,
+          "turns": 11.234375,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.03877,
+          "multi": 0.398396,
+          "turns": 11.6875,
+          "wrong": 0.113636,
+          "neutral": 0.175134,
+          "vet": 15,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.07762,
+          "multi": 0.389392,
+          "turns": 12.078125,
+          "wrong": 0.108668,
+          "neutral": 0.152652,
+          "vet": 10,
+          "forced": 0
+        }
+      }
+    },
+    "mini": {
+      "family": "scaling",
+      "opening": {
+        "correct": 1.57812,
+        "exact": 0.60625,
+        "wrong": 0.2125,
+        "neutral": 0.17813,
+        "vet": 0.00313,
+        "recall": 0.7151,
+        "first": 0.89375,
+        "multi": 0.9875,
+        "number": 2.15
+      },
+      "games": {
+        "same": {
+          "correct": 1.418208,
+          "multi": 0.465149,
+          "turns": 10.984375,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.159317,
+          "multi": 0.480797,
+          "turns": 10.984375,
+          "wrong": 0.106686,
+          "neutral": 0.150782,
+          "vet": 10,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.206553,
+          "multi": 0.490028,
+          "turns": 10.96875,
+          "wrong": 0.094017,
+          "neutral": 0.141026,
+          "vet": 7,
+          "forced": 0
+        }
+      }
+    },
+    "mix24": {
+      "family": "encoder blend",
+      "opening": {
+        "correct": 1.55,
+        "exact": 0.65938,
+        "wrong": 0.15937,
+        "neutral": 0.16562,
+        "vet": 0.01562,
+        "recall": 0.725,
+        "first": 0.91563,
+        "multi": 0.90625,
+        "number": 1.99375
+      },
+      "games": {
+        "same": {
+          "correct": 1.194478,
+          "multi": 0.32533,
+          "turns": 13.015625,
+          "wrong": 0.0012,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.088123,
+          "multi": 0.328225,
+          "turns": 12.234375,
+          "wrong": 0.08046,
+          "neutral": 0.114943,
+          "vet": 6,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.10493,
+          "multi": 0.337547,
+          "turns": 12.359375,
+          "wrong": 0.064475,
+          "neutral": 0.130215,
+          "vet": 5,
+          "forced": 0
+        }
+      }
+    },
+    "mix48": {
+      "family": "encoder blend",
+      "opening": {
+        "correct": 1.46562,
+        "exact": 0.60625,
+        "wrong": 0.17188,
+        "neutral": 0.2,
+        "vet": 0.02187,
+        "recall": 0.70781,
+        "first": 0.89375,
+        "multi": 0.9,
+        "number": 1.99375
+      },
+      "games": {
+        "same": {
+          "correct": 1.181601,
+          "multi": 0.328554,
+          "turns": 13.078125,
+          "wrong": 0.001195,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.089961,
+          "multi": 0.354628,
+          "turns": 11.984375,
+          "wrong": 0.082138,
+          "neutral": 0.127771,
+          "vet": 8,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.133501,
+          "multi": 0.351385,
+          "turns": 12.40625,
+          "wrong": 0.057935,
+          "neutral": 0.129723,
+          "vet": 4,
+          "forced": 0
+        }
+      }
+    },
+    "mix8": {
+      "family": "encoder blend",
+      "opening": {
+        "correct": 1.47188,
+        "exact": 0.70312,
+        "wrong": 0.13125,
+        "neutral": 0.15,
+        "vet": 0.01562,
+        "recall": 0.76354,
+        "first": 0.90938,
+        "multi": 0.8375,
+        "number": 1.8625
+      },
+      "games": {
+        "same": {
+          "correct": 1.12231,
+          "multi": 0.219706,
+          "turns": 13.796875,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.016279,
+          "multi": 0.230233,
+          "turns": 13.4375,
+          "wrong": 0.068605,
+          "neutral": 0.101163,
+          "vet": 6,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.033105,
+          "multi": 0.237443,
+          "turns": 13.6875,
+          "wrong": 0.055936,
+          "neutral": 0.114155,
+          "vet": 3,
+          "forced": 0
+        }
+      }
+    },
+    "mix96": {
+      "family": "encoder blend",
+      "opening": {
+        "correct": 1.47188,
+        "exact": 0.67812,
+        "wrong": 0.125,
+        "neutral": 0.1875,
+        "vet": 0.00937,
+        "recall": 0.77083,
+        "first": 0.9125,
+        "multi": 0.83125,
+        "number": 1.90625
+      }
+    },
+    "moderate": {
+      "family": "pair ratings",
+      "opening": {
+        "correct": 1.53438,
+        "exact": 0.55937,
+        "wrong": 0.22187,
+        "neutral": 0.20625,
+        "vet": 0.0125,
+        "recall": 0.68073,
+        "first": 0.87187,
+        "multi": 0.99375,
+        "number": 2.18125
+      },
+      "games": {
+        "same": {
+          "correct": 1.495482,
+          "multi": 0.531627,
+          "turns": 10.375,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.125517,
+          "multi": 0.481379,
+          "turns": 11.328125,
+          "wrong": 0.115862,
+          "neutral": 0.162759,
+          "vet": 13,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.233728,
+          "multi": 0.513314,
+          "turns": 10.5625,
+          "wrong": 0.097633,
+          "neutral": 0.136095,
+          "vet": 11,
+          "forced": 0
+        }
+      }
+    },
+    "moderated": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.51562,
+        "exact": 0.58437,
+        "wrong": 0.20312,
+        "neutral": 0.20938,
+        "vet": 0.00313,
+        "recall": 0.6849,
+        "first": 0.86875,
+        "multi": 0.98125,
+        "number": 2.11875
+      }
+    },
+    "mp24": {
+      "family": "encoder blend",
+      "opening": {
+        "correct": 1.29062,
+        "exact": 0.50938,
+        "wrong": 0.22812,
+        "neutral": 0.23438,
+        "vet": 0.02813,
+        "recall": 0.62031,
+        "first": 0.78125,
+        "multi": 0.94375,
+        "number": 2.05
+      }
+    },
+    "mutual": {
+      "family": "generated associations",
+      "opening": {
+        "correct": 1.48438,
+        "exact": 0.52187,
+        "wrong": 0.24375,
+        "neutral": 0.21563,
+        "vet": 0.01875,
+        "recall": 0.66719,
+        "first": 0.84375,
+        "multi": 0.9875,
+        "number": 2.225
+      }
+    },
+    "native": {
+      "family": "bilingual",
+      "opening": {
+        "correct": 1.60312,
+        "exact": 0.56875,
+        "wrong": 0.20625,
+        "neutral": 0.2125,
+        "vet": 0.0125,
+        "recall": 0.6901,
+        "first": 0.90312,
+        "multi": 0.9875,
+        "number": 2.20625
+      },
+      "games": {
+        "same": {
+          "correct": 1.356557,
+          "multi": 0.45765,
+          "turns": 11.4375,
+          "wrong": 0.0,
+          "neutral": 0.001366,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.167151,
+          "multi": 0.491279,
+          "turns": 10.75,
+          "wrong": 0.098837,
+          "neutral": 0.149709,
+          "vet": 9,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.200873,
+          "multi": 0.471616,
+          "turns": 10.734375,
+          "wrong": 0.087336,
+          "neutral": 0.136827,
+          "vet": 11,
+          "forced": 0
+        }
+      }
+    },
+    "pace": {
+      "family": "scaling",
+      "opening": {
+        "correct": 1.59375,
+        "exact": 0.55312,
+        "wrong": 0.2125,
+        "neutral": 0.22812,
+        "vet": 0.00625,
+        "recall": 0.6888,
+        "first": 0.875,
+        "multi": 0.99375,
+        "number": 2.29375
+      }
+    },
+    "pivot": {
+      "family": "bilingual",
+      "opening": {
+        "correct": 1.375,
+        "exact": 0.4375,
+        "wrong": 0.27187,
+        "neutral": 0.26875,
+        "vet": 0.02187,
+        "recall": 0.56719,
+        "first": 0.80625,
+        "multi": 1.0,
+        "number": 2.21875
+      }
+    },
+    "quiet": {
+      "family": "pair ratings",
+      "opening": {
+        "correct": 1.49687,
+        "exact": 0.60313,
+        "wrong": 0.20938,
+        "neutral": 0.18438,
+        "vet": 0.00313,
+        "recall": 0.69896,
+        "first": 0.88438,
+        "multi": 0.9625,
+        "number": 2.04375
+      },
+      "games": {
+        "same": {
+          "correct": 1.357534,
+          "multi": 0.406849,
+          "turns": 11.40625,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.061118,
+          "multi": 0.395319,
+          "turns": 12.015625,
+          "wrong": 0.105332,
+          "neutral": 0.156047,
+          "vet": 14,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.157682,
+          "multi": 0.416442,
+          "turns": 11.59375,
+          "wrong": 0.08221,
+          "neutral": 0.137466,
+          "vet": 8,
+          "forced": 0
+        }
+      }
+    },
+    "rated": {
+      "family": "associations and ratings",
+      "opening": {
+        "correct": 1.55,
+        "exact": 0.55937,
+        "wrong": 0.21875,
+        "neutral": 0.20625,
+        "vet": 0.01562,
+        "recall": 0.68099,
+        "first": 0.87187,
+        "multi": 1.0,
+        "number": 2.18125
+      }
+    },
+    "related": {
+      "family": "generated associations",
+      "opening": {
+        "correct": 1.47188,
+        "exact": 0.52812,
+        "wrong": 0.225,
+        "neutral": 0.225,
+        "vet": 0.02187,
+        "recall": 0.65938,
+        "first": 0.85625,
+        "multi": 0.99375,
+        "number": 2.18125
+      }
+    },
+    "shape": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.54062,
+        "exact": 0.54063,
+        "wrong": 0.21563,
+        "neutral": 0.23438,
+        "vet": 0.00937,
+        "recall": 0.68464,
+        "first": 0.85938,
+        "multi": 1.0,
+        "number": 2.26875
+      }
+    },
+    "shrink": {
+      "family": "encoder blend",
+      "opening": {
+        "correct": 1.4125,
+        "exact": 0.575,
+        "wrong": 0.15,
+        "neutral": 0.24688,
+        "vet": 0.02813,
+        "recall": 0.64427,
+        "first": 0.87187,
+        "multi": 0.9125,
+        "number": 1.9875
+      }
+    },
+    "soft": {
+      "family": "generated associations",
+      "opening": {
+        "correct": 1.50937,
+        "exact": 0.5875,
+        "wrong": 0.19062,
+        "neutral": 0.20625,
+        "vet": 0.01562,
+        "recall": 0.71927,
+        "first": 0.8875,
+        "multi": 0.9375,
+        "number": 2.125
+      },
+      "games": {
+        "same": {
+          "correct": 1.36326,
+          "multi": 0.448895,
+          "turns": 11.3125,
+          "wrong": 0.0,
+          "neutral": 0.001381,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.08011,
+          "multi": 0.466851,
+          "turns": 11.3125,
+          "wrong": 0.129834,
+          "neutral": 0.180939,
+          "vet": 16,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.140252,
+          "multi": 0.474053,
+          "turns": 11.140625,
+          "wrong": 0.105189,
+          "neutral": 0.165498,
+          "vet": 13,
+          "forced": 0
+        }
+      }
+    },
+    "solo": {
+      "family": "generated associations",
+      "opening": {
+        "correct": 1.11875,
+        "exact": 0.28125,
+        "wrong": 0.34687,
+        "neutral": 0.35625,
+        "vet": 0.01562,
+        "recall": 0.46823,
+        "first": 0.67812,
+        "multi": 1.0,
+        "number": 2.4
+      }
+    },
+    "spare": {
+      "family": "associations and ratings",
+      "opening": {
+        "correct": 1.475,
+        "exact": 0.59375,
+        "wrong": 0.19687,
+        "neutral": 0.19375,
+        "vet": 0.01562,
+        "recall": 0.69948,
+        "first": 0.87813,
+        "multi": 0.95,
+        "number": 2.025
+      }
+    },
+    "sparse": {
+      "family": "generated associations",
+      "opening": {
+        "correct": 1.42188,
+        "exact": 0.54375,
+        "wrong": 0.23438,
+        "neutral": 0.20938,
+        "vet": 0.0125,
+        "recall": 0.66927,
+        "first": 0.85625,
+        "multi": 0.96875,
+        "number": 2.05625
+      }
+    },
+    "specific": {
+      "family": "associations and ratings",
+      "opening": {
+        "correct": 1.58438,
+        "exact": 0.58125,
+        "wrong": 0.22187,
+        "neutral": 0.18125,
+        "vet": 0.01562,
+        "recall": 0.68698,
+        "first": 0.88438,
+        "multi": 1.0,
+        "number": 2.1875
+      },
+      "games": {
+        "same": {
+          "correct": 1.52381,
+          "multi": 0.552995,
+          "turns": 10.171875,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.132743,
+          "multi": 0.548673,
+          "turns": 10.59375,
+          "wrong": 0.137168,
+          "neutral": 0.185841,
+          "vet": 16,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.219731,
+          "multi": 0.544096,
+          "turns": 10.453125,
+          "wrong": 0.109118,
+          "neutral": 0.165919,
+          "vet": 8,
+          "forced": 0
+        }
+      }
+    },
+    "speed": {
+      "family": "scaling",
+      "opening": {
+        "correct": 1.5875,
+        "exact": 0.5875,
+        "wrong": 0.19687,
+        "neutral": 0.20938,
+        "vet": 0.00625,
+        "recall": 0.70312,
+        "first": 0.89375,
+        "multi": 0.98125,
+        "number": 2.21875
+      },
+      "games": {
+        "same": {
+          "correct": 1.425072,
+          "multi": 0.5,
+          "turns": 10.84375,
+          "wrong": 0.001441,
+          "neutral": 0.001441,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.134094,
+          "multi": 0.495007,
+          "turns": 10.953125,
+          "wrong": 0.108417,
+          "neutral": 0.17689,
+          "vet": 9,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.248876,
+          "multi": 0.517241,
+          "turns": 10.421875,
+          "wrong": 0.092954,
+          "neutral": 0.13943,
+          "vet": 8,
+          "forced": 0
+        }
+      }
+    },
+    "speed2": {
+      "family": "scaling",
+      "opening": {
+        "correct": 1.61875,
+        "exact": 0.57188,
+        "wrong": 0.20938,
+        "neutral": 0.2125,
+        "vet": 0.00625,
+        "recall": 0.7013,
+        "first": 0.89375,
+        "multi": 1.0,
+        "number": 2.29375
+      },
+      "games": {
+        "same": {
+          "correct": 1.551181,
+          "multi": 0.576378,
+          "turns": 9.921875,
+          "wrong": 0.0,
+          "neutral": 0.00315,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.174743,
+          "multi": 0.553598,
+          "turns": 10.640625,
+          "wrong": 0.123348,
+          "neutral": 0.179148,
+          "vet": 8,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.294852,
+          "multi": 0.595944,
+          "turns": 10.015625,
+          "wrong": 0.102964,
+          "neutral": 0.151326,
+          "vet": 8,
+          "forced": 0
+        }
+      }
+    },
+    "speed3": {
+      "family": "scaling",
+      "opening": {
+        "correct": 1.62813,
+        "exact": 0.55625,
+        "wrong": 0.21875,
+        "neutral": 0.2125,
+        "vet": 0.0125,
+        "recall": 0.69766,
+        "first": 0.89375,
+        "multi": 1.0,
+        "number": 2.33125
+      }
+    },
+    "spell": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.54688,
+        "exact": 0.5625,
+        "wrong": 0.22187,
+        "neutral": 0.19687,
+        "vet": 0.01875,
+        "recall": 0.67604,
+        "first": 0.87813,
+        "multi": 0.99375,
+        "number": 2.175
+      },
+      "games": {
+        "same": {
+          "correct": 1.435786,
+          "multi": 0.457431,
+          "turns": 10.828125,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.063172,
+          "multi": 0.448925,
+          "turns": 11.625,
+          "wrong": 0.119624,
+          "neutral": 0.174731,
+          "vet": 16,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.160584,
+          "multi": 0.481752,
+          "turns": 10.703125,
+          "wrong": 0.094891,
+          "neutral": 0.160584,
+          "vet": 14,
+          "forced": 0
+        }
+      }
+    },
+    "steady": {
+      "family": "pair ratings",
+      "opening": {
+        "correct": 1.53438,
+        "exact": 0.54375,
+        "wrong": 0.2375,
+        "neutral": 0.20312,
+        "vet": 0.01562,
+        "recall": 0.67969,
+        "first": 0.86875,
+        "multi": 1.0,
+        "number": 2.21875
+      },
+      "games": {
+        "same": {
+          "correct": 1.582278,
+          "multi": 0.602848,
+          "turns": 9.875,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.17378,
+          "multi": 0.570122,
+          "turns": 10.25,
+          "wrong": 0.134146,
+          "neutral": 0.175305,
+          "vet": 15,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.265244,
+          "multi": 0.606707,
+          "turns": 10.25,
+          "wrong": 0.115854,
+          "neutral": 0.176829,
+          "vet": 7,
+          "forced": 0
+        }
+      }
+    },
+    "strict": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.55313,
+        "exact": 0.52812,
+        "wrong": 0.2375,
+        "neutral": 0.22187,
+        "vet": 0.0125,
+        "recall": 0.68464,
+        "first": 0.87813,
+        "multi": 1.0,
+        "number": 2.28125
+      },
+      "games": {
+        "same": {
+          "correct": 1.552262,
+          "multi": 0.561622,
+          "turns": 10.015625,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.164521,
+          "multi": 0.530758,
+          "turns": 10.921875,
+          "wrong": 0.118741,
+          "neutral": 0.177396,
+          "vet": 12,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.197917,
+          "multi": 0.556548,
+          "turns": 10.5,
+          "wrong": 0.122024,
+          "neutral": 0.178571,
+          "vet": 11,
+          "forced": 0
+        }
+      }
+    },
+    "strong": {
+      "family": "encoder blend",
+      "opening": {
+        "correct": 1.4875,
+        "exact": 0.60625,
+        "wrong": 0.1625,
+        "neutral": 0.22187,
+        "vet": 0.00937,
+        "recall": 0.70859,
+        "first": 0.8875,
+        "multi": 0.9125,
+        "number": 2.0625
+      }
+    },
+    "swift": {
+      "family": "generated associations",
+      "opening": {
+        "correct": 1.55,
+        "exact": 0.5125,
+        "wrong": 0.23125,
+        "neutral": 0.2375,
+        "vet": 0.01875,
+        "recall": 0.68177,
+        "first": 0.88125,
+        "multi": 1.0,
+        "number": 2.29375
+      },
+      "games": {
+        "same": {
+          "correct": 1.630115,
+          "multi": 0.618658,
+          "turns": 9.546875,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.133041,
+          "multi": 0.616959,
+          "turns": 10.6875,
+          "wrong": 0.159357,
+          "neutral": 0.22807,
+          "vet": 14,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.195008,
+          "multi": 0.628705,
+          "turns": 10.015625,
+          "wrong": 0.135725,
+          "neutral": 0.202808,
+          "vet": 15,
+          "forced": 0
+        }
+      }
+    },
+    "tail": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.5875,
+        "exact": 0.56563,
+        "wrong": 0.2125,
+        "neutral": 0.20625,
+        "vet": 0.01562,
+        "recall": 0.70052,
+        "first": 0.875,
+        "multi": 1.0,
+        "number": 2.24375
+      },
+      "games": {
+        "same": {
+          "correct": 1.491045,
+          "multi": 0.501493,
+          "turns": 10.46875,
+          "wrong": 0.0,
+          "neutral": 0.001493,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.146933,
+          "multi": 0.516405,
+          "turns": 10.953125,
+          "wrong": 0.121255,
+          "neutral": 0.169757,
+          "vet": 12,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.224551,
+          "multi": 0.516467,
+          "turns": 10.4375,
+          "wrong": 0.095808,
+          "neutral": 0.151198,
+          "vet": 9,
+          "forced": 0
+        }
+      }
+    },
+    "text": {
+      "family": "associations and ratings",
+      "opening": {
+        "correct": 1.49375,
+        "exact": 0.5125,
+        "wrong": 0.25312,
+        "neutral": 0.22812,
+        "vet": 0.00625,
+        "recall": 0.65,
+        "first": 0.86562,
+        "multi": 0.99375,
+        "number": 2.20625
+      },
+      "games": {
+        "same": {
+          "correct": 1.515244,
+          "multi": 0.533537,
+          "turns": 10.25,
+          "wrong": 0.0,
+          "neutral": 0.001524,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.097595,
+          "multi": 0.503536,
+          "turns": 11.046875,
+          "wrong": 0.142857,
+          "neutral": 0.188119,
+          "vet": 13,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.180375,
+          "multi": 0.526696,
+          "turns": 10.828125,
+          "wrong": 0.124098,
+          "neutral": 0.151515,
+          "vet": 10,
+          "forced": 0
+        }
+      }
+    },
+    "verify": {
+      "family": "spelling",
+      "opening": {
+        "correct": 1.54688,
+        "exact": 0.53438,
+        "wrong": 0.2375,
+        "neutral": 0.2125,
+        "vet": 0.01562,
+        "recall": 0.68281,
+        "first": 0.86562,
+        "multi": 1.0,
+        "number": 2.275
+      },
+      "games": {
+        "same": {
+          "correct": 1.551402,
+          "multi": 0.571651,
+          "turns": 10.03125,
+          "wrong": 0.0,
+          "neutral": 0.0,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.182203,
+          "multi": 0.521186,
+          "turns": 11.0625,
+          "wrong": 0.115819,
+          "neutral": 0.169492,
+          "vet": 11,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.22427,
+          "multi": 0.569892,
+          "turns": 10.171875,
+          "wrong": 0.122888,
+          "neutral": 0.164363,
+          "vet": 12,
+          "forced": 0
+        }
+      }
+    },
+    "vivid": {
+      "family": "generated associations",
+      "opening": {
+        "correct": 1.49063,
+        "exact": 0.44375,
+        "wrong": 0.28125,
+        "neutral": 0.24688,
+        "vet": 0.02813,
+        "recall": 0.62552,
+        "first": 0.85938,
+        "multi": 1.0,
+        "number": 2.30625
+      },
+      "games": {
+        "same": {
+          "correct": 1.554348,
+          "multi": 0.53882,
+          "turns": 10.0625,
+          "wrong": 0.0,
+          "neutral": 0.001553,
+          "vet": 0,
+          "forced": 0
+        },
+        "qwen": {
+          "correct": 1.042773,
+          "multi": 0.536873,
+          "turns": 10.59375,
+          "wrong": 0.187316,
+          "neutral": 0.193215,
+          "vet": 20,
+          "forced": 0
+        },
+        "labse": {
+          "correct": 1.122781,
+          "multi": 0.566568,
+          "turns": 10.5625,
+          "wrong": 0.156805,
+          "neutral": 0.211538,
+          "vet": 12,
+          "forced": 0
+        }
+      }
+    },
+    "wide": {
+      "family": "encoder blend",
+      "opening": {
+        "correct": 1.53438,
+        "exact": 0.55625,
+        "wrong": 0.1875,
+        "neutral": 0.22812,
+        "vet": 0.02813,
+        "recall": 0.67943,
+        "first": 0.89062,
+        "multi": 0.975,
+        "number": 2.14375
+      }
+    }
+  },
+  "caveat": "Qwen and LaBSE informed selection. Their mean describes a development screen.",
+  "gameArms": 47,
+  "externalChecks": {
+    "wordsim353-italian-rel.txt": {
+      "n": 96,
+      "sha256": "ba439de851b20e21cec999fdc30c7df5379d8e68b9e7f6047bde0589dd477eec",
+      "spearman": {
+        "e5": 0.3668,
+        "speed2": 0.5835,
+        "clean": 0.6293
+      }
+    },
+    "wordsim353-italian.txt": {
+      "n": 145,
+      "sha256": "5369b3c8ffa8d3562eda274c257454fbc5c0e51bb59b54d449cc15dc01eb0410",
+      "spearman": {
+        "e5": 0.406,
+        "speed2": 0.6524,
+        "clean": 0.681
+      }
+    },
+    "simlex-italian.txt": {
+      "n": 278,
+      "sha256": "29f283f71e94a7aee47d060371a6ee7859d26aea99eb93d4a57af1fa5cfa2080",
+      "spearman": {
+        "e5": 0.3167,
+        "speed2": 0.5834,
+        "clean": 0.6325
+      }
+    }
+  },
+  "panel": {
+    "arms": [
+      "e5",
+      "speed2",
+      "clean"
+    ],
+    "boards": 72,
+    "inputs": "b59c8d7287317337bf7cd39e7c3753c39eff8cef46a80a0da8e0916e072a0161",
+    "questions": 184,
+    "results": {
+      "astra": {
+        "clean": {
+          "differences": {
+            "e5": {
+              "badRank": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "complete": [
+                0.472222,
+                0.347222,
+                0.597222
+              ],
+              "correct": [
+                1.0,
+                0.736111,
+                1.263889
+              ],
+              "first": [
+                0.375,
+                0.208333,
+                0.541667
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.055556,
+                0.013889,
+                0.111111
+              ],
+              "neutral": [
+                -0.097222,
+                -0.236111,
+                0.041667
+              ],
+              "number": [
+                0.194444,
+                0.083333,
+                0.305556
+              ],
+              "targetRecall": [
+                0.5,
+                0.386516,
+                0.611111
+              ],
+              "vet": [
+                -0.083333,
+                -0.166667,
+                -0.013889
+              ],
+              "wrong": [
+                -0.291667,
+                -0.430556,
+                -0.152778
+              ]
+            },
+            "speed2": {
+              "badRank": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "complete": [
+                0.097222,
+                -0.013889,
+                0.208333
+              ],
+              "correct": [
+                0.166667,
+                -0.013889,
+                0.347222
+              ],
+              "first": [
+                0.013889,
+                -0.083333,
+                0.111111
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "neutral": [
+                -0.027778,
+                -0.125,
+                0.069444
+              ],
+              "number": [
+                0.013889,
+                -0.083333,
+                0.097222
+              ],
+              "targetRecall": [
+                0.099537,
+                0.018519,
+                0.18287
+              ],
+              "vet": [
+                -0.041667,
+                -0.097222,
+                0.0
+              ],
+              "wrong": [
+                -0.027778,
+                -0.111111,
+                0.055556
+              ]
+            }
+          },
+          "scores": {
+            "badRank": 0.0,
+            "complete": 0.583333,
+            "correct": 1.541667,
+            "first": 0.819444,
+            "invalid": 0.0,
+            "multi": 1.0,
+            "neutral": 0.194444,
+            "number": 2.166667,
+            "targetRecall": 0.678241,
+            "vet": 0.013889,
+            "wrong": 0.208333
+          }
+        },
+        "e5": {
+          "differences": {
+            "clean": {
+              "badRank": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "complete": [
+                -0.472222,
+                -0.597222,
+                -0.347222
+              ],
+              "correct": [
+                -1.0,
+                -1.263889,
+                -0.736111
+              ],
+              "first": [
+                -0.375,
+                -0.541667,
+                -0.208333
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                -0.055556,
+                -0.111111,
+                -0.013889
+              ],
+              "neutral": [
+                0.097222,
+                -0.041667,
+                0.236111
+              ],
+              "number": [
+                -0.194444,
+                -0.305556,
+                -0.083333
+              ],
+              "targetRecall": [
+                -0.5,
+                -0.611111,
+                -0.386516
+              ],
+              "vet": [
+                0.083333,
+                0.013889,
+                0.166667
+              ],
+              "wrong": [
+                0.291667,
+                0.152778,
+                0.430556
+              ]
+            },
+            "speed2": {
+              "badRank": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "complete": [
+                -0.375,
+                -0.5,
+                -0.25
+              ],
+              "correct": [
+                -0.833333,
+                -1.083333,
+                -0.583333
+              ],
+              "first": [
+                -0.361111,
+                -0.513889,
+                -0.208333
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                -0.055556,
+                -0.111111,
+                -0.013889
+              ],
+              "neutral": [
+                0.069444,
+                -0.083333,
+                0.208681
+              ],
+              "number": [
+                -0.180556,
+                -0.291667,
+                -0.083333
+              ],
+              "targetRecall": [
+                -0.400463,
+                -0.513889,
+                -0.287037
+              ],
+              "vet": [
+                0.041667,
+                -0.041667,
+                0.138889
+              ],
+              "wrong": [
+                0.263889,
+                0.111111,
+                0.416667
+              ]
+            }
+          },
+          "scores": {
+            "badRank": 0.0,
+            "complete": 0.111111,
+            "correct": 0.541667,
+            "first": 0.444444,
+            "invalid": 0.0,
+            "multi": 0.944444,
+            "neutral": 0.291667,
+            "number": 1.972222,
+            "targetRecall": 0.178241,
+            "vet": 0.097222,
+            "wrong": 0.5
+          }
+        },
+        "speed2": {
+          "differences": {
+            "clean": {
+              "badRank": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "complete": [
+                -0.097222,
+                -0.208333,
+                0.013889
+              ],
+              "correct": [
+                -0.166667,
+                -0.347222,
+                0.013889
+              ],
+              "first": [
+                -0.013889,
+                -0.111111,
+                0.083333
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "neutral": [
+                0.027778,
+                -0.069444,
+                0.125
+              ],
+              "number": [
+                -0.013889,
+                -0.097222,
+                0.083333
+              ],
+              "targetRecall": [
+                -0.099537,
+                -0.18287,
+                -0.018519
+              ],
+              "vet": [
+                0.041667,
+                0.0,
+                0.097222
+              ],
+              "wrong": [
+                0.027778,
+                -0.055556,
+                0.111111
+              ]
+            },
+            "e5": {
+              "badRank": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "complete": [
+                0.375,
+                0.25,
+                0.5
+              ],
+              "correct": [
+                0.833333,
+                0.583333,
+                1.083333
+              ],
+              "first": [
+                0.361111,
+                0.208333,
+                0.513889
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.055556,
+                0.013889,
+                0.111111
+              ],
+              "neutral": [
+                -0.069444,
+                -0.208681,
+                0.083333
+              ],
+              "number": [
+                0.180556,
+                0.083333,
+                0.291667
+              ],
+              "targetRecall": [
+                0.400463,
+                0.287037,
+                0.513889
+              ],
+              "vet": [
+                -0.041667,
+                -0.138889,
+                0.041667
+              ],
+              "wrong": [
+                -0.263889,
+                -0.416667,
+                -0.111111
+              ]
+            }
+          },
+          "scores": {
+            "badRank": 0.0,
+            "complete": 0.486111,
+            "correct": 1.375,
+            "first": 0.805556,
+            "invalid": 0.0,
+            "multi": 1.0,
+            "neutral": 0.222222,
+            "number": 2.152778,
+            "targetRecall": 0.578704,
+            "vet": 0.055556,
+            "wrong": 0.236111
+          }
+        }
+      },
+      "mean": {
+        "clean": {
+          "differences": {
+            "e5": {
+              "badRank": [
+                -0.018519,
+                -0.037037,
+                -0.00463
+              ],
+              "complete": [
+                0.439815,
+                0.324074,
+                0.555556
+              ],
+              "correct": [
+                1.0,
+                0.74537,
+                1.25463
+              ],
+              "first": [
+                0.416667,
+                0.273148,
+                0.560185
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.055556,
+                0.013889,
+                0.111111
+              ],
+              "neutral": [
+                -0.083333,
+                -0.208333,
+                0.041667
+              ],
+              "number": [
+                0.194444,
+                0.083333,
+                0.305556
+              ],
+              "targetRecall": [
+                0.49537,
+                0.396605,
+                0.594155
+              ],
+              "vet": [
+                -0.092593,
+                -0.171296,
+                -0.023148
+              ],
+              "wrong": [
+                -0.24537,
+                -0.365741,
+                -0.12037
+              ]
+            },
+            "speed2": {
+              "badRank": [
+                -0.00463,
+                -0.013889,
+                0.0
+              ],
+              "complete": [
+                0.078704,
+                -0.018519,
+                0.175926
+              ],
+              "correct": [
+                0.157407,
+                -0.013889,
+                0.333333
+              ],
+              "first": [
+                0.032407,
+                -0.055556,
+                0.125
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "neutral": [
+                -0.018519,
+                -0.106481,
+                0.064931
+              ],
+              "number": [
+                0.013889,
+                -0.083333,
+                0.097222
+              ],
+              "targetRecall": [
+                0.092593,
+                0.023148,
+                0.165914
+              ],
+              "vet": [
+                -0.037037,
+                -0.083333,
+                0.0
+              ],
+              "wrong": [
+                -0.018519,
+                -0.097222,
+                0.055556
+              ]
+            }
+          },
+          "scores": {
+            "badRank": 0.00463,
+            "complete": 0.601852,
+            "correct": 1.560185,
+            "first": 0.824074,
+            "invalid": 0.0,
+            "multi": 1.0,
+            "neutral": 0.199074,
+            "number": 2.166667,
+            "targetRecall": 0.67284,
+            "vet": 0.013889,
+            "wrong": 0.180556
+          }
+        },
+        "e5": {
+          "differences": {
+            "clean": {
+              "badRank": [
+                0.018519,
+                0.00463,
+                0.037037
+              ],
+              "complete": [
+                -0.439815,
+                -0.555556,
+                -0.324074
+              ],
+              "correct": [
+                -1.0,
+                -1.25463,
+                -0.74537
+              ],
+              "first": [
+                -0.416667,
+                -0.560185,
+                -0.273148
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                -0.055556,
+                -0.111111,
+                -0.013889
+              ],
+              "neutral": [
+                0.083333,
+                -0.041667,
+                0.208333
+              ],
+              "number": [
+                -0.194444,
+                -0.305556,
+                -0.083333
+              ],
+              "targetRecall": [
+                -0.49537,
+                -0.594155,
+                -0.396605
+              ],
+              "vet": [
+                0.092593,
+                0.023148,
+                0.171296
+              ],
+              "wrong": [
+                0.24537,
+                0.12037,
+                0.365741
+              ]
+            },
+            "speed2": {
+              "badRank": [
+                0.013889,
+                -0.00463,
+                0.037037
+              ],
+              "complete": [
+                -0.361111,
+                -0.481481,
+                -0.240741
+              ],
+              "correct": [
+                -0.842593,
+                -1.092593,
+                -0.592593
+              ],
+              "first": [
+                -0.384259,
+                -0.518519,
+                -0.25
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                -0.055556,
+                -0.111111,
+                -0.013889
+              ],
+              "neutral": [
+                0.064815,
+                -0.060185,
+                0.185185
+              ],
+              "number": [
+                -0.180556,
+                -0.291667,
+                -0.083333
+              ],
+              "targetRecall": [
+                -0.402778,
+                -0.510031,
+                -0.296296
+              ],
+              "vet": [
+                0.055556,
+                -0.032407,
+                0.143519
+              ],
+              "wrong": [
+                0.226852,
+                0.097222,
+                0.356481
+              ]
+            }
+          },
+          "scores": {
+            "badRank": 0.023148,
+            "complete": 0.162037,
+            "correct": 0.560185,
+            "first": 0.407407,
+            "invalid": 0.0,
+            "multi": 0.944444,
+            "neutral": 0.282407,
+            "number": 1.972222,
+            "targetRecall": 0.177469,
+            "vet": 0.106481,
+            "wrong": 0.425926
+          }
+        },
+        "speed2": {
+          "differences": {
+            "clean": {
+              "badRank": [
+                0.00463,
+                0.0,
+                0.013889
+              ],
+              "complete": [
+                -0.078704,
+                -0.175926,
+                0.018519
+              ],
+              "correct": [
+                -0.157407,
+                -0.333333,
+                0.013889
+              ],
+              "first": [
+                -0.032407,
+                -0.125,
+                0.055556
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "neutral": [
+                0.018519,
+                -0.064931,
+                0.106481
+              ],
+              "number": [
+                -0.013889,
+                -0.097222,
+                0.083333
+              ],
+              "targetRecall": [
+                -0.092593,
+                -0.165914,
+                -0.023148
+              ],
+              "vet": [
+                0.037037,
+                0.0,
+                0.083333
+              ],
+              "wrong": [
+                0.018519,
+                -0.055556,
+                0.097222
+              ]
+            },
+            "e5": {
+              "badRank": [
+                -0.013889,
+                -0.037037,
+                0.00463
+              ],
+              "complete": [
+                0.361111,
+                0.240741,
+                0.481481
+              ],
+              "correct": [
+                0.842593,
+                0.592593,
+                1.092593
+              ],
+              "first": [
+                0.384259,
+                0.25,
+                0.518519
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.055556,
+                0.013889,
+                0.111111
+              ],
+              "neutral": [
+                -0.064815,
+                -0.185185,
+                0.060185
+              ],
+              "number": [
+                0.180556,
+                0.083333,
+                0.291667
+              ],
+              "targetRecall": [
+                0.402778,
+                0.296296,
+                0.510031
+              ],
+              "vet": [
+                -0.055556,
+                -0.143519,
+                0.032407
+              ],
+              "wrong": [
+                -0.226852,
+                -0.356481,
+                -0.097222
+              ]
+            }
+          },
+          "scores": {
+            "badRank": 0.009259,
+            "complete": 0.523148,
+            "correct": 1.402778,
+            "first": 0.791667,
+            "invalid": 0.0,
+            "multi": 1.0,
+            "neutral": 0.217593,
+            "number": 2.152778,
+            "targetRecall": 0.580247,
+            "vet": 0.050926,
+            "wrong": 0.199074
+          }
+        }
+      },
+      "sol": {
+        "clean": {
+          "differences": {
+            "e5": {
+              "badRank": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "complete": [
+                0.430556,
+                0.305556,
+                0.555556
+              ],
+              "correct": [
+                0.986111,
+                0.708333,
+                1.277778
+              ],
+              "first": [
+                0.416667,
+                0.263889,
+                0.569444
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.055556,
+                0.013889,
+                0.111111
+              ],
+              "neutral": [
+                -0.069444,
+                -0.222222,
+                0.083333
+              ],
+              "number": [
+                0.194444,
+                0.083333,
+                0.305556
+              ],
+              "targetRecall": [
+                0.49537,
+                0.393519,
+                0.597222
+              ],
+              "vet": [
+                -0.097222,
+                -0.180556,
+                -0.027778
+              ],
+              "wrong": [
+                -0.263889,
+                -0.416667,
+                -0.111111
+              ]
+            },
+            "speed2": {
+              "badRank": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "complete": [
+                0.083333,
+                -0.027778,
+                0.194444
+              ],
+              "correct": [
+                0.152778,
+                -0.041667,
+                0.347222
+              ],
+              "first": [
+                0.013889,
+                -0.083333,
+                0.111111
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "neutral": [
+                -0.027778,
+                -0.138889,
+                0.083333
+              ],
+              "number": [
+                0.013889,
+                -0.083333,
+                0.097222
+              ],
+              "targetRecall": [
+                0.076389,
+                0.00463,
+                0.150463
+              ],
+              "vet": [
+                -0.041667,
+                -0.097222,
+                0.0
+              ],
+              "wrong": [
+                -0.013889,
+                -0.097222,
+                0.069444
+              ]
+            }
+          },
+          "scores": {
+            "badRank": 0.0,
+            "complete": 0.597222,
+            "correct": 1.555556,
+            "first": 0.819444,
+            "invalid": 0.0,
+            "multi": 1.0,
+            "neutral": 0.222222,
+            "number": 2.166667,
+            "targetRecall": 0.652778,
+            "vet": 0.013889,
+            "wrong": 0.166667
+          }
+        },
+        "e5": {
+          "differences": {
+            "clean": {
+              "badRank": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "complete": [
+                -0.430556,
+                -0.555556,
+                -0.305556
+              ],
+              "correct": [
+                -0.986111,
+                -1.277778,
+                -0.708333
+              ],
+              "first": [
+                -0.416667,
+                -0.569444,
+                -0.263889
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                -0.055556,
+                -0.111111,
+                -0.013889
+              ],
+              "neutral": [
+                0.069444,
+                -0.083333,
+                0.222222
+              ],
+              "number": [
+                -0.194444,
+                -0.305556,
+                -0.083333
+              ],
+              "targetRecall": [
+                -0.49537,
+                -0.597222,
+                -0.393519
+              ],
+              "vet": [
+                0.097222,
+                0.027778,
+                0.180556
+              ],
+              "wrong": [
+                0.263889,
+                0.111111,
+                0.416667
+              ]
+            },
+            "speed2": {
+              "badRank": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "complete": [
+                -0.347222,
+                -0.486111,
+                -0.208333
+              ],
+              "correct": [
+                -0.833333,
+                -1.111111,
+                -0.569444
+              ],
+              "first": [
+                -0.402778,
+                -0.541667,
+                -0.263889
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                -0.055556,
+                -0.111111,
+                -0.013889
+              ],
+              "neutral": [
+                0.041667,
+                -0.097222,
+                0.180556
+              ],
+              "number": [
+                -0.180556,
+                -0.291667,
+                -0.083333
+              ],
+              "targetRecall": [
+                -0.418981,
+                -0.530093,
+                -0.305556
+              ],
+              "vet": [
+                0.055556,
+                -0.041667,
+                0.152778
+              ],
+              "wrong": [
+                0.25,
+                0.097222,
+                0.388889
+              ]
+            }
+          },
+          "scores": {
+            "badRank": 0.0,
+            "complete": 0.166667,
+            "correct": 0.569444,
+            "first": 0.402778,
+            "invalid": 0.0,
+            "multi": 0.944444,
+            "neutral": 0.291667,
+            "number": 1.972222,
+            "targetRecall": 0.157407,
+            "vet": 0.111111,
+            "wrong": 0.430556
+          }
+        },
+        "speed2": {
+          "differences": {
+            "clean": {
+              "badRank": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "complete": [
+                -0.083333,
+                -0.194444,
+                0.027778
+              ],
+              "correct": [
+                -0.152778,
+                -0.347222,
+                0.041667
+              ],
+              "first": [
+                -0.013889,
+                -0.111111,
+                0.083333
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "neutral": [
+                0.027778,
+                -0.083333,
+                0.138889
+              ],
+              "number": [
+                -0.013889,
+                -0.097222,
+                0.083333
+              ],
+              "targetRecall": [
+                -0.076389,
+                -0.150463,
+                -0.00463
+              ],
+              "vet": [
+                0.041667,
+                0.0,
+                0.097222
+              ],
+              "wrong": [
+                0.013889,
+                -0.069444,
+                0.097222
+              ]
+            },
+            "e5": {
+              "badRank": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "complete": [
+                0.347222,
+                0.208333,
+                0.486111
+              ],
+              "correct": [
+                0.833333,
+                0.569444,
+                1.111111
+              ],
+              "first": [
+                0.402778,
+                0.263889,
+                0.541667
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.055556,
+                0.013889,
+                0.111111
+              ],
+              "neutral": [
+                -0.041667,
+                -0.180556,
+                0.097222
+              ],
+              "number": [
+                0.180556,
+                0.083333,
+                0.291667
+              ],
+              "targetRecall": [
+                0.418981,
+                0.305556,
+                0.530093
+              ],
+              "vet": [
+                -0.055556,
+                -0.152778,
+                0.041667
+              ],
+              "wrong": [
+                -0.25,
+                -0.388889,
+                -0.097222
+              ]
+            }
+          },
+          "scores": {
+            "badRank": 0.0,
+            "complete": 0.513889,
+            "correct": 1.402778,
+            "first": 0.805556,
+            "invalid": 0.0,
+            "multi": 1.0,
+            "neutral": 0.25,
+            "number": 2.152778,
+            "targetRecall": 0.576389,
+            "vet": 0.055556,
+            "wrong": 0.180556
+          }
+        }
+      },
+      "terra": {
+        "clean": {
+          "differences": {
+            "e5": {
+              "badRank": [
+                -0.055556,
+                -0.111111,
+                -0.013889
+              ],
+              "complete": [
+                0.416667,
+                0.277778,
+                0.555556
+              ],
+              "correct": [
+                1.013889,
+                0.736111,
+                1.291667
+              ],
+              "first": [
+                0.458333,
+                0.319444,
+                0.597222
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.055556,
+                0.013889,
+                0.111111
+              ],
+              "neutral": [
+                -0.083333,
+                -0.222222,
+                0.055556
+              ],
+              "number": [
+                0.194444,
+                0.083333,
+                0.305556
+              ],
+              "targetRecall": [
+                0.490741,
+                0.386574,
+                0.592593
+              ],
+              "vet": [
+                -0.097222,
+                -0.180556,
+                -0.027778
+              ],
+              "wrong": [
+                -0.180556,
+                -0.319444,
+                -0.055556
+              ]
+            },
+            "speed2": {
+              "badRank": [
+                -0.013889,
+                -0.041667,
+                0.0
+              ],
+              "complete": [
+                0.055556,
+                -0.055556,
+                0.166667
+              ],
+              "correct": [
+                0.152778,
+                -0.027778,
+                0.333333
+              ],
+              "first": [
+                0.069444,
+                -0.027778,
+                0.166667
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "neutral": [
+                0.0,
+                -0.083333,
+                0.083333
+              ],
+              "number": [
+                0.013889,
+                -0.083333,
+                0.097222
+              ],
+              "targetRecall": [
+                0.101852,
+                0.030093,
+                0.178241
+              ],
+              "vet": [
+                -0.027778,
+                -0.069444,
+                0.0
+              ],
+              "wrong": [
+                -0.013889,
+                -0.097222,
+                0.069444
+              ]
+            }
+          },
+          "scores": {
+            "badRank": 0.013889,
+            "complete": 0.625,
+            "correct": 1.583333,
+            "first": 0.833333,
+            "invalid": 0.0,
+            "multi": 1.0,
+            "neutral": 0.180556,
+            "number": 2.166667,
+            "targetRecall": 0.6875,
+            "vet": 0.013889,
+            "wrong": 0.166667
+          }
+        },
+        "e5": {
+          "differences": {
+            "clean": {
+              "badRank": [
+                0.055556,
+                0.013889,
+                0.111111
+              ],
+              "complete": [
+                -0.416667,
+                -0.555556,
+                -0.277778
+              ],
+              "correct": [
+                -1.013889,
+                -1.291667,
+                -0.736111
+              ],
+              "first": [
+                -0.458333,
+                -0.597222,
+                -0.319444
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                -0.055556,
+                -0.111111,
+                -0.013889
+              ],
+              "neutral": [
+                0.083333,
+                -0.055556,
+                0.222222
+              ],
+              "number": [
+                -0.194444,
+                -0.305556,
+                -0.083333
+              ],
+              "targetRecall": [
+                -0.490741,
+                -0.592593,
+                -0.386574
+              ],
+              "vet": [
+                0.097222,
+                0.027778,
+                0.180556
+              ],
+              "wrong": [
+                0.180556,
+                0.055556,
+                0.319444
+              ]
+            },
+            "speed2": {
+              "badRank": [
+                0.041667,
+                -0.013889,
+                0.111111
+              ],
+              "complete": [
+                -0.361111,
+                -0.486111,
+                -0.236111
+              ],
+              "correct": [
+                -0.861111,
+                -1.125,
+                -0.583333
+              ],
+              "first": [
+                -0.388889,
+                -0.541667,
+                -0.236111
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                -0.055556,
+                -0.111111,
+                -0.013889
+              ],
+              "neutral": [
+                0.083333,
+                -0.055556,
+                0.222222
+              ],
+              "number": [
+                -0.180556,
+                -0.291667,
+                -0.083333
+              ],
+              "targetRecall": [
+                -0.388889,
+                -0.497685,
+                -0.282407
+              ],
+              "vet": [
+                0.069444,
+                -0.013889,
+                0.166667
+              ],
+              "wrong": [
+                0.166667,
+                0.027778,
+                0.305556
+              ]
+            }
+          },
+          "scores": {
+            "badRank": 0.069444,
+            "complete": 0.208333,
+            "correct": 0.569444,
+            "first": 0.375,
+            "invalid": 0.0,
+            "multi": 0.944444,
+            "neutral": 0.263889,
+            "number": 1.972222,
+            "targetRecall": 0.196759,
+            "vet": 0.111111,
+            "wrong": 0.347222
+          }
+        },
+        "speed2": {
+          "differences": {
+            "clean": {
+              "badRank": [
+                0.013889,
+                0.0,
+                0.041667
+              ],
+              "complete": [
+                -0.055556,
+                -0.166667,
+                0.055556
+              ],
+              "correct": [
+                -0.152778,
+                -0.333333,
+                0.027778
+              ],
+              "first": [
+                -0.069444,
+                -0.166667,
+                0.027778
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "neutral": [
+                0.0,
+                -0.083333,
+                0.083333
+              ],
+              "number": [
+                -0.013889,
+                -0.097222,
+                0.083333
+              ],
+              "targetRecall": [
+                -0.101852,
+                -0.178241,
+                -0.030093
+              ],
+              "vet": [
+                0.027778,
+                0.0,
+                0.069444
+              ],
+              "wrong": [
+                0.013889,
+                -0.069444,
+                0.097222
+              ]
+            },
+            "e5": {
+              "badRank": [
+                -0.041667,
+                -0.111111,
+                0.013889
+              ],
+              "complete": [
+                0.361111,
+                0.236111,
+                0.486111
+              ],
+              "correct": [
+                0.861111,
+                0.583333,
+                1.125
+              ],
+              "first": [
+                0.388889,
+                0.236111,
+                0.541667
+              ],
+              "invalid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "multi": [
+                0.055556,
+                0.013889,
+                0.111111
+              ],
+              "neutral": [
+                -0.083333,
+                -0.222222,
+                0.055556
+              ],
+              "number": [
+                0.180556,
+                0.083333,
+                0.291667
+              ],
+              "targetRecall": [
+                0.388889,
+                0.282407,
+                0.497685
+              ],
+              "vet": [
+                -0.069444,
+                -0.166667,
+                0.013889
+              ],
+              "wrong": [
+                -0.166667,
+                -0.305556,
+                -0.027778
+              ]
+            }
+          },
+          "scores": {
+            "badRank": 0.027778,
+            "complete": 0.569444,
+            "correct": 1.430556,
+            "first": 0.763889,
+            "invalid": 0.0,
+            "multi": 1.0,
+            "neutral": 0.180556,
+            "number": 2.152778,
+            "targetRecall": 0.585648,
+            "vet": 0.041667,
+            "wrong": 0.180556
+          }
+        }
+      }
+    },
+    "seed": 22401
+  }
+}

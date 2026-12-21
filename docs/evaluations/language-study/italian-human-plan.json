@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-21",
+  "scope": "Supplementary Italian response test. Run only on the already selected Italian table and E5. Never fit the table, select a recipe or adjust thresholds on these responses.",
+  "source": "https://doi.org/10.17605/OSF.IO/XZCBG",
+  "article": "https://doi.org/10.5334/jopd.140",
+  "download": "https://osf.io/download/m7xb9/",
+  "sha256": "3667aac25a6c1e1eebbce36217dad307b114b579f00a4b978672c1776d1f4d32",
+  "population": "All participants in the cleaned Italian-language file. Keep all completed responses, including bilingual participants. Count the first column of responses by association number separately. No spelling correction or translation.",
+  "eligible": "All 62 stimulus columns excluding the two blank columns. Lowercase and NFC-normalize. Condition on exact matches to the 800 Italian cards for which the stimulus would be legal. Exclude empty and NA responses. Keep out-of-bank stimuli.",
+  "primary": "Fraction of eligible responses among the ten highest-ranked legal cards, averaged first over responses for a given stimulus and then equally across stimuli with at least one match.",
+  "secondary": "First responses alone. Reciprocal rank. Chance that a response would outrank 24 uniformly sampled legal distractors without replacement. This last number is an analytical extrapolation, not observed play.",
+  "uncertainty": "10,000 paired stimulus bootstrap draws, seed 20261221. Conditional on the participants. No claim about player variation or games."
+}

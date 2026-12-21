@@ -1,0 +1,39 @@
+{
+  "name": "clean30",
+  "sha256": "bdcd653e664759614b82e46e4d5ae037cf7d356bc58349646e265561da11154b",
+  "recipe": "clean",
+  "reason": "Both finalists improved transfers and self-play versus E5. Clean had higher blind opening scores with all three listeners, fewer Vet hits in that panel and stronger Italian meaning contrasts. Speed2 had fewer Vet losses with the development Qwen encoder. Test Clean alone on reserved boards.",
+  "frozenAt": "2026-12-21T15:44:05.182405+00:00",
+  "settings": {
+    "version": 1,
+    "width": 24,
+    "blend": 0.84,
+    "tail": 0.34,
+    "scale": 1.7
+  },
+  "development": "cb632f2302c8f9141d2efd30da6ac5aac2a981688a1cf773dc667d835a4feacb",
+  "protocol": "0f70bef4eb968b7f9ee4609a48e777a64c0f1b0b746e9f3a5c030f844635dbd2",
+  "scripts": {
+    "italian-links.py": "93de8d5421487e3d997c8e17d706337b5a4a76cb5626f4abc6944a682b07ff2b",
+    "italian-extend.py": "ad95dfd6007923b0525a4ebc55951054112678610e3ae7305981fb11c9bbea73",
+    "italian-games.mjs": "e80b9f1d2ccebba36dce25a0c407317ea7eb0fbced8ae7843b42dfb3bd4a62c0",
+    "italian-runtime.mjs": "56cdc5b23dd4d7d7b171fb32e501dba2d6938d5ba38ae9af761d219869a4da5e",
+    "italian-check.py": "04a6950100936835048af19cf0c4ebea22d3f929e0ff3b9c78f9d195dd2164d6",
+    "italian-typed.mjs": "6eb709691295d20b06da0a058dec8d6aa363a26c08782895a1a1ebb9088a6013",
+    "italian-results.py": "3650995a30f14d0c6d2267c746d47baf3d76c8fc1dbe8e34918a16afa7514d1e",
+    "italian-cues.tsv": "92b09ac0012f19629e723540c292d95e9f583055a646abc8e7ec1b08e9c45a38"
+  },
+  "inputs": {
+    "matrix-e5.bin": "5ce9e0583dfd6a7b2dd835ae657edee035d0d52ff89b07b3f0e17d6d18398059",
+    "matrix-bge3.bin": "fdfc611867ea4937140343cbc559a5f2780cf9d4f23782f966f4d1ac30054daa",
+    "matrix-qwen.bin": "222690c4e06a17c8d9b4aa6b64d464d1d5b5cdcd77a9fda10fe9340270277e64",
+    "matrix-labse.bin": "b832a28d94217def74029dcf16c5b2ebba65c29be934d872fadf6fd78c336348",
+    "matrix-gemma.bin": "0b9a7baea19e7ef2a7164ad26a1f4956472a224cd6b7d1e2766cd8f331f8e2b3",
+    "matrix-mpnet.bin": "8c217e4f338f00d5f38fcb1b74be8d2ee2bf691050c5d876ee9cad1dc9f46188",
+    "matrix-gemma-en.bin": "5746c13ccf289c8662f6462aae8f505430117824bfe41987d8b33ffcf6c6533b",
+    "matrix-mpnet-en.bin": "d584a3828873b46305193a736f6af587072343dcc07bf4c6983e0a7ce8e33b9d",
+    "translation.json": "85ff875001c46650cde49a0c10fa59bac271fd594ad23381213551ff2a30a797",
+    "associates.json": "1bacf1be367365cc32f08dfe9853dab791f94c36f07636efeee07731b65b06f6",
+    "grade.npz": "dafac52dcb958517cc3919f6884452cffe2933041bc1ca4b4c1590841354004b"
+  }
+}

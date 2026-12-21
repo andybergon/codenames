@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gpt-6.2-sol versus Four and Combined + SWOW</title>
+  <style>
+    :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; background: Canvas; color: CanvasText; }
+    body { margin: 0; padding: 24px; }
+    main { max-width: 1200px; margin: 0 auto; }
+    h1 { margin: 0 0 16px; font-size: clamp(1.5rem, 3vw, 2.25rem); }
+    h2 { margin-top: 28px; font-size: 1.2rem; }
+    p { max-width: 78ch; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, CanvasText 18%, transparent); text-align: left; vertical-align: top; }
+    thead th { font-weight: 650; white-space: nowrap; }
+    tbody th { font-weight: 550; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { overflow-wrap: anywhere; }
+    pre { overflow-x: auto; padding: 12px; background: color-mix(in srgb, CanvasText 7%, Canvas); border-radius: 8px; }
+    .decision { border-left: 4px solid LinkText; padding-left: 14px; margin: 16px 0 20px; }
+    .level-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+    .level-button { border: 1px solid color-mix(in srgb, CanvasText 28%, transparent); border-radius: 999px; background: Canvas; color: CanvasText; padding: 7px 11px; font: inherit; cursor: pointer; }
+    .level-button[aria-pressed="true"] { border-color: Highlight; background: Highlight; color: HighlightText; }
+    .level-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .level-preview p { margin: 0; }
+    .level-preview span { display: block; margin-top: 3px; }
+    .level-plan-row.is-selected { background: color-mix(in srgb, Highlight 12%, transparent); }
+    .plan-warning { display: block; margin-top: 4px; color: light-dark(#8a5200, #ffd18a); font-weight: 650; }
+    .level-placeholder { color: color-mix(in srgb, CanvasText 56%, transparent); white-space: nowrap; }
+    .metric-label { display: inline-flex; align-items: center; gap: 6px; }
+    .metric-info { width: 1.3rem; height: 1.3rem; border: 1px solid color-mix(in srgb, CanvasText 35%, transparent); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 0.78rem; line-height: 1; cursor: help; padding: 0; }
+    .metric-info:hover, .metric-info:focus-visible, .metric-info[aria-expanded="true"] { background: Highlight; color: HighlightText; border-color: Highlight; }
+    .metric-tooltip { position: fixed; z-index: 1000; max-width: min(320px, calc(100vw - 16px)); padding: 9px 11px; border-radius: 7px; background: CanvasText; color: Canvas; box-shadow: 0 6px 24px color-mix(in srgb, CanvasText 24%, transparent); font-size: 0.86rem; line-height: 1.4; }
+    .delta-benefit { background: light-dark(#e7f6eb, #12371f); color: light-dark(#125c2a, #a8e6b8); }
+    .delta-harm { background: light-dark(#fdebea, #451b1b); color: light-dark(#9f2424, #ffb4b0); }
+    .delta-value, .delta-meaning { display: block; white-space: nowrap; }
+    .delta-meaning { margin-top: 2px; font-size: 0.72rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.03em; }
+    .status { white-space: nowrap; }
+    details { border-top: 1px solid color-mix(in srgb, CanvasText 18%, transparent); padding-top: 12px; margin-top: 18px; }
+    summary { cursor: pointer; font-weight: 650; }
+    @media (max-width: 600px) { body { padding: 14px; } th, td { padding: 8px; } .level-preview { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main id="benchmark-report">
+  <h1>gpt-6.2-sol versus Four and Combined + SWOW</h1>
+  <div class="table-wrap">
+    <table aria-label="Benchmark decision summary">
+      <thead><tr><th>🧾 Run</th><th>🧪 Level</th><th>🔬 Factor</th><th>🚦 Status</th><th>💵 Estimate</th><th>💳 Actual</th></tr></thead>
+      <tbody><tr><td>2026-12-21-treats-en-sol</td><td>2 · Screen</td><td>Play decision engine</td><td>complete</td><td>$0</td><td>$0</td></tr></tbody>
+    </table>
+  </div>
+  <div class="decision"><p>Target recall changed by -0.3 points on Cultural Codes and +4.6 on the first Strategy triples. Listener choice affects the opening result.</p><p><strong>Recommendation:</strong> Keep Four and Combined + SWOW. The results do not justify a general replacement.</p></div>
+
+
+  <h2>🧪 Evidence level plan</h2>
+  <div class="level-switcher" role="group" aria-label="Preview evidence level"><button type="button" class="level-button" data-level="1" aria-pressed="false">1 · Contract</button><button type="button" class="level-button" data-level="2" aria-pressed="true">2 · Screen</button><button type="button" class="level-button" data-level="3" aria-pressed="false">3 · Deep</button><button type="button" class="level-button" data-level="4" aria-pressed="false">4 · Promotion</button></div>
+  <div class="level-preview" aria-live="polite">
+    <p><strong id="level-view-title">2 · Screen</strong><span id="level-view-state">Exact · complete</span></p>
+    <p><strong>Confidence</strong><span id="level-view-confidence">Directional, high variance</span></p>
+    <p><strong>Scope</strong><span id="level-view-scope">Smallest complete balanced fixture prefix with one repeat</span></p>
+  </div>
+  <div class="table-wrap">
+    <table aria-label="Four-level benchmark run plan">
+      <thead><tr><th>🧪 Level</th><th>🏃 Run plan</th><th>🧮 Estimate</th><th>🎯 Confidence</th><th>💵 Workloads</th><th>💳 Stage</th><th>∑ Worst case</th><th>🛑 Stop</th><th>⬆️ Escalate</th><th>🚦 Action</th></tr></thead>
+      <tbody><tr data-plan-level="1" class="level-plan-row"><th>1 · Contract</th><td>Static contract, fixture, fingerprint, and estimate validation, 0 provider calls</td><td>Exact</td><td>Plausibility only</td><td>Local computation and included subscription usage $0</td><td>$0</td><td>$0</td><td>Invalid contract, implausible mechanism, or excessive estimate</td><td>The harness is valid and the candidate could matter</td><td>✅ Complete</td></tr><tr data-plan-level="2" class="level-plan-row is-selected"><th>2 · Screen</th><td>Guess on 272 human clues with a separate extra triple sample. Supply one legal clue on each of 64 openings. Exclude self-votes and compare identical listeners., 157 provider calls</td><td>Exact</td><td>Directional, high variance</td><td>Local computation and included subscription usage $0</td><td>$0</td><td>$0</td><td>Neutral primary signal, reliability regression, or incomplete pairs</td><td>A useful positive signal could change a decision</td><td>✅ Complete</td></tr><tr data-plan-level="3" class="level-plan-row"><th>3 · Deep</th><td>A new sample with different partners, stability and latency checks. No paid stage planned.</td><td>Unavailable</td><td>Comparative within the frozen domain</td><td>Incremental deep evidence Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>A required interval or gate fails, or instability persists</td><td>Evidence supports a high-consequence promotion check</td><td>🟠 Blocked: pricing</td></tr><tr data-plan-level="4" class="level-plan-row"><th>4 · Promotion</th><td>A blinded comparison with new human players before a human quality claim.</td><td>Unavailable</td><td>High within the frozen domain, not universal</td><td>Incremental promotion evidence Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>The promotion decision is resolved or any hard gate fails</td><td>No automatic escalation</td><td>⚪ Planning only</td></tr></tbody>
+    </table>
+  </div>
+  <h2>💱 Pricing verification</h2>
+  <p>Pricing unavailable. Monetary estimates cannot support a paid request.</p>
+  <h2>📊 Evidence ledger</h2>
+  <p>Every delta is gpt-6.2-sol minus Four and Combined + SWOW. Green marks an explicitly beneficial direction, red marks harm, and uncolored deltas are neutral or unavailable. Evidence families remain separate.</p>
+  <div class="table-wrap">
+    <table aria-label="Benchmark evidence ledger">
+      <thead><tr><th>📚 Family</th><th>📏 Metric</th><th>📌 Baseline</th><th>🧪 Candidate</th><th>Δ Paired</th><th>📐 Uncertainty</th><th>🚦 Status</th></tr></thead>
+      <tbody><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Cultural Codes<button type="button" class="metric-info" aria-label="Explain Cultural Codes" aria-expanded="false" data-definition="Mean fraction of declared targets found per clue versus Combined + SWOW.">i</button></span></th><td class="level-value"><span class="measured-value">0.6656 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.6625 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">-0.0031 fraction</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0583, 0.0521]; n=160</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Strategy and Structure<button type="button" class="metric-info" aria-label="Explain Strategy and Structure" aria-expanded="false" data-definition="Mean fraction of declared targets found per clue versus Combined + SWOW.">i</button></span></th><td class="level-value"><span class="measured-value">0.7625 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.8083 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.0458 fraction</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0, 0.0917]; n=80</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Cultural Codes triples<button type="button" class="metric-info" aria-label="Explain Cultural Codes triples" aria-expanded="false" data-definition="Mean fraction of declared targets found per clue versus Combined + SWOW.">i</button></span></th><td class="level-value"><span class="measured-value">0.5625 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.6562 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.0938 fraction</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.0208, 0.1771]; n=32</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Additional Strategy triples<button type="button" class="metric-info" aria-label="Explain Additional Strategy triples" aria-expanded="false" data-definition="Separate clue families and boards. Astra was the prespecified model.">i</button></span></th><td class="level-value"><span class="measured-value">0.7619 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.7917 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.0298 fraction</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0298, 0.0893]; n=56</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Other GPT listeners<button type="button" class="metric-info" aria-label="Explain Other GPT listeners" aria-expanded="false" data-definition="Correct friendly cards before a miss on the opening clue versus Four.">i</button></span></th><td class="level-value"><span class="measured-value">1.93 cards</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">2.34 cards</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.4141 cards</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.1875, 0.6406]; n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Embedded Qwen<button type="button" class="metric-info" aria-label="Explain Embedded Qwen" aria-expanded="false" data-definition="Correct friendly cards before a miss on the opening clue versus Four.">i</button></span></th><td class="level-value"><span class="measured-value">2.19 cards</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.52 cards</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">-0.6719 cards</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.9531, -0.4062]; n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Local BGE<button type="button" class="metric-info" aria-label="Explain Local BGE" aria-expanded="false" data-definition="Correct friendly cards before a miss on the opening clue versus Four.">i</button></span></th><td class="level-value"><span class="measured-value">2.38 cards</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.62 cards</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">-0.75 cards</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.9844, -0.5156]; n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Combined with fallback proxy<button type="button" class="metric-info" aria-label="Explain Combined with fallback proxy" aria-expanded="false" data-definition="Correct friendly cards before a miss on the opening clue versus Four.">i</button></span></th><td class="level-value"><span class="measured-value">2.23 cards</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">2.22 cards</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">-0.0156 cards</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.25, 0.2031]; n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Qwen language model<button type="button" class="metric-info" aria-label="Explain Qwen language model" aria-expanded="false" data-definition="Correct friendly cards before a miss on the opening clue versus Four.">i</button></span></th><td class="level-value"><span class="measured-value">1.69 cards</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.56 cards</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">-0.125 cards</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.4062, 0.1562]; n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🛡️ Reliability</th><th><span class="metric-label">Invalid opening clues<button type="button" class="metric-info" aria-label="Explain Invalid opening clues" aria-expanded="false" data-definition="Illegal clue or bad list of intended targets out of 64.">i</button></span></th><td class="level-value"><span class="measured-value">0 calls</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0 calls</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 calls</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">Opening decision<button type="button" class="metric-info" aria-label="Explain Opening decision" aria-expanded="false" data-definition="Warm Four in Node versus wall time for one subscription CLI invocation.">i</button></span></th><td class="level-value"><span class="measured-value">22.15 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">5046.7 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">5024.6 ms</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="4" data-measured-level="0" hidden><th>🎲 Generation stability</th><th><span class="metric-label">Paired stability<button type="button" class="metric-info" aria-label="Explain Paired stability" aria-expanded="false" data-definition="The repeat check covers the GPT guessers only. See english-stability.json for 32 fresh repeats and 32 reversals.">i</button></span></th><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden><span class="status">unavailable</span></span><span class="level-placeholder">Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>💵 Cost</th><th><span class="metric-label">New metered API spend<button type="button" class="metric-info" aria-label="Explain New metered API spend" aria-expanded="false" data-definition="No metered calls. Previous embedding costs are excluded. Subscription calls consume allowance.">i</button></span></th><td class="level-value"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="4" data-measured-level="0" hidden><th>👥 Human alignment</th><th><span class="metric-label">New player trials<button type="button" class="metric-info" aria-label="Explain New player trials" aria-expanded="false" data-definition="No new players evaluated generated clues or played the compared versions.">i</button></span></th><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden><span class="status">unavailable</span></span><span class="level-placeholder">Not collected</span></td></tr><tr id="level-empty" hidden><th colspan="7">No task outcome rows are required at this level.</th></tr></tbody>
+    </table>
+  </div>
+  <div id="metric-tooltip" class="metric-tooltip" role="tooltip" hidden></div>
+  <details>
+    <summary>🔐 Configurations and fingerprints</summary>
+    <div class="table-wrap"><table><thead><tr><th>🔐 Identity</th><th>📌 SHA-256</th></tr></thead><tbody>
+      <tr><th>📌 Baseline configuration</th><td><code>c68fc638ff1cb54243f2733576a0e17e8f39c375d70a7dc3b7c3eae1530d1b23</code></td></tr>
+      <tr><th>🧪 Candidate configuration</th><td><code>0d0d76bc50441ad67b3a1cb5e4b46dd357c8c024bb1cd3232dac24b6de22be75</code></td></tr>
+      <tr><th>🧰 Test configuration</th><td><code>e2ca240e6778a291a9bca0d76b341f3b031fb6df0604f2c41c7dbc760bccf57a</code></td></tr>
+      <tr><th>🔗 Comparison control</th><td><code>ce6ce2147ec5c88463d496b7c3a5bec38e9c4f9050dd6f72ccab3436f9fb8ba2</code></td></tr>
+      <tr><th>💳 Budget approval scope</th><td><code>878b2322764136b589cdfb4abcec703b0961f4f7210b8cff03d87a5798ac2f89</code></td></tr>
+    </tbody></table></div>
+    <h2>📌 Baseline configuration</h2><pre><code>{
+  &quot;model&quot;: {
+    &quot;id&quot;: &quot;Four and Combined + SWOW&quot;
+  }
+}</code></pre>
+    <h2>🧪 Candidate configuration</h2><pre><code>{
+  &quot;model&quot;: {
+    &quot;id&quot;: &quot;gpt-6.2-sol&quot;
+  }
+}</code></pre>
+    <h2>🧰 Test configuration</h2><pre><code>{
+  &quot;context&quot;: {
+    &quot;appBase&quot;: &quot;7f2ba65b3238c5550ad28a4e1d946254b3d496a2&quot;,
+    &quot;automaticFallback&quot;: false,
+    &quot;cases&quot;: &quot;ec2829f22b12cf84600f596c49932e6d93d9f79333f8f8013e2dde5ef06ef569&quot;,
+    &quot;effort&quot;: &quot;low&quot;,
+    &quot;guessBatch&quot;: 8,
+    &quot;language&quot;: &quot;en&quot;,
+    &quot;offers&quot;: &quot;208e0889d68a5eeceb42f3f20b54ef6e6f1eb748fa514846f623f8db3e9eb05c&quot;,
+    &quot;ownerBatch&quot;: 1,
+    &quot;ownerVocabulary&quot;: 30000,
+    &quot;pack&quot;: &quot;5a966cbeb4b20dfe7d7a861ce487ce66dc3795d1d925501ec42116235a07d53a&quot;,
+    &quot;packFallback&quot;: &quot;Excluded on human clues. Local EmbeddingGemma 2 proxy on 12 of 279 generated-clue questions.&quot;,
+    &quot;peerModels&quot;: [
+      &quot;astra&quot;,
+      &quot;terra&quot;
+    ],
+    &quot;promptHash&quot;: &quot;d58eb50f26cd08c5b04b41838a36aedde8831b4ee3bf3baa8eb40fe92eb49005&quot;,
+    &quot;retryCount&quot;: 0,
+    &quot;roles&quot;: [
+      &quot;guesser&quot;,
+      &quot;clue giver&quot;
+    ],
+    &quot;runContract&quot;: &quot;c4e3ef1c49f0a2da49e752c5b45cb1b59b08b170abf1740d168cdfe3882995cc&quot;,
+    &quot;subscriptionRequests&quot;: 157,
+    &quot;timeoutSeconds&quot;: 100,
+    &quot;tokenLimits&quot;: null,
+    &quot;transport&quot;: &quot;codex-cli 0.179.0&quot;
+  },
+  &quot;domain&quot;: &quot;Treats&quot;,
+  &quot;fixtures&quot;: {
+    &quot;english-human-scores.json&quot;: &quot;8931207fee4f88450ef3ee18631d9fee17d74ff962cc6e8ba5238ccf31344592&quot;,
+    &quot;english-owners-scores.json&quot;: &quot;c1f6c954bcc6a65eff6d741a5492fa64a289d3bd42ddca601fa30438d1ddf3fe&quot;,
+    &quot;english-sensitivity.json&quot;: &quot;35945c01737c430c45a9bc548e98b7c1d557f3a0576d1b1ebba81b9004e28c86&quot;,
+    &quot;english-stability.json&quot;: &quot;64c10300dd9ca9addda7cbd4e3736351d12514848e9f81544e3472713dfa5dee&quot;,
+    &quot;english-triples-plan.json&quot;: &quot;2d622c77f02b2ef64e688e125c08cbe600a7448f648c0cb9006d7144d867d385&quot;,
+    &quot;english-triples.json&quot;: &quot;48dbc5c156abd40346258c5d54d709bd33f6a29d173e547407263f9e838b39d5&quot;,
+    &quot;execution.json&quot;: &quot;d98e347f74decf284a6b1bd418b6f34872829545bf359159ca0904f142cb3130&quot;,
+    &quot;protocol.json&quot;: &quot;0f70bef4eb968b7f9ee4609a48e777a64c0f1b0b746e9f3a5c030f844635dbd2&quot;
+  },
+  &quot;outcomeContract&quot;: &quot;Guess on 272 human clues with a separate extra triple sample. Supply one legal clue on each of 64 openings. Exclude self-votes and compare identical listeners.&quot;,
+  &quot;requiredContextDimensions&quot;: [
+    &quot;roles&quot;,
+    &quot;language&quot;,
+    &quot;transport&quot;,
+    &quot;effort&quot;,
+    &quot;timeoutSeconds&quot;,
+    &quot;guessBatch&quot;,
+    &quot;ownerBatch&quot;,
+    &quot;peerModels&quot;,
+    &quot;cases&quot;,
+    &quot;offers&quot;,
+    &quot;pack&quot;,
+    &quot;ownerVocabulary&quot;,
+    &quot;packFallback&quot;,
+    &quot;subscriptionRequests&quot;,
+    &quot;promptHash&quot;,
+    &quot;runContract&quot;,
+    &quot;tokenLimits&quot;,
+    &quot;retryCount&quot;,
+    &quot;automaticFallback&quot;,
+    &quot;appBase&quot;
+  ],
+  &quot;scoring&quot;: {
+    &quot;agreement&quot;: &quot;Invalid model decisions score zero&quot;,
+    &quot;combineSources&quot;: false,
+    &quot;method&quot;: &quot;10,000 paired resamples by board, or by clue for repeated typed tests&quot;
+  }
+}</code></pre>
+  </details>
+  <details>
+    <summary>📦 Artifacts</summary>
+    <div class="table-wrap"><table><thead><tr><th>📦 Kind</th><th>🔗 Path</th><th>🔐 SHA-256</th></tr></thead><tbody><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/protocol.json</code></td><td><code>0f70bef4eb968b7f9ee4609a48e777a64c0f1b0b746e9f3a5c030f844635dbd2</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/english-human-scores.json</code></td><td><code>8931207fee4f88450ef3ee18631d9fee17d74ff962cc6e8ba5238ccf31344592</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/english-owners-scores.json</code></td><td><code>c1f6c954bcc6a65eff6d741a5492fa64a289d3bd42ddca601fa30438d1ddf3fe</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/english-sensitivity.json</code></td><td><code>35945c01737c430c45a9bc548e98b7c1d557f3a0576d1b1ebba81b9004e28c86</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/english-stability.json</code></td><td><code>64c10300dd9ca9addda7cbd4e3736351d12514848e9f81544e3472713dfa5dee</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/english-triples-plan.json</code></td><td><code>2d622c77f02b2ef64e688e125c08cbe600a7448f648c0cb9006d7144d867d385</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/english-triples.json</code></td><td><code>48dbc5c156abd40346258c5d54d709bd33f6a29d173e547407263f9e838b39d5</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/execution.json</code></td><td><code>d98e347f74decf284a6b1bd418b6f34872829545bf359159ca0904f142cb3130</code></td></tr></tbody></table></div>
+  </details>
+  <details>
+    <summary>🛠️ Harness and flow recommendations</summary>
+    <p>No benchmark-harness changes were recommended from this evidence.</p>
+  </details>
+</main>
+<script>
+(() => {
+  const root = document.getElementById("benchmark-report");
+  const tooltip = document.getElementById("metric-tooltip");
+  const infoButtons = [...root.querySelectorAll(".metric-info")];
+  const levelButtons = [...root.querySelectorAll(".level-button")];
+  const evidenceRows = [...root.querySelectorAll("tr[data-required-level]")];
+  const planRows = [...root.querySelectorAll("tr[data-plan-level]")];
+  const emptyRow = document.getElementById("level-empty");
+  const levelData = {"1": {"confidence": "Plausibility only", "scope": "Static checks, local fixtures, cached artifacts, and estimate-only work", "cost": "Exact estimate with $0 provider spend", "stop": "Invalid contract, implausible mechanism, or excessive estimate", "escalate": "The harness is valid and the candidate could matter", "label": "Contract", "estimateKind": "exact", "actionability": "complete"}, "2": {"confidence": "Directional, high variance", "scope": "Smallest complete balanced fixture prefix with one repeat", "cost": "Exact conservative screen estimate under a new cap", "stop": "Neutral primary signal, reliability regression, or incomplete pairs", "escalate": "A useful positive signal could change a decision", "label": "Screen", "estimateKind": "exact", "actionability": "complete"}, "3": {"confidence": "Comparative within the frozen domain", "scope": "Screen survivors only, incremental clustered fixtures, fresh rerun, and latency sample", "cost": "Recalculated survivor-only estimate, usually Batch plus a small synchronous sample", "stop": "A required interval or gate fails, or instability persists", "escalate": "Evidence supports a high-consequence promotion check", "label": "Deep", "estimateKind": "unavailable", "actionability": "blocked: pricing"}, "4": {"confidence": "High within the frozen domain, not universal", "scope": "Deep survivors only, incremental held-out evidence, production path, and blinded humans", "cost": "Recalculated survivor-only held-out, rerun, review, and latency estimate", "stop": "The promotion decision is resolved or any hard gate fails", "escalate": "No automatic escalation", "label": "Promotion", "estimateKind": "unavailable", "actionability": "planning only"}};
+  let active = null;
+  let pinned = null;
+
+  function hide() {
+    if (active) {
+      active.setAttribute("aria-expanded", "false");
+      active.removeAttribute("aria-describedby");
+    }
+    active = null;
+    tooltip.hidden = true;
+  }
+
+  function clear() {
+    pinned = null;
+    hide();
+  }
+
+  function show(button) {
+    if (active && active !== button) hide();
+    active = button;
+    tooltip.textContent = button.dataset.definition;
+    tooltip.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    button.setAttribute("aria-describedby", "metric-tooltip");
+    const buttonRect = button.getBoundingClientRect();
+    const tooltipRect = tooltip.getBoundingClientRect();
+    const gap = 8;
+    let left = buttonRect.right + gap;
+    if (left + tooltipRect.width > window.innerWidth - gap) {
+      left = buttonRect.left - tooltipRect.width - gap;
+    }
+    left = Math.max(gap, Math.min(left, window.innerWidth - tooltipRect.width - gap));
+    const top = Math.max(gap, Math.min(buttonRect.top, window.innerHeight - tooltipRect.height - gap));
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  }
+
+  for (const button of infoButtons) {
+    button.addEventListener("pointerenter", () => show(button));
+    button.addEventListener("pointerleave", () => {
+      if (pinned !== button && document.activeElement !== button) hide();
+    });
+    button.addEventListener("focus", () => show(button));
+    button.addEventListener("blur", () => { if (pinned !== button) hide(); });
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (pinned === button) clear();
+      else { pinned = button; show(button); }
+    });
+  }
+
+  function selectLevel(level) {
+    const data = levelData[String(level)];
+    for (const button of levelButtons) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.level) === level));
+    }
+    for (const row of planRows) {
+      row.classList.toggle("is-selected", Number(row.dataset.planLevel) === level);
+    }
+    document.getElementById("level-view-title").textContent = `${level} · ${data.label}`;
+    document.getElementById("level-view-state").textContent = `${data.estimateKind[0].toUpperCase() + data.estimateKind.slice(1)} · ${data.actionability}`;
+    document.getElementById("level-view-confidence").textContent = data.confidence;
+    document.getElementById("level-view-scope").textContent = data.scope;
+    let visibleRows = 0;
+    for (const row of evidenceRows) {
+      const visible = Number(row.dataset.requiredLevel) <= level;
+      row.hidden = !visible;
+      if (!visible) continue;
+      visibleRows += 1;
+      const available = Number(row.dataset.measuredLevel) > 0 && Number(row.dataset.measuredLevel) <= level;
+      for (const cell of row.querySelectorAll(".level-value")) {
+        cell.querySelector(".measured-value").hidden = !available;
+        cell.querySelector(".level-placeholder").hidden = available;
+        if (cell.classList.contains("delta")) {
+          cell.classList.remove("delta-benefit", "delta-harm");
+          const outcome = cell.dataset.deltaOutcome;
+          cell.classList.add(available && outcome !== "neutral" ? `delta-${outcome}` : "delta-neutral");
+        }
+      }
+    }
+    emptyRow.hidden = visibleRows !== 0;
+  }
+
+  for (const button of levelButtons) {
+    button.addEventListener("click", () => selectLevel(Number(button.dataset.level)));
+  }
+  const requestedLevel = Number(new URLSearchParams(window.location.search).get("level"));
+  selectLevel(levelData[String(requestedLevel)] ? requestedLevel : 2);
+  document.addEventListener("click", clear);
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") clear(); });
+  window.addEventListener("resize", clear);
+  window.addEventListener("scroll", clear, true);
+})();
+</script>
+</body>
+</html>

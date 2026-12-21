@@ -1,0 +1,481 @@
+{
+  "artifacts": [
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/protocol.json",
+      "sha256": "0f70bef4eb968b7f9ee4609a48e777a64c0f1b0b746e9f3a5c030f844635dbd2"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/english-human-scores.json",
+      "sha256": "8931207fee4f88450ef3ee18631d9fee17d74ff962cc6e8ba5238ccf31344592"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/english-owners-scores.json",
+      "sha256": "c1f6c954bcc6a65eff6d741a5492fa64a289d3bd42ddca601fa30438d1ddf3fe"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/english-sensitivity.json",
+      "sha256": "35945c01737c430c45a9bc548e98b7c1d557f3a0576d1b1ebba81b9004e28c86"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/english-stability.json",
+      "sha256": "64c10300dd9ca9addda7cbd4e3736351d12514848e9f81544e3472713dfa5dee"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/english-triples-plan.json",
+      "sha256": "2d622c77f02b2ef64e688e125c08cbe600a7448f648c0cb9006d7144d867d385"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/english-triples.json",
+      "sha256": "48dbc5c156abd40346258c5d54d709bd33f6a29d173e547407263f9e838b39d5"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/execution.json",
+      "sha256": "d98e347f74decf284a6b1bd418b6f34872829545bf359159ca0904f142cb3130"
+    }
+  ],
+  "baselineReuse": null,
+  "budget": {
+    "actualCostUsd": 0.0,
+    "approvedEstimateUsd": null,
+    "approvedMaxSpendUsd": null,
+    "approvedScopeSha256": null,
+    "estimateCorrection": null,
+    "estimateReconfirmationRequired": false,
+    "estimatedCostUsd": 0.0,
+    "maxSpendUsd": null,
+    "paidAuthorizationPricingEligible": false,
+    "paidCallsMade": false,
+    "paidCallsPlanned": false,
+    "pricingSnapshots": [],
+    "reconfirmationThresholdMultiplier": 2.0,
+    "requiredSpendCeilingUsd": null,
+    "spendCapOverrun": null
+  },
+  "comparison": {
+    "allowedDifferences": [
+      "model"
+    ],
+    "baselineLabel": "Four and Combined + SWOW",
+    "candidateLabel": "gpt-6.1-terra",
+    "factor": "Play decision engine",
+    "observedDifferences": [
+      "model.id"
+    ]
+  },
+  "configuration": {
+    "baseline": {
+      "model": {
+        "id": "Four and Combined + SWOW"
+      }
+    },
+    "candidate": {
+      "model": {
+        "id": "gpt-6.1-terra"
+      }
+    },
+    "test": {
+      "context": {
+        "appBase": "7f2ba65b3238c5550ad28a4e1d946254b3d496a2",
+        "automaticFallback": false,
+        "cases": "ec2829f22b12cf84600f596c49932e6d93d9f79333f8f8013e2dde5ef06ef569",
+        "effort": "low",
+        "guessBatch": 8,
+        "language": "en",
+        "offers": "208e0889d68a5eeceb42f3f20b54ef6e6f1eb748fa514846f623f8db3e9eb05c",
+        "ownerBatch": 1,
+        "ownerVocabulary": 30000,
+        "pack": "5a966cbeb4b20dfe7d7a861ce487ce66dc3795d1d925501ec42116235a07d53a",
+        "packFallback": "Excluded on human clues. Local EmbeddingGemma 2 proxy on 12 of 279 generated-clue questions.",
+        "peerModels": [
+          "astra",
+          "sol"
+        ],
+        "promptHash": "d58eb50f26cd08c5b04b41838a36aedde8831b4ee3bf3baa8eb40fe92eb49005",
+        "retryCount": 0,
+        "roles": [
+          "guesser",
+          "clue giver"
+        ],
+        "runContract": "c4e3ef1c49f0a2da49e752c5b45cb1b59b08b170abf1740d168cdfe3882995cc",
+        "subscriptionRequests": 157,
+        "timeoutSeconds": 100,
+        "tokenLimits": null,
+        "transport": "codex-cli 0.179.0"
+      },
+      "domain": "Treats",
+      "fixtures": {
+        "english-human-scores.json": "8931207fee4f88450ef3ee18631d9fee17d74ff962cc6e8ba5238ccf31344592",
+        "english-owners-scores.json": "c1f6c954bcc6a65eff6d741a5492fa64a289d3bd42ddca601fa30438d1ddf3fe",
+        "english-sensitivity.json": "35945c01737c430c45a9bc548e98b7c1d557f3a0576d1b1ebba81b9004e28c86",
+        "english-stability.json": "64c10300dd9ca9addda7cbd4e3736351d12514848e9f81544e3472713dfa5dee",
+        "english-triples-plan.json": "2d622c77f02b2ef64e688e125c08cbe600a7448f648c0cb9006d7144d867d385",
+        "english-triples.json": "48dbc5c156abd40346258c5d54d709bd33f6a29d173e547407263f9e838b39d5",
+        "execution.json": "d98e347f74decf284a6b1bd418b6f34872829545bf359159ca0904f142cb3130",
+        "protocol.json": "0f70bef4eb968b7f9ee4609a48e777a64c0f1b0b746e9f3a5c030f844635dbd2"
+      },
+      "outcomeContract": "Guess on 272 human clues with a separate extra triple sample. Supply one legal clue on each of 64 openings. Exclude self-votes and compare identical listeners.",
+      "requiredContextDimensions": [
+        "roles",
+        "language",
+        "transport",
+        "effort",
+        "timeoutSeconds",
+        "guessBatch",
+        "ownerBatch",
+        "peerModels",
+        "cases",
+        "offers",
+        "pack",
+        "ownerVocabulary",
+        "packFallback",
+        "subscriptionRequests",
+        "promptHash",
+        "runContract",
+        "tokenLimits",
+        "retryCount",
+        "automaticFallback",
+        "appBase"
+      ],
+      "scoring": {
+        "agreement": "Invalid model decisions score zero",
+        "combineSources": false,
+        "method": "10,000 paired resamples by board, or by clue for repeated typed tests"
+      }
+    }
+  },
+  "fingerprints": {
+    "baselineConfigurationSha256": "c68fc638ff1cb54243f2733576a0e17e8f39c375d70a7dc3b7c3eae1530d1b23",
+    "budgetApprovalScopeSha256": "48c781a362bb1842eee028bd73ea6bcedd8792df5040da5bc2bacb692bca1a83",
+    "candidateConfigurationSha256": "c4c9d47781a173155a0dfb78ae4f4b2ab6970b87a2b4cd5ecf480134455683bc",
+    "comparisonControlSha256": "587152638becca0fcf9c95e1a7f4ebdb8650bd712c60a4017ee66cf2a2ff6dc3",
+    "testConfigurationSha256": "ac7da8bdd70442697be60f7fe9f59708c631a43295af339f76e97a150809b38c"
+  },
+  "levelPlans": [
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "The harness is valid and the candidate could matter",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 1,
+      "providerCallCount": 0,
+      "runPlan": "Static contract, fixture, fingerprint, and estimate validation",
+      "stageTotalUsd": 0,
+      "stopCondition": "Invalid contract, implausible mechanism, or excessive estimate",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation and included subscription usage"
+        }
+      ]
+    },
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "A useful positive signal could change a decision",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 2,
+      "providerCallCount": 157,
+      "runPlan": "Guess on 272 human clues with a separate extra triple sample. Supply one legal clue on each of 64 openings. Exclude self-votes and compare identical listeners.",
+      "stageTotalUsd": 0,
+      "stopCondition": "Neutral primary signal, reliability regression, or incomplete pairs",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation and included subscription usage"
+        }
+      ]
+    },
+    {
+      "actionability": "actionable",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": null,
+      "escalationCondition": "Evidence supports a high-consequence promotion check",
+      "estimateKind": "unavailable",
+      "largeRelativeToScreen": false,
+      "level": 3,
+      "providerCallCount": null,
+      "runPlan": "A new sample with different partners, stability and latency checks. No paid stage planned.",
+      "stageTotalUsd": null,
+      "stopCondition": "A required interval or gate fails, or instability persists",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": null,
+          "label": "Incremental deep evidence"
+        }
+      ]
+    },
+    {
+      "actionability": "planning-only",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": null,
+      "escalationCondition": "No automatic escalation",
+      "estimateKind": "unavailable",
+      "largeRelativeToScreen": false,
+      "level": 4,
+      "providerCallCount": null,
+      "runPlan": "A blinded comparison with new human players before a human quality claim.",
+      "stageTotalUsd": null,
+      "stopCondition": "The promotion decision is resolved or any hard gate fails",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": null,
+          "label": "Incremental promotion evidence"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "baseline": 0.665625,
+      "benefitDirection": "higher",
+      "candidate": 0.601042,
+      "definition": "Mean fraction of declared targets found per clue versus Combined + SWOW.",
+      "delta": -0.064583,
+      "family": "task_quality",
+      "interval95": [
+        -0.123958,
+        -0.005208
+      ],
+      "label": "Cultural Codes",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 160,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 0.7625,
+      "benefitDirection": "higher",
+      "candidate": 0.770833,
+      "definition": "Mean fraction of declared targets found per clue versus Combined + SWOW.",
+      "delta": 0.008333,
+      "family": "task_quality",
+      "interval95": [
+        -0.058333,
+        0.070833
+      ],
+      "label": "Strategy and Structure",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 80,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 0.5625,
+      "benefitDirection": "higher",
+      "candidate": 0.583333,
+      "definition": "Mean fraction of declared targets found per clue versus Combined + SWOW.",
+      "delta": 0.020833,
+      "family": "task_quality",
+      "interval95": [
+        -0.083333,
+        0.114583
+      ],
+      "label": "Cultural Codes triples",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 32,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 0.761905,
+      "benefitDirection": "higher",
+      "candidate": 0.75,
+      "definition": "Separate clue families and boards. Astra was the prespecified model.",
+      "delta": -0.011905,
+      "family": "task_quality",
+      "interval95": [
+        -0.077381,
+        0.053571
+      ],
+      "label": "Additional Strategy triples",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 56,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 2.0625,
+      "benefitDirection": "higher",
+      "candidate": 1.46875,
+      "definition": "Correct friendly cards before a miss on the opening clue versus Four.",
+      "delta": -0.59375,
+      "family": "gameplay",
+      "interval95": [
+        -0.851562,
+        -0.335938
+      ],
+      "label": "Other GPT listeners",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 64,
+      "status": "measured",
+      "unit": "cards"
+    },
+    {
+      "baseline": 2.1875,
+      "benefitDirection": "higher",
+      "candidate": 1.21875,
+      "definition": "Correct friendly cards before a miss on the opening clue versus Four.",
+      "delta": -0.96875,
+      "family": "gameplay",
+      "interval95": [
+        -1.234375,
+        -0.71875
+      ],
+      "label": "Embedded Qwen",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 64,
+      "status": "measured",
+      "unit": "cards"
+    },
+    {
+      "baseline": 2.375,
+      "benefitDirection": "higher",
+      "candidate": 1.34375,
+      "definition": "Correct friendly cards before a miss on the opening clue versus Four.",
+      "delta": -1.03125,
+      "family": "gameplay",
+      "interval95": [
+        -1.28125,
+        -0.796875
+      ],
+      "label": "Local BGE",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 64,
+      "status": "measured",
+      "unit": "cards"
+    },
+    {
+      "baseline": 2.234375,
+      "benefitDirection": "higher",
+      "candidate": 1.5,
+      "definition": "Correct friendly cards before a miss on the opening clue versus Four.",
+      "delta": -0.734375,
+      "family": "gameplay",
+      "interval95": [
+        -0.984375,
+        -0.5
+      ],
+      "label": "Combined with fallback proxy",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 64,
+      "status": "measured",
+      "unit": "cards"
+    },
+    {
+      "baseline": 1.6875,
+      "benefitDirection": "higher",
+      "candidate": 1.28125,
+      "definition": "Correct friendly cards before a miss on the opening clue versus Four.",
+      "delta": -0.40625,
+      "family": "gameplay",
+      "interval95": [
+        -0.671875,
+        -0.140625
+      ],
+      "label": "Qwen language model",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 64,
+      "status": "measured",
+      "unit": "cards"
+    },
+    {
+      "baseline": 0,
+      "benefitDirection": "lower",
+      "candidate": 7,
+      "definition": "Illegal clue or bad list of intended targets out of 64.",
+      "delta": 7,
+      "family": "reliability",
+      "label": "Invalid opening clues",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 64,
+      "status": "measured",
+      "unit": "calls"
+    },
+    {
+      "baseline": 22.14888,
+      "benefitDirection": "lower",
+      "candidate": 3420.6,
+      "definition": "Warm Four in Node versus wall time for one subscription CLI invocation.",
+      "delta": 3398.45112,
+      "family": "latency",
+      "label": "Opening decision",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 64,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": null,
+      "benefitDirection": "higher",
+      "candidate": null,
+      "definition": "The repeat check covers the GPT guessers only. See english-stability.json for 32 fresh repeats and 32 reversals.",
+      "delta": null,
+      "family": "generation_stability",
+      "label": "Paired stability",
+      "measuredAtLevel": null,
+      "requiredFromLevel": 4,
+      "status": "unavailable",
+      "unit": null
+    },
+    {
+      "baseline": 0,
+      "benefitDirection": "lower",
+      "candidate": 0,
+      "definition": "No metered calls. Previous embedding costs are excluded. Subscription calls consume allowance.",
+      "delta": 0,
+      "family": "cost",
+      "label": "New metered API spend",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "USD"
+    },
+    {
+      "baseline": null,
+      "benefitDirection": "higher",
+      "candidate": null,
+      "definition": "No new players evaluated generated clues or played the compared versions.",
+      "delta": null,
+      "family": "human_alignment",
+      "label": "New player trials",
+      "measuredAtLevel": null,
+      "requiredFromLevel": 4,
+      "status": "unavailable",
+      "unit": null
+    }
+  ],
+  "recommendations": [],
+  "run": {
+    "evidenceLevel": 2,
+    "id": "2026-12-21-treats-en-terra",
+    "measuredAt": "2026-12-21",
+    "recommendation": "Keep Four and Combined + SWOW. The results do not justify a general replacement.",
+    "status": "complete",
+    "summary": "Target recall changed by -6.5 points on Cultural Codes and +0.8 on the first Strategy triples. Listener choice affects the opening result.",
+    "title": "gpt-6.1-terra versus Four and Combined + SWOW"
+  },
+  "schemaVersion": 1
+}

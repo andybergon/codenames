@@ -1,0 +1,80 @@
+{
+  "astra": {
+    "alternate": {
+      "agreement": 0.8125,
+      "initial": 0.739583,
+      "invalid": 0,
+      "ordered": 0.625,
+      "recall": 0.692708,
+      "turns": 32
+    },
+    "repeat": {
+      "agreement": 0.78125,
+      "initial": 0.739583,
+      "invalid": 0,
+      "ordered": 0.65625,
+      "recall": 0.677083,
+      "turns": 32
+    },
+    "single": {
+      "agreement": 1.0,
+      "initial": 0.6875,
+      "invalid": 0,
+      "ordered": 0.875,
+      "recall": 0.6875,
+      "turns": 8
+    }
+  },
+  "sol": {
+    "alternate": {
+      "agreement": 0.875,
+      "initial": 0.723958,
+      "invalid": 0,
+      "ordered": 0.8125,
+      "recall": 0.713542,
+      "turns": 32
+    },
+    "repeat": {
+      "agreement": 0.78125,
+      "initial": 0.723958,
+      "invalid": 0,
+      "ordered": 0.71875,
+      "recall": 0.713542,
+      "turns": 32
+    },
+    "single": {
+      "agreement": 0.75,
+      "initial": 0.75,
+      "invalid": 0,
+      "ordered": 0.625,
+      "recall": 0.6875,
+      "turns": 8
+    }
+  },
+  "terra": {
+    "alternate": {
+      "agreement": 0.84375,
+      "initial": 0.677083,
+      "invalid": 4,
+      "ordered": 0.65625,
+      "recall": 0.703125,
+      "turns": 32
+    },
+    "repeat": {
+      "agreement": 0.90625,
+      "initial": 0.677083,
+      "invalid": 1,
+      "ordered": 0.875,
+      "recall": 0.671875,
+      "turns": 32
+    },
+    "single": {
+      "agreement": 0.75,
+      "initial": 0.625,
+      "invalid": 0,
+      "ordered": 0.75,
+      "recall": 0.625,
+      "turns": 8
+    }
+  }
+}
