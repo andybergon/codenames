@@ -1,0 +1,85 @@
+{
+  "operative": {
+    "source": "native",
+    "weight": 0.12
+  },
+  "puzzleSources": {
+    "train": "08da804a3b350d39ab07e49f6a1075faa7c052e3db48a2f691d4657459ee6efa",
+    "test": "236a4a888c6c166ccba26eaaa67657f0bd058ccd76025c3f11aa1c021fae68df"
+  },
+  "authored": "92b09ac0012f19629e723540c292d95e9f583055a646abc8e7ec1b08e9c45a38",
+  "scores": {
+    "puzzle": {
+      "eligibleItems": 195,
+      "itemsInBank": 190,
+      "targetSets": 365,
+      "setsWithEvidence": 42,
+      "boards": 2920,
+      "reordered": 108,
+      "cues": 189,
+      "recall": {
+        "control": 0.15889550264550265,
+        "adjusted": 0.16934366339128243,
+        "delta95": [
+          0.010448160745779794,
+          0.004243827160493827,
+          0.017581569664903
+        ]
+      },
+      "exact": {
+        "control": 0.013369236583522298,
+        "adjusted": 0.015195893172083648,
+        "delta95": [
+          0.0018266565885613503,
+          -0.0009290753338372386,
+          0.005291005291005291
+        ]
+      },
+      "first": {
+        "control": 0.2082703451751071,
+        "adjusted": 0.21786029226505418,
+        "delta95": [
+          0.00958994708994709,
+          0.0030864197530864204,
+          0.017526455026455025
+        ]
+      }
+    },
+    "authored": {
+      "eligibleItems": 128,
+      "itemsInBank": 95,
+      "targetSets": 128,
+      "setsWithEvidence": 14,
+      "boards": 1024,
+      "reordered": 14,
+      "cues": 128,
+      "recall": {
+        "control": 0.5109049479166667,
+        "adjusted": 0.515625,
+        "delta95": [
+          0.004720052083333333,
+          -0.000651041666666667,
+          0.013509114583333332
+        ]
+      },
+      "exact": {
+        "control": 0.2998046875,
+        "adjusted": 0.302734375,
+        "delta95": [
+          0.0029296875,
+          -0.001953125,
+          0.0107421875
+        ]
+      },
+      "first": {
+        "control": 0.640625,
+        "adjusted": 0.6435546875,
+        "delta95": [
+          0.0029296875,
+          0.0,
+          0.0078125
+        ]
+      }
+    }
+  }
+}

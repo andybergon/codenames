@@ -1,5 +1,7 @@
 # Italian strategy comparison
 
+See the [findings](../../../docs/evaluations/language-study/italian-plus/README.md) and [interactive chart](../../../docs/evaluations/language-study/italian-plus/comparison.html). Run `python3 -m unittest discover -s scripts/language-study/italian-plus` with NumPy to check the published aggregates without private data.
+
 The [protocol](../../../docs/evaluations/language-study/italian-plus/protocol.json) and [selection](../../../docs/evaluations/language-study/italian-plus/selection.json) pin the eight configurations before confirmation. The reference is the published Italian table at 10,000 candidates. No Play settings, public files or hosted providers change.
 
 ## 1. Inputs
@@ -51,3 +53,34 @@ python3 "$lab/panel.py"
 ```
 
 The last command replays private decisions. Only an authorized fresh subscription benchmark uses `panel.py --collect`. It checks headroom, deduplicates identical public questions, keeps repeated boards out of a batch, and stops on failures or pending requests. No paid calls, hidden labels, tools or fallback models. The [Italian puzzle set](https://huggingface.co/datasets/sapienzanlp/ghigliottinai) and original authored cues are separate checks on the guesser. Neither supplies association weights.
+
+## 4. Reports and follow-up
+
+Use the frozen inputs and private replay cache. The first six commands check hashes and build the opening, full-game, duel, blind and word-range summaries. The last duel command uses a new board range to test three fixed matchups. Each runs both colors with the same guesser on each side.
+
+```sh
+python3 "$lab/audit.py"
+python3 "$lab/compare.py" all
+python3 "$lab/supplement.py"
+python3 "$lab/diagnostics.py"
+python3 "$lab/chart.py" --check
+python3 "$lab/replication.py"
+```
+
+The independent scoring experiment needs scikit-learn 1.10.0. Its scratch roots contain links to the original read-only inputs and separate support and warning tables. Run `extension_report.py --select` only when designing a new experiment, before scoring its new boards. The existing [selection](../../../docs/evaluations/language-study/italian-plus/extension-selection.json) is sufficient here.
+
+```sh
+python3 "$lab/learn.py"
+python3 "$lab/extension.py" prepare
+python3 "$lab/extension.py" open
+python3 "$lab/extension.py" games
+python3 "$lab/extension.py" open --confirm
+python3 "$lab/extension.py" games --confirm
+python3 "$lab/extension_report.py"
+python3 "$lab/audit.py" --results
+python3 -m unittest discover -s "$lab"
+```
+
+The full audit checks input bytes, recomputes 24,576 public guesses in NumPy, verifies the adjusted intervals and checks game outcomes and denominators. `records.py --skill /path/to/llm-benchmark` finalizes the four comparisons with the shared ledger helper. The records use the same 116 included subscription requests once across the entire study. The HTML chart is deterministic. Regenerate it with `chart.py` after a deliberate study change.
+
+Timing is machine-specific. In a separate copy without the two historical timing JSON files, run `node --expose-gc "$lab/latency.mjs"`, then the same command with `--fixed`. The two methods must give identical clue, count and intended-card digests at each depth. Keep the original timing files and hashes with the original report.

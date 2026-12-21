@@ -1,0 +1,2368 @@
+{
+  "selection": "10e9f1fbb5d26c4b785996b601d947df52652a15da93196f2681cf0203f6e345",
+  "note": "Exploratory paired subsets defined by the clue selected at 30k. Both strategies are scored on the same board. Only the fixed pair holds the number at two. The subset is selected by the strategy, so this is not a causal estimate for any particular word.",
+  "blind": {
+    "natural": {
+      "control to wide": {
+        "unchanged": 36,
+        "boards": 128,
+        "additional": {
+          "boards": 92,
+          "changed": 92,
+          "correct": {
+            "control": 1.538043,
+            "candidate": 0.956522,
+            "change95": [
+              -0.581522,
+              -0.815217,
+              -0.342391
+            ]
+          },
+          "first": {
+            "control": 0.880435,
+            "candidate": 0.548913,
+            "change95": [
+              -0.331522,
+              -0.440217,
+              -0.222826
+            ]
+          },
+          "number": {
+            "control": 2.086957,
+            "candidate": 2.576087,
+            "change95": [
+              0.48913,
+              0.380435,
+              0.608696
+            ]
+          },
+          "wrong": {
+            "control": 0.190217,
+            "candidate": 0.347826,
+            "change95": [
+              0.157609,
+              0.054348,
+              0.26087
+            ]
+          },
+          "neutral": {
+            "control": 0.168478,
+            "candidate": 0.407609,
+            "change95": [
+              0.23913,
+              0.119565,
+              0.358696
+            ]
+          },
+          "vet": {
+            "control": 0.01087,
+            "candidate": 0.027174,
+            "change95": [
+              0.016304,
+              -0.021739,
+              0.054348
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 36,
+          "changed": 0,
+          "correct": {
+            "control": 1.805556,
+            "candidate": 1.805556,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first": {
+            "control": 0.944444,
+            "candidate": 0.944444,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "number": {
+            "control": 2.305556,
+            "candidate": 2.305556,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.180556,
+            "candidate": 0.180556,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "neutral": {
+            "control": 0.152778,
+            "candidate": 0.152778,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "vet": {
+            "control": 0.0,
+            "candidate": 0.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "four to fourWide": {
+        "unchanged": 86,
+        "boards": 128,
+        "additional": {
+          "boards": 36,
+          "changed": 36,
+          "correct": {
+            "control": 1.125,
+            "candidate": 1.291667,
+            "change95": [
+              0.166667,
+              -0.069444,
+              0.402778
+            ]
+          },
+          "first": {
+            "control": 0.694444,
+            "candidate": 0.763889,
+            "change95": [
+              0.069444,
+              -0.055556,
+              0.194444
+            ]
+          },
+          "number": {
+            "control": 2.138889,
+            "candidate": 2.194444,
+            "change95": [
+              0.055556,
+              -0.083333,
+              0.194444
+            ]
+          },
+          "wrong": {
+            "control": 0.444444,
+            "candidate": 0.305556,
+            "change95": [
+              -0.138889,
+              -0.333333,
+              0.055556
+            ]
+          },
+          "neutral": {
+            "control": 0.166667,
+            "candidate": 0.236111,
+            "change95": [
+              0.069444,
+              -0.125,
+              0.263889
+            ]
+          },
+          "vet": {
+            "control": 0.0,
+            "candidate": 0.069444,
+            "change95": [
+              0.069444,
+              0.0,
+              0.152778
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 92,
+          "changed": 6,
+          "correct": {
+            "control": 1.478261,
+            "candidate": 1.51087,
+            "change95": [
+              0.032609,
+              -0.021739,
+              0.097826
+            ]
+          },
+          "first": {
+            "control": 0.858696,
+            "candidate": 0.869565,
+            "change95": [
+              0.01087,
+              0.0,
+              0.032609
+            ]
+          },
+          "number": {
+            "control": 2.163043,
+            "candidate": 2.184783,
+            "change95": [
+              0.021739,
+              0.0,
+              0.054348
+            ]
+          },
+          "wrong": {
+            "control": 0.255435,
+            "candidate": 0.255435,
+            "change95": [
+              0.0,
+              -0.032609,
+              0.032609
+            ]
+          },
+          "neutral": {
+            "control": 0.206522,
+            "candidate": 0.195652,
+            "change95": [
+              -0.01087,
+              -0.032609,
+              0.0
+            ]
+          },
+          "vet": {
+            "control": 0.0,
+            "candidate": 0.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "human to wideHuman": {
+        "unchanged": 37,
+        "boards": 128,
+        "additional": {
+          "boards": 91,
+          "changed": 91,
+          "correct": {
+            "control": 1.532967,
+            "candidate": 0.956044,
+            "change95": [
+              -0.576923,
+              -0.818681,
+              -0.335165
+            ]
+          },
+          "first": {
+            "control": 0.879121,
+            "candidate": 0.543956,
+            "change95": [
+              -0.335165,
+              -0.445055,
+              -0.21978
+            ]
+          },
+          "number": {
+            "control": 2.087912,
+            "candidate": 2.582418,
+            "change95": [
+              0.494505,
+              0.384615,
+              0.615385
+            ]
+          },
+          "wrong": {
+            "control": 0.192308,
+            "candidate": 0.351648,
+            "change95": [
+              0.159341,
+              0.054808,
+              0.263736
+            ]
+          },
+          "neutral": {
+            "control": 0.17033,
+            "candidate": 0.401099,
+            "change95": [
+              0.230769,
+              0.10989,
+              0.351648
+            ]
+          },
+          "vet": {
+            "control": 0.010989,
+            "candidate": 0.027473,
+            "change95": [
+              0.016484,
+              -0.021978,
+              0.054945
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 37,
+          "changed": 0,
+          "correct": {
+            "control": 1.810811,
+            "candidate": 1.810811,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first": {
+            "control": 0.945946,
+            "candidate": 0.945946,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "number": {
+            "control": 2.297297,
+            "candidate": 2.297297,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.175676,
+            "candidate": 0.175676,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "neutral": {
+            "control": 0.148649,
+            "candidate": 0.148649,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "vet": {
+            "control": 0.0,
+            "candidate": 0.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "fourHuman to all": {
+        "unchanged": 86,
+        "boards": 128,
+        "additional": {
+          "boards": 36,
+          "changed": 36,
+          "correct": {
+            "control": 1.125,
+            "candidate": 1.319444,
+            "change95": [
+              0.194444,
+              -0.041667,
+              0.430556
+            ]
+          },
+          "first": {
+            "control": 0.694444,
+            "candidate": 0.763889,
+            "change95": [
+              0.069444,
+              -0.055556,
+              0.194444
+            ]
+          },
+          "number": {
+            "control": 2.138889,
+            "candidate": 2.222222,
+            "change95": [
+              0.083333,
+              -0.055556,
+              0.222222
+            ]
+          },
+          "wrong": {
+            "control": 0.444444,
+            "candidate": 0.305556,
+            "change95": [
+              -0.138889,
+              -0.333333,
+              0.055556
+            ]
+          },
+          "neutral": {
+            "control": 0.166667,
+            "candidate": 0.236111,
+            "change95": [
+              0.069444,
+              -0.125,
+              0.263889
+            ]
+          },
+          "vet": {
+            "control": 0.0,
+            "candidate": 0.069444,
+            "change95": [
+              0.069444,
+              0.0,
+              0.152778
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 92,
+          "changed": 6,
+          "correct": {
+            "control": 1.5,
+            "candidate": 1.521739,
+            "change95": [
+              0.021739,
+              -0.021739,
+              0.076087
+            ]
+          },
+          "first": {
+            "control": 0.858696,
+            "candidate": 0.869565,
+            "change95": [
+              0.01087,
+              0.0,
+              0.032609
+            ]
+          },
+          "number": {
+            "control": 2.173913,
+            "candidate": 2.195652,
+            "change95": [
+              0.021739,
+              0.0,
+              0.054348
+            ]
+          },
+          "wrong": {
+            "control": 0.244565,
+            "candidate": 0.255435,
+            "change95": [
+              0.01087,
+              -0.021739,
+              0.054348
+            ]
+          },
+          "neutral": {
+            "control": 0.206522,
+            "candidate": 0.195652,
+            "change95": [
+              -0.01087,
+              -0.032609,
+              0.0
+            ]
+          },
+          "vet": {
+            "control": 0.0,
+            "candidate": 0.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "pair": {
+      "control to wide": {
+        "unchanged": 43,
+        "boards": 128,
+        "additional": {
+          "boards": 84,
+          "changed": 84,
+          "correct": {
+            "control": 1.535714,
+            "candidate": 0.869048,
+            "change95": [
+              -0.666667,
+              -0.869048,
+              -0.452381
+            ]
+          },
+          "first": {
+            "control": 0.904762,
+            "candidate": 0.583333,
+            "change95": [
+              -0.321429,
+              -0.428571,
+              -0.208333
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.220238,
+            "candidate": 0.27381,
+            "change95": [
+              0.053571,
+              -0.065476,
+              0.172619
+            ]
+          },
+          "neutral": {
+            "control": 0.136905,
+            "candidate": 0.380952,
+            "change95": [
+              0.244048,
+              0.125,
+              0.363095
+            ]
+          },
+          "vet": {
+            "control": 0.011905,
+            "candidate": 0.059524,
+            "change95": [
+              0.047619,
+              -0.005952,
+              0.10119
+            ]
+          },
+          "both": {
+            "control": 0.630952,
+            "candidate": 0.285714,
+            "change95": [
+              -0.345238,
+              -0.470238,
+              -0.214286
+            ]
+          },
+          "exact": {
+            "control": 0.47619,
+            "candidate": 0.107143,
+            "change95": [
+              -0.369048,
+              -0.488095,
+              -0.244048
+            ]
+          },
+          "weak": {
+            "control": 0.761905,
+            "candidate": 0.220238,
+            "change95": [
+              -0.541667,
+              -0.678571,
+              -0.39881
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 44,
+          "changed": 1,
+          "correct": {
+            "control": 1.636364,
+            "candidate": 1.681818,
+            "change95": [
+              0.045455,
+              0.0,
+              0.136364
+            ]
+          },
+          "first": {
+            "control": 0.897727,
+            "candidate": 0.920455,
+            "change95": [
+              0.022727,
+              0.0,
+              0.068182
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.113636,
+            "candidate": 0.113636,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "neutral": {
+            "control": 0.147727,
+            "candidate": 0.125,
+            "change95": [
+              -0.022727,
+              -0.068182,
+              0.0
+            ]
+          },
+          "vet": {
+            "control": 0.0,
+            "candidate": 0.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "both": {
+            "control": 0.738636,
+            "candidate": 0.761364,
+            "change95": [
+              0.022727,
+              0.0,
+              0.068182
+            ]
+          },
+          "exact": {
+            "control": 0.625,
+            "candidate": 0.647727,
+            "change95": [
+              0.022727,
+              0.0,
+              0.068182
+            ]
+          },
+          "weak": {
+            "control": 0.795455,
+            "candidate": 0.818182,
+            "change95": [
+              0.022727,
+              0.0,
+              0.068182
+            ]
+          }
+        }
+      },
+      "four to fourWide": {
+        "unchanged": 86,
+        "boards": 128,
+        "additional": {
+          "boards": 35,
+          "changed": 35,
+          "correct": {
+            "control": 1.157143,
+            "candidate": 1.2,
+            "change95": [
+              0.042857,
+              -0.185714,
+              0.271429
+            ]
+          },
+          "first": {
+            "control": 0.728571,
+            "candidate": 0.742857,
+            "change95": [
+              0.014286,
+              -0.128571,
+              0.157143
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.457143,
+            "candidate": 0.285714,
+            "change95": [
+              -0.171429,
+              -0.371429,
+              0.028571
+            ]
+          },
+          "neutral": {
+            "control": 0.114286,
+            "candidate": 0.214286,
+            "change95": [
+              0.1,
+              -0.085714,
+              0.285714
+            ]
+          },
+          "vet": {
+            "control": 0.0,
+            "candidate": 0.042857,
+            "change95": [
+              0.042857,
+              0.0,
+              0.114286
+            ]
+          },
+          "both": {
+            "control": 0.428571,
+            "candidate": 0.457143,
+            "change95": [
+              0.028571,
+              -0.128571,
+              0.171429
+            ]
+          },
+          "exact": {
+            "control": 0.242857,
+            "candidate": 0.342857,
+            "change95": [
+              0.1,
+              0.0,
+              0.214286
+            ]
+          },
+          "weak": {
+            "control": 0.385714,
+            "candidate": 0.4,
+            "change95": [
+              0.014286,
+              -0.142857,
+              0.171429
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 93,
+          "changed": 7,
+          "correct": {
+            "control": 1.435484,
+            "candidate": 1.430108,
+            "change95": [
+              -0.005376,
+              -0.069892,
+              0.05914
+            ]
+          },
+          "first": {
+            "control": 0.849462,
+            "candidate": 0.854839,
+            "change95": [
+              0.005376,
+              -0.016129,
+              0.032258
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.241935,
+            "candidate": 0.252688,
+            "change95": [
+              0.010753,
+              -0.021505,
+              0.053763
+            ]
+          },
+          "neutral": {
+            "control": 0.172043,
+            "candidate": 0.172043,
+            "change95": [
+              0.0,
+              -0.032258,
+              0.032258
+            ]
+          },
+          "vet": {
+            "control": 0.0,
+            "candidate": 0.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "both": {
+            "control": 0.586022,
+            "candidate": 0.575269,
+            "change95": [
+              -0.010753,
+              -0.053763,
+              0.032258
+            ]
+          },
+          "exact": {
+            "control": 0.360215,
+            "candidate": 0.38172,
+            "change95": [
+              0.021505,
+              0.0,
+              0.053763
+            ]
+          },
+          "weak": {
+            "control": 0.564516,
+            "candidate": 0.596774,
+            "change95": [
+              0.032258,
+              0.0,
+              0.075269
+            ]
+          }
+        }
+      },
+      "human to wideHuman": {
+        "unchanged": 46,
+        "boards": 128,
+        "additional": {
+          "boards": 81,
+          "changed": 81,
+          "correct": {
+            "control": 1.518519,
+            "candidate": 0.876543,
+            "change95": [
+              -0.641975,
+              -0.851852,
+              -0.419753
+            ]
+          },
+          "first": {
+            "control": 0.901235,
+            "candidate": 0.580247,
+            "change95": [
+              -0.320988,
+              -0.432099,
+              -0.209877
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.228395,
+            "candidate": 0.271605,
+            "change95": [
+              0.04321,
+              -0.074074,
+              0.160494
+            ]
+          },
+          "neutral": {
+            "control": 0.141975,
+            "candidate": 0.37037,
+            "change95": [
+              0.228395,
+              0.110957,
+              0.345679
+            ]
+          },
+          "vet": {
+            "control": 0.012346,
+            "candidate": 0.061728,
+            "change95": [
+              0.049383,
+              0.0,
+              0.111111
+            ]
+          },
+          "both": {
+            "control": 0.617284,
+            "candidate": 0.296296,
+            "change95": [
+              -0.320988,
+              -0.45679,
+              -0.185185
+            ]
+          },
+          "exact": {
+            "control": 0.45679,
+            "candidate": 0.111111,
+            "change95": [
+              -0.345679,
+              -0.469136,
+              -0.216049
+            ]
+          },
+          "weak": {
+            "control": 0.753086,
+            "candidate": 0.216049,
+            "change95": [
+              -0.537037,
+              -0.67284,
+              -0.388889
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 47,
+          "changed": 1,
+          "correct": {
+            "control": 1.659574,
+            "candidate": 1.702128,
+            "change95": [
+              0.042553,
+              0.0,
+              0.12766
+            ]
+          },
+          "first": {
+            "control": 0.904255,
+            "candidate": 0.925532,
+            "change95": [
+              0.021277,
+              0.0,
+              0.06383
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.106383,
+            "candidate": 0.106383,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "neutral": {
+            "control": 0.138298,
+            "candidate": 0.117021,
+            "change95": [
+              -0.021277,
+              -0.06383,
+              0.0
+            ]
+          },
+          "vet": {
+            "control": 0.0,
+            "candidate": 0.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "both": {
+            "control": 0.755319,
+            "candidate": 0.776596,
+            "change95": [
+              0.021277,
+              0.0,
+              0.06383
+            ]
+          },
+          "exact": {
+            "control": 0.648936,
+            "candidate": 0.670213,
+            "change95": [
+              0.021277,
+              0.0,
+              0.06383
+            ]
+          },
+          "weak": {
+            "control": 0.808511,
+            "candidate": 0.829787,
+            "change95": [
+              0.021277,
+              0.0,
+              0.06383
+            ]
+          }
+        }
+      },
+      "fourHuman to all": {
+        "unchanged": 87,
+        "boards": 128,
+        "additional": {
+          "boards": 34,
+          "changed": 34,
+          "correct": {
+            "control": 1.132353,
+            "candidate": 1.176471,
+            "change95": [
+              0.044118,
+              -0.191176,
+              0.279412
+            ]
+          },
+          "first": {
+            "control": 0.720588,
+            "candidate": 0.735294,
+            "change95": [
+              0.014706,
+              -0.132353,
+              0.161765
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.470588,
+            "candidate": 0.294118,
+            "change95": [
+              -0.176471,
+              -0.397059,
+              0.029412
+            ]
+          },
+          "neutral": {
+            "control": 0.117647,
+            "candidate": 0.220588,
+            "change95": [
+              0.102941,
+              -0.073529,
+              0.294118
+            ]
+          },
+          "vet": {
+            "control": 0.0,
+            "candidate": 0.044118,
+            "change95": [
+              0.044118,
+              0.0,
+              0.117647
+            ]
+          },
+          "both": {
+            "control": 0.411765,
+            "candidate": 0.441176,
+            "change95": [
+              0.029412,
+              -0.117647,
+              0.176471
+            ]
+          },
+          "exact": {
+            "control": 0.220588,
+            "candidate": 0.338235,
+            "change95": [
+              0.117647,
+              0.014706,
+              0.235294
+            ]
+          },
+          "weak": {
+            "control": 0.367647,
+            "candidate": 0.397059,
+            "change95": [
+              0.029412,
+              -0.132353,
+              0.191176
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 94,
+          "changed": 7,
+          "correct": {
+            "control": 1.452128,
+            "candidate": 1.43617,
+            "change95": [
+              -0.015957,
+              -0.074468,
+              0.042553
+            ]
+          },
+          "first": {
+            "control": 0.851064,
+            "candidate": 0.856383,
+            "change95": [
+              0.005319,
+              -0.015957,
+              0.031915
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.228723,
+            "candidate": 0.25,
+            "change95": [
+              0.021277,
+              -0.021277,
+              0.06383
+            ]
+          },
+          "neutral": {
+            "control": 0.170213,
+            "candidate": 0.170213,
+            "change95": [
+              0.0,
+              -0.031915,
+              0.031915
+            ]
+          },
+          "vet": {
+            "control": 0.0,
+            "candidate": 0.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "both": {
+            "control": 0.601064,
+            "candidate": 0.579787,
+            "change95": [
+              -0.021277,
+              -0.06383,
+              0.021277
+            ]
+          },
+          "exact": {
+            "control": 0.37766,
+            "candidate": 0.398936,
+            "change95": [
+              0.021277,
+              0.0,
+              0.053191
+            ]
+          },
+          "weak": {
+            "control": 0.590426,
+            "candidate": 0.601064,
+            "change95": [
+              0.010638,
+              -0.026596,
+              0.053191
+            ]
+          }
+        }
+      }
+    }
+  },
+  "outside": {
+    "natural": {
+      "control to wide": {
+        "unchanged": 139,
+        "boards": 512,
+        "additional": {
+          "boards": 373,
+          "changed": 373,
+          "correct": {
+            "control": 1.433423,
+            "candidate": 1.406613,
+            "change95": [
+              -0.02681,
+              -0.097408,
+              0.044683
+            ]
+          },
+          "first": {
+            "control": 0.845398,
+            "candidate": 0.756032,
+            "change95": [
+              -0.089366,
+              -0.122431,
+              -0.0563
+            ]
+          },
+          "number": {
+            "control": 2.069705,
+            "candidate": 2.477212,
+            "change95": [
+              0.407507,
+              0.353887,
+              0.461126
+            ]
+          },
+          "wrong": {
+            "control": 0.236819,
+            "candidate": 0.289544,
+            "change95": [
+              0.052726,
+              0.013405,
+              0.092046
+            ]
+          },
+          "neutral": {
+            "control": 0.194817,
+            "candidate": 0.2958,
+            "change95": [
+              0.100983,
+              0.064343,
+              0.137623
+            ]
+          },
+          "vet": {
+            "control": 0.024129,
+            "candidate": 0.024129,
+            "change95": [
+              -0.0,
+              -0.012511,
+              0.012511
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 139,
+          "changed": 0,
+          "correct": {
+            "control": 1.70024,
+            "candidate": 1.70024,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first": {
+            "control": 0.906475,
+            "candidate": 0.906475,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "number": {
+            "control": 2.388489,
+            "candidate": 2.388489,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.22542,
+            "candidate": 0.22542,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "neutral": {
+            "control": 0.201439,
+            "candidate": 0.201439,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "vet": {
+            "control": 0.026379,
+            "candidate": 0.026379,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "four to fourWide": {
+        "unchanged": 319,
+        "boards": 512,
+        "additional": {
+          "boards": 182,
+          "changed": 182,
+          "correct": {
+            "control": 1.457875,
+            "candidate": 1.554945,
+            "change95": [
+              0.09707,
+              -0.003663,
+              0.199634
+            ]
+          },
+          "first": {
+            "control": 0.869963,
+            "candidate": 0.844322,
+            "change95": [
+              -0.025641,
+              -0.067766,
+              0.016484
+            ]
+          },
+          "number": {
+            "control": 2.076923,
+            "candidate": 2.148352,
+            "change95": [
+              0.071429,
+              0.005495,
+              0.137363
+            ]
+          },
+          "wrong": {
+            "control": 0.230769,
+            "candidate": 0.195971,
+            "change95": [
+              -0.034799,
+              -0.084249,
+              0.016484
+            ]
+          },
+          "neutral": {
+            "control": 0.20696,
+            "candidate": 0.201465,
+            "change95": [
+              -0.005495,
+              -0.058608,
+              0.047619
+            ]
+          },
+          "vet": {
+            "control": 0.007326,
+            "candidate": 0.007326,
+            "change95": [
+              0.0,
+              -0.010989,
+              0.010989
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 330,
+          "changed": 11,
+          "correct": {
+            "control": 1.638384,
+            "candidate": 1.638384,
+            "change95": [
+              -0.0,
+              -0.008081,
+              0.007071
+            ]
+          },
+          "first": {
+            "control": 0.9,
+            "candidate": 0.9,
+            "change95": [
+              0.0,
+              -0.005051,
+              0.00404
+            ]
+          },
+          "number": {
+            "control": 2.145455,
+            "candidate": 2.148485,
+            "change95": [
+              0.00303,
+              -0.006061,
+              0.015152
+            ]
+          },
+          "wrong": {
+            "control": 0.180808,
+            "candidate": 0.174747,
+            "change95": [
+              -0.006061,
+              -0.015152,
+              0.00101
+            ]
+          },
+          "neutral": {
+            "control": 0.167677,
+            "candidate": 0.173737,
+            "change95": [
+              0.006061,
+              0.0,
+              0.013131
+            ]
+          },
+          "vet": {
+            "control": 0.010101,
+            "candidate": 0.010101,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "human to wideHuman": {
+        "unchanged": 145,
+        "boards": 512,
+        "additional": {
+          "boards": 367,
+          "changed": 367,
+          "correct": {
+            "control": 1.430518,
+            "candidate": 1.412352,
+            "change95": [
+              -0.018165,
+              -0.088102,
+              0.054496
+            ]
+          },
+          "first": {
+            "control": 0.843778,
+            "candidate": 0.756585,
+            "change95": [
+              -0.087193,
+              -0.119891,
+              -0.054473
+            ]
+          },
+          "number": {
+            "control": 2.070845,
+            "candidate": 2.482289,
+            "change95": [
+              0.411444,
+              0.356948,
+              0.46594
+            ]
+          },
+          "wrong": {
+            "control": 0.238874,
+            "candidate": 0.289737,
+            "change95": [
+              0.050863,
+              0.011807,
+              0.089918
+            ]
+          },
+          "neutral": {
+            "control": 0.195277,
+            "candidate": 0.294278,
+            "change95": [
+              0.099001,
+              0.060854,
+              0.137148
+            ]
+          },
+          "vet": {
+            "control": 0.023615,
+            "candidate": 0.023615,
+            "change95": [
+              -0.0,
+              -0.011807,
+              0.011807
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 145,
+          "changed": 0,
+          "correct": {
+            "control": 1.703448,
+            "candidate": 1.703448,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first": {
+            "control": 0.905747,
+            "candidate": 0.905747,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "number": {
+            "control": 2.37931,
+            "candidate": 2.37931,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.227586,
+            "candidate": 0.227586,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "neutral": {
+            "control": 0.190805,
+            "candidate": 0.190805,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "vet": {
+            "control": 0.027586,
+            "candidate": 0.027586,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "fourHuman to all": {
+        "unchanged": 325,
+        "boards": 512,
+        "additional": {
+          "boards": 179,
+          "changed": 179,
+          "correct": {
+            "control": 1.469274,
+            "candidate": 1.564246,
+            "change95": [
+              0.094972,
+              -0.007449,
+              0.195531
+            ]
+          },
+          "first": {
+            "control": 0.873371,
+            "candidate": 0.849162,
+            "change95": [
+              -0.024209,
+              -0.065177,
+              0.01676
+            ]
+          },
+          "number": {
+            "control": 2.072626,
+            "candidate": 2.150838,
+            "change95": [
+              0.078212,
+              0.011173,
+              0.145251
+            ]
+          },
+          "wrong": {
+            "control": 0.225326,
+            "candidate": 0.195531,
+            "change95": [
+              -0.029795,
+              -0.078212,
+              0.018622
+            ]
+          },
+          "neutral": {
+            "control": 0.201117,
+            "candidate": 0.201117,
+            "change95": [
+              0.0,
+              -0.052142,
+              0.052142
+            ]
+          },
+          "vet": {
+            "control": 0.007449,
+            "candidate": 0.005587,
+            "change95": [
+              -0.001862,
+              -0.011173,
+              0.007449
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 333,
+          "changed": 8,
+          "correct": {
+            "control": 1.635636,
+            "candidate": 1.634635,
+            "change95": [
+              -0.001001,
+              -0.01001,
+              0.007007
+            ]
+          },
+          "first": {
+            "control": 0.901902,
+            "candidate": 0.898899,
+            "change95": [
+              -0.003003,
+              -0.008008,
+              0.0
+            ]
+          },
+          "number": {
+            "control": 2.147147,
+            "candidate": 2.153153,
+            "change95": [
+              0.006006,
+              -0.006006,
+              0.018018
+            ]
+          },
+          "wrong": {
+            "control": 0.189189,
+            "candidate": 0.183183,
+            "change95": [
+              -0.006006,
+              -0.014014,
+              0.0
+            ]
+          },
+          "neutral": {
+            "control": 0.167167,
+            "candidate": 0.171171,
+            "change95": [
+              0.004004,
+              -0.003003,
+              0.013013
+            ]
+          },
+          "vet": {
+            "control": 0.011011,
+            "candidate": 0.011011,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "pair": {
+      "control to wide": {
+        "unchanged": 175,
+        "boards": 512,
+        "additional": {
+          "boards": 337,
+          "changed": 337,
+          "correct": {
+            "control": 1.363007,
+            "candidate": 1.261128,
+            "change95": [
+              -0.101879,
+              -0.172107,
+              -0.031652
+            ]
+          },
+          "first": {
+            "control": 0.827893,
+            "candidate": 0.772502,
+            "change95": [
+              -0.055391,
+              -0.090999,
+              -0.019782
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.244313,
+            "candidate": 0.256182,
+            "change95": [
+              0.011869,
+              -0.028684,
+              0.051434
+            ]
+          },
+          "neutral": {
+            "control": 0.196835,
+            "candidate": 0.232443,
+            "change95": [
+              0.035608,
+              -0.000989,
+              0.073195
+            ]
+          },
+          "vet": {
+            "control": 0.023739,
+            "candidate": 0.02275,
+            "change95": [
+              -0.000989,
+              -0.012859,
+              0.01088
+            ]
+          },
+          "both": {
+            "control": 0.535114,
+            "candidate": 0.488625,
+            "change95": [
+              -0.046489,
+              -0.090999,
+              -0.002967
+            ]
+          },
+          "exact": {
+            "control": 0.365974,
+            "candidate": 0.317507,
+            "change95": [
+              -0.048467,
+              -0.089021,
+              -0.007913
+            ]
+          },
+          "weak": {
+            "control": 0.588526,
+            "candidate": 0.537092,
+            "change95": [
+              -0.051434,
+              -0.095945,
+              -0.007913
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 175,
+          "changed": 0,
+          "correct": {
+            "control": 1.634286,
+            "candidate": 1.634286,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first": {
+            "control": 0.935238,
+            "candidate": 0.935238,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.137143,
+            "candidate": 0.137143,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "neutral": {
+            "control": 0.142857,
+            "candidate": 0.142857,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "vet": {
+            "control": 0.020952,
+            "candidate": 0.020952,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "both": {
+            "control": 0.699048,
+            "candidate": 0.699048,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "exact": {
+            "control": 0.571429,
+            "candidate": 0.571429,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "weak": {
+            "control": 0.725714,
+            "candidate": 0.725714,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "four to fourWide": {
+        "unchanged": 319,
+        "boards": 512,
+        "additional": {
+          "boards": 183,
+          "changed": 183,
+          "correct": {
+            "control": 1.433515,
+            "candidate": 1.471767,
+            "change95": [
+              0.038251,
+              -0.045537,
+              0.123862
+            ]
+          },
+          "first": {
+            "control": 0.870674,
+            "candidate": 0.843352,
+            "change95": [
+              -0.027322,
+              -0.065574,
+              0.01275
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.227687,
+            "candidate": 0.173042,
+            "change95": [
+              -0.054645,
+              -0.102004,
+              -0.007286
+            ]
+          },
+          "neutral": {
+            "control": 0.202186,
+            "candidate": 0.189435,
+            "change95": [
+              -0.01275,
+              -0.063752,
+              0.03643
+            ]
+          },
+          "vet": {
+            "control": 0.007286,
+            "candidate": 0.009107,
+            "change95": [
+              0.001821,
+              -0.009107,
+              0.01275
+            ]
+          },
+          "both": {
+            "control": 0.562842,
+            "candidate": 0.628415,
+            "change95": [
+              0.065574,
+              0.010929,
+              0.12204
+            ]
+          },
+          "exact": {
+            "control": 0.300546,
+            "candidate": 0.400729,
+            "change95": [
+              0.100182,
+              0.045537,
+              0.154827
+            ]
+          },
+          "weak": {
+            "control": 0.500911,
+            "candidate": 0.566485,
+            "change95": [
+              0.065574,
+              0.003643,
+              0.127505
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 329,
+          "changed": 10,
+          "correct": {
+            "control": 1.56535,
+            "candidate": 1.564336,
+            "change95": [
+              -0.001013,
+              -0.008105,
+              0.006079
+            ]
+          },
+          "first": {
+            "control": 0.903749,
+            "candidate": 0.903749,
+            "change95": [
+              0.0,
+              -0.005066,
+              0.004053
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.174265,
+            "candidate": 0.167173,
+            "change95": [
+              -0.007092,
+              -0.016211,
+              0.0
+            ]
+          },
+          "neutral": {
+            "control": 0.154002,
+            "candidate": 0.162107,
+            "change95": [
+              0.008105,
+              0.001013,
+              0.016211
+            ]
+          },
+          "vet": {
+            "control": 0.010132,
+            "candidate": 0.010132,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "both": {
+            "control": 0.661601,
+            "candidate": 0.660588,
+            "change95": [
+              -0.001013,
+              -0.008105,
+              0.005066
+            ]
+          },
+          "exact": {
+            "control": 0.449848,
+            "candidate": 0.452888,
+            "change95": [
+              0.00304,
+              -0.002026,
+              0.009119
+            ]
+          },
+          "weak": {
+            "control": 0.593718,
+            "candidate": 0.597771,
+            "change95": [
+              0.004053,
+              -0.004053,
+              0.012158
+            ]
+          }
+        }
+      },
+      "human to wideHuman": {
+        "unchanged": 180,
+        "boards": 512,
+        "additional": {
+          "boards": 332,
+          "changed": 332,
+          "correct": {
+            "control": 1.36245,
+            "candidate": 1.27008,
+            "change95": [
+              -0.092369,
+              -0.160643,
+              -0.022088
+            ]
+          },
+          "first": {
+            "control": 0.828313,
+            "candidate": 0.778112,
+            "change95": [
+              -0.050201,
+              -0.085341,
+              -0.01506
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.242972,
+            "candidate": 0.25502,
+            "change95": [
+              0.012048,
+              -0.028112,
+              0.051205
+            ]
+          },
+          "neutral": {
+            "control": 0.197791,
+            "candidate": 0.230924,
+            "change95": [
+              0.033133,
+              -0.00502,
+              0.070281
+            ]
+          },
+          "vet": {
+            "control": 0.0251,
+            "candidate": 0.022088,
+            "change95": [
+              -0.003012,
+              -0.01506,
+              0.009036
+            ]
+          },
+          "both": {
+            "control": 0.534137,
+            "candidate": 0.491968,
+            "change95": [
+              -0.042169,
+              -0.085341,
+              0.002008
+            ]
+          },
+          "exact": {
+            "control": 0.36245,
+            "candidate": 0.321285,
+            "change95": [
+              -0.041165,
+              -0.081325,
+              -0.002008
+            ]
+          },
+          "weak": {
+            "control": 0.580321,
+            "candidate": 0.537149,
+            "change95": [
+              -0.043173,
+              -0.088353,
+              0.002008
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 180,
+          "changed": 0,
+          "correct": {
+            "control": 1.637037,
+            "candidate": 1.637037,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first": {
+            "control": 0.935185,
+            "candidate": 0.935185,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.140741,
+            "candidate": 0.140741,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "neutral": {
+            "control": 0.137037,
+            "candidate": 0.137037,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "vet": {
+            "control": 0.02037,
+            "candidate": 0.02037,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "both": {
+            "control": 0.701852,
+            "candidate": 0.701852,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "exact": {
+            "control": 0.561111,
+            "candidate": 0.561111,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "weak": {
+            "control": 0.722222,
+            "candidate": 0.722222,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "fourHuman to all": {
+        "unchanged": 326,
+        "boards": 512,
+        "additional": {
+          "boards": 179,
+          "changed": 179,
+          "correct": {
+            "control": 1.445065,
+            "candidate": 1.478585,
+            "change95": [
+              0.03352,
+              -0.055866,
+              0.121043
+            ]
+          },
+          "first": {
+            "control": 0.871508,
+            "candidate": 0.8473,
+            "change95": [
+              -0.024209,
+              -0.065177,
+              0.01676
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.221601,
+            "candidate": 0.171322,
+            "change95": [
+              -0.050279,
+              -0.096834,
+              -0.005587
+            ]
+          },
+          "neutral": {
+            "control": 0.197393,
+            "candidate": 0.189944,
+            "change95": [
+              -0.007449,
+              -0.057728,
+              0.042831
+            ]
+          },
+          "vet": {
+            "control": 0.007449,
+            "candidate": 0.007449,
+            "change95": [
+              0.0,
+              -0.011173,
+              0.011173
+            ]
+          },
+          "both": {
+            "control": 0.573557,
+            "candidate": 0.631285,
+            "change95": [
+              0.057728,
+              -0.001862,
+              0.115456
+            ]
+          },
+          "exact": {
+            "control": 0.3054,
+            "candidate": 0.404097,
+            "change95": [
+              0.098696,
+              0.042831,
+              0.1527
+            ]
+          },
+          "weak": {
+            "control": 0.513966,
+            "candidate": 0.575419,
+            "change95": [
+              0.061453,
+              -0.003724,
+              0.124767
+            ]
+          }
+        },
+        "prefix": {
+          "boards": 333,
+          "changed": 7,
+          "correct": {
+            "control": 1.566567,
+            "candidate": 1.563564,
+            "change95": [
+              -0.003003,
+              -0.011011,
+              0.005005
+            ]
+          },
+          "first": {
+            "control": 0.906907,
+            "candidate": 0.902903,
+            "change95": [
+              -0.004004,
+              -0.009009,
+              0.0
+            ]
+          },
+          "number": {
+            "control": 2.0,
+            "candidate": 2.0,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "control": 0.18018,
+            "candidate": 0.173173,
+            "change95": [
+              -0.007007,
+              -0.016016,
+              -0.001001
+            ]
+          },
+          "neutral": {
+            "control": 0.149149,
+            "candidate": 0.155155,
+            "change95": [
+              0.006006,
+              0.0,
+              0.013013
+            ]
+          },
+          "vet": {
+            "control": 0.011011,
+            "candidate": 0.011011,
+            "change95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "both": {
+            "control": 0.65966,
+            "candidate": 0.660661,
+            "change95": [
+              0.001001,
+              -0.004004,
+              0.007007
+            ]
+          },
+          "exact": {
+            "control": 0.449449,
+            "candidate": 0.452452,
+            "change95": [
+              0.003003,
+              -0.003003,
+              0.01001
+            ]
+          },
+          "weak": {
+            "control": 0.595596,
+            "candidate": 0.597598,
+            "change95": [
+              0.002002,
+              -0.005005,
+              0.009009
+            ]
+          }
+        }
+      }
+    }
+  }
+}

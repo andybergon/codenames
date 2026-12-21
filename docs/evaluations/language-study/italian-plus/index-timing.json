@@ -1,0 +1,31 @@
+{
+  "selection": "10e9f1fbb5d26c4b785996b601d947df52652a15da93196f2681cf0203f6e345",
+  "node": "v26.15.1",
+  "cpu": "Apple M5 Pro",
+  "method": "Uncached dot products with warm index and prepared board vectors",
+  "scores": {
+    "control": {
+      "boards": 32,
+      "repeats": 2,
+      "agreement": 1,
+      "median": 88.3144169999996,
+      "p95": 104.23454099999981,
+      "choices": "fd233fba7fde41debf450dfd165c45a3d1ccfb9434b99b9803ef0fc0e2270de7"
+    },
+    "wide": {
+      "boards": 32,
+      "repeats": 2,
+      "agreement": 1,
+      "median": 272.9370409999974,
+      "p95": 306.5647079999999,
+      "choices": "692005fa01a7318afc57c0452eafa93f44c74503c0b918cc132f5959ab0f51e4"
+    }
+  },
+  "addedBytes": {
+    "shard": 10619420,
+    "shardGzip": 6261904,
+    "additionalOwnerBinary": 640000,
+    "additionalOwnerBase64": 853336,
+    "additionalOwnerBase64Gzip": 635975
+  }
+}

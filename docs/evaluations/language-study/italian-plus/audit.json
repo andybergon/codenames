@@ -1,0 +1,91 @@
+{
+  "lockedCommit": "1f4095c",
+  "startBoards": 2752,
+  "rescored": 24576,
+  "primaryContrasts": 4,
+  "regularGames": 10240,
+  "duels": 16384,
+  "extensionGames": 7168,
+  "replicationGames": 7168,
+  "totalGames": 40960,
+  "replicationWithoutTimingBoards": {
+    "wide vs control": {
+      "games": 960,
+      "wins": 837,
+      "win95": [
+        0.871875,
+        0.851042,
+        0.891667
+      ]
+    },
+    "fourWide vs control": {
+      "games": 2880,
+      "wins": 1580,
+      "win95": [
+        0.548611,
+        0.531944,
+        0.565278
+      ]
+    },
+    "all vs fourWide": {
+      "games": 2880,
+      "wins": 1445,
+      "win95": [
+        0.501736,
+        0.494444,
+        0.509028
+      ]
+    }
+  },
+  "provenance": "The analysis scripts and final aggregates were added after the selection commit.",
+  "files": {
+    "scripts/language-study/italian-plus/audit.py": "6c620b1bd73721719b2d2ec72f70fe2d082ba4e22716577d54b4d5b24208ec1e",
+    "scripts/language-study/italian-plus/batch.py": "70f4600465cc0b3282b7c5360235956fa40c727d3e6e2df55f7bde2eb159fd53",
+    "scripts/language-study/italian-plus/calibrate.py": "89f7a6b03d3aea315f3ccdcd12904bfb93a208930faeaee89aadfd66bc73a2f9",
+    "scripts/language-study/italian-plus/chart.py": "604845bfa6c6df273a7dc23c295c5169afdce0539e35ceebb7123283a9c1403f",
+    "scripts/language-study/italian-plus/compare.py": "4a2ad5565c36f5d701fd80024c23cb67b54811e4856f559d5015d78a78d3d968",
+    "scripts/language-study/italian-plus/diagnostics.py": "960f176c8c138ec88ceba0480d993b75760965b0b16e1daa5bbafc125b94735d",
+    "scripts/language-study/italian-plus/encode.mjs": "64d6bfd7bd1451622c2fb9771f2112a8169dff449897bef6e4ce2244fec39561",
+    "scripts/language-study/italian-plus/engines.mjs": "e5b66f8c90ea26952fde2ea364dd3f22d70a2292761e6edb8e6d85634bf0296a",
+    "scripts/language-study/italian-plus/extension.py": "d76dc3601fcb666d84837e735c5b9a62a1bdb4445cb488beb537176faff472d5",
+    "scripts/language-study/italian-plus/extension_report.py": "4f8fb272828d6b1ed047eedbf3cf849786ed781a2435d4b29ff2e5d9d163e718",
+    "scripts/language-study/italian-plus/external.py": "c939da0fa9151d9dd458f72753d931fce7758496e4934b62a1c3d8b0ace84c37",
+    "scripts/language-study/italian-plus/freeze.py": "b02297a8b769ad6223aa37f37e5529c34c96644fbb38a000c43449371733d4d8",
+    "scripts/language-study/italian-plus/frozen.mjs": "e51e78f58379294a1861cbfe7d8c27e7d13a61c81419055f6f6a504248d5c47c",
+    "scripts/language-study/italian-plus/geometry.py": "88302cb64c74a4957120e37bf26878db3b0c5ed7e3132f56ea5a258693482abe",
+    "scripts/language-study/italian-plus/human.py": "1ef8570f1875ec1b428d15327ae9cd3a0a599fab6422174b15532ccd23bb11d4",
+    "scripts/language-study/italian-plus/latency.mjs": "5fd81e5848800d1b518c01d8657cb4eb019d0cf4183c080b089a88d3c2b68bcb",
+    "scripts/language-study/italian-plus/learn.py": "4ee0087e024d29b776771560a9cfc9c92018dbe443c2811941f96650b22b7d94",
+    "scripts/language-study/italian-plus/metrics.py": "73945e9b1c6b7a13d33a6dffc2d5b23c80a76630a364b09b0fce86ba8c45b0db",
+    "scripts/language-study/italian-plus/operative.mjs": "59169a34a1c1818edff3f63f99cc60d80f03a5f4a4346a251ba909bbcad7dc47",
+    "scripts/language-study/italian-plus/pace.py": "ed27ffb8bf4daf2a5aafad55b6402cdcf21e0c7ce86ad309923d754d987d19e7",
+    "scripts/language-study/italian-plus/panel.py": "aada74b769303433a8c16dc656012910cfa94bfb17ff3cc186a77a65db83385e",
+    "scripts/language-study/italian-plus/parity.mjs": "3f0aace1cb67859303494e9f0cb5b343fd5fb22b657462cab2a6d71662323d7b",
+    "scripts/language-study/italian-plus/prepare.mjs": "7f9794109ec71d9be0ea6dd5f64d5853c4376b86eb282a9279dd57c90256b865",
+    "scripts/language-study/italian-plus/records.py": "a8d48fb3b77ede3b2a531bedcd4601e9bd9a86eb7cd6ce24400bdbbc5755598f",
+    "scripts/language-study/italian-plus/replication.py": "110c7e08c887edd9c8381a4c479680617027bf21836cce771a36173ccaa3b079",
+    "scripts/language-study/italian-plus/run.mjs": "ff360fa1040c863b8f85fd1d5f05f253f5261e27dbea55ed97be3e330d769a38",
+    "scripts/language-study/italian-plus/supplement.py": "2220fdf0137dcee382e3da5600e39960fd639d1543b05d9ed8c9307ed68ab68e",
+    "scripts/language-study/italian-plus/switch.py": "174665a15b309f5f20ce6475a56021ba261cebfe4b884fa577dc1f58540a2ea2",
+    "scripts/language-study/italian-plus/test_reporting.py": "95a67d15bff050f187f221206a946cb88d09f14014b5917f6013cf0a18085e9b",
+    "scripts/language-study/italian-plus/test_study.py": "e4653ba668e1179debcd4eb2018c61c32aff7412226339e1e75e25f5914112da",
+    "scripts/language-study/italian-plus/typed.mjs": "be17c07dc31aa539fb3dee0e71af166ccd69f6641dceba918ccecb38a3b11861",
+    "docs/evaluations/language-study/italian-plus/additional-duels.json": "9ebff21e9a8bcd65e3e4015e00d1ba961224fdc0e0f21247ae24ac5fbb74bf5d",
+    "docs/evaluations/language-study/italian-plus/blind.json": "813dbee45c97fc8af5546544476c15060567ac88a6f27a4f84170b3060c5d1ab",
+    "docs/evaluations/language-study/italian-plus/depth-diagnostics.json": "5f3d0372f0e83f8ed8ef78003ae81f965063ac2226fb6d74e20cab0fda6542fc",
+    "docs/evaluations/language-study/italian-plus/development.json": "f7d01cfb79f1c5649efec5056268f4c1fa70dad9331eadbd116601d7538e01ce",
+    "docs/evaluations/language-study/italian-plus/duels.json": "81335325db42d80bf2f5b2a10bd09772f241a5d328dce0b8102cef015cd22804",
+    "docs/evaluations/language-study/italian-plus/extension-plan.json": "d44e45698943fb65485cbead11d2b2275cd59f87fda1cc48d7e4652087992a8a",
+    "docs/evaluations/language-study/italian-plus/extension-selection.json": "91b51ee33225a704bffc9ef6cfab44561e6c91b79401e2803b10a6faaa853a39",
+    "docs/evaluations/language-study/italian-plus/extension.json": "05fe5fba542dbe9e8da8b4523c1824148ecf4577d2be9ebd5045fba0ea2ee2af",
+    "docs/evaluations/language-study/italian-plus/external.json": "f915512c3893bc950b2d569671d111bfbd44aa162bc4019676d61c999907c42e",
+    "docs/evaluations/language-study/italian-plus/fixed-timing.json": "b8792102b58685545badb9d3a7ca351042216fee91e42cd314e818ffe857a4c4",
+    "docs/evaluations/language-study/italian-plus/games.json": "f2b1fc582088db26e067584d4cbbc8f24c99f3e52969073a0cfac2777d750606",
+    "docs/evaluations/language-study/italian-plus/index-timing.json": "22dcd40f07001f7313e427515f6bb8147f01f34f8950e0e544464f082e9e5daf",
+    "docs/evaluations/language-study/italian-plus/openings.json": "45d6abdffe394a0616f8e618e90f92a4520017714c20c91f9389837128482674",
+    "docs/evaluations/language-study/italian-plus/protocol.json": "732fbfab09de5d08770a6087bf6b32b8e936fd84f652292b94105b5dfca61c20",
+    "docs/evaluations/language-study/italian-plus/replication-plan.json": "3c860660bd8e6946e2e4ec54f222cbddfb3863e3a32bab1fb5a859d0bb0c58fd",
+    "docs/evaluations/language-study/italian-plus/replication.json": "e9b1da68f9c3d6ee37e7a4bec2a407d6f612029ef9fe7cbae840cabd94b1232b",
+    "docs/evaluations/language-study/italian-plus/selection.json": "10e9f1fbb5d26c4b785996b601d947df52652a15da93196f2681cf0203f6e345"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-21",
+  "purpose": "Follow-up selected using the aggregate eight-strategy screen. The primary protocol remains unchanged. Confirm the partner-specific recommendations on another 512 boards, with both colors and no retuning.",
+  "boards": [47001, 47512],
+  "matches": [
+    ["wide", "control", ["same"]],
+    ["fourWide", "control", ["itbert", "use", "m3"]],
+    ["all", "fourWide", ["itbert", "use", "m3"]]
+  ],
+  "observation": "The same deployed guesser with normal passes on both sides, or the same outside guesser on both sides playing through the announced number or the first miss. The last match directly isolates the Padova addition to Four with 30,000 clues.",
+  "outcomes": "Win fraction with a board-clustered 95% descriptive interval, wins and losses by cards versus Vet, and correct cards per turn for both sides. Reuse the locked protocol seed and 10,000 resamples. No additional decision-model calls or re-selection."
+}

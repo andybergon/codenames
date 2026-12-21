@@ -67,6 +67,10 @@ The [third round](meaning.md) tested whether a tempting link still made sense af
 
 The improvement over split scores varied by partner. Italian SBERT and DistilUSE gained the most. BGE-M3 did worse even against E5 and won only 40.2% when paired with the filter against E5. The [full results](meaning.md#1c2-complete-games) include these regressions, clue counts, the 3,000-word comparison and timing.
 
+## 1d. Italian Four, 30,000 clues and speaker associations
+
+The [eight-way comparison](italian-plus/README.md) tested all combinations with the same 800 cards. The larger bank won 891 of 1,024 follow-up games with the existing bot, but Astra and Sol recovered only 29.3% of intended pairs against 52.7% with the current bank. Four improved play with some other embedding models. The Padova data had too little coverage to establish a gameplay gain. Keep the current meaning filter for clues shown to people. The [interactive chart](italian-plus/comparison.html) separates the different guessers.
+
 ## 2. English
 
 The [English comparison](english.md) covers 328 recorded turns, 64 openings, exact model selectors, public input constraints, invalid responses, timings and sensitivity to the guesser. [Reproduction notes](../../../scripts/language-study/README.md) identify the controls, inputs and limitations.

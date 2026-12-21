@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treats | Italian strategy comparison</title>
+<style>
+:root{color-scheme:light dark;--one:var(--chart-1,light-dark(#087968,#62d9bf));--two:var(--chart-2,light-dark(#995319,#f5b26d));--soft:var(--border,light-dark(#dedfdf,#393c44));--secondary-txt:color-mix(in srgb,var(--muted-foreground,light-dark(#525960,#b6bbc3)) 84%,var(--foreground,currentColor))}
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,light-dark(#232526,#eff2f5));font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+main{width:100%;margin-inline:auto;max-width:860px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding-block:2px 6px}
+button{color:inherit;font:inherit;font-weight:550;font-size:12px;border:1px solid var(--soft);background:transparent;padding:5px 9px;border-radius:20px;cursor:pointer}
+button:hover{border-color:var(--one)}
+button[aria-pressed=true]{background:color-mix(in srgb,var(--one) 12%,transparent);border-color:var(--one);color:var(--one)}
+button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+h2{font-size:17px;font-weight:650;line-height:1.28;margin:10px 0 7px;letter-spacing:-.25px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;color:var(--secondary-txt);font-size:12px}
+.key{display:inline-flex;align-items:center;gap:6px}
+.key:before{content:"";display:inline-block;width:11px;height:7px;background:var(--swatch);border-radius:2px}
+#chart{margin:13px 0 9px;--label:145px;--num:48px;--gap:12px}
+.scale,.entry{display:grid;grid-template-columns:var(--label) minmax(0,1fr) var(--num);column-gap:var(--gap);align-items:center}
+.scale{font-size:11px;color:var(--secondary-txt);margin-bottom:4px}
+.scale div{display:flex;justify-content:space-between}
+.entry{border-top:1px solid color-mix(in srgb,var(--soft) 72%,transparent);min-height:44px;font-size:13px;line-height:1.18}
+.entry:last-child{border-bottom:1px solid var(--soft)}
+.entry strong{font-weight:550;overflow-wrap:anywhere}
+.entry[data-index="0"] strong,.entry[data-index="7"] strong{font-weight:730}
+.bars,.values{display:flex;flex-direction:column;justify-content:center;position:relative;height:41px;gap:5px}
+.bars:before{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent calc(50% - .5px),var(--soft) calc(50% - .5px),var(--soft) calc(50% + .5px),transparent calc(50% + .5px));pointer-events:none}
+.entry.pivot .bars:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed var(--secondary-txt)}
+.track{height:9px;border-radius:2px;background:color-mix(in srgb,var(--soft) 34%,transparent)}
+.fill{height:100%;background:var(--swatch);border-radius:2px}
+.values{align-items:flex-end;gap:2px;font-weight:640;font-size:12px}
+.values span{color:color-mix(in srgb,var(--swatch) 64%,var(--foreground,currentColor))}
+p{font-size:12px;color:var(--secondary-txt);margin:7px 0 0;line-height:1.48}
+#detail{border-top:1px solid var(--soft);padding:8px 0 3px}
+#detail b{font-weight:650;color:var(--foreground,inherit)}
+.duel{padding:9px 0;border-bottom:1px solid var(--soft);font-size:13px}
+.duel b{font-weight:580}
+.duel .caption,.ticks{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.ticks,.interval{font-size:11.5px;color:var(--secondary-txt)}
+.duel .caption>span{text-align:right;white-space:nowrap;line-height:1.36}
+.duel .caption strong{font-size:14px}
+.duel .ruler{position:relative;margin:8px 0 3px;background:var(--soft);height:3px}
+.ruler:before{content:"";position:absolute;top:-6px;bottom:-6px;left:50%;border-left:1px dashed var(--secondary-txt)}
+.ruler i,.ruler em{position:absolute;background:var(--one);border-radius:8px}
+.ruler i{top:-1px;height:5px}.ruler em{width:11px;height:11px;top:-4px;transform:translateX(-50%)}
+@media(max-width:500px){
+#chart{--label:105px;--num:42px;--gap:6px}
+.entry{font-size:12px;min-height:47px}.legend{gap:4px 11px;font-size:11.5px}
+button{font-size:11.6px;padding:5px 8px}h2{font-size:16px}
+}
+@media print{button[aria-pressed=false]{display:none}.fill,.key{print-color-adjust:exact}}
+</style></head>
+<body><main>
+<nav aria-label="Comparison metric"></nav>
+<section aria-live="polite">
+<h2></h2><div class="legend"></div>
+<div id="chart" role="group"></div><p id="method"></p>
+</section>
+<p id="detail"><b>Four</b> checks each clue with four embedding models. <b>Padova</b> adds associations recorded from Italian speakers. <b>All three</b> combines both with 30,000 clues. All players were bots.</p>
+</main>
+<script>
+const data={"names":["Current · 10k","Four · 10k","30k only","Padova · 10k","Four · 30k","Four + Padova · 10k","Padova · 30k","All three · 30k"],"series":[{"tab":"Openings","label":"Correct cards before the first mistake","limit":2,"unit":"","legend":["3 outside embeddings","Astra + Sol"],"values":[[1.505859,1.613281],[1.574219,1.378906],[1.486328,1.195312],[1.507812,1.613281],[1.608724,1.449219],[1.577474,1.394531],[1.494792,1.203125],[1.610026,1.464844]],"note":"The clue giver chose the number. Three outside models played 512 openings each. Astra and Sol played 128 different openings each. Compare strategies within each color. Guessers saw all 25 words and no roles."},{"tab":"Wins","label":"Games won against the current strategy","limit":1,"unit":"%","legend":["3 outside embeddings","Deployed guesser"],"baseline":0.5,"values":[[0.5,0.5],[0.522135,0.072266],[0.505208,0.876953],[0.503255,0.498047],[0.554688,0.175781],[0.516927,0.078125],[0.508464,0.875],[0.554688,0.175781]],"note":"Both teams used the same guesser and swapped sides on 256 boards. The 50% line marks an even match. The outside models played 1,536 games per comparison and the deployed guesser played 512. The 512-board follow-up is separate."},{"tab":"Follow-up","label":"Repeat matchups on 512 boards","matches":[{"label":"30k vs current · deployed guesser","wins":891,"games":1024,"interval":[0.870117,0.850562,0.889648]},{"label":"Four 30k vs current · outside average","wins":1690,"games":3072,"interval":[0.55013,0.533529,0.566406]},{"label":"Four 30k vs current · Italian SBERT","wins":423,"games":1024,"interval":[0.413086,0.384766,0.442383]},{"label":"Four 30k vs current · DistilUSE","wins":578,"games":1024,"interval":[0.564453,0.536133,0.592773]},{"label":"Four 30k vs current · BGE-M3","wins":689,"games":1024,"interval":[0.672852,0.643555,0.701172]},{"label":"All three vs Four 30k · outside average","wins":1538,"games":3072,"interval":[0.500651,0.493815,0.507487]}],"note":"Each row shows wins for the first strategy with both colors. The line around each dot is a 95% interval by board. An even match is 50%. The outside average combines the three models shown below it."},{"tab":"Second pick","label":"Second card correct after a correct first pick","limit":1,"unit":"%","legend":["3 outside embeddings","Astra + Sol"],"values":[[0.669391,0.748744],[0.700748,0.659341],[0.626609,0.659341],[0.67122,0.748744],[0.730337,0.662921],[0.700988,0.666667],[0.630901,0.681319],[0.728843,0.655172]],"note":"Only openings where the clue giver chose two. A different friendly card still counts as a success. The set of eligible boards changes with the strategy."},{"tab":"Exact pair","label":"Both intended cards found when asked for two","limit":1,"unit":"%","legend":["3 outside embeddings","Astra + Sol"],"values":[[0.436198,0.527344],[0.396484,0.328125],[0.404297,0.292969],[0.432292,0.527344],[0.434245,0.371094],[0.399089,0.335938],[0.405599,0.316406],[0.435547,0.382812]],"note":"The same boards and the same number for every strategy. A different friendly card counts as a miss. This separates identifying the intended pair from finding any two friendly cards."},{"tab":"Turns","label":"Average turns per game","limit":16,"unit":"","legend":["3 outside embeddings","Deployed guesser"],"values":[[11.326823,10.847656],[11.303385,14.375],[9.259115,8.707031],[11.342448,10.847656],[10.759115,12.894531],[11.292969,14.285156],[9.259115,8.707031],[10.752604,12.871094]],"note":"Both teams used the strategy shown. A game can also end early when someone hits the Vet. Read this alongside Vet risk. The deployed guesser could pass early."},{"tab":"Vet risk","label":"Games that ended on the Vet","limit":0.5,"unit":"%","legend":["3 outside embeddings","Deployed guesser"],"values":[[0.252604,0.0],[0.255208,0.0],[0.359375,0.0],[0.248698,0.0],[0.222656,0.0],[0.257812,0.003906],[0.352865,0.0],[0.227865,0.0]],"note":"Lower is safer. Both teams used the same strategy on 256 boards per guesser. Outside guessers had to guess through the number or until their first mistake."},{"tab":"Pace","label":"Correct cards per turn across the whole game","limit":2,"unit":"","legend":["3 outside embeddings","Deployed guesser"],"values":[[1.031268,1.432841],[1.063126,1.05163],[1.151877,1.80978],[1.028814,1.434282],[1.11134,1.181763],[1.059034,1.060432],[1.151877,1.809332],[1.115524,1.185129]],"note":"Correct picks divided by turns across all games. The deployed guesser could pass. The three outside guessers played through the number or stopped at the first error."},{"tab":"By model","label":"Win rate with two different outside guessers","limit":1,"unit":"%","legend":["Italian SBERT","BGE-M3"],"baseline":0.5,"values":[[0.5,0.5],[0.427734,0.607422],[0.337891,0.738281],[0.519531,0.486328],[0.435547,0.666016],[0.439453,0.587891],[0.345703,0.732422],[0.439453,0.660156]],"note":"These two models showed the largest difference. DistilUSE was the third outside guesser. All three are included in Wins. Each model played 512 side-swapped games per comparison."}]};
+const el=s=>document.querySelector(s);
+const colors=['var(--one)','var(--two)'];
+const labels=data.names;
+function show(index){
+  const s=data.series[index], pct=s.unit==='%';
+  const format=n=>pct?(100*n).toFixed(1)+'%':n.toFixed(2);
+  const tick=n=>pct?+(100*n).toFixed(2)+'%':+n.toFixed(3);
+  [...el('nav').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  el('h2').textContent=s.label;
+  el('#method').textContent=s.note;
+  const chart=el('#chart');
+  chart.setAttribute('aria-label',s.label);
+  if(s.matches){
+    el('.legend').innerHTML='';
+    const pct=v=>(v*100).toFixed(1)+'%';
+    chart.innerHTML='<div class="ticks"><span>0%</span><span>50% · even</span><span>100%</span></div>';
+    for(const m of s.matches){
+      const [win,lo,hi]=m.interval;
+      const div=document.createElement('div');div.className='duel';
+      div.innerHTML='<div class="caption"><b>'+m.label+'</b><span><strong>'+pct(win)+'</strong> <span class="interval">['+pct(lo)+', '+pct(hi)+']</span><br><span class="interval">'+m.wins.toLocaleString('en')+' / '+m.games.toLocaleString('en')+' won</span></span></div>'+
+        '<div class="ruler"><i style="left:'+100*lo+'%;width:'+100*(hi-lo)+'%"></i><em style="left:'+100*win+'%"></em></div>';
+      chart.append(div);
+    }
+    return;
+  }
+  el('.legend').innerHTML=s.legend.map((t,i)=>'<span class="key" style="--swatch:'+colors[i]+'">'+t+'</span>').join('');
+  chart.innerHTML='<div class="scale"><span>Clue giver</span><div><span>0</span><span>'+tick(s.limit/2)+'</span><span>'+tick(s.limit)+'</span></div></div>';
+  for(const [i,pair] of s.values.entries()){
+    if(i===0&&s.baseline)continue;
+    const row=document.createElement('div');
+    row.className='entry'+(s.baseline?' pivot':'');
+    row.dataset.index=i;
+    row.setAttribute('role','img');
+    row.setAttribute('aria-label',labels[i]+', '+pair.map((v,j)=>s.legend[j]+' '+format(v)).join(', '));
+    row.innerHTML='<strong>'+labels[i]+'</strong><div class="bars">'+pair.map((v,j)=>
+      '<div class="track"><div class="fill" style="--swatch:'+colors[j]+';width:'+Math.min(100,100*v/s.limit)+'%"></div></div>').join('')+
+      '</div><div class="values">'+pair.map((v,j)=>'<span style="--swatch:'+colors[j]+'">'+format(v)+'</span>').join('')+'</div>';
+    chart.append(row);
+  }
+}
+for(const [i,s] of data.series.entries()){
+  const b=document.createElement('button');b.type='button';b.textContent=s.tab;b.onclick=()=>show(i);el('nav').append(b);
+}
+show(0);
+</script>
+</body></html>

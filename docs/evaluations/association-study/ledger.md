@@ -77,3 +77,15 @@
 <!-- llm-benchmark:2026-12-22-treats-english-precompute:start -->
 | 2026-12-22 | 2026-12-22-treats-english-precompute | 2 · Screen | Clue scoring implementation | complete | $0 | $0 | `3057d5ee2ebf` | [JSON](../english-precompute/report.json) · [Markdown](../english-precompute/report.md) · [HTML](../english-precompute/report.html) |
 <!-- llm-benchmark:2026-12-22-treats-english-precompute:end -->
+<!-- llm-benchmark:2026-12-21-treats-it-four:start -->
+| 2026-12-21 | 2026-12-21-treats-it-four | 2 · Screen | Play decision engine | complete | $0 | $0 | `59afcd744c27` | [JSON](../language-study/italian-plus/it-four-report.json) · [Markdown](../language-study/italian-plus/it-four-report.md) · [HTML](../language-study/italian-plus/it-four-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-it-four:end -->
+<!-- llm-benchmark:2026-12-21-treats-it-wide:start -->
+| 2026-12-21 | 2026-12-21-treats-it-wide | 2 · Screen | Play decision engine | complete | $0 | $0 | `59afcd744c27` | [JSON](../language-study/italian-plus/it-wide-report.json) · [Markdown](../language-study/italian-plus/it-wide-report.md) · [HTML](../language-study/italian-plus/it-wide-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-it-wide:end -->
+<!-- llm-benchmark:2026-12-21-treats-it-padova:start -->
+| 2026-12-21 | 2026-12-21-treats-it-padova | 2 · Screen | Play decision engine | complete | $0 | $0 | `59afcd744c27` | [JSON](../language-study/italian-plus/it-padova-report.json) · [Markdown](../language-study/italian-plus/it-padova-report.md) · [HTML](../language-study/italian-plus/it-padova-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-it-padova:end -->
+<!-- llm-benchmark:2026-12-21-treats-it-combined:start -->
+| 2026-12-21 | 2026-12-21-treats-it-combined | 2 · Screen | Play decision engine | complete | $0 | $0 | `59afcd744c27` | [JSON](../language-study/italian-plus/it-combined-report.json) · [Markdown](../language-study/italian-plus/it-combined-report.md) · [HTML](../language-study/italian-plus/it-combined-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-it-combined:end -->

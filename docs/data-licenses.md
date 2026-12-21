@@ -60,6 +60,10 @@ The original scores combine E5, EmbeddingGemma 2 and the fixed guesser. The revi
 
 Offline inputs include [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2/tree/f9972ac22e696a105c482202646979e33e4b5a1e), [multilingual MPNet](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2/tree/4328cf26390c98c5e3c738b4460a05b95f4911f5) and [Qwen3 8B, MLX 4-bit](https://huggingface.co/mlx-community/Qwen3-8B-4bit/tree/545dc4251c05440727734bcd94334791f6ab0192). The model cards list Apache 2.0. The table contains terms and scores only. The study keeps model weights, intermediate outputs, English private packs, human response data and game records out of this asset. See the [evaluation and build instructions](evaluations/language-study/README.md).
 
+### Italian evaluation data
+
+The [offline strategy study](evaluations/language-study/italian-plus/README.md) uses the [Padova association norms](https://www.rivisteweb.it/doi/10.1421/1223) and [university workbooks](https://www.dpss.unipd.it/sites/dpss.unipd.it/files/associations.zip) for an experimental link table. It separately tests interpretation on [GhigliottinAI](https://huggingface.co/datasets/sapienzanlp/ghigliottinai). These sources do not enter the app or its downloadable data. Keep the original data, derived tables, fitted weights and individual responses in the ignored study cache. Public distribution of the experimental data has not been cleared.
+
 ## Official Italian vocabulary
 
 No official Italian Codenames word list is included. The preset remains unavailable until Cranio Creations or Czech Games Edition supplies the current list with written permission for public redistribution and generated embedding indexes.

@@ -1,0 +1,72 @@
+{
+  "selection": "10e9f1fbb5d26c4b785996b601d947df52652a15da93196f2681cf0203f6e345",
+  "node": "v26.15.1",
+  "cpu": "Apple M5 Pro",
+  "method": "Fixed tables with cached geometry, repeated choices in one offline process",
+  "scores": {
+    "control": {
+      "boards": 32,
+      "repeats": 2,
+      "agreement": 1,
+      "median": 10.458750000000009,
+      "p95": 14.007833000000005,
+      "choices": "fd233fba7fde41debf450dfd165c45a3d1ccfb9434b99b9803ef0fc0e2270de7"
+    },
+    "wide": {
+      "boards": 32,
+      "repeats": 2,
+      "agreement": 1,
+      "median": 27.281582999999955,
+      "p95": 34.26816699999995,
+      "choices": "692005fa01a7318afc57c0452eafa93f44c74503c0b918cc132f5959ab0f51e4"
+    },
+    "human": {
+      "boards": 32,
+      "repeats": 2,
+      "agreement": 1,
+      "median": 10.577749999999924,
+      "p95": 13.04870800000026,
+      "choices": "54600e8c7d01bc1326e2ff27d9d2f57d2ccfddd54eb866d0b22491329cdb2dc3"
+    },
+    "four": {
+      "boards": 32,
+      "repeats": 2,
+      "agreement": 1,
+      "median": 14.307999999999993,
+      "p95": 16.078166999999667,
+      "choices": "78913e78315864978522a5425ca47bce0d5cf6bdcb14cac1145bcf6b0e32f42d"
+    },
+    "wideHuman": {
+      "boards": 32,
+      "repeats": 2,
+      "agreement": 1,
+      "median": 27.535415999999714,
+      "p95": 35.3192910000007,
+      "choices": "692005fa01a7318afc57c0452eafa93f44c74503c0b918cc132f5959ab0f51e4"
+    },
+    "fourHuman": {
+      "boards": 32,
+      "repeats": 2,
+      "agreement": 1,
+      "median": 14.36383300000034,
+      "p95": 15.711041999999907,
+      "choices": "bd2534f6229305bdedfdb2f144ded135d8d8fd0d0a3d4ba715b624ecd773b0ab"
+    },
+    "fourWide": {
+      "boards": 32,
+      "repeats": 2,
+      "agreement": 1,
+      "median": 24.602750000000015,
+      "p95": 26.905832999998893,
+      "choices": "975a6c722701590d390e9c8c3c3eb8abea78ddb76bd0fae4a90a1d944b01b1a2"
+    },
+    "all": {
+      "boards": 32,
+      "repeats": 2,
+      "agreement": 1,
+      "median": 23.198750000001382,
+      "p95": 26.607042000001456,
+      "choices": "975a6c722701590d390e9c8c3c3eb8abea78ddb76bd0fae4a90a1d944b01b1a2"
+    }
+  }
+}

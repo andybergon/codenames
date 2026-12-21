@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-21",
+  "phase": "Exploratory follow-up after the primary opening and first complete-game results. The primary comparisons remain unchanged.",
+  "problem": "Direct expansion gives 20,000 words no translated meaning or graded links. The Padova lookups rarely change a decision.",
+  "methods": [
+    "Predict missing support from the graded 10k prefix. Use the same calibrated 4 model scores, deployed first-round association score, neighborhood and spelling features at both depths.",
+    "Learn associations from aggregate Italian production counts without a cue or card identifier. Use the first three mentions with additional first-mention weight. Test cue-grouped folds after excluding training responses matching test cues.",
+    "Use both fitted scores in the existing Italian search or as a semantic guide for Four. Preserve the warning floor. The dynamic guesser is unchanged."
+  ],
+  "prohibitions": "No final boards or external reader vectors in model training. No puzzle, survey, typed examples or blind reader answers in model training or selection. No changes to the first study. The 62-prompt survey remains reserved.",
+  "developmentOpenings": [40401,40528],
+  "developmentGames": [40601,40632],
+  "confirmationOpenings": [45001,45512],
+  "confirmationGames": [46001,46256],
+  "selection": "Prefer a meaningful opening gain with lower hazard rates than simple expansion. Require evidence on Italian SBERT as well as DistilUSE. Choose at most two policies for new boards. Keep an unmodified 30k filter approximation as a vocabulary control.",
+  "controls": ["control","wide","fourWide","all"],
+  "report": "Use 10,000 paired whole-board bootstrap draws and 95% descriptive intervals. Show the existing guesser and non-input reader results separately. No additional subscription or metered calls."
+}

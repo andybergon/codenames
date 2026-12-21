@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Italian meaning filter with Padova evidence at 10k versus Italian meaning filter at 10k</title>
+  <style>
+    :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; background: Canvas; color: CanvasText; }
+    body { margin: 0; padding: 24px; }
+    main { max-width: 1200px; margin: 0 auto; }
+    h1 { margin: 0 0 16px; font-size: clamp(1.5rem, 3vw, 2.25rem); }
+    h2 { margin-top: 28px; font-size: 1.2rem; }
+    p { max-width: 78ch; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, CanvasText 18%, transparent); text-align: left; vertical-align: top; }
+    thead th { font-weight: 650; white-space: nowrap; }
+    tbody th { font-weight: 550; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { overflow-wrap: anywhere; }
+    pre { overflow-x: auto; padding: 12px; background: color-mix(in srgb, CanvasText 7%, Canvas); border-radius: 8px; }
+    .decision { border-left: 4px solid LinkText; padding-left: 14px; margin: 16px 0 20px; }
+    .level-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+    .level-button { border: 1px solid color-mix(in srgb, CanvasText 28%, transparent); border-radius: 999px; background: Canvas; color: CanvasText; padding: 7px 11px; font: inherit; cursor: pointer; }
+    .level-button[aria-pressed="true"] { border-color: Highlight; background: Highlight; color: HighlightText; }
+    .level-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .level-preview p { margin: 0; }
+    .level-preview span { display: block; margin-top: 3px; }
+    .level-plan-row.is-selected { background: color-mix(in srgb, Highlight 12%, transparent); }
+    .plan-warning { display: block; margin-top: 4px; color: light-dark(#8a5200, #ffd18a); font-weight: 650; }
+    .level-placeholder { color: color-mix(in srgb, CanvasText 56%, transparent); white-space: nowrap; }
+    .metric-label { display: inline-flex; align-items: center; gap: 6px; }
+    .metric-info { width: 1.3rem; height: 1.3rem; border: 1px solid color-mix(in srgb, CanvasText 35%, transparent); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 0.78rem; line-height: 1; cursor: help; padding: 0; }
+    .metric-info:hover, .metric-info:focus-visible, .metric-info[aria-expanded="true"] { background: Highlight; color: HighlightText; border-color: Highlight; }
+    .metric-tooltip { position: fixed; z-index: 1000; max-width: min(320px, calc(100vw - 16px)); padding: 9px 11px; border-radius: 7px; background: CanvasText; color: Canvas; box-shadow: 0 6px 24px color-mix(in srgb, CanvasText 24%, transparent); font-size: 0.86rem; line-height: 1.4; }
+    .delta-benefit { background: light-dark(#e7f6eb, #12371f); color: light-dark(#125c2a, #a8e6b8); }
+    .delta-harm { background: light-dark(#fdebea, #451b1b); color: light-dark(#9f2424, #ffb4b0); }
+    .delta-value, .delta-meaning { display: block; white-space: nowrap; }
+    .delta-meaning { margin-top: 2px; font-size: 0.72rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.03em; }
+    .status { white-space: nowrap; }
+    details { border-top: 1px solid color-mix(in srgb, CanvasText 18%, transparent); padding-top: 12px; margin-top: 18px; }
+    summary { cursor: pointer; font-weight: 650; }
+    @media (max-width: 600px) { body { padding: 14px; } th, td { padding: 8px; } .level-preview { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main id="benchmark-report">
+  <h1>Italian meaning filter with Padova evidence at 10k versus Italian meaning filter at 10k</h1>
+  <div class="table-wrap">
+    <table aria-label="Benchmark decision summary">
+      <thead><tr><th>🧾 Run</th><th>🧪 Level</th><th>🔬 Factor</th><th>🚦 Status</th><th>💵 Estimate</th><th>💳 Actual</th></tr></thead>
+      <tbody><tr><td>2026-12-21-treats-it-padova</td><td>2 · Screen</td><td>Play decision engine</td><td>complete</td><td>$0</td><td>$0</td></tr></tbody>
+    </table>
+  </div>
+  <div class="decision"><p>Correct cards per opening changed by +0.002 with the outside embeddings and +0.000 with Astra and Sol. The candidate won 49.8% of side-swapped games with the deployed guesser.</p><p><strong>Recommendation:</strong> Keep private. The puzzle recall increase did not establish better clue generation or more exact pairs.</p></div>
+
+
+  <h2>🧪 Evidence level plan</h2>
+  <div class="level-switcher" role="group" aria-label="Preview evidence level"><button type="button" class="level-button" data-level="1" aria-pressed="false">1 · Contract</button><button type="button" class="level-button" data-level="2" aria-pressed="true">2 · Screen</button><button type="button" class="level-button" data-level="3" aria-pressed="false">3 · Deep</button><button type="button" class="level-button" data-level="4" aria-pressed="false">4 · Promotion</button></div>
+  <div class="level-preview" aria-live="polite">
+    <p><strong id="level-view-title">2 · Screen</strong><span id="level-view-state">Exact · complete</span></p>
+    <p><strong>Confidence</strong><span id="level-view-confidence">Directional, high variance</span></p>
+    <p><strong>Scope</strong><span id="level-view-scope">Smallest complete balanced fixture prefix with one repeat</span></p>
+  </div>
+  <div class="table-wrap">
+    <table aria-label="Four-level benchmark run plan">
+      <thead><tr><th>🧪 Level</th><th>🏃 Run plan</th><th>🧮 Estimate</th><th>🎯 Confidence</th><th>💵 Workloads</th><th>💳 Stage</th><th>∑ Worst case</th><th>🛑 Stop</th><th>⬆️ Escalate</th><th>🚦 Action</th></tr></thead>
+      <tbody><tr data-plan-level="1" class="level-plan-row"><th>1 · Contract</th><td>Static contract, fixture, fingerprint, and estimate validation, 0 provider calls</td><td>Exact</td><td>Plausibility only</td><td>Local computation and included subscription usage $0</td><td>$0</td><td>$0</td><td>Invalid contract, implausible mechanism, or excessive estimate</td><td>The harness is valid and the candidate could matter</td><td>✅ Complete</td></tr><tr data-plan-level="2" class="level-plan-row is-selected"><th>2 · Screen</th><td>Change the clue generator only. Score the three outside guessers on 512 paired openings, the two model readers on 128 other boards, and games on 256 more boards per reader. Compare both colors on 256 separate boards. The combined strategy is a joint test. A separate puzzle test changes only the guesser., 116 provider calls</td><td>Exact</td><td>Directional, high variance</td><td>Local computation and included subscription usage $0</td><td>$0</td><td>$0</td><td>Neutral primary signal, reliability regression, or incomplete pairs</td><td>A useful positive signal could change a decision</td><td>✅ Complete</td></tr><tr data-plan-level="3" class="level-plan-row"><th>3 · Deep</th><td>A new sample with different partners, stability and latency checks. No paid stage planned.</td><td>Unavailable</td><td>Comparative within the frozen domain</td><td>Incremental deep evidence Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>A required interval or gate fails, or instability persists</td><td>Evidence supports a high-consequence promotion check</td><td>🟠 Blocked: pricing</td></tr><tr data-plan-level="4" class="level-plan-row"><th>4 · Promotion</th><td>A blinded comparison with new human players before a human quality claim.</td><td>Unavailable</td><td>High within the frozen domain, not universal</td><td>Incremental promotion evidence Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>The promotion decision is resolved or any hard gate fails</td><td>No automatic escalation</td><td>⚪ Planning only</td></tr></tbody>
+    </table>
+  </div>
+  <h2>💱 Pricing verification</h2>
+  <p>Pricing unavailable. Monetary estimates cannot support a paid request.</p>
+  <h2>📊 Evidence ledger</h2>
+  <p>Every delta is Italian meaning filter with Padova evidence at 10k minus Italian meaning filter at 10k. Green marks an explicitly beneficial direction, red marks harm, and uncolored deltas are neutral or unavailable. Evidence families remain separate.</p>
+  <div class="table-wrap">
+    <table aria-label="Benchmark evidence ledger">
+      <thead><tr><th>📚 Family</th><th>📏 Metric</th><th>📌 Baseline</th><th>🧪 Candidate</th><th>Δ Paired</th><th>📐 Uncertainty</th><th>🚦 Status</th></tr></thead>
+      <tbody><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Outside opening score<button type="button" class="metric-info" aria-label="Explain Outside opening score" aria-expanded="false" data-definition="Mean friendly cards before a mistake with three external guessers. The table shows an ordinary 95% interval. The primary 98.75% paired interval for the change is [-0.0065, +0.0111].">i</button></span></th><td class="level-value"><span class="measured-value">1.51 cards/opening</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.51 cards/opening</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.002 cards/opening</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0046, 0.0091]; n=512</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Astra and Sol opening score<button type="button" class="metric-info" aria-label="Explain Astra and Sol opening score" aria-expanded="false" data-definition="Two blinded model readers on the same board. Count correct cards until the first miss.">i</button></span></th><td class="level-value"><span class="measured-value">1.61 cards/opening</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.61 cards/opening</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 cards/opening</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0, 0]; n=128</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Outside exact pair<button type="button" class="metric-info" aria-label="Explain Outside exact pair" aria-expanded="false" data-definition="Both intended cards in the first two guesses with the number fixed at two.">i</button></span></th><td class="level-value"><span class="measured-value">0.4362 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.4323 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">-0.0039 fraction</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0091, 0.0007]; n=512</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Outside two friendly cards<button type="button" class="metric-info" aria-label="Explain Outside two friendly cards" aria-expanded="false" data-definition="Any two friendly cards in two picks on exactly the same boards.">i</button></span></th><td class="level-value"><span class="measured-value">0.5911 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.5931 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.002 fraction</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.002, 0.0065]; n=512</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Outside conditional second pick<button type="button" class="metric-info" aria-label="Explain Outside conditional second pick" aria-expanded="false" data-definition="Second pick correct given the first one was correct and the chosen number was two. Eligibility varies.">i</button></span></th><td class="level-value"><span class="measured-value">0.6694 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.6712 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.0018 fraction</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.003, 0.0071]; n=512</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Astra and Sol exact pair<button type="button" class="metric-info" aria-label="Explain Astra and Sol exact pair" aria-expanded="false" data-definition="Both intended cards in the first two guesses with the number fixed at two.">i</button></span></th><td class="level-value"><span class="measured-value">0.5273 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.5273 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0, 0]; n=128</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Astra and Sol two friendly cards<button type="button" class="metric-info" aria-label="Explain Astra and Sol two friendly cards" aria-expanded="false" data-definition="Any two friendly cards in two picks on exactly the same boards.">i</button></span></th><td class="level-value"><span class="measured-value">0.668 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.668 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0, 0]; n=128</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Astra and Sol conditional second pick<button type="button" class="metric-info" aria-label="Explain Astra and Sol conditional second pick" aria-expanded="false" data-definition="Second pick correct given the first one was correct and the chosen number was two. Eligibility varies.">i</button></span></th><td class="level-value"><span class="measured-value">0.7487 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.7487 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0, 0]; n=128</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Outside friendly cards<button type="button" class="metric-info" aria-label="Explain Outside friendly cards" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">1.03 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.03 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">-0.0025 cards/turn</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.008, 0.0031]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Outside game length<button type="button" class="metric-info" aria-label="Explain Outside game length" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">11.33 turns/game</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">11.34 turns/game</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0.0156 turns/game</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0846, 0.1133]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Outside multi-card clues<button type="button" class="metric-info" aria-label="Explain Outside multi-card clues" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">0.4452 fraction of turns</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.4433 fraction of turns</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">-0.0019 fraction of turns</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.006, 0.0023]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Outside opponent picks<button type="button" class="metric-info" aria-label="Explain Outside opponent picks" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">0.143 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.143 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">0 cards/turn</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0033, 0.0034]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Outside neutral picks<button type="button" class="metric-info" aria-label="Explain Outside neutral picks" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">0.1832 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.1831 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-0.0001 cards/turn</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0038, 0.0033]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Outside Vet endings<button type="button" class="metric-info" aria-label="Explain Outside Vet endings" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">0.2526 fraction of games</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.2487 fraction of games</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-0.0039 fraction of games</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0234, 0.0143]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Outside conditional second pick<button type="button" class="metric-info" aria-label="Explain Outside conditional second pick" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">0.5898 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.5965 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.0068 fraction</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.0015, 0.0123]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Outside early passes<button type="button" class="metric-info" aria-label="Explain Outside early passes" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">0 fraction of turns</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0 fraction of turns</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 fraction of turns</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0, 0]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Outside duel win share<button type="button" class="metric-info" aria-label="Explain Outside duel win share" aria-expanded="false" data-definition="Each team played both colors. The candidate won 773 of 1536 games. These are opposing win shares in the same matches. The interval is for their difference, equal to twice the candidate share minus one. Only the combined comparison was selected before the first duels.">i</button></span></th><td class="level-value"><span class="measured-value">0.4967 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.5033 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.0065 fraction</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0143, 0.0273]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Deployed friendly cards<button type="button" class="metric-info" aria-label="Explain Deployed friendly cards" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">1.43 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.43 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.0014 cards/turn</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0016, 0.0046]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Deployed game length<button type="button" class="metric-info" aria-label="Explain Deployed game length" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">10.85 turns/game</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">10.85 turns/game</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 turns/game</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0273, 0.0273]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Deployed multi-card clues<button type="button" class="metric-info" aria-label="Explain Deployed multi-card clues" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">0.4303 fraction of turns</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.4314 fraction of turns</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0.0011 fraction of turns</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0022, 0.0044]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Deployed opponent picks<button type="button" class="metric-info" aria-label="Explain Deployed opponent picks" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">0.0004 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.0004 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0, 0]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Deployed neutral picks<button type="button" class="metric-info" aria-label="Explain Deployed neutral picks" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">0.0014 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.0011 cards/turn</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-0.0004 cards/turn</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0011, 0]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Deployed Vet endings<button type="button" class="metric-info" aria-label="Explain Deployed Vet endings" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">0 fraction of games</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0 fraction of games</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 fraction of games</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0, 0]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Deployed conditional second pick<button type="button" class="metric-info" aria-label="Explain Deployed conditional second pick" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">0.9582 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.9592 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.001 fraction</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0026, 0.0047]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Deployed early passes<button type="button" class="metric-info" aria-label="Explain Deployed early passes" aria-expanded="false" data-definition="Both teams used the strategy shown. Outside bots play through the clue until an error. The deployed bot retains normal passing. Keep these conditions separate.">i</button></span></th><td class="level-value"><span class="measured-value">0.0187 fraction of turns</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.0187 fraction of turns</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 fraction of turns</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0014, 0.0014]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Deployed duel win share<button type="button" class="metric-info" aria-label="Explain Deployed duel win share" aria-expanded="false" data-definition="Each team played both colors. The candidate won 255 of 512 games. These are opposing win shares in the same matches. The interval is for their difference, equal to twice the candidate share minus one. Only the combined comparison was selected before the first duels.">i</button></span></th><td class="level-value"><span class="measured-value">0.502 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.498 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">-0.0039 fraction</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0273, 0.0195]; n=256</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🛡️ Reliability</th><th><span class="metric-label">Invalid opening clues<button type="button" class="metric-info" aria-label="Explain Invalid opening clues" aria-expanded="false" data-definition="Engine checks legality and target identities before each offer.">i</button></span></th><td class="level-value"><span class="measured-value">0 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=512</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">Median search<button type="button" class="metric-info" aria-label="Explain Median search" aria-expanded="false" data-definition="Precomputed tables in a warm Node process on an Apple M5 Pro. Two passes in opposite order. Excludes model startup and table loading.">i</button></span></th><td class="level-value"><span class="measured-value">10.46 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">10.58 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">0.119 ms</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=32</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">95th percentile search<button type="button" class="metric-info" aria-label="Explain 95th percentile search" aria-expanded="false" data-definition="Precomputed tables in a warm Node process on an Apple M5 Pro. Two passes in opposite order. Excludes model startup and table loading.">i</button></span></th><td class="level-value"><span class="measured-value">14.01 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">13.05 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-0.9591 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=32</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎲 Generation stability</th><th><span class="metric-label">Repeat agreement<button type="button" class="metric-info" aria-label="Explain Repeat agreement" aria-expanded="false" data-definition="Precomputed tables in a warm Node process on an Apple M5 Pro. Two passes in opposite order. Excludes model startup and table loading.">i</button></span></th><td class="level-value"><span class="measured-value">1 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=32</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">La Ghigliottina guesser recall<button type="button" class="metric-info" aria-label="Explain La Ghigliottina guesser recall" aria-expanded="false" data-definition="Separate guesser-only check on typed clues. Resample solution cues together. These are unrelated to the generated opening scores.">i</button></span></th><td class="level-value"><span class="measured-value">0.1589 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.1693 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.0104 fraction</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [0.0042, 0.0176]; n=189</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Authored checks guesser recall<button type="button" class="metric-info" aria-label="Explain Authored checks guesser recall" aria-expanded="false" data-definition="Separate guesser-only check on typed clues. Resample solution cues together. These are unrelated to the generated opening scores.">i</button></span></th><td class="level-value"><span class="measured-value">0.5109 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0.5156 fraction</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">0.0047 fraction</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-0.0007, 0.0135]; n=128</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>💵 Cost</th><th><span class="metric-label">New metered API spend<button type="button" class="metric-info" aria-label="Explain New metered API spend" aria-expanded="false" data-definition="No metered calls. Previous embedding costs are excluded. Subscription calls consume allowance.">i</button></span></th><td class="level-value"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="4" data-measured-level="0" hidden><th>👥 Human alignment</th><th><span class="metric-label">New player trials<button type="button" class="metric-info" aria-label="Explain New player trials" aria-expanded="false" data-definition="No new players evaluated generated clues or played the compared versions.">i</button></span></th><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden><span class="status">unavailable</span></span><span class="level-placeholder">Not collected</span></td></tr><tr id="level-empty" hidden><th colspan="7">No task outcome rows are required at this level.</th></tr></tbody>
+    </table>
+  </div>
+  <div id="metric-tooltip" class="metric-tooltip" role="tooltip" hidden></div>
+  <details>
+    <summary>🔐 Configurations and fingerprints</summary>
+    <div class="table-wrap"><table><thead><tr><th>🔐 Identity</th><th>📌 SHA-256</th></tr></thead><tbody>
+      <tr><th>📌 Baseline configuration</th><td><code>e8fb7da93421734939b339ae20b5e5d7867f2185fc6463ddbee81e15f461f977</code></td></tr>
+      <tr><th>🧪 Candidate configuration</th><td><code>c9949e9ec111bebca6452e7aaae4a6ef53fef618080c349a183f762ac3a248ee</code></td></tr>
+      <tr><th>🧰 Test configuration</th><td><code>5621c06dbd1a47591d5184002fcda00b670aabf16a5ab6af593479b372a795da</code></td></tr>
+      <tr><th>🔗 Comparison control</th><td><code>59afcd744c275483eb43357e95cea64eadaaaa274472a21c035a377c14e3e08d</code></td></tr>
+      <tr><th>💳 Budget approval scope</th><td><code>e2a75990b00a05715c59ef54925b06fe51510d53d78e273298f7facbc9cc2116</code></td></tr>
+    </tbody></table></div>
+    <h2>📌 Baseline configuration</h2><pre><code>{
+  &quot;model&quot;: {
+    &quot;id&quot;: &quot;Italian meaning filter at 10k&quot;
+  }
+}</code></pre>
+    <h2>🧪 Candidate configuration</h2><pre><code>{
+  &quot;model&quot;: {
+    &quot;id&quot;: &quot;Italian meaning filter with Padova evidence at 10k&quot;
+  }
+}</code></pre>
+    <h2>🧰 Test configuration</h2><pre><code>{
+  &quot;context&quot;: {
+    &quot;appBase&quot;: &quot;2bf27f3606de3a5f3b7b694be0d8ac422bb8518a&quot;,
+    &quot;automaticFallback&quot;: false,
+    &quot;batches&quot;: {
+      &quot;astra&quot;: {
+        &quot;calls&quot;: 58,
+        &quot;digest&quot;: &quot;d1ee8227f5236e21efba8c07a830d25dc241441d669e6cd9d2986198c668c114&quot;,
+        &quot;effort&quot;: &quot;low&quot;,
+        &quot;invalid&quot;: 0,
+        &quot;medianSeconds&quot;: 7.251237,
+        &quot;seconds&quot;: 441.482747,
+        &quot;selector&quot;: &quot;gpt-6.3-astra&quot;,
+        &quot;tokens&quot;: {
+          &quot;cached_input_tokens&quot;: 142080,
+          &quot;input_tokens&quot;: 856500,
+          &quot;output_tokens&quot;: 9575
+        },
+        &quot;transport&quot;: &quot;codex-cli 0.179.0&quot;
+      },
+      &quot;sol&quot;: {
+        &quot;calls&quot;: 58,
+        &quot;digest&quot;: &quot;f4d0ba23b8abc96674046dead5795aca0da0761c1d55d1c7e431e35ebf408cce&quot;,
+        &quot;effort&quot;: &quot;low&quot;,
+        &quot;invalid&quot;: 0,
+        &quot;medianSeconds&quot;: 8.904568,
+        &quot;seconds&quot;: 522.35199,
+        &quot;selector&quot;: &quot;gpt-6.2-sol&quot;,
+        &quot;tokens&quot;: {
+          &quot;cached_input_tokens&quot;: 212992,
+          &quot;input_tokens&quot;: 970198,
+          &quot;output_tokens&quot;: 16146
+        },
+        &quot;transport&quot;: &quot;codex-cli 0.179.0&quot;
+      }
+    },
+    &quot;blind&quot;: {
+      &quot;batch&quot;: 8,
+      &quot;effort&quot;: &quot;low&quot;,
+      &quot;fallback&quot;: null,
+      &quot;maxCallsPerSelector&quot;: 128,
+      &quot;maxMeteredUsd&quot;: 0,
+      &quot;minimumReservePercent&quot;: 35,
+      &quot;retries&quot;: 0,
+      &quot;selectors&quot;: [
+        &quot;gpt-6.3-astra&quot;,
+        &quot;gpt-6.2-sol&quot;
+      ],
+      &quot;transport&quot;: &quot;Existing isolated subscription benchmark, no tools. Only public cards, number and clue. Deduplicate matches and never show the same board twice in a batch.&quot;
+    },
+    &quot;boardPool&quot;: &quot;Italian extended, 800 cards&quot;,
+    &quot;configuration&quot;: {
+      &quot;all&quot;: {
+        &quot;depth&quot;: 30000,
+        &quot;four&quot;: true,
+        &quot;operative&quot;: {
+          &quot;source&quot;: &quot;native&quot;,
+          &quot;weight&quot;: 0.12
+        },
+        &quot;policy&quot;: {
+          &quot;familiar&quot;: 0.4,
+          &quot;pairBonus&quot;: 0.7
+        },
+        &quot;scale&quot;: 1.13,
+        &quot;signal&quot;: {
+          &quot;source&quot;: &quot;native&quot;,
+          &quot;weight&quot;: 0.16
+        }
+      },
+      &quot;control&quot;: {
+        &quot;depth&quot;: 10000
+      },
+      &quot;four&quot;: {
+        &quot;depth&quot;: 10000,
+        &quot;four&quot;: true,
+        &quot;policy&quot;: {
+          &quot;familiar&quot;: 0.4,
+          &quot;pairBonus&quot;: 0.7
+        },
+        &quot;scale&quot;: 1.13
+      },
+      &quot;fourHuman&quot;: {
+        &quot;depth&quot;: 10000,
+        &quot;four&quot;: true,
+        &quot;operative&quot;: {
+          &quot;source&quot;: &quot;native&quot;,
+          &quot;weight&quot;: 0.12
+        },
+        &quot;policy&quot;: {
+          &quot;familiar&quot;: 0.4,
+          &quot;pairBonus&quot;: 0.7
+        },
+        &quot;scale&quot;: 1.13,
+        &quot;signal&quot;: {
+          &quot;source&quot;: &quot;native&quot;,
+          &quot;weight&quot;: 0.16
+        }
+      },
+      &quot;fourWide&quot;: {
+        &quot;depth&quot;: 30000,
+        &quot;four&quot;: true,
+        &quot;policy&quot;: {
+          &quot;familiar&quot;: 0.4,
+          &quot;pairBonus&quot;: 0.7
+        },
+        &quot;scale&quot;: 1.13
+      },
+      &quot;human&quot;: {
+        &quot;depth&quot;: 10000,
+        &quot;operative&quot;: {
+          &quot;source&quot;: &quot;native&quot;,
+          &quot;weight&quot;: 0.12
+        },
+        &quot;signal&quot;: {
+          &quot;source&quot;: &quot;native&quot;,
+          &quot;weight&quot;: 0.16
+        }
+      },
+      &quot;wide&quot;: {
+        &quot;depth&quot;: 30000
+      },
+      &quot;wideHuman&quot;: {
+        &quot;depth&quot;: 30000,
+        &quot;operative&quot;: {
+          &quot;source&quot;: &quot;native&quot;,
+          &quot;weight&quot;: 0.12
+        },
+        &quot;signal&quot;: {
+          &quot;source&quot;: &quot;native&quot;,
+          &quot;weight&quot;: 0.16
+        }
+      }
+    },
+    &quot;controlSide&quot;: &quot;Same guesser and board, colors swapped&quot;,
+    &quot;evaluation&quot;: {
+      &quot;external&quot;: &quot;On La Ghigliottina use each eligible solution as a clue and the two in-deck prompts as targets with legal distractors. Use clue clusters. Keep 128 authored examples separate. Protect the prior 62-stimulus study.&quot;,
+      &quot;games&quot;: &quot;Same-policy games on identical seeds with each non-input reader and with the deployed dynamic guesser. Report cards per turn, turns per game, multi-card rate, neutral, opponent, Vet, passes and rescues. Swap both colors for a selected duel. Development picks the challenger before confirmation.&quot;,
+      &quot;gate&quot;: &quot;Recommend a trial only if average opening gain clears zero, transfer improves in games, Vet risk does not materially worsen, and the blind check supports a benefit. Evaluate use with the existing bot separately. No production change from these simulations.&quot;,
+      &quot;primary&quot;: &quot;Mean friendly cards before first error per opening, pooled equally over three non-input encoders and paired by board. Compulsory guesses up to the number. The three isolated contrasts and all-on vs control are primary. Use 98.75% paired intervals for these four comparisons.&quot;,
+      &quot;second&quot;: &quot;On clues declaring two, report second friendly given first friendly, full intended pair, weaker intended target in top two by lower direct E5, and both friendly per all openings. The conditional subset can differ by policy. Also compare fixed-count twos on the same boards.&quot;
+    },
+    &quot;family&quot;: &quot;Shared eight-arm Italian comparison&quot;,
+    &quot;hardware&quot;: &quot;Apple M5 Pro&quot;,
+    &quot;language&quot;: &quot;Italian&quot;,
+    &quot;newPlayers&quot;: 0,
+    &quot;phase&quot;: &quot;Opening and complete game&quot;,
+    &quot;readers&quot;: [
+      &quot;itbert&quot;,
+      &quot;use&quot;,
+      &quot;m3&quot;
+    ],
+    &quot;retryCount&quot;: 0,
+    &quot;runtime&quot;: &quot;v26.15.1&quot;,
+    &quot;sampling&quot;: {
+      &quot;blind&quot;: [
+        43001,
+        43128
+      ],
+      &quot;developmentGames&quot;: [
+        40301,
+        40332
+      ],
+      &quot;developmentOpenings&quot;: [
+        40101,
+        40228
+      ],
+      &quot;duels&quot;: [
+        44001,
+        44256
+      ],
+      &quot;games&quot;: [
+        42001,
+        42256
+      ],
+      &quot;openings&quot;: [
+        41001,
+        41512
+      ],
+      &quot;scheme&quot;: &quot;CODE plus uint32 big-endian, Italian extended pool, random display order&quot;
+    },
+    &quot;selection&quot;: &quot;10e9f1fbb5d26c4b785996b601d947df52652a15da93196f2681cf0203f6e345&quot;,
+    &quot;sharedWorkload&quot;: &quot;The same calls are reused in all four reports. Count them only once.&quot;,
+    &quot;subscriptionRequests&quot;: 116,
+    &quot;tokenLimits&quot;: null,
+    &quot;transport&quot;: &quot;Node for the game, isolated CLI for the two blinded readers&quot;
+  },
+  &quot;domain&quot;: &quot;Treats&quot;,
+  &quot;fixtures&quot;: {
+    &quot;additional-duels.json&quot;: &quot;9ebff21e9a8bcd65e3e4015e00d1ba961224fdc0e0f21247ae24ac5fbb74bf5d&quot;,
+    &quot;audit.json&quot;: &quot;46d08c957dfa5fbf4dd325a861b4a49bcbde46bc4623a8e971faa2a5260d852c&quot;,
+    &quot;blind.json&quot;: &quot;813dbee45c97fc8af5546544476c15060567ac88a6f27a4f84170b3060c5d1ab&quot;,
+    &quot;depth-diagnostics.json&quot;: &quot;5f3d0372f0e83f8ed8ef78003ae81f965063ac2226fb6d74e20cab0fda6542fc&quot;,
+    &quot;development.json&quot;: &quot;f7d01cfb79f1c5649efec5056268f4c1fa70dad9331eadbd116601d7538e01ce&quot;,
+    &quot;duels.json&quot;: &quot;81335325db42d80bf2f5b2a10bd09772f241a5d328dce0b8102cef015cd22804&quot;,
+    &quot;extension-plan.json&quot;: &quot;d44e45698943fb65485cbead11d2b2275cd59f87fda1cc48d7e4652087992a8a&quot;,
+    &quot;extension-selection.json&quot;: &quot;91b51ee33225a704bffc9ef6cfab44561e6c91b79401e2803b10a6faaa853a39&quot;,
+    &quot;extension.json&quot;: &quot;05fe5fba542dbe9e8da8b4523c1824148ecf4577d2be9ebd5045fba0ea2ee2af&quot;,
+    &quot;external.json&quot;: &quot;f915512c3893bc950b2d569671d111bfbd44aa162bc4019676d61c999907c42e&quot;,
+    &quot;fixed-timing.json&quot;: &quot;b8792102b58685545badb9d3a7ca351042216fee91e42cd314e818ffe857a4c4&quot;,
+    &quot;games.json&quot;: &quot;f2b1fc582088db26e067584d4cbbc8f24c99f3e52969073a0cfac2777d750606&quot;,
+    &quot;index-timing.json&quot;: &quot;22dcd40f07001f7313e427515f6bb8147f01f34f8950e0e544464f082e9e5daf&quot;,
+    &quot;openings.json&quot;: &quot;45d6abdffe394a0616f8e618e90f92a4520017714c20c91f9389837128482674&quot;,
+    &quot;protocol.json&quot;: &quot;732fbfab09de5d08770a6087bf6b32b8e936fd84f652292b94105b5dfca61c20&quot;,
+    &quot;replication-plan.json&quot;: &quot;3c860660bd8e6946e2e4ec54f222cbddfb3863e3a32bab1fb5a859d0bb0c58fd&quot;,
+    &quot;replication.json&quot;: &quot;e9b1da68f9c3d6ee37e7a4bec2a407d6f612029ef9fe7cbae840cabd94b1232b&quot;,
+    &quot;selection.json&quot;: &quot;10e9f1fbb5d26c4b785996b601d947df52652a15da93196f2681cf0203f6e345&quot;
+  },
+  &quot;outcomeContract&quot;: &quot;Change the clue generator only. Score the three outside guessers on 512 paired openings, the two model readers on 128 other boards, and games on 256 more boards per reader. Compare both colors on 256 separate boards. The combined strategy is a joint test. A separate puzzle test changes only the guesser.&quot;,
+  &quot;requiredContextDimensions&quot;: [
+    &quot;language&quot;,
+    &quot;phase&quot;,
+    &quot;boardPool&quot;,
+    &quot;family&quot;,
+    &quot;selection&quot;,
+    &quot;configuration&quot;,
+    &quot;evaluation&quot;,
+    &quot;sampling&quot;,
+    &quot;readers&quot;,
+    &quot;controlSide&quot;,
+    &quot;newPlayers&quot;,
+    &quot;transport&quot;,
+    &quot;blind&quot;,
+    &quot;batches&quot;,
+    &quot;subscriptionRequests&quot;,
+    &quot;sharedWorkload&quot;,
+    &quot;hardware&quot;,
+    &quot;runtime&quot;,
+    &quot;tokenLimits&quot;,
+    &quot;retryCount&quot;,
+    &quot;automaticFallback&quot;,
+    &quot;appBase&quot;
+  ],
+  &quot;scoring&quot;: {
+    &quot;agreement&quot;: &quot;Invalid model decisions score zero&quot;,
+    &quot;combineSources&quot;: false,
+    &quot;method&quot;: &quot;10,000 paired resamples by board, or by clue for repeated typed tests&quot;
+  }
+}</code></pre>
+  </details>
+  <details>
+    <summary>📦 Artifacts</summary>
+    <div class="table-wrap"><table><thead><tr><th>📦 Kind</th><th>🔗 Path</th><th>🔐 SHA-256</th></tr></thead><tbody><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/protocol.json</code></td><td><code>732fbfab09de5d08770a6087bf6b32b8e936fd84f652292b94105b5dfca61c20</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/selection.json</code></td><td><code>10e9f1fbb5d26c4b785996b601d947df52652a15da93196f2681cf0203f6e345</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/development.json</code></td><td><code>f7d01cfb79f1c5649efec5056268f4c1fa70dad9331eadbd116601d7538e01ce</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/openings.json</code></td><td><code>45d6abdffe394a0616f8e618e90f92a4520017714c20c91f9389837128482674</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/blind.json</code></td><td><code>813dbee45c97fc8af5546544476c15060567ac88a6f27a4f84170b3060c5d1ab</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/games.json</code></td><td><code>f2b1fc582088db26e067584d4cbbc8f24c99f3e52969073a0cfac2777d750606</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/duels.json</code></td><td><code>81335325db42d80bf2f5b2a10bd09772f241a5d328dce0b8102cef015cd22804</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/additional-duels.json</code></td><td><code>9ebff21e9a8bcd65e3e4015e00d1ba961224fdc0e0f21247ae24ac5fbb74bf5d</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/index-timing.json</code></td><td><code>22dcd40f07001f7313e427515f6bb8147f01f34f8950e0e544464f082e9e5daf</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/fixed-timing.json</code></td><td><code>b8792102b58685545badb9d3a7ca351042216fee91e42cd314e818ffe857a4c4</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/external.json</code></td><td><code>f915512c3893bc950b2d569671d111bfbd44aa162bc4019676d61c999907c42e</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/depth-diagnostics.json</code></td><td><code>5f3d0372f0e83f8ed8ef78003ae81f965063ac2226fb6d74e20cab0fda6542fc</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/extension-plan.json</code></td><td><code>d44e45698943fb65485cbead11d2b2275cd59f87fda1cc48d7e4652087992a8a</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/extension-selection.json</code></td><td><code>91b51ee33225a704bffc9ef6cfab44561e6c91b79401e2803b10a6faaa853a39</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/extension.json</code></td><td><code>05fe5fba542dbe9e8da8b4523c1824148ecf4577d2be9ebd5045fba0ea2ee2af</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/replication-plan.json</code></td><td><code>3c860660bd8e6946e2e4ec54f222cbddfb3863e3a32bab1fb5a859d0bb0c58fd</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/replication.json</code></td><td><code>e9b1da68f9c3d6ee37e7a4bec2a407d6f612029ef9fe7cbae840cabd94b1232b</code></td></tr><tr><th>aggregate or protocol</th><td><code>docs/evaluations/language-study/italian-plus/audit.json</code></td><td><code>46d08c957dfa5fbf4dd325a861b4a49bcbde46bc4623a8e971faa2a5260d852c</code></td></tr></tbody></table></div>
+  </details>
+  <details>
+    <summary>🛠️ Harness and flow recommendations</summary>
+    <p>No benchmark-harness changes were recommended from this evidence.</p>
+  </details>
+</main>
+<script>
+(() => {
+  const root = document.getElementById("benchmark-report");
+  const tooltip = document.getElementById("metric-tooltip");
+  const infoButtons = [...root.querySelectorAll(".metric-info")];
+  const levelButtons = [...root.querySelectorAll(".level-button")];
+  const evidenceRows = [...root.querySelectorAll("tr[data-required-level]")];
+  const planRows = [...root.querySelectorAll("tr[data-plan-level]")];
+  const emptyRow = document.getElementById("level-empty");
+  const levelData = {"1": {"confidence": "Plausibility only", "scope": "Static checks, local fixtures, cached artifacts, and estimate-only work", "cost": "Exact estimate with $0 provider spend", "stop": "Invalid contract, implausible mechanism, or excessive estimate", "escalate": "The harness is valid and the candidate could matter", "label": "Contract", "estimateKind": "exact", "actionability": "complete"}, "2": {"confidence": "Directional, high variance", "scope": "Smallest complete balanced fixture prefix with one repeat", "cost": "Exact conservative screen estimate under a new cap", "stop": "Neutral primary signal, reliability regression, or incomplete pairs", "escalate": "A useful positive signal could change a decision", "label": "Screen", "estimateKind": "exact", "actionability": "complete"}, "3": {"confidence": "Comparative within the frozen domain", "scope": "Screen survivors only, incremental clustered fixtures, fresh rerun, and latency sample", "cost": "Recalculated survivor-only estimate, usually Batch plus a small synchronous sample", "stop": "A required interval or gate fails, or instability persists", "escalate": "Evidence supports a high-consequence promotion check", "label": "Deep", "estimateKind": "unavailable", "actionability": "blocked: pricing"}, "4": {"confidence": "High within the frozen domain, not universal", "scope": "Deep survivors only, incremental held-out evidence, production path, and blinded humans", "cost": "Recalculated survivor-only held-out, rerun, review, and latency estimate", "stop": "The promotion decision is resolved or any hard gate fails", "escalate": "No automatic escalation", "label": "Promotion", "estimateKind": "unavailable", "actionability": "planning only"}};
+  let active = null;
+  let pinned = null;
+
+  function hide() {
+    if (active) {
+      active.setAttribute("aria-expanded", "false");
+      active.removeAttribute("aria-describedby");
+    }
+    active = null;
+    tooltip.hidden = true;
+  }
+
+  function clear() {
+    pinned = null;
+    hide();
+  }
+
+  function show(button) {
+    if (active && active !== button) hide();
+    active = button;
+    tooltip.textContent = button.dataset.definition;
+    tooltip.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    button.setAttribute("aria-describedby", "metric-tooltip");
+    const buttonRect = button.getBoundingClientRect();
+    const tooltipRect = tooltip.getBoundingClientRect();
+    const gap = 8;
+    let left = buttonRect.right + gap;
+    if (left + tooltipRect.width > window.innerWidth - gap) {
+      left = buttonRect.left - tooltipRect.width - gap;
+    }
+    left = Math.max(gap, Math.min(left, window.innerWidth - tooltipRect.width - gap));
+    const top = Math.max(gap, Math.min(buttonRect.top, window.innerHeight - tooltipRect.height - gap));
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  }
+
+  for (const button of infoButtons) {
+    button.addEventListener("pointerenter", () => show(button));
+    button.addEventListener("pointerleave", () => {
+      if (pinned !== button && document.activeElement !== button) hide();
+    });
+    button.addEventListener("focus", () => show(button));
+    button.addEventListener("blur", () => { if (pinned !== button) hide(); });
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (pinned === button) clear();
+      else { pinned = button; show(button); }
+    });
+  }
+
+  function selectLevel(level) {
+    const data = levelData[String(level)];
+    for (const button of levelButtons) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.level) === level));
+    }
+    for (const row of planRows) {
+      row.classList.toggle("is-selected", Number(row.dataset.planLevel) === level);
+    }
+    document.getElementById("level-view-title").textContent = `${level} · ${data.label}`;
+    document.getElementById("level-view-state").textContent = `${data.estimateKind[0].toUpperCase() + data.estimateKind.slice(1)} · ${data.actionability}`;
+    document.getElementById("level-view-confidence").textContent = data.confidence;
+    document.getElementById("level-view-scope").textContent = data.scope;
+    let visibleRows = 0;
+    for (const row of evidenceRows) {
+      const visible = Number(row.dataset.requiredLevel) <= level;
+      row.hidden = !visible;
+      if (!visible) continue;
+      visibleRows += 1;
+      const available = Number(row.dataset.measuredLevel) > 0 && Number(row.dataset.measuredLevel) <= level;
+      for (const cell of row.querySelectorAll(".level-value")) {
+        cell.querySelector(".measured-value").hidden = !available;
+        cell.querySelector(".level-placeholder").hidden = available;
+        if (cell.classList.contains("delta")) {
+          cell.classList.remove("delta-benefit", "delta-harm");
+          const outcome = cell.dataset.deltaOutcome;
+          cell.classList.add(available && outcome !== "neutral" ? `delta-${outcome}` : "delta-neutral");
+        }
+      }
+    }
+    emptyRow.hidden = visibleRows !== 0;
+  }
+
+  for (const button of levelButtons) {
+    button.addEventListener("click", () => selectLevel(Number(button.dataset.level)));
+  }
+  const requestedLevel = Number(new URLSearchParams(window.location.search).get("level"));
+  selectLevel(levelData[String(requestedLevel)] ? requestedLevel : 2);
+  document.addEventListener("click", clear);
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") clear(); });
+  window.addEventListener("resize", clear);
+  window.addEventListener("scroll", clear, true);
+})();
+</script>
+</body>
+</html>

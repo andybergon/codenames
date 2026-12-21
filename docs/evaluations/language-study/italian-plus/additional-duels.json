@@ -1,0 +1,618 @@
+{
+  "selection": "10e9f1fbb5d26c4b785996b601d947df52652a15da93196f2681cf0203f6e345",
+  "label": "Exploratory follow-up on the same board seeds",
+  "challengers": {
+    "wide": {
+      "transfer": {
+        "games": 1536,
+        "boards": 256,
+        "win95": [
+          0.505208,
+          0.483073,
+          0.527995
+        ],
+        "wins": 776,
+        "losses": 760,
+        "winsByVet": 153,
+        "lossesByVet": 274,
+        "winsByCards": 623,
+        "lossesByCards": 486,
+        "turns": 10.238281,
+        "correct": 1.11938,
+        "controlCorrect": 1.056647,
+        "winsStarting": 0.483073,
+        "winsSecond": 0.527344
+      },
+      "itbert": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.337891,
+          0.300781,
+          0.376953
+        ],
+        "wins": 173,
+        "losses": 339,
+        "winsByVet": 64,
+        "lossesByVet": 140,
+        "winsByCards": 109,
+        "lossesByCards": 199,
+        "turns": 10.167969,
+        "correct": 0.955956,
+        "controlCorrect": 1.013102,
+        "winsStarting": 0.3125,
+        "winsSecond": 0.363281
+      },
+      "use": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.439453,
+          0.400391,
+          0.478516
+        ],
+        "wins": 225,
+        "losses": 287,
+        "winsByVet": 64,
+        "lossesByVet": 106,
+        "winsByCards": 161,
+        "lossesByCards": 181,
+        "turns": 10.335938,
+        "correct": 1.048193,
+        "controlCorrect": 1.035281,
+        "winsStarting": 0.402344,
+        "winsSecond": 0.476562
+      },
+      "m3": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.738281,
+          0.701172,
+          0.775391
+        ],
+        "wins": 378,
+        "losses": 134,
+        "winsByVet": 25,
+        "lossesByVet": 28,
+        "winsByCards": 353,
+        "lossesByCards": 106,
+        "turns": 10.210938,
+        "correct": 1.349663,
+        "controlCorrect": 1.122944,
+        "winsStarting": 0.734375,
+        "winsSecond": 0.742188
+      },
+      "same": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.876953,
+          0.849609,
+          0.902344
+        ],
+        "wins": 449,
+        "losses": 63,
+        "winsByVet": 0,
+        "lossesByVet": 0,
+        "winsByCards": 449,
+        "lossesByCards": 63,
+        "turns": 9.400391,
+        "correct": 1.711147,
+        "controlCorrect": 1.512554,
+        "winsStarting": 0.878906,
+        "winsSecond": 0.875
+      }
+    },
+    "human": {
+      "transfer": {
+        "games": 1536,
+        "boards": 256,
+        "win95": [
+          0.503255,
+          0.492839,
+          0.513672
+        ],
+        "wins": 773,
+        "losses": 763,
+        "winsByVet": 180,
+        "lossesByVet": 183,
+        "winsByCards": 593,
+        "lossesByCards": 580,
+        "turns": 11.660807,
+        "correct": 1.018407,
+        "controlCorrect": 1.016989,
+        "winsStarting": 0.472656,
+        "winsSecond": 0.533854
+      },
+      "itbert": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.519531,
+          0.501953,
+          0.537109
+        ],
+        "wins": 266,
+        "losses": 246,
+        "winsByVet": 77,
+        "lossesByVet": 73,
+        "winsByCards": 189,
+        "lossesByCards": 173,
+        "turns": 11.443359,
+        "correct": 0.990798,
+        "controlCorrect": 0.985983,
+        "winsStarting": 0.476562,
+        "winsSecond": 0.5625
+      },
+      "use": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.503906,
+          0.482422,
+          0.525391
+        ],
+        "wins": 258,
+        "losses": 254,
+        "winsByVet": 63,
+        "lossesByVet": 68,
+        "winsByCards": 195,
+        "lossesByCards": 186,
+        "turns": 11.644531,
+        "correct": 1.007035,
+        "controlCorrect": 1.003695,
+        "winsStarting": 0.476562,
+        "winsSecond": 0.53125
+      },
+      "m3": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.486328,
+          0.470703,
+          0.501953
+        ],
+        "wins": 249,
+        "losses": 263,
+        "winsByVet": 40,
+        "lossesByVet": 42,
+        "winsByCards": 209,
+        "lossesByCards": 221,
+        "turns": 11.894531,
+        "correct": 1.056158,
+        "controlCorrect": 1.05977,
+        "winsStarting": 0.464844,
+        "winsSecond": 0.507812
+      },
+      "same": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.498047,
+          0.486328,
+          0.509766
+        ],
+        "wins": 255,
+        "losses": 257,
+        "winsByVet": 0,
+        "lossesByVet": 0,
+        "winsByCards": 255,
+        "lossesByCards": 257,
+        "turns": 10.998047,
+        "correct": 1.416696,
+        "controlCorrect": 1.417259,
+        "winsStarting": 0.488281,
+        "winsSecond": 0.507812
+      }
+    },
+    "four": {
+      "transfer": {
+        "games": 1536,
+        "boards": 256,
+        "win95": [
+          0.522135,
+          0.499349,
+          0.544922
+        ],
+        "wins": 802,
+        "losses": 734,
+        "winsByVet": 171,
+        "lossesByVet": 169,
+        "winsByCards": 631,
+        "lossesByCards": 565,
+        "turns": 11.350911,
+        "correct": 1.064797,
+        "controlCorrect": 1.041034,
+        "winsStarting": 0.50651,
+        "winsSecond": 0.53776
+      },
+      "itbert": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.427734,
+          0.388672,
+          0.466797
+        ],
+        "wins": 219,
+        "losses": 293,
+        "winsByVet": 72,
+        "lossesByVet": 87,
+        "winsByCards": 147,
+        "lossesByCards": 206,
+        "turns": 11.296875,
+        "correct": 0.952843,
+        "controlCorrect": 0.991034,
+        "winsStarting": 0.398438,
+        "winsSecond": 0.457031
+      },
+      "use": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.53125,
+          0.492188,
+          0.570312
+        ],
+        "wins": 272,
+        "losses": 240,
+        "winsByVet": 60,
+        "lossesByVet": 49,
+        "winsByCards": 212,
+        "lossesByCards": 191,
+        "turns": 11.384766,
+        "correct": 1.073363,
+        "controlCorrect": 1.041209,
+        "winsStarting": 0.5,
+        "winsSecond": 0.5625
+      },
+      "m3": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.607422,
+          0.564453,
+          0.650391
+        ],
+        "wins": 311,
+        "losses": 201,
+        "winsByVet": 39,
+        "lossesByVet": 33,
+        "winsByCards": 272,
+        "lossesByCards": 168,
+        "turns": 11.371094,
+        "correct": 1.166326,
+        "controlCorrect": 1.091066,
+        "winsStarting": 0.621094,
+        "winsSecond": 0.59375
+      },
+      "same": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.072266,
+          0.050781,
+          0.09375
+        ],
+        "wins": 37,
+        "losses": 475,
+        "winsByVet": 0,
+        "lossesByVet": 2,
+        "winsByCards": 37,
+        "lossesByCards": 473,
+        "turns": 11.90625,
+        "correct": 1.1,
+        "controlCorrect": 1.357098,
+        "winsStarting": 0.046875,
+        "winsSecond": 0.097656
+      }
+    },
+    "wideHuman": {
+      "transfer": {
+        "games": 1536,
+        "boards": 256,
+        "win95": [
+          0.508464,
+          0.486328,
+          0.530599
+        ],
+        "wins": 781,
+        "losses": 755,
+        "winsByVet": 157,
+        "lossesByVet": 267,
+        "winsByCards": 624,
+        "lossesByCards": 488,
+        "turns": 10.240234,
+        "correct": 1.121582,
+        "controlCorrect": 1.05634,
+        "winsStarting": 0.492188,
+        "winsSecond": 0.52474
+      },
+      "itbert": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.345703,
+          0.308594,
+          0.382812
+        ],
+        "wins": 177,
+        "losses": 335,
+        "winsByVet": 68,
+        "lossesByVet": 136,
+        "winsByCards": 109,
+        "lossesByCards": 199,
+        "turns": 10.121094,
+        "correct": 0.96225,
+        "controlCorrect": 1.017015,
+        "winsStarting": 0.332031,
+        "winsSecond": 0.359375
+      },
+      "use": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.447266,
+          0.408203,
+          0.486328
+        ],
+        "wins": 229,
+        "losses": 283,
+        "winsByVet": 64,
+        "lossesByVet": 104,
+        "winsByCards": 165,
+        "lossesByCards": 179,
+        "turns": 10.353516,
+        "correct": 1.049624,
+        "controlCorrect": 1.029913,
+        "winsStarting": 0.414062,
+        "winsSecond": 0.480469
+      },
+      "m3": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.732422,
+          0.695312,
+          0.769531
+        ],
+        "wins": 375,
+        "losses": 137,
+        "winsByVet": 25,
+        "lossesByVet": 27,
+        "winsByCards": 350,
+        "lossesByCards": 110,
+        "turns": 10.246094,
+        "correct": 1.347258,
+        "controlCorrect": 1.123197,
+        "winsStarting": 0.730469,
+        "winsSecond": 0.734375
+      },
+      "same": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.875,
+          0.847656,
+          0.900391
+        ],
+        "wins": 448,
+        "losses": 64,
+        "winsByVet": 0,
+        "lossesByVet": 0,
+        "winsByCards": 448,
+        "lossesByCards": 64,
+        "turns": 9.394531,
+        "correct": 1.712115,
+        "controlCorrect": 1.513209,
+        "winsStarting": 0.878906,
+        "winsSecond": 0.871094
+      }
+    },
+    "fourHuman": {
+      "transfer": {
+        "games": 1536,
+        "boards": 256,
+        "win95": [
+          0.516927,
+          0.494141,
+          0.539714
+        ],
+        "wins": 794,
+        "losses": 742,
+        "winsByVet": 167,
+        "lossesByVet": 175,
+        "winsByCards": 627,
+        "lossesByCards": 567,
+        "turns": 11.358724,
+        "correct": 1.06225,
+        "controlCorrect": 1.040308,
+        "winsStarting": 0.505208,
+        "winsSecond": 0.528646
+      },
+      "itbert": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.439453,
+          0.400391,
+          0.478516
+        ],
+        "wins": 225,
+        "losses": 287,
+        "winsByVet": 72,
+        "lossesByVet": 89,
+        "winsByCards": 153,
+        "lossesByCards": 198,
+        "turns": 11.326172,
+        "correct": 0.955064,
+        "controlCorrect": 0.987612,
+        "winsStarting": 0.417969,
+        "winsSecond": 0.460938
+      },
+      "use": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.523438,
+          0.484375,
+          0.5625
+        ],
+        "wins": 268,
+        "losses": 244,
+        "winsByVet": 56,
+        "lossesByVet": 54,
+        "winsByCards": 212,
+        "lossesByCards": 190,
+        "turns": 11.332031,
+        "correct": 1.073322,
+        "controlCorrect": 1.043493,
+        "winsStarting": 0.492188,
+        "winsSecond": 0.554688
+      },
+      "m3": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.587891,
+          0.544922,
+          0.630859
+        ],
+        "wins": 301,
+        "losses": 211,
+        "winsByVet": 39,
+        "lossesByVet": 32,
+        "winsByCards": 262,
+        "lossesByCards": 179,
+        "turns": 11.417969,
+        "correct": 1.156749,
+        "controlCorrect": 1.089845,
+        "winsStarting": 0.605469,
+        "winsSecond": 0.570312
+      },
+      "same": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.078125,
+          0.056641,
+          0.101562
+        ],
+        "wins": 40,
+        "losses": 472,
+        "winsByVet": 0,
+        "lossesByVet": 2,
+        "winsByCards": 40,
+        "lossesByCards": 470,
+        "turns": 11.908203,
+        "correct": 1.10775,
+        "controlCorrect": 1.357211,
+        "winsStarting": 0.046875,
+        "winsSecond": 0.109375
+      }
+    },
+    "fourWide": {
+      "transfer": {
+        "games": 1536,
+        "boards": 256,
+        "win95": [
+          0.554688,
+          0.530599,
+          0.577474
+        ],
+        "wins": 852,
+        "losses": 684,
+        "winsByVet": 185,
+        "lossesByVet": 190,
+        "winsByCards": 667,
+        "lossesByCards": 494,
+        "turns": 11.029297,
+        "correct": 1.101351,
+        "controlCorrect": 1.046997,
+        "winsStarting": 0.527344,
+        "winsSecond": 0.582031
+      },
+      "itbert": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.435547,
+          0.394531,
+          0.474609
+        ],
+        "wins": 223,
+        "losses": 289,
+        "winsByVet": 81,
+        "lossesByVet": 97,
+        "winsByCards": 142,
+        "lossesByCards": 192,
+        "turns": 11.029297,
+        "correct": 0.969847,
+        "controlCorrect": 0.997171,
+        "winsStarting": 0.371094,
+        "winsSecond": 0.5
+      },
+      "use": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.5625,
+          0.521484,
+          0.603516
+        ],
+        "wins": 288,
+        "losses": 224,
+        "winsByVet": 64,
+        "lossesByVet": 54,
+        "winsByCards": 224,
+        "lossesByCards": 170,
+        "turns": 10.998047,
+        "correct": 1.117002,
+        "controlCorrect": 1.049607,
+        "winsStarting": 0.527344,
+        "winsSecond": 0.597656
+      },
+      "m3": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.666016,
+          0.623047,
+          0.707031
+        ],
+        "wins": 341,
+        "losses": 171,
+        "winsByVet": 40,
+        "lossesByVet": 39,
+        "winsByCards": 301,
+        "lossesByCards": 132,
+        "turns": 11.060547,
+        "correct": 1.215208,
+        "controlCorrect": 1.094778,
+        "winsStarting": 0.683594,
+        "winsSecond": 0.648438
+      },
+      "same": {
+        "games": 512,
+        "boards": 256,
+        "win95": [
+          0.175781,
+          0.144531,
+          0.207031
+        ],
+        "wins": 90,
+        "losses": 422,
+        "winsByVet": 0,
+        "lossesByVet": 1,
+        "winsByCards": 90,
+        "lossesByCards": 421,
+        "turns": 11.695312,
+        "correct": 1.206731,
+        "controlCorrect": 1.371912,
+        "winsStarting": 0.15625,
+        "winsSecond": 0.195312
+      }
+    }
+  }
+}
