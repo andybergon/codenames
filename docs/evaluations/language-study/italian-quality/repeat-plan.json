@@ -1,0 +1,16 @@
+{
+  "rationale": "The first pooled interval for the difference between revised 30k and current 10k reached zero. Estimate that contrast on a fresh set without changing either strategy. Keep the two original comparisons visible as checks. Do not pool the panels to choose a winner.",
+  "boards": [
+    58001,
+    58240
+  ],
+  "arms": [
+    "control",
+    "wide",
+    "revised"
+  ],
+  "primary": "Correct cards before the first error on normal openings. Revised 30k minus current 10k, average Astra and Sol per board, paired 95% interval.",
+  "checks": "Repeat revised versus previous 30k on normal openings and on exact targets when both strategies must use the additional words and ask for two cards. Retain the original 97.5% interval level on these two checks. Missing clues and invalid answers score zero.",
+  "projection": "Reuse the exact clue givers, frozen public projection, card shuffling, deduplication, model versions, batch size, prompts, effort, isolated CLI transport and zero-retry policy. Do not add a reader or fallback.",
+  "budget": "Use only the remaining capacity from the original protocol. Include development and first sample in the cap of 300 batches per reader. No new metered spend."
+}

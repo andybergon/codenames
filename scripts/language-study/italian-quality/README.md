@@ -118,3 +118,15 @@ python3 "$q/supplement.py" run --workers 2
 python3 "$q/supplement.py" summarize
 python3 "$q/fallback.py" fresh
 ```
+
+## 6. Repeat the blind comparison
+
+[The repeat](repeat.py) addresses the borderline comparison with the current 10k strategy. Its [plan](../../../docs/evaluations/language-study/italian-quality/repeat-plan.json) keeps these 240 boards separate. The runner reproduces 36 prior decisions and checks each new board against all earlier seeds before projection. It uses the original public request builder and deducts previous requests from the cap. The commands below work offline with cached responses. Only `repeat.py --collect` can dispatch a new batch.
+
+```sh
+python3 "$q/repeat.py" --check
+python3 "$q/repeat.py" --plan
+python3 "$q/repeat.py"
+```
+
+If a quota query fails before dispatch, wait for the worker process to exit and verify each cached response against the expected batch. Confirm there are no outstanding request markers. The runner reads existing responses and dispatches only unseen batches. A stop marker or unresolved request blocks dispatch.

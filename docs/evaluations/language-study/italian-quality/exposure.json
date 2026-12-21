@@ -1,0 +1,1790 @@
+{
+  "selection": "3db3020c39567cb97c8dd9c3ead18a57a1ada8e322c1907b076d189379001ede",
+  "note": "Counts of proposals, once per board. Four bands of 5,000 consecutive words in cache order, starting at word 10,001. No model judgments enter these counts.",
+  "blind": {
+    "control": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "wide": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 88,
+        "distinctExtra": 86,
+        "mostRepetitions": 2,
+        "byWordId": [
+          24,
+          21,
+          21,
+          22
+        ],
+        "distinctByWordId": [
+          23,
+          21,
+          21,
+          21
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 81,
+        "distinctExtra": 80,
+        "mostRepetitions": 2,
+        "byWordId": [
+          23,
+          20,
+          20,
+          18
+        ],
+        "distinctByWordId": [
+          23,
+          20,
+          20,
+          17
+        ]
+      },
+      "extra": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 128,
+        "distinctExtra": 126,
+        "mostRepetitions": 2,
+        "byWordId": [
+          32,
+          33,
+          34,
+          29
+        ],
+        "distinctByWordId": [
+          32,
+          33,
+          34,
+          27
+        ]
+      }
+    },
+    "human": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "four": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "wideHuman": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 88,
+        "distinctExtra": 86,
+        "mostRepetitions": 2,
+        "byWordId": [
+          24,
+          21,
+          21,
+          22
+        ],
+        "distinctByWordId": [
+          23,
+          21,
+          21,
+          21
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 82,
+        "distinctExtra": 81,
+        "mostRepetitions": 2,
+        "byWordId": [
+          23,
+          20,
+          20,
+          19
+        ],
+        "distinctByWordId": [
+          23,
+          20,
+          20,
+          18
+        ]
+      }
+    },
+    "fourHuman": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "fourWide": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 42,
+        "distinctExtra": 42,
+        "mostRepetitions": 1,
+        "byWordId": [
+          11,
+          20,
+          6,
+          5
+        ],
+        "distinctByWordId": [
+          11,
+          20,
+          6,
+          5
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 41,
+        "distinctExtra": 41,
+        "mostRepetitions": 1,
+        "byWordId": [
+          12,
+          20,
+          5,
+          4
+        ],
+        "distinctByWordId": [
+          12,
+          20,
+          5,
+          4
+        ]
+      },
+      "extra": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 128,
+        "distinctExtra": 126,
+        "mostRepetitions": 2,
+        "byWordId": [
+          43,
+          47,
+          22,
+          16
+        ],
+        "distinctByWordId": [
+          43,
+          45,
+          22,
+          16
+        ]
+      }
+    },
+    "all": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 39,
+        "distinctExtra": 39,
+        "mostRepetitions": 1,
+        "byWordId": [
+          10,
+          19,
+          6,
+          4
+        ],
+        "distinctByWordId": [
+          10,
+          19,
+          6,
+          4
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 39,
+        "distinctExtra": 39,
+        "mostRepetitions": 1,
+        "byWordId": [
+          11,
+          19,
+          5,
+          4
+        ],
+        "distinctByWordId": [
+          11,
+          19,
+          5,
+          4
+        ]
+      }
+    },
+    "guidedOld": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 68,
+        "distinctExtra": 68,
+        "mostRepetitions": 1,
+        "byWordId": [
+          22,
+          24,
+          13,
+          9
+        ],
+        "distinctByWordId": [
+          22,
+          24,
+          13,
+          9
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 64,
+        "distinctExtra": 64,
+        "mostRepetitions": 1,
+        "byWordId": [
+          22,
+          23,
+          11,
+          8
+        ],
+        "distinctByWordId": [
+          22,
+          23,
+          11,
+          8
+        ]
+      },
+      "extra": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 128,
+        "distinctExtra": 125,
+        "mostRepetitions": 2,
+        "byWordId": [
+          46,
+          41,
+          17,
+          24
+        ],
+        "distinctByWordId": [
+          44,
+          41,
+          17,
+          23
+        ]
+      }
+    },
+    "guidedOldHuman": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 66,
+        "distinctExtra": 66,
+        "mostRepetitions": 1,
+        "byWordId": [
+          22,
+          22,
+          13,
+          9
+        ],
+        "distinctByWordId": [
+          22,
+          22,
+          13,
+          9
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 62,
+        "distinctExtra": 62,
+        "mostRepetitions": 1,
+        "byWordId": [
+          22,
+          21,
+          11,
+          8
+        ],
+        "distinctByWordId": [
+          22,
+          21,
+          11,
+          8
+        ]
+      }
+    },
+    "revised": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 35,
+        "distinctExtra": 35,
+        "mostRepetitions": 1,
+        "byWordId": [
+          11,
+          8,
+          9,
+          7
+        ],
+        "distinctByWordId": [
+          11,
+          8,
+          9,
+          7
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 39,
+        "distinctExtra": 39,
+        "mostRepetitions": 1,
+        "byWordId": [
+          13,
+          11,
+          8,
+          7
+        ],
+        "distinctByWordId": [
+          13,
+          11,
+          8,
+          7
+        ]
+      },
+      "extra": {
+        "assigned": 128,
+        "offers": 127,
+        "fromExtra": 127,
+        "distinctExtra": 124,
+        "mostRepetitions": 2,
+        "byWordId": [
+          41,
+          29,
+          25,
+          32
+        ],
+        "distinctByWordId": [
+          41,
+          29,
+          23,
+          31
+        ]
+      }
+    },
+    "revisedHuman": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 35,
+        "distinctExtra": 35,
+        "mostRepetitions": 1,
+        "byWordId": [
+          11,
+          8,
+          9,
+          7
+        ],
+        "distinctByWordId": [
+          11,
+          8,
+          9,
+          7
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 39,
+        "distinctExtra": 39,
+        "mostRepetitions": 1,
+        "byWordId": [
+          13,
+          11,
+          8,
+          7
+        ],
+        "distinctByWordId": [
+          13,
+          11,
+          8,
+          7
+        ]
+      }
+    },
+    "guidedNew": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 48,
+        "distinctExtra": 48,
+        "mostRepetitions": 1,
+        "byWordId": [
+          21,
+          18,
+          9,
+          0
+        ],
+        "distinctByWordId": [
+          21,
+          18,
+          9,
+          0
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 44,
+        "distinctExtra": 44,
+        "mostRepetitions": 1,
+        "byWordId": [
+          19,
+          18,
+          7,
+          0
+        ],
+        "distinctByWordId": [
+          19,
+          18,
+          7,
+          0
+        ]
+      },
+      "extra": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 128,
+        "distinctExtra": 126,
+        "mostRepetitions": 2,
+        "byWordId": [
+          49,
+          43,
+          17,
+          19
+        ],
+        "distinctByWordId": [
+          48,
+          43,
+          16,
+          19
+        ]
+      }
+    },
+    "guidedNewHuman": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 45,
+        "distinctExtra": 45,
+        "mostRepetitions": 1,
+        "byWordId": [
+          21,
+          15,
+          9,
+          0
+        ],
+        "distinctByWordId": [
+          21,
+          15,
+          9,
+          0
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 41,
+        "distinctExtra": 41,
+        "mostRepetitions": 1,
+        "byWordId": [
+          19,
+          15,
+          7,
+          0
+        ],
+        "distinctByWordId": [
+          19,
+          15,
+          7,
+          0
+        ]
+      }
+    },
+    "uniform": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 23,
+        "distinctExtra": 23,
+        "mostRepetitions": 1,
+        "byWordId": [
+          7,
+          3,
+          8,
+          5
+        ],
+        "distinctByWordId": [
+          7,
+          3,
+          8,
+          5
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 24,
+        "distinctExtra": 24,
+        "mostRepetitions": 1,
+        "byWordId": [
+          8,
+          4,
+          8,
+          4
+        ],
+        "distinctByWordId": [
+          8,
+          4,
+          8,
+          4
+        ]
+      },
+      "extra": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 128,
+        "distinctExtra": 127,
+        "mostRepetitions": 2,
+        "byWordId": [
+          40,
+          27,
+          33,
+          28
+        ],
+        "distinctByWordId": [
+          40,
+          27,
+          33,
+          27
+        ]
+      }
+    },
+    "ratings": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 19,
+        "distinctExtra": 19,
+        "mostRepetitions": 1,
+        "byWordId": [
+          6,
+          4,
+          4,
+          5
+        ],
+        "distinctByWordId": [
+          6,
+          4,
+          4,
+          5
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 19,
+        "distinctExtra": 19,
+        "mostRepetitions": 1,
+        "byWordId": [
+          6,
+          4,
+          4,
+          5
+        ],
+        "distinctByWordId": [
+          6,
+          4,
+          4,
+          5
+        ]
+      },
+      "extra": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 128,
+        "distinctExtra": 126,
+        "mostRepetitions": 2,
+        "byWordId": [
+          42,
+          27,
+          23,
+          36
+        ],
+        "distinctByWordId": [
+          42,
+          27,
+          22,
+          35
+        ]
+      }
+    },
+    "gloss": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 50,
+        "distinctExtra": 49,
+        "mostRepetitions": 2,
+        "byWordId": [
+          15,
+          13,
+          12,
+          10
+        ],
+        "distinctByWordId": [
+          14,
+          13,
+          12,
+          10
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 51,
+        "distinctExtra": 50,
+        "mostRepetitions": 2,
+        "byWordId": [
+          16,
+          15,
+          10,
+          10
+        ],
+        "distinctByWordId": [
+          15,
+          15,
+          10,
+          10
+        ]
+      },
+      "extra": {
+        "assigned": 128,
+        "offers": 127,
+        "fromExtra": 127,
+        "distinctExtra": 126,
+        "mostRepetitions": 2,
+        "byWordId": [
+          34,
+          33,
+          32,
+          28
+        ],
+        "distinctByWordId": [
+          33,
+          33,
+          32,
+          28
+        ]
+      }
+    },
+    "veto": {
+      "natural": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 14,
+        "distinctExtra": 14,
+        "mostRepetitions": 1,
+        "byWordId": [
+          3,
+          3,
+          6,
+          2
+        ],
+        "distinctByWordId": [
+          3,
+          3,
+          6,
+          2
+        ]
+      },
+      "pair": {
+        "assigned": 128,
+        "offers": 128,
+        "fromExtra": 14,
+        "distinctExtra": 14,
+        "mostRepetitions": 1,
+        "byWordId": [
+          6,
+          3,
+          4,
+          1
+        ],
+        "distinctByWordId": [
+          6,
+          3,
+          4,
+          1
+        ]
+      },
+      "extra": {
+        "assigned": 128,
+        "offers": 126,
+        "fromExtra": 126,
+        "distinctExtra": 124,
+        "mostRepetitions": 2,
+        "byWordId": [
+          38,
+          27,
+          35,
+          26
+        ],
+        "distinctByWordId": [
+          38,
+          27,
+          33,
+          26
+        ]
+      }
+    }
+  },
+  "openings": {
+    "control": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "wide": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 369,
+        "distinctExtra": 351,
+        "mostRepetitions": 4,
+        "byWordId": [
+          82,
+          96,
+          94,
+          97
+        ],
+        "distinctByWordId": [
+          78,
+          92,
+          87,
+          94
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 335,
+        "distinctExtra": 304,
+        "mostRepetitions": 4,
+        "byWordId": [
+          73,
+          84,
+          94,
+          84
+        ],
+        "distinctByWordId": [
+          63,
+          72,
+          87,
+          82
+        ]
+      },
+      "extra": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 512,
+        "distinctExtra": 463,
+        "mostRepetitions": 4,
+        "byWordId": [
+          121,
+          134,
+          134,
+          123
+        ],
+        "distinctByWordId": [
+          106,
+          115,
+          122,
+          120
+        ]
+      }
+    },
+    "human": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "four": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "wideHuman": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 367,
+        "distinctExtra": 350,
+        "mostRepetitions": 4,
+        "byWordId": [
+          81,
+          97,
+          93,
+          96
+        ],
+        "distinctByWordId": [
+          77,
+          93,
+          86,
+          94
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 331,
+        "distinctExtra": 300,
+        "mostRepetitions": 4,
+        "byWordId": [
+          73,
+          83,
+          92,
+          83
+        ],
+        "distinctByWordId": [
+          63,
+          71,
+          85,
+          81
+        ]
+      }
+    },
+    "fourHuman": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 0,
+        "distinctExtra": 0,
+        "mostRepetitions": 0,
+        "byWordId": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "distinctByWordId": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "fourWide": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 172,
+        "distinctExtra": 166,
+        "mostRepetitions": 3,
+        "byWordId": [
+          69,
+          46,
+          43,
+          14
+        ],
+        "distinctByWordId": [
+          65,
+          46,
+          41,
+          14
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 173,
+        "distinctExtra": 166,
+        "mostRepetitions": 3,
+        "byWordId": [
+          73,
+          44,
+          41,
+          15
+        ],
+        "distinctByWordId": [
+          68,
+          44,
+          39,
+          15
+        ]
+      },
+      "extra": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 512,
+        "distinctExtra": 472,
+        "mostRepetitions": 6,
+        "byWordId": [
+          219,
+          129,
+          98,
+          66
+        ],
+        "distinctByWordId": [
+          191,
+          127,
+          91,
+          63
+        ]
+      }
+    },
+    "all": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 167,
+        "distinctExtra": 161,
+        "mostRepetitions": 3,
+        "byWordId": [
+          66,
+          45,
+          42,
+          14
+        ],
+        "distinctByWordId": [
+          62,
+          45,
+          40,
+          14
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 168,
+        "distinctExtra": 161,
+        "mostRepetitions": 3,
+        "byWordId": [
+          69,
+          43,
+          41,
+          15
+        ],
+        "distinctByWordId": [
+          64,
+          43,
+          39,
+          15
+        ]
+      }
+    },
+    "guidedOld": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 245,
+        "distinctExtra": 233,
+        "mostRepetitions": 3,
+        "byWordId": [
+          103,
+          67,
+          56,
+          19
+        ],
+        "distinctByWordId": [
+          96,
+          65,
+          54,
+          18
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 239,
+        "distinctExtra": 228,
+        "mostRepetitions": 3,
+        "byWordId": [
+          101,
+          63,
+          57,
+          18
+        ],
+        "distinctByWordId": [
+          95,
+          61,
+          55,
+          17
+        ]
+      },
+      "extra": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 512,
+        "distinctExtra": 464,
+        "mostRepetitions": 4,
+        "byWordId": [
+          208,
+          131,
+          118,
+          55
+        ],
+        "distinctByWordId": [
+          182,
+          122,
+          108,
+          52
+        ]
+      }
+    },
+    "guidedOldHuman": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 244,
+        "distinctExtra": 233,
+        "mostRepetitions": 3,
+        "byWordId": [
+          103,
+          68,
+          55,
+          18
+        ],
+        "distinctByWordId": [
+          96,
+          66,
+          53,
+          18
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 236,
+        "distinctExtra": 226,
+        "mostRepetitions": 3,
+        "byWordId": [
+          100,
+          64,
+          56,
+          16
+        ],
+        "distinctByWordId": [
+          94,
+          62,
+          54,
+          16
+        ]
+      }
+    },
+    "revised": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 165,
+        "distinctExtra": 154,
+        "mostRepetitions": 2,
+        "byWordId": [
+          63,
+          39,
+          29,
+          34
+        ],
+        "distinctByWordId": [
+          56,
+          38,
+          28,
+          32
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 178,
+        "distinctExtra": 163,
+        "mostRepetitions": 2,
+        "byWordId": [
+          72,
+          43,
+          29,
+          34
+        ],
+        "distinctByWordId": [
+          62,
+          41,
+          27,
+          33
+        ]
+      },
+      "extra": {
+        "assigned": 512,
+        "offers": 504,
+        "fromExtra": 504,
+        "distinctExtra": 435,
+        "mostRepetitions": 4,
+        "byWordId": [
+          172,
+          114,
+          108,
+          110
+        ],
+        "distinctByWordId": [
+          142,
+          99,
+          96,
+          98
+        ]
+      }
+    },
+    "revisedHuman": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 164,
+        "distinctExtra": 153,
+        "mostRepetitions": 2,
+        "byWordId": [
+          63,
+          37,
+          29,
+          35
+        ],
+        "distinctByWordId": [
+          56,
+          36,
+          28,
+          33
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 177,
+        "distinctExtra": 162,
+        "mostRepetitions": 2,
+        "byWordId": [
+          72,
+          41,
+          29,
+          35
+        ],
+        "distinctByWordId": [
+          62,
+          39,
+          27,
+          34
+        ]
+      }
+    },
+    "guidedNew": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 176,
+        "distinctExtra": 165,
+        "mostRepetitions": 3,
+        "byWordId": [
+          78,
+          47,
+          37,
+          14
+        ],
+        "distinctByWordId": [
+          70,
+          47,
+          35,
+          13
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 177,
+        "distinctExtra": 167,
+        "mostRepetitions": 3,
+        "byWordId": [
+          78,
+          47,
+          36,
+          16
+        ],
+        "distinctByWordId": [
+          71,
+          47,
+          34,
+          15
+        ]
+      },
+      "extra": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 512,
+        "distinctExtra": 460,
+        "mostRepetitions": 5,
+        "byWordId": [
+          202,
+          137,
+          109,
+          64
+        ],
+        "distinctByWordId": [
+          169,
+          128,
+          102,
+          61
+        ]
+      }
+    },
+    "guidedNewHuman": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 177,
+        "distinctExtra": 166,
+        "mostRepetitions": 3,
+        "byWordId": [
+          78,
+          50,
+          37,
+          12
+        ],
+        "distinctByWordId": [
+          69,
+          50,
+          35,
+          12
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 176,
+        "distinctExtra": 166,
+        "mostRepetitions": 3,
+        "byWordId": [
+          78,
+          48,
+          36,
+          14
+        ],
+        "distinctByWordId": [
+          70,
+          48,
+          34,
+          14
+        ]
+      }
+    },
+    "uniform": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 117,
+        "distinctExtra": 114,
+        "mostRepetitions": 2,
+        "byWordId": [
+          30,
+          26,
+          31,
+          30
+        ],
+        "distinctByWordId": [
+          28,
+          26,
+          30,
+          30
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 118,
+        "distinctExtra": 114,
+        "mostRepetitions": 2,
+        "byWordId": [
+          30,
+          29,
+          30,
+          29
+        ],
+        "distinctByWordId": [
+          28,
+          28,
+          29,
+          29
+        ]
+      },
+      "extra": {
+        "assigned": 512,
+        "offers": 510,
+        "fromExtra": 510,
+        "distinctExtra": 462,
+        "mostRepetitions": 3,
+        "byWordId": [
+          141,
+          126,
+          123,
+          120
+        ],
+        "distinctByWordId": [
+          127,
+          114,
+          114,
+          107
+        ]
+      }
+    },
+    "ratings": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 92,
+        "distinctExtra": 85,
+        "mostRepetitions": 2,
+        "byWordId": [
+          37,
+          22,
+          13,
+          20
+        ],
+        "distinctByWordId": [
+          33,
+          21,
+          13,
+          18
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 90,
+        "distinctExtra": 83,
+        "mostRepetitions": 2,
+        "byWordId": [
+          35,
+          24,
+          11,
+          20
+        ],
+        "distinctByWordId": [
+          31,
+          23,
+          11,
+          18
+        ]
+      },
+      "extra": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 512,
+        "distinctExtra": 469,
+        "mostRepetitions": 3,
+        "byWordId": [
+          147,
+          126,
+          116,
+          123
+        ],
+        "distinctByWordId": [
+          132,
+          111,
+          109,
+          117
+        ]
+      }
+    },
+    "gloss": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 237,
+        "distinctExtra": 222,
+        "mostRepetitions": 2,
+        "byWordId": [
+          62,
+          59,
+          55,
+          61
+        ],
+        "distinctByWordId": [
+          60,
+          55,
+          52,
+          55
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 261,
+        "distinctExtra": 241,
+        "mostRepetitions": 3,
+        "byWordId": [
+          75,
+          65,
+          62,
+          59
+        ],
+        "distinctByWordId": [
+          69,
+          61,
+          57,
+          54
+        ]
+      },
+      "extra": {
+        "assigned": 512,
+        "offers": 508,
+        "fromExtra": 508,
+        "distinctExtra": 438,
+        "mostRepetitions": 4,
+        "byWordId": [
+          135,
+          126,
+          126,
+          121
+        ],
+        "distinctByWordId": [
+          110,
+          117,
+          105,
+          106
+        ]
+      }
+    },
+    "veto": {
+      "natural": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 73,
+        "distinctExtra": 71,
+        "mostRepetitions": 2,
+        "byWordId": [
+          25,
+          17,
+          14,
+          17
+        ],
+        "distinctByWordId": [
+          24,
+          17,
+          14,
+          16
+        ]
+      },
+      "pair": {
+        "assigned": 512,
+        "offers": 512,
+        "fromExtra": 75,
+        "distinctExtra": 73,
+        "mostRepetitions": 2,
+        "byWordId": [
+          25,
+          18,
+          14,
+          18
+        ],
+        "distinctByWordId": [
+          23,
+          18,
+          14,
+          18
+        ]
+      },
+      "extra": {
+        "assigned": 512,
+        "offers": 500,
+        "fromExtra": 500,
+        "distinctExtra": 448,
+        "mostRepetitions": 3,
+        "byWordId": [
+          149,
+          117,
+          112,
+          122
+        ],
+        "distinctByWordId": [
+          131,
+          106,
+          102,
+          109
+        ]
+      }
+    }
+  }
+}
