@@ -38,7 +38,7 @@ import {
   modelConfigurationForLanguage,
   modelOption,
 } from "../model-lab.js";
-import { analyzeEmbeddedBoardPair } from "../model.js";
+import { analyzeEmbeddedBoard } from "../model.js";
 import { createTurnGuesser, PlayQuotaError, serverAnalysis, serverFour, serverGuesses } from "./server-inference.js";
 import { createRecommendationExplanationControl } from "../recommendation-explanation-control.js";
 import { translate } from "../locales.js";
@@ -614,10 +614,10 @@ export function createPlayMode(options = {}) {
   if (savedGame && !deferredSession) {
     analyticsSync.record(savedGame, { flush: true });
   }
-  let analysis = { [SIDE.BLUE]: null, [SIDE.RED]: null };
+  let analysis = null;
+  let pendingAnalysis = null;
   let boardVectors = null;
-  let clueIndex = null;
-  let analysisRun = 0;
+  let centeringMean = null;
   let postGameAnalysisRun = 0;
   let botTimer = 0;
   let botBusy = false;
@@ -654,7 +654,6 @@ export function createPlayMode(options = {}) {
     status: "idle",
   };
   const clueIndexPromises = new Map();
-  const manifestPromises = new Map();
 
   for (const button of elements.seatButtons) {
     button.addEventListener("click", () => {
@@ -856,6 +855,7 @@ export function createPlayMode(options = {}) {
   elements.toggleSuggestions.addEventListener("click", () => {
     suggestionsExpanded = !suggestionsExpanded;
     renderSuggestionVisibility(true);
+    if (suggestionsExpanded) ensureAnalysis();
   });
   elements.clueInput.addEventListener("input", () => {
     selectedSuggestion = null;
@@ -950,8 +950,6 @@ export function createPlayMode(options = {}) {
       }
       if (game) {
         onLanguageChange(game.language ?? LANGUAGE.ENGLISH);
-        analysis = { [SIDE.BLUE]: null, [SIDE.RED]: null };
-        boardVectors = null;
         showActiveGame();
         ensureAnalysis();
       } else {
@@ -1340,22 +1338,13 @@ export function createPlayMode(options = {}) {
   }
 
   function resetRuntimeState(message) {
-    guessTurn = createTurnGuesser();
     serverFailure = null;
     if (!canServeGame()) serverAllowed = false;
     syncSetupRuntime();
-    analysisRun += 1;
     clearBotWaitDetail();
-    analysis = { [SIDE.BLUE]: null, [SIDE.RED]: null };
-    boardVectors = null;
-    clueIndex = null;
-    activeModelId = null;
-    statusMessage = message;
-    statusMessageIsError = false;
+    resetAnalysis(message);
     botActionAfterHistoryMove = false;
     forwardHistory = [];
-    selectedSuggestion = null;
-    suggestionsExpanded = false;
     suggestionTurnKey = "";
     playBoardOrder = PLAY_BOARD_ORDER.TABLE;
     playHistoryView = PLAY_HISTORY_VIEW.TIMELINE;
@@ -1512,10 +1501,13 @@ export function createPlayMode(options = {}) {
 
   function resetAnalysis(message = "") {
     guessTurn = createTurnGuesser();
-    analysis = { [SIDE.BLUE]: null, [SIDE.RED]: null };
+    analysis = null;
+    pendingAnalysis = null;
     boardVectors = null;
-    clueIndex = null;
+    centeringMean = null;
+    activeModelId = null;
     selectedSuggestion = null;
+    suggestionsExpanded = false;
     statusMessage = message;
     statusMessageIsError = false;
   }
@@ -1585,7 +1577,7 @@ export function createPlayMode(options = {}) {
     if (game.developerMode && liveDiagnosticsVisible) {
       ensurePostGameAnalysis();
     }
-    queueBotAction();
+    ensureAnalysis();
   }
 
   function ensureAnalysis() {
@@ -1596,167 +1588,119 @@ export function createPlayMode(options = {}) {
       ensurePostGameAnalysis();
       return;
     }
-    // A resumed guess needs the public turn only. Never recompute an
-    // Owner analysis as a prerequisite for the guesser.
-    if (analysis[game.activeSide] || (isPartnerModel(game.botSettings.modelId) &&
-        game.phase === GAME_PHASE.AWAITING_GUESS)) {
+    const guessing = game.phase === GAME_PHASE.AWAITING_GUESS;
+    const role = guessing ? PLAYER_ROLE.OPERATIVE : PLAYER_ROLE.SPYMASTER;
+    const bot = actorForSeat(game, game.activeSide, role) === "bot";
+    if (!guessing && !bot && !suggestionsExpanded) return;
+
+    // A typed clue needs a guesser, never an Owner search. Local guesses
+    // need only the board embeddings and the model's centering mean.
+    const ready = guessing
+      ? serverGame() || guessCandidateExecutor || boardVectors || (!bot && !game.developerMode)
+      : analysis;
+    if (ready || (bot && botActionExecutor)) {
       queueBotAction();
       return;
     }
-    const role =
-      game.phase === GAME_PHASE.AWAITING_CLUE
-        ? PLAYER_ROLE.SPYMASTER
-        : PLAYER_ROLE.OPERATIVE;
-    if (
-      botActionExecutor &&
-      actorForSeat(game, game.activeSide, role) === "bot"
-    ) {
-      queueBotAction();
-      return;
+    if (pendingAnalysis !== game) void runAnalysis();
+  }
+
+  async function loadLocalBoard(current, { withClues = false, onRetry }) {
+    const { modelId, candidateCount } = current.botSettings;
+    const language = current.language ?? LANGUAGE.ENGLISH;
+    const url = indexManifestUrl(modelId, language);
+    const configuration = `${language}:${modelId}:${candidateCount}`;
+    if (withClues && !clueIndexPromises.has(configuration)) {
+      const promise = loadShardedClueIndex(url, candidateCount, { onRetry }).catch(error => {
+        clueIndexPromises.delete(configuration);
+        throw error;
+      });
+      clueIndexPromises.set(configuration, promise);
     }
-    void runAnalysis();
+    const model = modelOption(modelId);
+    const embeddingOptions = {
+      model: model.model,
+      revision: model.revision,
+      inputPrefix: model.inputPrefix,
+      onRetry,
+    };
+    const [index, vectors] = await Promise.all([
+      withClues ? clueIndexPromises.get(configuration) : loadClueIndexManifest(url, { onRetry }),
+      embedTerms(current.cards.map(card => card.word), embeddingOptions),
+    ]);
+    if (index.language && index.language !== language) {
+      throw new Error(`Clue index language ${index.language} is incompatible with ${language}.`);
+    }
+    return {
+      index,
+      centered: centerEmbeddings(vectors, index.centering.mean),
+      embeddingOptions,
+    };
   }
 
   async function runAnalysis() {
-    if (!game) {
-      return;
-    }
-    const runId = ++analysisRun;
-    const gameAtStart = game;
+    const current = game;
+    pendingAnalysis = current;
+    const isCurrent = () => game === current && pendingAnalysis === current;
     statusMessage = translate(gameLanguage(), "botStudying");
     statusMessageIsError = false;
     renderGame();
 
     try {
-      const { modelId, candidateCount } = gameAtStart.botSettings;
-      const language = gameAtStart.language ?? LANGUAGE.ENGLISH;
-      const cards = gameAtStart.cards.map((card) => ({ ...card }));
+      const { modelId, candidateCount } = current.botSettings;
+      const { activeSide: side, botSettings, cards } = current;
+      const language = current.language ?? LANGUAGE.ENGLISH;
+      const withClues = current.phase === GAME_PHASE.AWAITING_CLUE;
+      const excludedClues = withClues
+        ? botClueExclusions(cluesForSide(current, side), botSettings.clueRepeatPolicy)
+        : [];
+      let result = null;
       if (isServerModel(modelId)) {
-        const excluded = (side) => botClueExclusions(
-          cluesForSide(gameAtStart, side), gameAtStart.botSettings.clueRepeatPolicy,
-        );
-        const side = gameAtStart.activeSide;
-        const result = needsFour(gameAtStart)
-          ? { [side]: await serverFour(boardForSide(cards, side), excluded(side),
-              unresolvedIntendedTargetIds(gameAtStart, side), gameAtStart.botSettings) }
-          : await serverAnalysis(cards, excluded(SIDE.BLUE), excluded(SIDE.RED));
-        if (runId !== analysisRun || game !== gameAtStart) return;
-        // BGE returns both perspectives. Only retain the active one so it
-        // cannot be reused for a human teammate on the following turn.
-        analysis = isPartnerModel(modelId) ? { [side]: result[side] } : result;
-        activeModelId = modelId;
-        statusMessage = "";
-        renderGame();
-        queueBotAction();
-        return;
-      }
-      if (analysisExecutor) {
-        const activeCards =
-          gameAtStart.activeSide === SIDE.BLUE
-            ? cards
-            : boardForSide(cards, SIDE.RED);
-        const nextAnalysis = await analysisExecutor({
-          cards: activeCards,
-          excludedClues: botClueExclusions(
-            cluesForSide(gameAtStart, gameAtStart.activeSide),
-            gameAtStart.botSettings.clueRepeatPolicy,
-          ),
-          language,
-          modelId,
-          candidateCount,
-          side: gameAtStart.activeSide,
+        result = needsFour(current)
+          ? await serverFour(boardForSide(cards, side), excludedClues,
+              unresolvedIntendedTargetIds(current, side), botSettings)
+          : await serverAnalysis(cards, side, excludedClues);
+      } else if (withClues && analysisExecutor) {
+        result = await analysisExecutor({
+          cards: boardForSide(cards, side).map(card => ({ ...card })),
+          excludedClues, language, modelId, candidateCount, side,
         });
-        if (runId !== analysisRun || game !== gameAtStart) {
-          return;
-        }
-        if (!Array.isArray(nextAnalysis?.suggestions)) {
+        if (!Array.isArray(result?.suggestions)) {
           throw new Error("The analysis executor did not return suggestions.");
         }
-        analysis = {
-          ...analysis,
-          [gameAtStart.activeSide]: nextAnalysis,
-        };
-        activeModelId = modelId;
-        statusMessage = "";
-        statusMessageIsError = false;
-        renderGame();
-        queueBotAction();
-        return;
-      }
-      const configuration = `${language}:${modelId}:${candidateCount}`;
-      const onLoadRetry = (event) => {
-        if (runId !== analysisRun || game !== gameAtStart) {
-          return;
-        }
-        statusMessage = retryLoadMessage(event);
-        statusMessageIsError = false;
-        renderGame();
-      };
-      if (!clueIndexPromises.has(configuration)) {
-        const promise = loadShardedClueIndex(
-          indexManifestUrl(modelId, language),
-          candidateCount,
-          { onRetry: onLoadRetry },
-        ).catch((error) => {
-          clueIndexPromises.delete(configuration);
-          throw error;
-        });
-        clueIndexPromises.set(configuration, promise);
-      }
-      const model = modelOption(modelId);
-      const [loadedIndex, vectors] = await Promise.all([
-        clueIndexPromises.get(configuration),
-        embedTerms(
-          cards.map((card) => card.word),
-          {
-            model: model.model,
-            revision: model.revision,
-            inputPrefix: model.inputPrefix,
-            onRetry: onLoadRetry,
+      } else {
+        const { index, centered } = await loadLocalBoard(current, {
+          withClues,
+          onRetry(event) {
+            if (!isCurrent()) return;
+            statusMessage = retryLoadMessage(event);
+            statusMessageIsError = false;
+            renderGame();
           },
-        ),
-      ]);
-      if (runId !== analysisRun || game !== gameAtStart) {
-        return;
+        });
+        if (!isCurrent()) return;
+        boardVectors = centered;
+        centeringMean = index.centering.mean;
+        if (withClues) {
+          result = analyzeEmbeddedBoard(boardForSide(cards, side), centered, index, {
+            excludedClues, limit: RESULTS_PER_SIZE, language,
+          });
+        }
       }
-      const centered = centerEmbeddings(vectors, loadedIndex.centering.mean);
-      if (loadedIndex.language && loadedIndex.language !== language) {
-        throw new Error(
-          `Clue index language ${loadedIndex.language} is incompatible with ${language}.`,
-        );
-      }
-      boardVectors = centered;
-      clueIndex = loadedIndex;
+      if (!isCurrent()) return;
+      analysis = result;
       activeModelId = modelId;
-      analysis = analyzeEmbeddedBoardPair(cards, centered, loadedIndex, {
-        blue: {
-          excludedClues: botClueExclusions(
-            cluesForSide(gameAtStart, SIDE.BLUE),
-            gameAtStart.botSettings.clueRepeatPolicy,
-          ),
-          limit: RESULTS_PER_SIZE,
-          language,
-        },
-        red: {
-          excludedClues: botClueExclusions(
-            cluesForSide(gameAtStart, SIDE.RED),
-            gameAtStart.botSettings.clueRepeatPolicy,
-          ),
-          limit: RESULTS_PER_SIZE,
-          language,
-        },
-      });
       statusMessage = "";
       statusMessageIsError = false;
       renderGame();
       queueBotAction();
     } catch (error) {
-      if (runId !== analysisRun || game !== gameAtStart) {
-        return;
-      }
+      if (!isCurrent()) return;
       statusMessage = inferenceFailure(error);
       statusMessageIsError = true;
       renderGame();
+    } finally {
+      if (pendingAnalysis === current) pendingAnalysis = null;
     }
   }
 
@@ -1909,32 +1853,10 @@ export function createPlayMode(options = {}) {
         postGameAnalysisMessage = retryLoadMessage(event);
         renderGame();
       };
-      if (!manifestPromises.has(modelId)) {
-        const promise = loadClueIndexManifest(indexManifestUrl(modelId), {
-          onRetry: onLoadRetry,
-        }).catch((error) => {
-          manifestPromises.delete(modelId);
-          throw error;
-        });
-        manifestPromises.set(modelId, promise);
-      }
-      const model = modelOption(modelId);
-      const terms = gameAtStart.cards.map((card) => card.word);
-      const embeddingOptions = {
-        model: model.model,
-        revision: model.revision,
-        inputPrefix: model.inputPrefix,
-        onRetry: onLoadRetry,
-      };
-      const [manifest, vectors] = await Promise.all([
-        manifestPromises.get(modelId),
-        embedTerms(terms, embeddingOptions),
-      ]);
-      if (runId !== postGameAnalysisRun || game !== gameAtStart) {
-        return;
-      }
-
-      const centered = centerEmbeddings(vectors, manifest.centering.mean);
+      const { index: manifest, centered, embeddingOptions } = await loadLocalBoard(
+        gameAtStart, { onRetry: onLoadRetry },
+      );
+      if (runId !== postGameAnalysisRun || game !== gameAtStart) return;
       postGameScores = [];
       postGameConceptBridges = [];
       for (const turn of turnsAtStart) {
@@ -2001,7 +1923,7 @@ export function createPlayMode(options = {}) {
     if (
       !botActionExecutor &&
       game.phase === GAME_PHASE.AWAITING_CLUE &&
-      !analysis[game.activeSide]
+      !analysis
     ) {
       ensureAnalysis();
       return;
@@ -2045,9 +1967,9 @@ export function createPlayMode(options = {}) {
           game.activeSide,
         );
         const clueDecision = needsFour(game)
-          ? analysis[game.activeSide].fourDecision
+          ? analysis.fourDecision
           : evaluateBotClue({
-          analysis: analysis[game.activeSide],
+          analysis,
           freshTargetCount: ownRemaining - missedTargetLayoutIds.length,
           missedTargetLayoutIds,
           missedTargetTiming: game.botSettings.missedTargetTiming,
@@ -2254,9 +2176,7 @@ export function createPlayMode(options = {}) {
         language: gameLanguage(),
       });
     }
-    if (!game || !boardVectors || !clueIndex) {
-      return [];
-    }
+    if (!game || !boardVectors || !centeringMean) throw new Error("Missing local board vectors");
     const model = modelOption(activeModelId);
     const embeddingOptions = {
       model: model.model,
@@ -2277,7 +2197,7 @@ export function createPlayMode(options = {}) {
                 word,
               }),
             ),
-            centeringMean: clueIndex.centering.mean,
+            centeringMean,
             clue,
             clueNumber,
             embeddingOptions,
@@ -2294,7 +2214,7 @@ export function createPlayMode(options = {}) {
                 word,
               }),
             ),
-            centeringMean: clueIndex.centering.mean,
+            centeringMean,
             clue,
             clueNumber: 1,
             embeddingOptions,
@@ -2802,7 +2722,7 @@ export function createPlayMode(options = {}) {
     // A server bot records the same scores with its action. A competing
     // diagnostics write would replace the game while that action awaits I/O.
     if (serverGame() && actorForSeat(game, game.activeSide, PLAYER_ROLE.OPERATIVE) === "bot") return;
-    if (!serverGame() && !guessCandidateExecutor && (!boardVectors || !clueIndex)) {
+    if (!serverGame() && !guessCandidateExecutor && !boardVectors) {
       return;
     }
     const key = currentClueDiagnosticsKey();
@@ -3179,13 +3099,15 @@ export function createPlayMode(options = {}) {
   }
 
   function renderSuggestions() {
-    const suggestions = [...(analysis[game.activeSide]?.suggestions ?? [])]
+    const suggestions = [...(analysis?.suggestions ?? [])]
       .sort((left, right) => right.worth - left.worth)
       .slice(0, 5);
     if (suggestions.length === 0) {
       const message = document.createElement("p");
       message.className = "muted";
-      message.textContent = translate(gameLanguage(), "loadingSuggestions");
+      message.textContent = analysis
+        ? translate(gameLanguage(), "noLegalClue")
+        : statusMessageIsError ? statusMessage : translate(gameLanguage(), "loadingSuggestions");
       elements.suggestionList.replaceChildren(message);
       return;
     }

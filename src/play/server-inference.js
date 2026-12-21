@@ -31,17 +31,18 @@ async function request(body, partner = false) {
   return response.json();
 }
 
-export async function serverAnalysis(cards, blue, red) {
+export async function serverAnalysis(cards, side, excluded) {
   const result = await request({
     action: "analyze",
     cards: cards.map(({ layoutId, word, team, done }) => ({ layoutId, word, team, done })),
-    blue,
-    red,
+    side,
+    blue: side === "blue" ? excluded : [],
+    red: side === "red" ? excluded : [],
   });
-  if (!Array.isArray(result?.blue?.suggestions) || !Array.isArray(result?.red?.suggestions)) {
+  if (!Array.isArray(result?.[side]?.suggestions)) {
     throw new Error("Missing server suggestions");
   }
-  return result;
+  return result[side];
 }
 
 export async function serverFour(cards, excluded, missed, settings) {

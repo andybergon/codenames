@@ -33,6 +33,8 @@ payload[2] = 4;
 assert.throws(() => decodePlayGame(Buffer.from(JSON.stringify(payload)).toString("base64url")));
 const owner = { action: "analyze", cards, blue: [], red: [] };
 assert(validInferenceRequest(owner));
+for (const side of ["blue", "red"]) assert(validInferenceRequest({ ...owner, side }));
+for (const side of ["both", null, []]) assert(!validInferenceRequest({ ...owner, side }));
 assert(!validInferenceRequest({ ...owner, cards: cards.slice(1) }));
 assert(!validInferenceRequest({ ...owner, cards: cards.map((c) => ({ ...c, team: "friendly" })) }));
 const words = cards.map(({ word }) => word);

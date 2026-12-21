@@ -128,7 +128,7 @@ async function setupHost(page) {
           };
         }),
       });
-    if (body.action === "analyze" && host.analysis) return route.fulfill({ json: host.analysis(body) });
+    if (body.action === "analyze" && host.analysis) return route.fulfill({ json: await host.analysis(body) });
     if (body.action === "analyze")
       return route.fulfill({ json: { blue: { suggestions: [] }, red: { suggestions: [] } } });
     expect(Object.keys(body).sort()).toEqual(["action", "clues", "words"]);
@@ -305,6 +305,137 @@ test("new Core games select the human teammate by seat, preserve Local and keep 
   await expect(page.locator(bank)).toHaveValue("partner");
   expect(host.calls).toEqual([]);
   expect(host.errors).toEqual([]);
+});
+
+test("hosted hints wait for a click and share one request across repeated opens", async ({ page }) => {
+  const host = await setupHost(page);
+  host.id = CLOUD_MODELS.cloudflare;
+  host.account = host.signedIn = true;
+  const pending = Promise.withResolvers();
+  host.analysis = async ({ cards }) => {
+    await pending.promise;
+    const targets = cards.filter(c => c.team === "friendly").slice(0, 1);
+    return { blue: { suggestions: [
+      { clue: "orbitality", number: 1, targets, worth: 76, success: 0.9, risk: "safe" },
+    ] } };
+  };
+  await page.goto("/");
+  await expect(page.locator("#play-logout")).toBeVisible();
+  await page.locator(seat("blue:spymaster")).click();
+  await page.locator(start).click();
+  const toggle = page.locator("#toggle-play-suggestions");
+  const clue = page.locator("#play-clue-input");
+  await clue.fill("ocean");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  expect(host.calls).toEqual([]);
+  await toggle.press("Enter");
+  await expect.poll(() => host.calls.length).toBe(1);
+  await expect(page.locator("#play-suggestion-list")).toContainText("Loading");
+  await toggle.click();
+  await toggle.click();
+  pending.resolve();
+  await expect(page.locator(".play-suggestion")).toBeVisible();
+  await toggle.click();
+  await toggle.click();
+  await expect(clue).toHaveValue("ocean");
+  await page.locator(".play-suggestion").click();
+  await expect(clue).toHaveValue(/orbitality/i);
+  expect(host.calls.map(c => [c.action, c.side])).toEqual([["analyze", "blue"]]);
+
+  // Leave the panel open. Only the opponent should search until the next tap.
+  host.attempts = 0;
+  host.analysis = ({ cards, side }) => {
+    const targets = cards.filter(c => !c.done && c.team === "enemy").slice(0, 1);
+    const suggestions = side === "red" ? [{
+      clue: "lunarity", number: 1, targets, worth: 80, success: 0.9, risk: "safe",
+      expectedNet: 1, margin: 0.1,
+    }] : [];
+    return { [side]: { suggestions } };
+  };
+  await page.locator("#play-clue-form button[type=submit]").click();
+  await expect.poll(async () => (await session(page)).turnNumber).toBe(3);
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  expect(host.calls.map(c => c.action)).toEqual(["analyze", "interpret", "analyze", "bot-guess"]);
+  expect(host.calls[2].side).toBe("red");
+  await toggle.click();
+  await expect(page.locator("#play-suggestions")).toContainText("could not find a legal clue");
+  expect(host.calls).toHaveLength(5);
+  expect(host.calls[4].side).toBe("blue");
+  expect(host.calls[4].blue.map(word => word.toLowerCase())).toEqual(["orbitality"]);
+  expect(host.calls[4].red).toEqual([]);
+  expect(host.errors).toEqual([]);
+});
+
+test("undoing a clue discards pending hints and waits for another explicit request", async ({ page }) => {
+  const host = await setupHost(page);
+  const pending = Promise.withResolvers();
+  host.analysis = () => pending.promise;
+  await page.addInitScript(() => { window.__codenamesPlayModeOptions = { botActionDelay: 5000 }; });
+  await page.goto("/");
+  await page.locator(seat("blue:spymaster")).click();
+  await page.locator(start).click();
+  const toggle = page.locator("#toggle-play-suggestions");
+  await toggle.click();
+  await expect.poll(() => host.calls.length).toBe(1);
+  await page.locator("#play-clue-input").fill("orbitality");
+  await page.locator("#play-clue-form button[type=submit]").click();
+  await page.locator("#undo-play-action").click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  const response = page.waitForResponse("**/api/play-inference");
+  pending.resolve({ blue: { suggestions: [] } });
+  await response;
+  await expect(page.locator("#play-suggestions")).toBeHidden();
+  expect(host.calls).toHaveLength(1);
+  await toggle.click();
+  await expect.poll(() => host.calls.length).toBe(2);
+  await expect(page.locator("#play-suggestions")).toContainText("could not find a legal clue");
+  expect(host.errors).toEqual([]);
+});
+
+test("a typed clue goes straight to the guesser and only the opponent gets automatic clue scoring", async ({ page }) => {
+  const host = await setupHost(page);
+  host.attempts = 0;
+  await page.goto("/");
+  await page.locator(seat("blue:spymaster")).click();
+  await page.locator(start).click();
+  await page.locator("#play-clue-input").fill("orbitality");
+  await page.locator("#play-clue-form button[type=submit]").click();
+  await expect.poll(async () => (await session(page)).turnNumber).toBe(2);
+  await expect.poll(() => host.calls.at(-1)?.action).toBe("analyze");
+  expect(host.calls.map(c => c.action)).toEqual(["interpret", "analyze"]);
+  expect(host.calls[1].side).toBe("red");
+  expect(host.errors).toEqual([]);
+});
+
+test("local manual clues load only the manifest and the bot can guess without hints", async ({ page }) => {
+  const game = gameFor("spymaster", "bge-small", false);
+  const target = game.cards.find(c => c.team === "friendly");
+  const files = [];
+  // Keep the real local turn, centering and ranking paths. Only the embedding
+  // extractor is synthetic, so no remote model or vocabulary is required.
+  await page.route("**/*", route => {
+    const url = new URL(route.request().url());
+    if (url.hostname !== "127.0.0.1") return route.abort();
+    if (url.pathname.endsWith("/@huggingface_transformers.js")) {
+      return route.fulfill({ contentType: "application/javascript", body: `
+        export const pipeline = async () => async terms => ({
+          tolist: () => terms.map(term =>
+            terms.length === 1 || term.toLowerCase() === ${JSON.stringify(target.word.toLowerCase())}
+              ? [1, 0] : [0, 1]),
+        });
+      ` });
+    }
+    if (!url.pathname.startsWith("/data/model-lab/")) return route.continue();
+    files.push(url.pathname);
+    return route.fulfill({ json: { language: "en", centering: { mean: [0, 0] } } });
+  });
+  await page.goto("/?mode=play&g=" + encodePlayGame(game));
+  await page.locator("#play-clue-input").fill("orbitality");
+  expect(files).toEqual([]);
+  await page.locator("#play-clue-form button[type=submit]").click();
+  await expect.poll(async () => (await session(page)).history
+    .find(e => e.type === "card-guessed")?.layoutId, { timeout: 5000 }).toBe(target.layoutId);
+  expect(files).toEqual(["/data/model-lab/bge-small/manifest.json"]);
 });
 
 test("an account limit pauses server play and a manual retry resumes the same board", async ({ page }) => {

@@ -5,6 +5,7 @@ import { boardForSide, SIDE } from "../src/gameplay.js";
 import { createPlayGame, validateStoredGame } from "../src/play/game-state.js";
 import { encodePlayGame, decodePlayGame, completedGameIdentity } from "../src/play/game-share.js";
 import { loadPlaySession, savePlaySession } from "../src/play/session-store.js";
+import { analyzePlayClues } from "../server/play-analysis.js";
 
 const sample = createSampleBoardState();
 const oversized = sample.cards.map((card, index) => ({ ...card, team: index < 23 ? "friendly" : index === 23 ? "enemy" : "assassin" }));
@@ -76,6 +77,12 @@ const variants = [
 let ordinaryReads;
 let pairedReads;
 for (const cards of [sample.cards, sample.cards.map((card, index) => ({ ...card, done: index % 4 === 0 }))]) {
+  const request = { cards, blue: [index.clues[0]], red: [index.clues[1]] };
+  const legacy = analyzePlayClues(request, vectors, index);
+  for (const side of [SIDE.BLUE, SIDE.RED]) {
+    const active = analyzePlayClues({ ...request, side }, vectors, index);
+    assert.deepEqual(active, { [side]: legacy[side] });
+  }
   for (const options of variants) {
     vectorReads = 0;
     const expected = {

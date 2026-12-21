@@ -16,6 +16,9 @@ UTC minute, hour and day boundaries according to the database clock.
 [Standard scoring](../api/play-inference.js) and [human teammates](../api/play-partner.js)
 share one allowance per verified account across sessions, devices, origins and workers.
 Each admitted request costs one unit before pack loading or scoring, even if it fails.
+On a human Owner turn, only opening **Hints** requests clue suggestions. Reopening
+the panel shares the same pending or completed request. The bot's guess and any
+automatic post-game review use separate requests.
 A lookup miss followed by a fallback costs two requests. Only the fallback for
 an uncached human clue can call an external embedding provider, once per batch.
 Local bots consume no server allowance. Total possible spend grows with the number

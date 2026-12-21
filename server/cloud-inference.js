@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { analyzeEmbeddedBoardPair } from "../src/model.js";
+import { analyzePlayClues } from "./play-analysis.js";
 import { createResourceAdmission } from "./resource-admission.js";
 import { inferenceHandler } from "./inference-http.js";
 import { cloudModel, embedMisses } from "./cloud-provider.js";
@@ -10,10 +10,7 @@ export function createCloudEngine(pack, embed) {
   return {
     async run(body) {
       if (body.action === "analyze") {
-        return analyzeEmbeddedBoardPair(body.cards, body.cards.map(c => bge.card(c.word)), index, {
-          blue: { excludedClues: body.blue, limit: 6, language: "en" },
-          red: { excludedClues: body.red, limit: 6, language: "en" },
-        });
+        return analyzePlayClues(body, body.cards.map(c => bge.card(c.word)), index);
       }
       const bot = body.action === "bot-guess";
       const bank = bot ? bge : human;

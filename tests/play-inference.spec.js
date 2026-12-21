@@ -39,6 +39,10 @@ test("private server is opt-in and shared games require fresh consent", async ({
   await mode.selectOption("server");
   expect(calls).toHaveLength(0);
   await page.locator("#start-play-game").click();
+  const hints = page.locator("#toggle-play-suggestions");
+  await expect(hints).toHaveAttribute("aria-expanded", "false");
+  expect(calls).toHaveLength(0);
+  await hints.click();
   await page.getByRole("button", { name: "Retry server" }).click();
   await expect.poll(() => calls.length).toBe(2);
   const session = await page.evaluate(() => JSON.parse(localStorage.getItem("codenames-play-session-v1")));
@@ -47,6 +51,9 @@ test("private server is opt-in and shared games require fresh consent", async ({
   await expect(page.locator("#play-server-allow")).toBeVisible();
   expect(calls).toHaveLength(2);
   await page.locator("#play-server-allow").click();
+  await expect(hints).toHaveAttribute("aria-expanded", "false");
+  expect(calls).toHaveLength(2);
+  await hints.click();
   await expect.poll(() => calls.length).toBe(3);
   expect(calls[2]).toEqual(calls[0]);
   expect(modelRequests).toEqual([]);
@@ -82,6 +89,9 @@ test("cloud consent names the provider and cannot transfer between hosts", async
   }
   expect(calls).toEqual([]);
   await page.locator("#start-play-game").click();
+  await expect(page.locator("#play-clue-form")).toBeVisible();
+  expect(calls).toEqual([]);
+  await page.locator("#toggle-play-suggestions").click();
   await expect.poll(() => calls).toEqual([host]);
   const code = encodePlayGame(await page.evaluate(() =>
     JSON.parse(localStorage.getItem("codenames-play-session-v1"))));

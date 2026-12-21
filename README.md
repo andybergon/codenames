@@ -81,7 +81,7 @@ npm run benchmark:picker
 
 ## Play mode
 
-Play defaults to the preserved table order. The top-right EN/IT control selects English or Italian Extended for a new game, while first-time visitors remain on English. Cats and Dogs see only unrevealed words and public card reveals. Cat Owners and Dog Owners see the full key, can switch between table and treat-grouped order, type any one-word clue, and open clue suggestions only when wanted.
+Play defaults to the preserved table order. The top-right EN/IT control selects English or Italian Extended for a new game, while first-time visitors remain on English. Cats and Dogs see only unrevealed words and public card reveals. Cat Owners and Dog Owners see the full key, can switch between table and treat-grouped order, and type a one-word clue. Play computes suggestions only when you open **Hints**. Reopening it on the same turn reuses the result.
 
 Play settings are grouped by ownership: Game controls the board word set and reuse policy, All bots controls the shared embedding model, Owners controls clue generation, and Pets controls guessing behavior. Bot settings remain independent from Train's Model picker and persist with each saved game. Local English Play defaults to BGE-small with 30,000 candidates. On a partner-enabled server, the human-facing bot uses the strategy shown above the Start button. Italian uses Multilingual E5 small with 3,000 or 10,000 candidates and defaults to 10,000. Both default to hybrid scoring, a ten-point multi-clue tolerance, fresh targets before missed targets, Dynamic pet confidence, deterministic ranking with no guess variation, and no automatic extra guess. English BGE also defaults Concept bridges to On.
 

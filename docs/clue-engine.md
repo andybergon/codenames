@@ -34,7 +34,7 @@ flowchart LR
 
 The runtime may embed all board words for diagnostics and replay. Guessed cards are excluded from candidate legality, role counts, target combinations, and later recommendations.
 
-Train and Play score both teams with a pair-scoped similarity workspace. Candidate-to-board rows and board-to-board similarities are reused only within that pair and only with matching language and calibration. Each side still owns its legality exclusions, hazards, overrides, and ranking. No workspace survives a board or model change.
+Play scores one active team per clue search. Train and older Play clients that request both teams share a similarity workspace for that pair. Candidate-to-board rows and board-to-board similarities are reused only within that pair and only with matching language and calibration. Each side still owns its legality exclusions, hazards, overrides, and ranking. No workspace survives a board or model change.
 
 Scoring preflights at most 511 target groups and 51,100,000 group/candidate visits per side, covering nine remaining targets at the largest 100,000-clue picker setting. Oversized custom Train boards remain editable but stop before model loading or combination allocation. Play rejects oversized active boards before persistence; completed historical boards retain history-only review.
 
@@ -52,7 +52,9 @@ New English Core games default to the pairing below after [Google sign-in](cloud
 |---|---|
 | You guess | Four chooses the clue and number. It searches 30,000 clues using BGE-small, Gemini Embedding 2, MiniLM-L12 and EmbeddingGemma 2. |
 | You give the clue | Combined + SWOW ranks the remaining cards. It combines model scores and learned word associations with Small World of Words responses. |
-| Both are bots | BGE-small generates and interprets clues, using the usual bot settings. BGE also provides the optional hints for a human Owner. |
+| Both are bots | BGE-small generates and interprets clues, using the usual bot settings. |
+
+Play searches for clues only for the active Owner. A bot Owner searches automatically. For a human Owner, opening **Hints** starts the search and reuses a pending or completed search on that turn. Hosted hints use BGE-small. A typed clue goes directly to the guesser. Local guessing needs the model's centering mean and board vectors, so it can skip the clue vocabulary entirely.
 
 Four uses the [legality-first search](../scripts/association-study/listener-search.mjs) with the full-precision tables. It screens up to 64 legal clues per number from one through four, balances average and worst expected results, and lets each model veto dangerous clues. If every option is vetoed it chooses the single with the lowest worst Vet risk. The final choice applies the missed-target setting and multi-card tolerance. This pairing follows the [simulations](evaluations/association-study/strategy-followup.md#2e-can-human-associations-find-better-clues). Human preference for the generated clues remains unmeasured.
 

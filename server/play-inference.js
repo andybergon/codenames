@@ -4,7 +4,7 @@ import { createInterface } from "node:readline";
 import { env } from "@huggingface/transformers";
 import { hydrateClueShards } from "../src/clue-index.js";
 import { centerEmbeddings, embedTerms } from "../src/embeddings.js";
-import { analyzeEmbeddedBoardPair } from "../src/model.js";
+import { analyzePlayClues } from "./play-analysis.js";
 import { PARTNER_VERSION, SERVER_MODEL_ID } from "../src/play/inference-models.js";
 export { inferenceHandler, validInferenceRequest } from "./inference-http.js";
 
@@ -83,10 +83,7 @@ export async function createInference() {
       const vectors = centerEmbeddings(
         await embed(body.cards.map(({ word }) => word)), index.centering.mean,
       );
-      return analyzeEmbeddedBoardPair(body.cards, vectors, index, {
-        blue: { excludedClues: body.blue, limit: 6, language: "en" },
-        red: { excludedClues: body.red, limit: 6, language: "en" },
-      });
+      return analyzePlayClues(body, vectors, index);
     },
   };
 }

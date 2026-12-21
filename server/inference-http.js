@@ -15,6 +15,7 @@ export function validInferenceRequest(body) {
       validClues(body.clues) && body.clues.length > 0 && body.clues.length <= 32;
   }
   if (body?.action !== "analyze" || !Array.isArray(body.cards) ||
+      (body.side !== undefined && body.side !== SIDE.BLUE && body.side !== SIDE.RED) ||
       body.cards.length !== 25 || !validWords(body.cards.map((card) => card?.word)) ||
       !validClues(body.blue) || !validClues(body.red)) return false;
   const { cards } = body;
