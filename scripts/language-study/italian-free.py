@@ -49,8 +49,7 @@ def compare(rows,cues,predictions,only_first):
                 coveredResponses=covered, metrics=metrics)
 
 
-def main():
-    selection=json.loads((OUT/"selection.json").read_bytes())
+def survey():
     raw=subprocess.check_output(["curl","-fsSL","--max-time","45",plan["download"]])
     assert hashlib.sha256(raw).hexdigest()==plan["sha256"]
     source=csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
@@ -66,11 +65,17 @@ def main():
         rows.append({"first":item["Association_number"]=="1", **{normalize(c):normalize(item[c])
                     if item[c]!="NA" else "" for c in stimuli}})
     assert len(people)==56 and len(rows)==175
+    return rows,cues,len(people)
+
+
+def main():
+    selection=json.loads((OUT/"selection.json").read_bytes())
+    rows,cues,people=survey()
     # Send the 62 stimulus words only. The ranker cannot access response counts or participants.
     output=subprocess.check_output(["node","scripts/language-study/italian-free.mjs"],
                                    input=json.dumps(cues).encode())
     predictions=json.loads(output)
-    result=dict(sha256=plan["sha256"], candidate=selection["sha256"], participants=len(people),
+    result=dict(sha256=plan["sha256"], candidate=selection["sha256"], participants=people,
                 stimuli=len(cues), all=compare(rows,cues,predictions,False),
                 first=compare(rows,cues,predictions,True))
     print(result)

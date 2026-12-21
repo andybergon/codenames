@@ -209,12 +209,81 @@ def italian_owner():
                           "owner-confirmation","italian-human","italian-confirmation"])
 
 
+def italian_meaning():
+    blind=read("meaning-confirmation")
+    games=read("meaning-games")
+    selected=read("meaning-selection")
+    arm,prior=selected["name"],selected["prior"]
+    assert blind["selection"]==games["selection"]==sha(OUT/"meaning-selection.json")
+    assert blind["games"]==sha(OUT/"meaning-games.json")
+    assert arm==games["candidate"]==blind["candidate"]
+    evidence=games["vs"][prior]
+    items=[]
+    for m,label in [("mean","Mean"),("astra","Astra"),("sol","Sol")]:
+        r=blind["results"][m][arm]["vs"][prior]
+        for key,title,unit,direction in [
+                ("correct","correct before miss","cards/opening","higher"),
+                ("targetRecall","target recall","fraction","higher"),
+                ("vet","Vet hit","fraction","lower")]:
+            t=r[key]
+            items.append(metric("task_quality",label+" "+title,"Public, shuffled openings. "
+                    "Compulsory picks up to the number or the first miss for gameplay. "
+                    "Recall uses the complete declared set. Average the two listeners within board.",
+                    t["baseline"],t["candidate"],unit,direction,t["interval95"],blind["boards"]))
+    for key,label,unit,direction in [
+            ("correct","Correct cards","cards/turn","higher"),("wrong","Wrong team","cards/turn","lower"),
+            ("neutral","Neutral","cards/turn","lower"),("vet","Vet losses","fraction of games","lower"),
+            ("turns","Game length","turns/game","neutral"),("multi","Multi-card clues","fraction of clues","neutral")]:
+        row=evidence["mean"]["10000"]
+        t=row["metrics"][key]
+        items.append(metric("gameplay",label,"Mean over five transfer listeners. Resample whole boards.",
+                    t["baseline"],t["candidate"],unit,direction,t["interval95"],row["boards"]))
+    for key in [*games["partners"],"same"]:
+        row=evidence["paired"][key+"-10000"]
+        t=row["metrics"]["correct"]
+        items.append(metric("gameplay",key+" correct","Both sides combined with this guesser.",
+                    t["baseline"],t["candidate"],"cards/turn","higher",t["interval95"],row["boards"]))
+    items.append(metric("reliability","Emergency singles","All matched 3k and 10k games excluding duels.",
+                *[sum(v for k,v in games["fallbacks"][a].items() if not k.startswith("duel-"))
+                  for a in (prior,arm)],"clues","lower"))
+    times=read("meaning-performance")
+    for family,key,label,unit,direction in [
+            ("latency","p50","Warm search","ms","lower"),("latency","p95","Warm search p95","ms","lower"),
+            ("generation_stability","agreement","Identical reruns","fraction","higher")]:
+        items.append(metric(family,label,"Repeated 10k opening search with board vectors available.",
+                     times["prior"][key],times["candidate"][key],unit,direction,n=times["boards"]))
+    description=f"Astra and Sol averaged {items[0]['delta']:+.3f} correct cards per opening. "
+    description+=f"Five embedding guessers averaged {items[9]['delta']:+.3f} cards per turn."
+    human=read("meaning-human")
+    assert human["selection"]==blind["selection"]
+    for role in ["target","warning"]:
+        obs=human["vs"]["prior"][role]["all"]
+        t=obs["metrics"]["top10"]
+        items.append(metric("human_alignment","Association recovery by "+role+" score",
+            "Mean top-ten recovery across the 44 in-bank cues with legal deck matches. "
+            "Free word associations, separate from gameplay and policy selection.",
+            t["baseline"],t["candidate"],"fraction",ci=t["interval95"],n=obs["cues"]))
+    decision=("Use the filter in the Italian beta." if blind["accepted"] else "Keep separate scores without the filter.")
+    context=dict(roles=["clue giver"],language="it",candidates=[10000,3000],indices=selected,
+                 newPlayers=0,guesser=selected["guesser"],primary=blind["execution"],extra=games["partners"],
+                 transport=blind["transport"],effort=blind["effort"],
+                 subscriptionRequests=sum(x["calls"] for x in blind["execution"].values()))
+    record("it-meaning","Italian split scoring","Italian split scoring with meaning filter",
+           description,decision+" No people judged the new clues.",
+           "96 blinded public openings and five paired transfer simulations on 256 boards. "
+           "The acceptance rule also checks the improvement over the original E5 engine.",
+           context,items,["owner-selection","meaning-protocol","meaning-development","meaning-selection",
+                          "meaning-games","meaning-performance","meaning-confirmation","meaning-human"])
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--skill",type=Path,default=Path.home()/".agents/skills/llm-benchmark")
-    p.add_argument("key",choices=["astra","sol","terra","italian","owner"])
+    p.add_argument("key",choices=["astra","sol","terra","italian","owner","meaning"])
     args=p.parse_args()
-    if args.key=="owner":
+    if args.key=="meaning":
+        italian_meaning()
+    elif args.key=="owner":
         italian_owner()
     elif args.key=="italian":
         italian()

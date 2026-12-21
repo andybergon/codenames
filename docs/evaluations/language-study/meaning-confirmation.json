@@ -1,0 +1,1537 @@
+{
+  "candidate": "semrich",
+  "selection": "b40d61481a081f8661a406cf2f251a7c954dfa6bf2b970a96d062bb68be05dd7",
+  "games": "0d1e6c07fd7d14e0ee899129516d283cb5b810faa901b62c52de0518ed519067",
+  "boards": 96,
+  "inputs": "36df4493291f51d11128bb8ea99b92431bbf5561ccda39845a8ac3ecbbcd67c9",
+  "questions": 248,
+  "execution": {
+    "astra": {
+      "selector": "gpt-6.3-astra",
+      "calls": 31,
+      "invalid": 0,
+      "medianSeconds": 7.273,
+      "tokens": {
+        "input_tokens": 457612,
+        "cached_input_tokens": 11520,
+        "output_tokens": 5065
+      },
+      "digest": "a70e309208e1341105baef894a82c4b2f6ea7358325539726db0f75da3a40b5a"
+    },
+    "sol": {
+      "selector": "gpt-6.2-sol",
+      "calls": 31,
+      "invalid": 0,
+      "medianSeconds": 8.7133,
+      "tokens": {
+        "input_tokens": 518443,
+        "cached_input_tokens": 66560,
+        "output_tokens": 8635
+      },
+      "digest": "65a9bacbe634974ceb4e15b9d290d16979400f6ae5e19227d81fb9e4b779ece0"
+    }
+  },
+  "transport": "codex-cli 0.179.0",
+  "effort": "low",
+  "paidApiUsd": 0,
+  "retries": 0,
+  "results": {
+    "astra": {
+      "e5": {
+        "scores": {
+          "correct": 0.541667,
+          "complete": 0.135417,
+          "first": 0.385417,
+          "number": 2.041667,
+          "multi": 0.958333,
+          "invalid": 0.0,
+          "badRank": 0.0,
+          "wrong": 0.4375,
+          "neutral": 0.354167,
+          "vet": 0.072917,
+          "targetRecall": 0.154514,
+          "exactTargets": 0.020833
+        },
+        "vs": {
+          "vetsure": {
+            "correct": {
+              "baseline": 1.072917,
+              "candidate": 0.541667,
+              "delta": -0.53125,
+              "interval95": [
+                -0.729167,
+                -0.333333
+              ]
+            },
+            "complete": {
+              "baseline": 0.333333,
+              "candidate": 0.135417,
+              "delta": -0.197917,
+              "interval95": [
+                -0.302083,
+                -0.09375
+              ]
+            },
+            "first": {
+              "baseline": 0.697917,
+              "candidate": 0.385417,
+              "delta": -0.3125,
+              "interval95": [
+                -0.427083,
+                -0.197917
+              ]
+            },
+            "number": {
+              "baseline": 2.09375,
+              "candidate": 2.041667,
+              "delta": -0.052083,
+              "interval95": [
+                -0.135417,
+                0.03125
+              ]
+            },
+            "multi": {
+              "baseline": 1.0,
+              "candidate": 0.958333,
+              "delta": -0.041667,
+              "interval95": [
+                -0.083333,
+                -0.010417
+              ]
+            },
+            "invalid": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "badRank": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong": {
+              "baseline": 0.302083,
+              "candidate": 0.4375,
+              "delta": 0.135417,
+              "interval95": [
+                0.010417,
+                0.260417
+              ]
+            },
+            "neutral": {
+              "baseline": 0.302083,
+              "candidate": 0.354167,
+              "delta": 0.052083,
+              "interval95": [
+                -0.0625,
+                0.166667
+              ]
+            },
+            "vet": {
+              "baseline": 0.0625,
+              "candidate": 0.072917,
+              "delta": 0.010417,
+              "interval95": [
+                -0.052083,
+                0.083333
+              ]
+            },
+            "targetRecall": {
+              "baseline": 0.473958,
+              "candidate": 0.154514,
+              "delta": -0.319444,
+              "interval95": [
+                -0.399306,
+                -0.241319
+              ]
+            },
+            "exactTargets": {
+              "baseline": 0.229167,
+              "candidate": 0.020833,
+              "delta": -0.208333,
+              "interval95": [
+                -0.291667,
+                -0.135417
+              ]
+            }
+          }
+        }
+      },
+      "vetsure": {
+        "scores": {
+          "correct": 1.072917,
+          "complete": 0.333333,
+          "first": 0.697917,
+          "number": 2.09375,
+          "multi": 1.0,
+          "invalid": 0.0,
+          "badRank": 0.0,
+          "wrong": 0.302083,
+          "neutral": 0.302083,
+          "vet": 0.0625,
+          "targetRecall": 0.473958,
+          "exactTargets": 0.229167
+        },
+        "vs": {
+          "e5": {
+            "correct": {
+              "baseline": 0.541667,
+              "candidate": 1.072917,
+              "delta": 0.53125,
+              "interval95": [
+                0.333333,
+                0.729167
+              ]
+            },
+            "complete": {
+              "baseline": 0.135417,
+              "candidate": 0.333333,
+              "delta": 0.197917,
+              "interval95": [
+                0.09375,
+                0.302083
+              ]
+            },
+            "first": {
+              "baseline": 0.385417,
+              "candidate": 0.697917,
+              "delta": 0.3125,
+              "interval95": [
+                0.197917,
+                0.427083
+              ]
+            },
+            "number": {
+              "baseline": 2.041667,
+              "candidate": 2.09375,
+              "delta": 0.052083,
+              "interval95": [
+                -0.03125,
+                0.135417
+              ]
+            },
+            "multi": {
+              "baseline": 0.958333,
+              "candidate": 1.0,
+              "delta": 0.041667,
+              "interval95": [
+                0.010417,
+                0.083333
+              ]
+            },
+            "invalid": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "badRank": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong": {
+              "baseline": 0.4375,
+              "candidate": 0.302083,
+              "delta": -0.135417,
+              "interval95": [
+                -0.260417,
+                -0.010417
+              ]
+            },
+            "neutral": {
+              "baseline": 0.354167,
+              "candidate": 0.302083,
+              "delta": -0.052083,
+              "interval95": [
+                -0.166667,
+                0.0625
+              ]
+            },
+            "vet": {
+              "baseline": 0.072917,
+              "candidate": 0.0625,
+              "delta": -0.010417,
+              "interval95": [
+                -0.083333,
+                0.052083
+              ]
+            },
+            "targetRecall": {
+              "baseline": 0.154514,
+              "candidate": 0.473958,
+              "delta": 0.319444,
+              "interval95": [
+                0.241319,
+                0.399306
+              ]
+            },
+            "exactTargets": {
+              "baseline": 0.020833,
+              "candidate": 0.229167,
+              "delta": 0.208333,
+              "interval95": [
+                0.135417,
+                0.291667
+              ]
+            }
+          }
+        }
+      },
+      "semrich": {
+        "scores": {
+          "correct": 1.708333,
+          "complete": 0.6875,
+          "first": 0.958333,
+          "number": 2.083333,
+          "multi": 1.0,
+          "invalid": 0.0,
+          "badRank": 0.0,
+          "wrong": 0.166667,
+          "neutral": 0.145833,
+          "vet": 0.0,
+          "targetRecall": 0.762153,
+          "exactTargets": 0.552083
+        },
+        "vs": {
+          "e5": {
+            "correct": {
+              "baseline": 0.541667,
+              "candidate": 1.708333,
+              "delta": 1.166667,
+              "interval95": [
+                0.979167,
+                1.34375
+              ]
+            },
+            "complete": {
+              "baseline": 0.135417,
+              "candidate": 0.6875,
+              "delta": 0.552083,
+              "interval95": [
+                0.4375,
+                0.666667
+              ]
+            },
+            "first": {
+              "baseline": 0.385417,
+              "candidate": 0.958333,
+              "delta": 0.572917,
+              "interval95": [
+                0.46875,
+                0.677083
+              ]
+            },
+            "number": {
+              "baseline": 2.041667,
+              "candidate": 2.083333,
+              "delta": 0.041667,
+              "interval95": [
+                -0.052083,
+                0.135417
+              ]
+            },
+            "multi": {
+              "baseline": 0.958333,
+              "candidate": 1.0,
+              "delta": 0.041667,
+              "interval95": [
+                0.010417,
+                0.083333
+              ]
+            },
+            "invalid": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "badRank": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong": {
+              "baseline": 0.4375,
+              "candidate": 0.166667,
+              "delta": -0.270833,
+              "interval95": [
+                -0.395833,
+                -0.145833
+              ]
+            },
+            "neutral": {
+              "baseline": 0.354167,
+              "candidate": 0.145833,
+              "delta": -0.208333,
+              "interval95": [
+                -0.322917,
+                -0.09375
+              ]
+            },
+            "vet": {
+              "baseline": 0.072917,
+              "candidate": 0.0,
+              "delta": -0.072917,
+              "interval95": [
+                -0.125,
+                -0.03125
+              ]
+            },
+            "targetRecall": {
+              "baseline": 0.154514,
+              "candidate": 0.762153,
+              "delta": 0.607639,
+              "interval95": [
+                0.529514,
+                0.680556
+              ]
+            },
+            "exactTargets": {
+              "baseline": 0.020833,
+              "candidate": 0.552083,
+              "delta": 0.53125,
+              "interval95": [
+                0.427083,
+                0.635417
+              ]
+            }
+          },
+          "vetsure": {
+            "correct": {
+              "baseline": 1.072917,
+              "candidate": 1.708333,
+              "delta": 0.635417,
+              "interval95": [
+                0.458333,
+                0.8125
+              ]
+            },
+            "complete": {
+              "baseline": 0.333333,
+              "candidate": 0.6875,
+              "delta": 0.354167,
+              "interval95": [
+                0.229167,
+                0.46875
+              ]
+            },
+            "first": {
+              "baseline": 0.697917,
+              "candidate": 0.958333,
+              "delta": 0.260417,
+              "interval95": [
+                0.166667,
+                0.354167
+              ]
+            },
+            "number": {
+              "baseline": 2.09375,
+              "candidate": 2.083333,
+              "delta": -0.010417,
+              "interval95": [
+                -0.083333,
+                0.052083
+              ]
+            },
+            "multi": {
+              "baseline": 1.0,
+              "candidate": 1.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "invalid": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "badRank": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong": {
+              "baseline": 0.302083,
+              "candidate": 0.166667,
+              "delta": -0.135417,
+              "interval95": [
+                -0.25,
+                -0.03125
+              ]
+            },
+            "neutral": {
+              "baseline": 0.302083,
+              "candidate": 0.145833,
+              "delta": -0.15625,
+              "interval95": [
+                -0.260417,
+                -0.052083
+              ]
+            },
+            "vet": {
+              "baseline": 0.0625,
+              "candidate": 0.0,
+              "delta": -0.0625,
+              "interval95": [
+                -0.114583,
+                -0.020833
+              ]
+            },
+            "targetRecall": {
+              "baseline": 0.473958,
+              "candidate": 0.762153,
+              "delta": 0.288194,
+              "interval95": [
+                0.206597,
+                0.368056
+              ]
+            },
+            "exactTargets": {
+              "baseline": 0.229167,
+              "candidate": 0.552083,
+              "delta": 0.322917,
+              "interval95": [
+                0.21875,
+                0.427083
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sol": {
+      "e5": {
+        "scores": {
+          "correct": 0.5625,
+          "complete": 0.166667,
+          "first": 0.395833,
+          "number": 2.041667,
+          "multi": 0.958333,
+          "invalid": 0.0,
+          "badRank": 0.0,
+          "wrong": 0.395833,
+          "neutral": 0.375,
+          "vet": 0.0625,
+          "targetRecall": 0.161458,
+          "exactTargets": 0.020833
+        },
+        "vs": {
+          "vetsure": {
+            "correct": {
+              "baseline": 1.09375,
+              "candidate": 0.5625,
+              "delta": -0.53125,
+              "interval95": [
+                -0.71875,
+                -0.34375
+              ]
+            },
+            "complete": {
+              "baseline": 0.354167,
+              "candidate": 0.166667,
+              "delta": -0.1875,
+              "interval95": [
+                -0.28125,
+                -0.09375
+              ]
+            },
+            "first": {
+              "baseline": 0.697917,
+              "candidate": 0.395833,
+              "delta": -0.302083,
+              "interval95": [
+                -0.416667,
+                -0.1875
+              ]
+            },
+            "number": {
+              "baseline": 2.09375,
+              "candidate": 2.041667,
+              "delta": -0.052083,
+              "interval95": [
+                -0.135417,
+                0.03125
+              ]
+            },
+            "multi": {
+              "baseline": 1.0,
+              "candidate": 0.958333,
+              "delta": -0.041667,
+              "interval95": [
+                -0.083333,
+                -0.010417
+              ]
+            },
+            "invalid": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "badRank": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong": {
+              "baseline": 0.3125,
+              "candidate": 0.395833,
+              "delta": 0.083333,
+              "interval95": [
+                -0.041667,
+                0.208333
+              ]
+            },
+            "neutral": {
+              "baseline": 0.302083,
+              "candidate": 0.375,
+              "delta": 0.072917,
+              "interval95": [
+                -0.041667,
+                0.1875
+              ]
+            },
+            "vet": {
+              "baseline": 0.03125,
+              "candidate": 0.0625,
+              "delta": 0.03125,
+              "interval95": [
+                -0.03125,
+                0.09375
+              ]
+            },
+            "targetRecall": {
+              "baseline": 0.458333,
+              "candidate": 0.161458,
+              "delta": -0.296875,
+              "interval95": [
+                -0.373264,
+                -0.220486
+              ]
+            },
+            "exactTargets": {
+              "baseline": 0.1875,
+              "candidate": 0.020833,
+              "delta": -0.166667,
+              "interval95": [
+                -0.239583,
+                -0.09375
+              ]
+            }
+          }
+        }
+      },
+      "vetsure": {
+        "scores": {
+          "correct": 1.09375,
+          "complete": 0.354167,
+          "first": 0.697917,
+          "number": 2.09375,
+          "multi": 1.0,
+          "invalid": 0.0,
+          "badRank": 0.0,
+          "wrong": 0.3125,
+          "neutral": 0.302083,
+          "vet": 0.03125,
+          "targetRecall": 0.458333,
+          "exactTargets": 0.1875
+        },
+        "vs": {
+          "e5": {
+            "correct": {
+              "baseline": 0.5625,
+              "candidate": 1.09375,
+              "delta": 0.53125,
+              "interval95": [
+                0.34375,
+                0.71875
+              ]
+            },
+            "complete": {
+              "baseline": 0.166667,
+              "candidate": 0.354167,
+              "delta": 0.1875,
+              "interval95": [
+                0.09375,
+                0.28125
+              ]
+            },
+            "first": {
+              "baseline": 0.395833,
+              "candidate": 0.697917,
+              "delta": 0.302083,
+              "interval95": [
+                0.1875,
+                0.416667
+              ]
+            },
+            "number": {
+              "baseline": 2.041667,
+              "candidate": 2.09375,
+              "delta": 0.052083,
+              "interval95": [
+                -0.03125,
+                0.135417
+              ]
+            },
+            "multi": {
+              "baseline": 0.958333,
+              "candidate": 1.0,
+              "delta": 0.041667,
+              "interval95": [
+                0.010417,
+                0.083333
+              ]
+            },
+            "invalid": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "badRank": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong": {
+              "baseline": 0.395833,
+              "candidate": 0.3125,
+              "delta": -0.083333,
+              "interval95": [
+                -0.208333,
+                0.041667
+              ]
+            },
+            "neutral": {
+              "baseline": 0.375,
+              "candidate": 0.302083,
+              "delta": -0.072917,
+              "interval95": [
+                -0.1875,
+                0.041667
+              ]
+            },
+            "vet": {
+              "baseline": 0.0625,
+              "candidate": 0.03125,
+              "delta": -0.03125,
+              "interval95": [
+                -0.09375,
+                0.03125
+              ]
+            },
+            "targetRecall": {
+              "baseline": 0.161458,
+              "candidate": 0.458333,
+              "delta": 0.296875,
+              "interval95": [
+                0.220486,
+                0.373264
+              ]
+            },
+            "exactTargets": {
+              "baseline": 0.020833,
+              "candidate": 0.1875,
+              "delta": 0.166667,
+              "interval95": [
+                0.09375,
+                0.239583
+              ]
+            }
+          }
+        }
+      },
+      "semrich": {
+        "scores": {
+          "correct": 1.59375,
+          "complete": 0.59375,
+          "first": 0.927083,
+          "number": 2.083333,
+          "multi": 1.0,
+          "invalid": 0.0,
+          "badRank": 0.0,
+          "wrong": 0.208333,
+          "neutral": 0.197917,
+          "vet": 0.0,
+          "targetRecall": 0.730903,
+          "exactTargets": 0.5
+        },
+        "vs": {
+          "e5": {
+            "correct": {
+              "baseline": 0.5625,
+              "candidate": 1.59375,
+              "delta": 1.03125,
+              "interval95": [
+                0.833333,
+                1.229167
+              ]
+            },
+            "complete": {
+              "baseline": 0.166667,
+              "candidate": 0.59375,
+              "delta": 0.427083,
+              "interval95": [
+                0.3125,
+                0.541667
+              ]
+            },
+            "first": {
+              "baseline": 0.395833,
+              "candidate": 0.927083,
+              "delta": 0.53125,
+              "interval95": [
+                0.416667,
+                0.635417
+              ]
+            },
+            "number": {
+              "baseline": 2.041667,
+              "candidate": 2.083333,
+              "delta": 0.041667,
+              "interval95": [
+                -0.052083,
+                0.135417
+              ]
+            },
+            "multi": {
+              "baseline": 0.958333,
+              "candidate": 1.0,
+              "delta": 0.041667,
+              "interval95": [
+                0.010417,
+                0.083333
+              ]
+            },
+            "invalid": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "badRank": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong": {
+              "baseline": 0.395833,
+              "candidate": 0.208333,
+              "delta": -0.1875,
+              "interval95": [
+                -0.322917,
+                -0.052083
+              ]
+            },
+            "neutral": {
+              "baseline": 0.375,
+              "candidate": 0.197917,
+              "delta": -0.177083,
+              "interval95": [
+                -0.302083,
+                -0.052083
+              ]
+            },
+            "vet": {
+              "baseline": 0.0625,
+              "candidate": 0.0,
+              "delta": -0.0625,
+              "interval95": [
+                -0.114583,
+                -0.020833
+              ]
+            },
+            "targetRecall": {
+              "baseline": 0.161458,
+              "candidate": 0.730903,
+              "delta": 0.569444,
+              "interval95": [
+                0.493056,
+                0.642361
+              ]
+            },
+            "exactTargets": {
+              "baseline": 0.020833,
+              "candidate": 0.5,
+              "delta": 0.479167,
+              "interval95": [
+                0.375,
+                0.583333
+              ]
+            }
+          },
+          "vetsure": {
+            "correct": {
+              "baseline": 1.09375,
+              "candidate": 1.59375,
+              "delta": 0.5,
+              "interval95": [
+                0.3125,
+                0.6875
+              ]
+            },
+            "complete": {
+              "baseline": 0.354167,
+              "candidate": 0.59375,
+              "delta": 0.239583,
+              "interval95": [
+                0.114583,
+                0.364583
+              ]
+            },
+            "first": {
+              "baseline": 0.697917,
+              "candidate": 0.927083,
+              "delta": 0.229167,
+              "interval95": [
+                0.135417,
+                0.322917
+              ]
+            },
+            "number": {
+              "baseline": 2.09375,
+              "candidate": 2.083333,
+              "delta": -0.010417,
+              "interval95": [
+                -0.083333,
+                0.052083
+              ]
+            },
+            "multi": {
+              "baseline": 1.0,
+              "candidate": 1.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "invalid": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "badRank": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong": {
+              "baseline": 0.3125,
+              "candidate": 0.208333,
+              "delta": -0.104167,
+              "interval95": [
+                -0.21875,
+                0.010417
+              ]
+            },
+            "neutral": {
+              "baseline": 0.302083,
+              "candidate": 0.197917,
+              "delta": -0.104167,
+              "interval95": [
+                -0.208333,
+                0.0
+              ]
+            },
+            "vet": {
+              "baseline": 0.03125,
+              "candidate": 0.0,
+              "delta": -0.03125,
+              "interval95": [
+                -0.072917,
+                0.0
+              ]
+            },
+            "targetRecall": {
+              "baseline": 0.458333,
+              "candidate": 0.730903,
+              "delta": 0.272569,
+              "interval95": [
+                0.1875,
+                0.357639
+              ]
+            },
+            "exactTargets": {
+              "baseline": 0.1875,
+              "candidate": 0.5,
+              "delta": 0.3125,
+              "interval95": [
+                0.197917,
+                0.427083
+              ]
+            }
+          }
+        }
+      }
+    },
+    "mean": {
+      "e5": {
+        "scores": {
+          "correct": 0.552083,
+          "complete": 0.151042,
+          "first": 0.390625,
+          "number": 2.041667,
+          "multi": 0.958333,
+          "invalid": 0.0,
+          "badRank": 0.0,
+          "wrong": 0.416667,
+          "neutral": 0.364583,
+          "vet": 0.067708,
+          "targetRecall": 0.157986,
+          "exactTargets": 0.020833
+        },
+        "vs": {
+          "vetsure": {
+            "correct": {
+              "baseline": 1.083333,
+              "candidate": 0.552083,
+              "delta": -0.53125,
+              "interval95": [
+                -0.713542,
+                -0.348958
+              ]
+            },
+            "complete": {
+              "baseline": 0.34375,
+              "candidate": 0.151042,
+              "delta": -0.192708,
+              "interval95": [
+                -0.286458,
+                -0.104167
+              ]
+            },
+            "first": {
+              "baseline": 0.697917,
+              "candidate": 0.390625,
+              "delta": -0.307292,
+              "interval95": [
+                -0.416667,
+                -0.197917
+              ]
+            },
+            "number": {
+              "baseline": 2.09375,
+              "candidate": 2.041667,
+              "delta": -0.052083,
+              "interval95": [
+                -0.135417,
+                0.03125
+              ]
+            },
+            "multi": {
+              "baseline": 1.0,
+              "candidate": 0.958333,
+              "delta": -0.041667,
+              "interval95": [
+                -0.083333,
+                -0.010417
+              ]
+            },
+            "invalid": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "badRank": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong": {
+              "baseline": 0.307292,
+              "candidate": 0.416667,
+              "delta": 0.109375,
+              "interval95": [
+                -0.005208,
+                0.229167
+              ]
+            },
+            "neutral": {
+              "baseline": 0.302083,
+              "candidate": 0.364583,
+              "delta": 0.0625,
+              "interval95": [
+                -0.041667,
+                0.166667
+              ]
+            },
+            "vet": {
+              "baseline": 0.046875,
+              "candidate": 0.067708,
+              "delta": 0.020833,
+              "interval95": [
+                -0.041667,
+                0.083333
+              ]
+            },
+            "targetRecall": {
+              "baseline": 0.466146,
+              "candidate": 0.157986,
+              "delta": -0.30816,
+              "interval95": [
+                -0.384549,
+                -0.233507
+              ]
+            },
+            "exactTargets": {
+              "baseline": 0.208333,
+              "candidate": 0.020833,
+              "delta": -0.1875,
+              "interval95": [
+                -0.265625,
+                -0.119792
+              ]
+            }
+          }
+        }
+      },
+      "vetsure": {
+        "scores": {
+          "correct": 1.083333,
+          "complete": 0.34375,
+          "first": 0.697917,
+          "number": 2.09375,
+          "multi": 1.0,
+          "invalid": 0.0,
+          "badRank": 0.0,
+          "wrong": 0.307292,
+          "neutral": 0.302083,
+          "vet": 0.046875,
+          "targetRecall": 0.466146,
+          "exactTargets": 0.208333
+        },
+        "vs": {
+          "e5": {
+            "correct": {
+              "baseline": 0.552083,
+              "candidate": 1.083333,
+              "delta": 0.53125,
+              "interval95": [
+                0.348958,
+                0.713542
+              ]
+            },
+            "complete": {
+              "baseline": 0.151042,
+              "candidate": 0.34375,
+              "delta": 0.192708,
+              "interval95": [
+                0.104167,
+                0.286458
+              ]
+            },
+            "first": {
+              "baseline": 0.390625,
+              "candidate": 0.697917,
+              "delta": 0.307292,
+              "interval95": [
+                0.197917,
+                0.416667
+              ]
+            },
+            "number": {
+              "baseline": 2.041667,
+              "candidate": 2.09375,
+              "delta": 0.052083,
+              "interval95": [
+                -0.03125,
+                0.135417
+              ]
+            },
+            "multi": {
+              "baseline": 0.958333,
+              "candidate": 1.0,
+              "delta": 0.041667,
+              "interval95": [
+                0.010417,
+                0.083333
+              ]
+            },
+            "invalid": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "badRank": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong": {
+              "baseline": 0.416667,
+              "candidate": 0.307292,
+              "delta": -0.109375,
+              "interval95": [
+                -0.229167,
+                0.005208
+              ]
+            },
+            "neutral": {
+              "baseline": 0.364583,
+              "candidate": 0.302083,
+              "delta": -0.0625,
+              "interval95": [
+                -0.166667,
+                0.041667
+              ]
+            },
+            "vet": {
+              "baseline": 0.067708,
+              "candidate": 0.046875,
+              "delta": -0.020833,
+              "interval95": [
+                -0.083333,
+                0.041667
+              ]
+            },
+            "targetRecall": {
+              "baseline": 0.157986,
+              "candidate": 0.466146,
+              "delta": 0.30816,
+              "interval95": [
+                0.233507,
+                0.384549
+              ]
+            },
+            "exactTargets": {
+              "baseline": 0.020833,
+              "candidate": 0.208333,
+              "delta": 0.1875,
+              "interval95": [
+                0.119792,
+                0.265625
+              ]
+            }
+          }
+        }
+      },
+      "semrich": {
+        "scores": {
+          "correct": 1.651042,
+          "complete": 0.640625,
+          "first": 0.942708,
+          "number": 2.083333,
+          "multi": 1.0,
+          "invalid": 0.0,
+          "badRank": 0.0,
+          "wrong": 0.1875,
+          "neutral": 0.171875,
+          "vet": 0.0,
+          "targetRecall": 0.746528,
+          "exactTargets": 0.526042
+        },
+        "vs": {
+          "e5": {
+            "correct": {
+              "baseline": 0.552083,
+              "candidate": 1.651042,
+              "delta": 1.098958,
+              "interval95": [
+                0.911458,
+                1.276042
+              ]
+            },
+            "complete": {
+              "baseline": 0.151042,
+              "candidate": 0.640625,
+              "delta": 0.489583,
+              "interval95": [
+                0.380208,
+                0.598958
+              ]
+            },
+            "first": {
+              "baseline": 0.390625,
+              "candidate": 0.942708,
+              "delta": 0.552083,
+              "interval95": [
+                0.447917,
+                0.651042
+              ]
+            },
+            "number": {
+              "baseline": 2.041667,
+              "candidate": 2.083333,
+              "delta": 0.041667,
+              "interval95": [
+                -0.052083,
+                0.135417
+              ]
+            },
+            "multi": {
+              "baseline": 0.958333,
+              "candidate": 1.0,
+              "delta": 0.041667,
+              "interval95": [
+                0.010417,
+                0.083333
+              ]
+            },
+            "invalid": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "badRank": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong": {
+              "baseline": 0.416667,
+              "candidate": 0.1875,
+              "delta": -0.229167,
+              "interval95": [
+                -0.354167,
+                -0.104167
+              ]
+            },
+            "neutral": {
+              "baseline": 0.364583,
+              "candidate": 0.171875,
+              "delta": -0.192708,
+              "interval95": [
+                -0.302083,
+                -0.083333
+              ]
+            },
+            "vet": {
+              "baseline": 0.067708,
+              "candidate": 0.0,
+              "delta": -0.067708,
+              "interval95": [
+                -0.119792,
+                -0.026042
+              ]
+            },
+            "targetRecall": {
+              "baseline": 0.157986,
+              "candidate": 0.746528,
+              "delta": 0.588542,
+              "interval95": [
+                0.513889,
+                0.658854
+              ]
+            },
+            "exactTargets": {
+              "baseline": 0.020833,
+              "candidate": 0.526042,
+              "delta": 0.505208,
+              "interval95": [
+                0.40625,
+                0.604167
+              ]
+            }
+          },
+          "vetsure": {
+            "correct": {
+              "baseline": 1.083333,
+              "candidate": 1.651042,
+              "delta": 0.567708,
+              "interval95": [
+                0.390625,
+                0.744792
+              ]
+            },
+            "complete": {
+              "baseline": 0.34375,
+              "candidate": 0.640625,
+              "delta": 0.296875,
+              "interval95": [
+                0.177083,
+                0.411458
+              ]
+            },
+            "first": {
+              "baseline": 0.697917,
+              "candidate": 0.942708,
+              "delta": 0.244792,
+              "interval95": [
+                0.15625,
+                0.333333
+              ]
+            },
+            "number": {
+              "baseline": 2.09375,
+              "candidate": 2.083333,
+              "delta": -0.010417,
+              "interval95": [
+                -0.083333,
+                0.052083
+              ]
+            },
+            "multi": {
+              "baseline": 1.0,
+              "candidate": 1.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "invalid": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "badRank": {
+              "baseline": 0.0,
+              "candidate": 0.0,
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong": {
+              "baseline": 0.307292,
+              "candidate": 0.1875,
+              "delta": -0.119792,
+              "interval95": [
+                -0.223958,
+                -0.015625
+              ]
+            },
+            "neutral": {
+              "baseline": 0.302083,
+              "candidate": 0.171875,
+              "delta": -0.130208,
+              "interval95": [
+                -0.229167,
+                -0.03125
+              ]
+            },
+            "vet": {
+              "baseline": 0.046875,
+              "candidate": 0.0,
+              "delta": -0.046875,
+              "interval95": [
+                -0.088542,
+                -0.010417
+              ]
+            },
+            "targetRecall": {
+              "baseline": 0.466146,
+              "candidate": 0.746528,
+              "delta": 0.280382,
+              "interval95": [
+                0.198785,
+                0.360243
+              ]
+            },
+            "exactTargets": {
+              "baseline": 0.208333,
+              "candidate": 0.526042,
+              "delta": 0.317708,
+              "interval95": [
+                0.213542,
+                0.421875
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "transfer": true,
+    "vet": true,
+    "self": true,
+    "guesser": true,
+    "blindVse5": true,
+    "blindVsvetsure": true
+  },
+  "accepted": true
+}

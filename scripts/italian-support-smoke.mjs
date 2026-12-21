@@ -295,11 +295,18 @@ await assert.rejects(decodeItalianAssociations(bytes.subarray(1), metadata), /Tr
 await assert.rejects(decodeItalianAssociations(bytes, { ...metadata, sha256: "0".repeat(64) }), /digest/);
 const raw = JSON.parse(bytes);
 const ownerPolicy = JSON.parse(await readFile(resolve(ROOT,
-  "docs/evaluations/language-study/owner-selection.json")));
+  "docs/evaluations/language-study/meaning-selection.json")));
 assert.equal(metadata.sha256, ownerPolicy.sha256);
 const { data: packedOwner, ...weights } = raw.owner;
 assert.deepEqual(weights, ownerPolicy.owner);
 assert.equal(links.extraVet, weights.extraVet);
+// The old Owner preferred a spelling coincidence (chiude → chiodo + scudo).
+// Preserve the risk that a teammate could still choose the similar-looking word.
+const chiude = links.id("chiude"), chiodo = links.id("chiodo");
+const support = links.clueScore(chiude, chiodo, .691);
+assert.ok(support < .45);
+assert.ok(links.warning(chiude, chiodo, .691, support) >= .691);
+assert.ok(links.clueScore(links.id("dentista"), links.id("bocca"), .178) > .55);
 const rain = links.id("pioggia"), umbrella = links.id("ombrello"), beach = links.id("spiaggia");
 assert.ok(links.score(rain, umbrella, .01) > links.score(rain, beach, .35));
 assert.ok(links.score(links.id("ape"), links.id("miele"), 0) >

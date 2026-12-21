@@ -51,6 +51,12 @@ The selected `semrich` variant starts from round-two support. It rewards transla
 
 The [blind follow-up](meaning_panel.py) runs only after the local tests pass. Its `--prepare` mode only creates missing public openings. With no flags it verifies stored responses, reconstructs the exact public requests, then checks scores against the aggregate. The separate `--live` mode is for the original subscription experiment. It requires the pinned CLI, included Pro capacity, an isolated response bank and a 35% subscription reserve. Every request has a completion or interruption record. Never repeat an interrupted request without evidence that it did not run. No private human data is sent in this panel.
 
+[Human association check](meaning-human.py) compares both frozen Owners to E5. It sends only cue words to a [local script](meaning-human.mjs) that scores the legal deck with the actual quantized 10k index. The earlier guesser check uses a live E5 clue vector on all 62 cues. Here only the 44 in the Owner bank are available. This separate analysis never feeds the acceptance rule.
+
+The [timing runner](italian-performance.mjs) accepts `--meaning` to alternate E5, split scores and the meaning filter over 64 openings twice. The original measurements live in [meaning-performance.json](../../docs/evaluations/language-study/meaning-performance.json). Do not combine separate timing runs.
+
+The [3k app check](app-size.mjs) runs all three versions on the standard 100 boards, using dynamic passing. It validates existing manifests and result files and skips completed comparisons. Use cached board vectors and the original selection files. The 10k comparison uses the original E5 controls in `.cache/treats-language/it/base-{same,minilm-l6}.json`, the round-two reports from `868d2ef` and the two standard benchmarks after installing the accepted table. Run [app-results.py](app-results.py) to verify the selectors, assets, seeds and sizes before generating [app-comparison.json](../../docs/evaluations/language-study/app-comparison.json). Only the self-play reports preserve the individual game rows. The compact MiniLM reports support descriptive comparisons.
+
 ### 2. English
 
 [The sampler](english.py) prepares family-separated public boards from the private fixtures. [The transport](play_cli.py) fingerprints the selector, CLI version, exact instruction, schema, input, effort and repeat index. Paid keys are absent. A cached answer must match the request and checksum. Live submission requires explicit research-mode invocation. The original 180-call cap per selector includes the probe, English tests and Italian screening. Never replay these calls to rebuild a report.
@@ -62,3 +68,5 @@ The [extra English controls](english-followup.py) compare the same 56 cases agai
 ### 3. Reports
 
 [The study directory](../../docs/evaluations/language-study/) contains only protocols, hashes, aggregate scores and derived displays. `record.py` builds the benchmark ledger records for each selector and Italian comparison. `chart.py` embeds aggregate values in an offline HTML page. Use its `--check` option for validation without rewrites.
+
+The final Italian filter record uses `python3 scripts/language-study/record.py meaning`. It validates the selection and result hashes, then writes the three report formats and the ledger row. Generate the offline chart after the app comparison is present. It needs no model files or credentials.

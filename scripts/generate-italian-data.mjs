@@ -68,17 +68,24 @@ if (process.argv.includes("--vocabulary-only")) {
 } else if (process.argv.includes("--install-associations")) {
   const study = resolve(ROOT, "docs/evaluations/language-study");
   const guesser = JSON.parse(await readFile(resolve(study, "selection.json")));
-  const frozen = await readFile(resolve(study, "owner-selection.json"));
+  const frozen = await readFile(resolve(study, "meaning-selection.json"));
   const selection = JSON.parse(frozen);
-  const results = JSON.parse(await readFile(resolve(study, "owner-confirmation.json")));
+  const results = JSON.parse(await readFile(resolve(study, "meaning-confirmation.json")));
+  const games = await readFile(resolve(study, "meaning-games.json"));
+  const checks = ["transfer", "vet", "self", "guesser", "blindVse5", "blindVsvetsure"];
   if (results.accepted !== true || selection.name !== results.candidate ||
+      !checks.every(key => results.gates?.[key] === true) ||
+      results.games !== createHash("sha256").update(games).digest("hex") ||
       !/^[a-z0-9]+$/.test(selection.name) || selection.guesser !== guesser.sha256 ||
       results.selection !== createHash("sha256").update(frozen).digest("hex")) {
     throw new Error("No confirmed Italian association table");
   }
   const raw = await readFile(resolve(ROOT, ".cache/treats-language/it", selection.name + ".json"));
   const associations = await associationMetadata(raw);
-  if (associations.sha256 !== selection.sha256 || associations.bytes !== selection.bytes) {
+  const { owner, ...base } = JSON.parse(raw);
+  const guesserHash = createHash("sha256").update(JSON.stringify(base) + "\n").digest("hex");
+  if (!owner || guesserHash !== selection.guesser ||
+      associations.sha256 !== selection.sha256 || associations.bytes !== selection.bytes) {
     throw new Error("Italian selection digest mismatch");
   }
   const path = resolve(OUTPUT_DIR, "manifest.json");

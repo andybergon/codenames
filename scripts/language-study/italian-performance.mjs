@@ -21,6 +21,14 @@ const entries = ["baseline", "candidate"];
 const now = performance.now.bind(performance);
 const indices = { baseline: createIndex("e5", 10000), candidate: createIndex(name, 10000) };
 const samples = { baseline: [], candidate: [] };
+if (roundThree) {
+  const prior = JSON.parse(readFileSync(docs+"owner-selection.json"));
+  const raw = readFileSync(dir+prior.name+".json");
+  assert.equal(createHash("sha256").update(raw).digest("hex"), prior.sha256);
+  entries.push("prior");
+  indices.prior = createIndex(prior.name, 10000);
+  samples.prior = [];
+}
 const boards = Array.from({length:64}, (_,i) => {
   const {cards} = makeBoard(22001+i);
   return { cards, vectors: cards.map(c => byWord.get(c.word.toLowerCase())) };
@@ -35,7 +43,7 @@ function time(key, board) {
 }
 const report = {
   node:process.version, cpu:cpus()[0]?.model, boards:boards.length, rounds:2, first:22001,
-  method:"Single Node process, 10k clues, 6 warmups per arm, alternating order, cached vectors. Milliseconds.",
+  method:"Single Node process, 10k clues, 6 warmups per arm, rotating order, cached vectors. Milliseconds.",
   table:{ bytes:bytes.length, gzip:gzipSync(bytes).length }
 };
 for (const key of entries) {
@@ -43,7 +51,8 @@ for (const key of entries) {
 }
 for (const round of [0,1]) {
   boards.forEach((board,i) => {
-    for (const key of (i+round)%2 ? entries : entries.toReversed()) {
+    const offset = (i+round+1) % entries.length;
+    for (const key of [...entries.slice(offset), ...entries.slice(0,offset)]) {
       samples[key].push(time(key,board));
     }
   });

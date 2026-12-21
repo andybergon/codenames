@@ -1,0 +1,312 @@
+{
+  "selection": "b40d61481a081f8661a406cf2f251a7c954dfa6bf2b970a96d062bb68be05dd7",
+  "arm": "semrich",
+  "source": "https://doi.org/10.17605/OSF.IO/XZCBG",
+  "input": "3667aac25a6c1e1eebbce36217dad307b114b579f00a4b978672c1776d1f4d32",
+  "participants": 56,
+  "cues": 62,
+  "indexed": 44,
+  "scope": "Supplementary ranking only. Stimuli present in the 10k clue bank. No fitting, changes to the acceptance rule, new guesses, new participants or game observations.",
+  "vs": {
+    "e5": {
+      "target": {
+        "all": {
+          "observed": 6551,
+          "eligible": 1432,
+          "cues": 44,
+          "coveredCues": 44,
+          "coveredResponses": 1432,
+          "metrics": {
+            "top10": {
+              "baseline": 0.043524,
+              "candidate": 0.256932,
+              "delta": 0.213408,
+              "interval95": [
+                0.155089,
+                0.276536
+              ]
+            },
+            "reciprocalRank": {
+              "baseline": 0.022734,
+              "candidate": 0.141214,
+              "delta": 0.11848,
+              "interval95": [
+                0.078896,
+                0.161651
+              ]
+            },
+            "expectedFirstAmong25": {
+              "baseline": 0.123003,
+              "candidate": 0.310758,
+              "delta": 0.187755,
+              "interval95": [
+                0.13406,
+                0.243485
+              ]
+            }
+          }
+        },
+        "first": {
+          "observed": 2461,
+          "eligible": 572,
+          "cues": 44,
+          "coveredCues": 44,
+          "coveredResponses": 572,
+          "metrics": {
+            "top10": {
+              "baseline": 0.045689,
+              "candidate": 0.282737,
+              "delta": 0.237048,
+              "interval95": [
+                0.159888,
+                0.321295
+              ]
+            },
+            "reciprocalRank": {
+              "baseline": 0.024434,
+              "candidate": 0.155638,
+              "delta": 0.131204,
+              "interval95": [
+                0.077589,
+                0.192911
+              ]
+            },
+            "expectedFirstAmong25": {
+              "baseline": 0.125841,
+              "candidate": 0.336666,
+              "delta": 0.210825,
+              "interval95": [
+                0.142244,
+                0.283687
+              ]
+            }
+          }
+        }
+      },
+      "warning": {
+        "all": {
+          "observed": 6551,
+          "eligible": 1432,
+          "cues": 44,
+          "coveredCues": 44,
+          "coveredResponses": 1432,
+          "metrics": {
+            "top10": {
+              "baseline": 0.043524,
+              "candidate": 0.230848,
+              "delta": 0.187324,
+              "interval95": [
+                0.13083,
+                0.248268
+              ]
+            },
+            "reciprocalRank": {
+              "baseline": 0.022734,
+              "candidate": 0.125267,
+              "delta": 0.102534,
+              "interval95": [
+                0.06643,
+                0.143577
+              ]
+            },
+            "expectedFirstAmong25": {
+              "baseline": 0.123003,
+              "candidate": 0.319429,
+              "delta": 0.196426,
+              "interval95": [
+                0.145325,
+                0.249002
+              ]
+            }
+          }
+        },
+        "first": {
+          "observed": 2461,
+          "eligible": 572,
+          "cues": 44,
+          "coveredCues": 44,
+          "coveredResponses": 572,
+          "metrics": {
+            "top10": {
+              "baseline": 0.045689,
+              "candidate": 0.252475,
+              "delta": 0.206785,
+              "interval95": [
+                0.129792,
+                0.28947
+              ]
+            },
+            "reciprocalRank": {
+              "baseline": 0.024434,
+              "candidate": 0.137117,
+              "delta": 0.112683,
+              "interval95": [
+                0.062699,
+                0.172487
+              ]
+            },
+            "expectedFirstAmong25": {
+              "baseline": 0.125841,
+              "candidate": 0.341544,
+              "delta": 0.215703,
+              "interval95": [
+                0.150295,
+                0.285344
+              ]
+            }
+          }
+        }
+      }
+    },
+    "prior": {
+      "target": {
+        "all": {
+          "observed": 6551,
+          "eligible": 1432,
+          "cues": 44,
+          "coveredCues": 44,
+          "coveredResponses": 1432,
+          "metrics": {
+            "top10": {
+              "baseline": 0.224621,
+              "candidate": 0.256932,
+              "delta": 0.032311,
+              "interval95": [
+                0.01427,
+                0.054618
+              ]
+            },
+            "reciprocalRank": {
+              "baseline": 0.105357,
+              "candidate": 0.141214,
+              "delta": 0.035857,
+              "interval95": [
+                0.020559,
+                0.054737
+              ]
+            },
+            "expectedFirstAmong25": {
+              "baseline": 0.279711,
+              "candidate": 0.310758,
+              "delta": 0.031047,
+              "interval95": [
+                0.01592,
+                0.050536
+              ]
+            }
+          }
+        },
+        "first": {
+          "observed": 2461,
+          "eligible": 572,
+          "cues": 44,
+          "coveredCues": 44,
+          "coveredResponses": 572,
+          "metrics": {
+            "top10": {
+              "baseline": 0.248476,
+              "candidate": 0.282737,
+              "delta": 0.03426,
+              "interval95": [
+                0.008189,
+                0.071067
+              ]
+            },
+            "reciprocalRank": {
+              "baseline": 0.112203,
+              "candidate": 0.155638,
+              "delta": 0.043435,
+              "interval95": [
+                0.020356,
+                0.072667
+              ]
+            },
+            "expectedFirstAmong25": {
+              "baseline": 0.303687,
+              "candidate": 0.336666,
+              "delta": 0.032979,
+              "interval95": [
+                0.015438,
+                0.055885
+              ]
+            }
+          }
+        }
+      },
+      "warning": {
+        "all": {
+          "observed": 6551,
+          "eligible": 1432,
+          "cues": 44,
+          "coveredCues": 44,
+          "coveredResponses": 1432,
+          "metrics": {
+            "top10": {
+              "baseline": 0.223269,
+              "candidate": 0.230848,
+              "delta": 0.007579,
+              "interval95": [
+                -0.011513,
+                0.030215
+              ]
+            },
+            "reciprocalRank": {
+              "baseline": 0.106327,
+              "candidate": 0.125267,
+              "delta": 0.01894,
+              "interval95": [
+                0.000277,
+                0.035839
+              ]
+            },
+            "expectedFirstAmong25": {
+              "baseline": 0.307918,
+              "candidate": 0.319429,
+              "delta": 0.011511,
+              "interval95": [
+                0.005089,
+                0.018223
+              ]
+            }
+          }
+        },
+        "first": {
+          "observed": 2461,
+          "eligible": 572,
+          "cues": 44,
+          "coveredCues": 44,
+          "coveredResponses": 572,
+          "metrics": {
+            "top10": {
+              "baseline": 0.250654,
+              "candidate": 0.252475,
+              "delta": 0.00182,
+              "interval95": [
+                -0.03246,
+                0.028157
+              ]
+            },
+            "reciprocalRank": {
+              "baseline": 0.117306,
+              "candidate": 0.137117,
+              "delta": 0.019812,
+              "interval95": [
+                -0.009442,
+                0.048607
+              ]
+            },
+            "expectedFirstAmong25": {
+              "baseline": 0.331498,
+              "candidate": 0.341544,
+              "delta": 0.010046,
+              "interval95": [
+                0.002044,
+                0.017646
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

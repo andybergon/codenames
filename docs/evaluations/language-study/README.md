@@ -1,11 +1,14 @@
 # Treats language tests · 2026-12-21
 
-[Offline charts](comparison.html) · [English detail](english.md) · [How to reproduce](../../../scripts/language-study/README.md)
+[Offline charts](comparison.html) · [Italian final round](meaning.md) · [English detail](english.md) · [How to reproduce](../../../scripts/language-study/README.md)
+
+**The local Italian beta searches 10,000 clues, checks their meaning and keeps a separate 30,000-word dictionary for guesses.** The third version passed the [six checks](meaning-confirmation.json) chosen before the final test. BGE-M3 was the main exception to the overall improvement. The English defaults stay the same.
 
 | ID | Decision | Evidence |
 |---|---|---|
 | 1a | Separate Italian clue giving from guessing | One shared score improved self-play but lost against BGE-M3. The second version passed all six checks. |
 | 1b | Use associations when interpreting Italian clues | Target recall improved from 26.5% to 51.1% on authored cases. The benefit depended on vocabulary coverage. |
+| [1c](meaning.md) | Check the meaning of Italian clues before giving them | On 96 unseen boards Astra and Sol went from 0.55 correct picks with E5 to 1.08 with separate scores and 1.65 after filtering spelling matches. |
 | 2a | Keep Combined + SWOW for English guesses | It led on mixed clues. Astra's lead on triples narrowed on the second sample. |
 | 2b | Keep Four for English clues | Sol and Astra did well with other GPTs. That advantage did not carry over to unrelated guessers. |
 
@@ -57,6 +60,12 @@ Each of the [128 authored clues](../../../scripts/language-study/italian-cues.ts
 **An independent check with people’s words.** The [Italian file](https://doi.org/10.17605/OSF.IO/XZCBG) from a [multilingual free-association study](https://doi.org/10.5334/jopd.140) contains 56 participants and 62 cues. Of 9,190 responses, 2,064 matched a legal deck card exactly after case and accent normalization. Ranking the entire legal deck for each cue recovered 3.65% of eligible responses in the first ten with E5 and 23.77% with associations. The gain was +20.13 points [14.75, 25.71]. Using first responses only gave 3.77% and 25.67%. The [plan](italian-human-plan.json) weights cues equally, includes bilingual participants and keeps responses outside the ranking code. The [intervals](italian-human.json) reflect cue variation conditional on these participants. The stimuli cover a narrow set of colors, emotions and nouns.
 
 The guesser uses a 30,000-word dictionary. The first 10,000 entries combine native Italian and English translations, generated responses to individual words and independent pair ratings from a separate prompt. The extra 20,000 use native embeddings. No player responses, target roles or hidden keys enter the dictionary. For example, on a board containing both **ombrello** and **spiaggia**, the clue **pioggia** changes the leading card from the beach to the umbrella.
+
+## 1c. Italian clue meaning
+
+The [third round](meaning.md) tested whether a tempting link still made sense after translation and in Italian word associations. On 256 fresh boards with five simulated partners, average correct picks per turn rose from 0.845 with E5 to 1.057 with split scores and 1.074 with the filter. Games ending on the Vet fell from 41.2% to 25.9% to 23.1%. The filter also improved the two language models’ ability to identify intended cards, from 46.6% with split scores to 74.7%.
+
+The improvement over split scores varied by partner. Italian SBERT and DistilUSE gained the most. BGE-M3 did worse even against E5 and won only 40.2% when paired with the filter against E5. The [full results](meaning.md#1c2-complete-games) include these regressions, clue counts, the 3,000-word comparison and timing.
 
 ## 2. English
 

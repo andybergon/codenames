@@ -149,6 +149,11 @@ async function exercise(mode,width,height) {
     assert.ok(overflow<=1,"page overflow "+overflow);
     assert.deepEqual(errors,[]);
     await screenshot(String(width));
+    if (mode === "typed") {
+      const history = page.locator("#play-history-list");
+      assert.match(await history.innerText(), /PIOGGIA[\s\S]*OMBRELLO/i);
+      await history.screenshot({path:resolve(output,"typed-history.png")});
+    }
     console.log(JSON.stringify({mode,width,observed,requests,overflow}));
   } catch (e) {
     console.error({mode,requests,errors});
