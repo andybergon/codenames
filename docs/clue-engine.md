@@ -3,7 +3,7 @@
 Back to [README](../README.md).
 
 - 🧠 **Train default** · MiniLM-L6 · 384 dimensions · browser-local inference
-- 🇮🇹 **Italian beta** · Train + Play · Multilingual E5 small · English remains default
+- 🇮🇹 **Italian beta** · Train + Play · Multilingual E5 small with local word associations · English remains default
 - 🤖 **Play spymaster default** · BGE-small · hybrid scoring · ten-point multi-clue tolerance
 - 📚 **Default vocabulary** · 10,000 frequency-ranked and filtered clues
 - 📦 **Index** · mean-centered, normalized, int8 static vectors
@@ -54,7 +54,7 @@ New English Core games default to the pairing below after [Google sign-in](cloud
 | You give the clue | Combined + SWOW ranks the remaining cards. It combines model scores and learned word associations with Small World of Words responses. |
 | Both are bots | BGE-small generates and interprets clues, using the usual bot settings. |
 
-Play searches for clues only for the active Owner. A bot Owner searches automatically. For a human Owner, opening **Hints** starts the search and reuses a pending or completed search on that turn. Hosted hints use BGE-small. A typed clue goes directly to the guesser. Local guessing needs the model's centering mean and board vectors, so it can skip the clue vocabulary entirely.
+Play searches for clues only for the active Owner. A bot Owner searches automatically. For a human Owner, opening **Hints** starts the search and reuses a pending or completed search on that turn. Hosted hints use BGE-small. A typed clue goes directly to the guesser. Local guessing loads the centering mean, board vectors and any Italian word associations. It skips the clue vector shards.
 
 Four uses the [legality-first search](../scripts/association-study/listener-search.mjs) with the full-precision tables. It screens up to 64 legal clues per number from one through four, balances average and worst expected results, and lets each model veto dangerous clues. If every option is vetoed it chooses the single with the lowest worst Vet risk. The final choice applies the missed-target setting and multi-card tolerance. This pairing follows the [simulations](evaluations/association-study/strategy-followup.md#2e-can-human-associations-find-better-clues). Human preference for the generated clues remains unmeasured.
 
@@ -99,7 +99,7 @@ Normalization preserves Unicode letters and accents. Italian legality also folds
 
 ## ☠️ Danger policy
 
-For cosine similarity `s`:
+For similarity `s` (centered cosine or the Italian association score below):
 
 | ☠️ Role | ⚖️ Weighted danger |
 |---|---|
@@ -237,7 +237,7 @@ The bot operative starts with centered clue-to-unrevealed-word cosine similariti
 association score = max(direct similarity, concept similarity - 0.05)
 ```
 
-Turning Concept bridges Off, single-card clues, stronger direct matches, non-BGE models, and Italian games keep exact cosine ordering. Missing concept data, unsupported terms, or concept-load failures also fall back to direct ordering. The browser lazily loads one compact board dictionary and one of 256 deterministic FNV-1a hash shards for the clue. Hash sharding keeps requests balanced across the vocabulary without changing lookup semantics. It uses the already selected local BGE model, makes no paid request, and sends no clue or board data to a hosted service.
+In English, turning Concept bridges Off, single-card clues, stronger direct matches and non-BGE models keep exact cosine ordering. Missing concept data, unsupported terms or concept-load failures also fall back to direct ordering. The browser lazily loads one compact board dictionary and one of 256 deterministic FNV-1a hash shards for the clue. Hash sharding keeps requests balanced across the vocabulary without changing lookup semantics. It uses the already selected local BGE model, makes no paid request, and sends no clue or board data to a hosted service. Italian uses its own associations independently of this English setting.
 
 The sense strings are generated data, not clue-specific rules written by hand. `npm run generate:concepts` parses a SHA-256-pinned Princeton WordNet 3.0 archive and writes the definitions under `public/data/concepts/`. Strings are retained because the selected local model embeds each relevant sense at runtime, which keeps the bridge inspectable, deterministic, offline, and aligned with the active BGE model. Precomputed BGE sense vectors would produce identical scores and only trade runtime work for a larger model-coupled asset, so they are not a distinct quality candidate.
 
@@ -336,6 +336,7 @@ The WordNet runtime bridge remains required. Mixedbread proves that a direct rer
 | 📚 Clue words | Candidate vocabulary | [`scripts/generated/clue-words.json`](../scripts/generated/clue-words.json) |
 | 📐 Int8 vectors | Precomputed clue embeddings | `public/data/model-lab/` |
 | 🔗 Sense definitions | Guarded operative bridges | `public/data/concepts/` |
+| 🇮🇹 Word associations | Italian clue generation and guessing | `public/data/model-lab/it/multilingual-e5-small/associations-v1.json` |
 | 🎯 Corpus mean | Center board and clue vectors | Model manifest |
 | 📊 Frequencies | Reward familiar clues | Generated clue metadata |
 
@@ -346,6 +347,12 @@ The picker exposes MiniLM-L3, MiniLM-L6, and BGE-small because each offers a dis
 Local model initialization and clue-index JSON requests are single-flight per configuration or URL. An actual transient rejection receives at most three total attempts with short bounded backoff and jitter. Rejected promises are removed before another attempt, while HTTP 4xx responses other than 408 and 429, corrupt JSON or index data, incompatible dimensions, validation failures, and unsupported configurations fail without retrying. Slow unresolved loads never start a parallel initialization.
 
 Italian assets live under `public/data/model-lab/it/multilingual-e5-small/`. The 3k and 10k tiers use the same mean over 30,000 Italian candidates. The manifest pins `it:extended-v1`, the Leipzig archive checksum and CC BY 4.0 attribution, the E5 repository revision and model checksum, Unicode filters, the `query: ` task prefix, and every shard byte count. English assets retain their existing paths and cache keys.
+
+The [Italian table](../src/italian-associations.js) contains two sets of associations. Each two-byte entry encodes a card index and a score in hundredths. The browser checks the table size, vocabulary, column order and, where Web Crypto is available, the SHA-256 digest. The same decoded table serves Train, Play and turn review.
+
+The **guesser** sees only the clue and public cards. Each of 30,000 clues has 24 stored links. Their score is `1.70 × (0.16 × cosine + 0.84 × link)`. An unlisted pairing of a known clue and a deck card gets `1.70 × 0.34 × cosine`. A clue outside the bank or a custom card outside the deck keeps the E5 cosine.
+
+The **Owner** searches the first 3,000 or 10,000 terms. Each has 16 separately scored links. A stored target gets `1.28 × link`, and an unlisted pairing gets `1.28 × 0.32 × cosine`. The spelling guard applies to target scores. For each covered hazard, the Owner takes the largest of the unguarded target score, `1.20 × cosine` and `0.92 × guesser score`. A spelling resemblance can still lure a teammate to that card. For the Vet, add `0.55 × max(0, hazard score)` to the usual danger penalty. Train reuses both matrices but assigns targets and hazards separately for each side. The [study](evaluations/language-study/README.md) explains how the offline models produced the links.
 
 The Italian board pool is original project data in [`scripts/italian/extended-words.txt`](../scripts/italian/extended-words.txt). It is intentionally independent from the official Italian game list. `npm run generate:italian` verifies exactly 800 unique single-word entries, downloads or reuses the pinned Leipzig archive, prioritizes the authored pool as game-friendly clue seeds, rebuilds the 30,000-word center, and writes both selectable shards.
 

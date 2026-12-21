@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treats · Italian and English play tests</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,CanvasText);font:14px/1.45 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+main{max-width:950px;margin:auto;--sub:var(--muted-foreground,GrayText);--line:var(--border,ButtonBorder);--a:var(--chart-1,#3773cd);--b:var(--chart-2,#00876a);--c:var(--chart-4,#a8781e)}
+@media (prefers-color-scheme:dark){body{color-scheme:dark}}
+h2{font-size:16px;line-height:1.35;letter-spacing:-.25px;margin:0}
+small,summary,.note{color:var(--sub);font-size:12px}
+section{padding:15px 0;border-top:1px solid var(--line)}
+section:first-child{border:0;padding-top:4px}
+header,.key,.filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.key{justify-content:flex-start;gap:5px 16px;margin:8px 0;color:var(--sub);font-size:12px}
+.key span:before{content:"";display:inline-block;background:var(--a);border-radius:2px;height:9px;width:9px;margin-right:5px}
+.key span+span:before{background:var(--b)}
+.filters{justify-content:flex-start}
+select{max-width:100%;height:34px;padding:0 6px;border-radius:6px;border:1px solid var(--line);font:inherit;font-size:13px;color:inherit;background:var(--card,Canvas)}
+:focus-visible{outline:2px solid var(--ring,Highlight);outline-offset:3px}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr) 108px;align-items:center;min-height:31px;gap:10px;font-size:13px}
+.row.first{font-weight:650}
+.label{line-height:1.2}
+.val{text-align:right;white-space:nowrap;display:flex;justify-content:flex-end;align-items:center;gap:5px}
+.val span:first-child:not(:only-child){color:var(--sub);font-weight:400}
+.bar{display:grid;gap:3px;position:relative;background:repeating-linear-gradient(90deg,var(--line),var(--line) 1px,transparent 1px,transparent 25%);padding:3px 0}
+i{border-radius:0 2px 2px 0;background:var(--a);height:7px;min-width:0}
+i+i,.single i{background:var(--b)}
+.single{grid-template-columns:164px minmax(0,1fr) 58px;min-height:28px}
+.single i{height:10px}
+.single .control{background:var(--a)}
+.single .plain{background:var(--sub);opacity:.62}
+.note{margin:8px 0 0}
+summary{cursor:pointer;min-height:25px;padding-top:5px}
+details div{padding-top:5px;max-width:86ch;font-size:13px}
+@media(max-width:550px){
+ header{gap:9px}.row{grid-template-columns:97px minmax(0,1fr) 96px;gap:6px;font-size:12px;min-height:33px}
+ .single{grid-template-columns:137px minmax(0,1fr) 49px;min-height:29px}
+ .filters{gap:7px} select{font-size:12px;height:38px}.val{gap:3px}
+}
+</style>
+<main>
+<section>
+<header><h2>1a · Italian clue giving</h2>
+<div class="filters">
+<select id="depth" aria-label="Size of clue vocabulary"><option value="10000">10k clues</option><option value="3000">3k clues</option></select>
+<select id="metric" aria-label="Italian game metric"><option value="correct">Correct / turn</option><option value="vet">Vet losses</option><option value="wrong">Opponent / turn</option><option value="neutral">Neutral / turn</option><option value="multi">Multi-card clues</option><option value="turns">Turns / game</option></select>
+</div></header>
+<div class="key"><span>E5 alone</span><span>Separate scores for giving and guessing</span></div>
+<div id="games" aria-live="polite"></div>
+<p class="note" id="gameNote"></p>
+<details><summary>How to read the game results</summary><div id="gameDetails"></div></details>
+</section>
+<section>
+<header><h2>1b · Italian guessing</h2><small>30k typed clues · 800 cards</small></header>
+<div class="key"><span>E5 alone</span><span>E5 with associations</span></div>
+<div id="guesses"></div>
+<p class="note">Target recall across 128 authored clues, each tested on eight boards. The Owner searches up to 10k words.</p>
+<details><summary>Independent human word associations</summary><div id="survey"></div></details>
+</section>
+<section>
+<header><h2>2a · English target recall</h2>
+<select id="sample" aria-label="English clue sample">
+<option value="cc">Mixed · 160 clues</option><option value="cc1">Singles · 64</option><option value="cc2">Doubles · 64</option><option value="cc3">Triples · 32</option><option value="strategy">Strategy triples · 80</option><option value="fresh">New triples · 56</option><option value="outside">Outside bank · 32</option>
+</select></header>
+<div class="key"><span>Current hosted guesser</span><span>GPTs</span>Gray bars show individual models</div>
+<div id="eng" aria-live="polite"></div>
+<p class="note" id="engNote"></p>
+</section>
+<section>
+<header><h2>2b · English opening clues</h2><select id="judge" aria-label="Guesser for English opening clues">
+<option value="combinedProxy">Combined proxy</option><option value="local">BGE-small</option><option value="qwen">Qwen3 Embedding</option><option value="gemma2">EmbeddingGemma 2</option><option value="qwenLM">Qwen3 8B</option><option value="peers">Other GPTs</option></select></header>
+<div class="key"><span>Four</span><span>GPT clue givers</span></div>
+<div id="openings" aria-live="polite"></div>
+<p class="note" id="ownerNote"></p>
+<details><summary>What the 64 openings measure</summary><div>Correct cards before the first miss or the declared number. Invalid clues and guesses score zero. Four and BGE-small search 30k clues. GPTs can supply new words. These are simulated openings. No human played these games.</div></details>
+</section>
+</main>
+<script>
+const data={"italian":{"10000":{"New partners":{"n":320,"turns":[11.8125,11.292188,-1.015625,-0.0375],"correct":[0.649055,0.908618,0.237614,0.282688],"wrong":[0.269848,0.182583,-0.100672,-0.073919],"neutral":[0.279607,0.234878,-0.054502,-0.034992],"vet":[0.604688,0.423438,-0.229688,-0.13125],"multi":[0.455811,0.469935,-0.006471,0.034275]},"Italian SBERT":{"n":320,"turns":[11.8625,11.24375,-1.328125,0.071875],"correct":[0.591149,0.862979,0.243293,0.301584],"wrong":[0.299526,0.199555,-0.118072,-0.082138],"neutral":[0.285037,0.249861,-0.04893,-0.021363],"vet":[0.64375,0.4875,-0.225,-0.084375],"multi":[0.45785,0.476932,-0.008793,0.045709]},"DistilUSE":{"n":320,"turns":[11.7625,11.340625,-1.04375,0.171875],"correct":[0.706961,0.954257,0.217846,0.277506],"wrong":[0.24017,0.16561,-0.092006,-0.056624],"neutral":[0.274176,0.219895,-0.067803,-0.04109],"vet":[0.565625,0.359375,-0.275,-0.1375],"multi":[0.453773,0.462937,-0.015085,0.033556]},"BGE-M3":{"n":320,"turns":[11.6125,10.9625,-1.06875,-0.24375],"correct":[1.12352,1.20667,0.060551,0.106128],"wrong":[0.08127,0.085804,-0.00659,0.015557],"neutral":[0.14774,0.117161,-0.04428,-0.016609],"vet":[0.159375,0.103125,-0.10625,-0.00625],"multi":[0.414155,0.456956,0.020201,0.064978]},"Qwen3 Emb.":{"n":160,"turns":[11.91875,10.90625,-1.8,-0.1875],"correct":[0.873099,1.12149,0.211619,0.284889],"wrong":[0.1699,0.112321,-0.078183,-0.036971],"neutral":[0.227583,0.142693,-0.104428,-0.065266],"vet":[0.33125,0.19375,-0.225,-0.05],"multi":[0.422129,0.446991,-0.00759,0.057691]},"LaBSE":{"n":160,"turns":[11.0375,10.9625,-0.88125,0.75],"correct":[0.880521,1.125998,0.205957,0.285066],"wrong":[0.1812,0.119156,-0.083781,-0.040127],"neutral":[0.210079,0.143672,-0.086817,-0.046076],"vet":[0.45,0.1875,-0.35625,-0.16875],"multi":[0.447905,0.465222,-0.01845,0.053145]},"Self-play":{"n":320,"turns":[11.871875,11.375,-0.703125,-0.290547],"correct":[1.310082,1.362363,0.031058,0.073542],"wrong":[0.001053,0.000824,-0.001324,0.000868],"neutral":[0.00079,0.009066,0.005241,0.01155],"vet":[0.0,0.0,0.0,0.0],"multi":[0.402474,0.439011,0.017689,0.055455]}},"3000":{"New partners":{"n":128,"turns":[12.21875,12.304688,-0.75,0.925781],"correct":[0.605385,0.833524,0.199537,0.257787],"wrong":[0.253811,0.173877,-0.096492,-0.062493],"neutral":[0.267281,0.201569,-0.080001,-0.051552],"vet":[0.65625,0.417969,-0.316406,-0.15625],"multi":[0.331957,0.304876,-0.058819,0.006456]},"Italian SBERT":{"n":128,"turns":[12.023438,11.960938,-1.304688,1.179688],"correct":[0.578298,0.794905,0.179569,0.25582],"wrong":[0.272255,0.193338,-0.104712,-0.052618],"neutral":[0.268356,0.21228,-0.076116,-0.037099],"vet":[0.664062,0.53125,-0.242188,-0.015625],"multi":[0.339181,0.308948,-0.069818,0.009436]},"DistilUSE":{"n":128,"turns":[12.414062,12.648438,-0.757812,1.203125],"correct":[0.632473,0.872143,0.202755,0.277705],"wrong":[0.235368,0.154416,-0.105504,-0.056631],"neutral":[0.266205,0.190859,-0.093705,-0.056469],"vet":[0.648438,0.304688,-0.4375,-0.25],"multi":[0.324733,0.300803,-0.058775,0.012801]},"BGE-M3":{"n":128,"turns":[12.6875,12.90625,-0.53125,1.007812],"correct":[1.009852,1.056901,0.015955,0.07849],"wrong":[0.075739,0.075666,-0.016635,0.016578],"neutral":[0.162562,0.116828,-0.065134,-0.02606],"vet":[0.195312,0.101562,-0.179688,-0.007812],"multi":[0.311576,0.288741,-0.059487,0.013479]},"Self-play":{"n":128,"turns":[12.929688,12.648438,-0.671875,0.117188],"correct":[1.198792,1.222359,-0.007229,0.054874],"wrong":[0.000604,0.001853,-0.001187,0.003734],"neutral":[0.001813,0.009883,0.002747,0.013563],"vet":[0.0,0.0,0.0,0.0],"multi":[0.299094,0.282891,-0.046061,0.013257]}}},"cues":{"all":{"n":128,"baseline":0.264974,"candidate":0.510905,"delta":0.245931,"interval95":[0.196777,0.296712]},"bank":{"n":62,"baseline":0.27621,"candidate":0.640121,"delta":0.363911,"interval95":[0.290323,0.436492]},"extra":{"n":33,"baseline":0.324495,"candidate":0.594697,"delta":0.270202,"interval95":[0.184343,0.361111]},"outside":{"n":33,"baseline":0.184343,"candidate":0.184343,"delta":0.0,"interval95":[0.0,0.0]},"hard":{"n":128,"baseline":0.265625,"candidate":0.508789,"delta":0.243164,"interval95":[0.192708,0.295573]},"ordinary":{"n":128,"baseline":0.264323,"candidate":0.513021,"delta":0.248698,"interval95":[0.198242,0.300456]}},"human":{"baseline":0.036462,"candidate":0.237714,"delta":0.201252,"interval95":[0.147497,0.257066]},"english":{"cc":{"n":160,"values":{"astra":0.648958,"bge-guarded":0.465625,"bge-small":0.421875,"combined":0.665625,"gemini2":0.602083,"gemma2":0.58125,"qwen":0.495833,"qwenLM":0.454167,"sol":0.6625,"terra":0.601042}},"cc1":{"n":64,"values":{"astra":0.59375,"bge-guarded":0.4375,"bge-small":0.40625,"combined":0.671875,"gemini2":0.59375,"gemma2":0.546875,"qwen":0.484375,"qwenLM":0.40625,"sol":0.625,"terra":0.59375}},"cc2":{"n":64,"values":{"astra":0.695312,"bge-guarded":0.476562,"bge-small":0.414062,"combined":0.710938,"gemini2":0.640625,"gemma2":0.625,"qwen":0.515625,"qwenLM":0.484375,"sol":0.703125,"terra":0.617188}},"cc3":{"n":32,"values":{"astra":0.666667,"bge-guarded":0.5,"bge-small":0.46875,"combined":0.5625,"gemini2":0.541667,"gemma2":0.5625,"qwen":0.479167,"qwenLM":0.489583,"sol":0.65625,"terra":0.583333}},"outside":{"n":32,"values":{"astra":0.677083,"bge-guarded":0.286458,"bge-small":0.333333,"gemini2":0.708333,"gemma2":0.567708,"qwen":0.505208,"qwenLM":0.473958,"sol":0.723958,"terra":0.770833}},"strategy":{"n":80,"values":{"astra":0.8375,"bge-guarded":0.620833,"bge-small":0.6125,"combined":0.7625,"gemini2":0.75,"gemma2":0.7375,"qwen":0.658333,"qwenLM":0.579167,"sol":0.808333,"terra":0.770833}},"fresh":{"n":56,"values":{"combined":0.761905,"astra":0.809524,"sol":0.791667,"terra":0.75}}},"openings":{"combinedProxy":{"astra":2.078125,"bge":1.578125,"four":2.234375,"sol":2.21875,"terra":1.5},"qwen":{"astra":1.625,"bge":1.515625,"four":2.1875,"sol":1.515625,"terra":1.21875},"local":{"astra":1.5625,"bge":2.296875,"four":2.375,"sol":1.625,"terra":1.34375},"qwenLM":{"astra":1.609375,"bge":1.140625,"four":1.6875,"sol":1.5625,"terra":1.28125},"gemma2":{"astra":1.734375,"bge":1.609375,"four":2.34375,"sol":1.875,"terra":1.453125}},"peers":{"astra":[1.929688,2.289062],"sol":[1.929688,2.34375],"terra":[2.0625,1.46875]}};
+const get=id=>document.getElementById(id);
+const pct=x=>(x*100).toFixed(1)+"%";
+const decimal=x=>x.toFixed(2);
+const pp=x=>(x*100).toFixed(1);
+const names={astra:"Astra",sol:"Sol",terra:"Terra",combined:"Combined + SWOW",four:"Four",bge:"BGE-small",gemma2:"EmbeddingGemma 2",gemini2:"Gemini Embedding 2","bge-guarded":"BGE + concepts","bge-small":"BGE-small"};
+function rows(id,values,max,format,first=false){
+ get(id).replaceChildren(...values.map(([key,a,b],idx)=>{
+  const row=document.createElement("div");
+  const pair=b!==undefined;
+  const kind=["combined","four"].includes(key)?"control":["astra","sol","terra"].includes(key)?"":"plain";
+  row.className="row"+(pair?"":" single")+(first&&idx===0?" first":"");
+  const label=document.createElement("span");
+  label.className="label"; label.textContent=names[key]||key;
+  const bar=document.createElement("div"); bar.className="bar"; bar.setAttribute("aria-hidden","true");
+  const value=document.createElement("div");value.className="val";
+  for(const n of pair?[a,b]:[a]){
+    const rect=document.createElement("i");rect.style.width=n/max*100+"%";if(!pair)rect.className=kind;bar.append(rect);
+    const v=document.createElement("span");v.textContent=format(n);value.append(v);
+    if(pair&&value.children.length===1)value.append(" → ");
+  }
+  row.append(label,bar,value);return row;
+ }));
+}
+function games(){
+ const set=data.italian[get("depth").value],metric=get("metric").value;
+ const values=Object.entries(set).map(([k,v])=>[k,...v[metric].slice(0,2)]);
+ const rate=["vet","multi"].includes(metric),unit=rate?" percentage points":"";
+ const fmt=rate?pp:metric==="correct"||metric==="turns"?decimal:x=>x.toFixed(3);
+ const max={correct:1.6,vet:.6,multi:1,turns:22,wrong:.25,neutral:.32}[metric];
+ rows("games",values,Math.max(max,...values.flatMap(r=>r.slice(1))),rate?pct:fmt,true);
+ const g=set["New partners"],[a,b,lo,hi]=g[metric];
+ const sign=x=>(x>0?"+":"")+fmt(x);
+ get("gameNote").textContent="New partners · Mean of Italian SBERT and DistilUSE on "+g.n+" paired boards. Change "+sign(b-a)+unit+" (95% interval "+sign(lo)+" to "+sign(hi)+").";
+ get("gameDetails").textContent="Each row compares the same boards. Transfer guessers pick through the clue number or first miss. Self-play allows passing. A Vet loss ends a game immediately, so shorter games can mean more losses. "+(set.LaBSE?"Qwen3 and LaBSE use 160 boards each. ":"")+"The intervals resample paired boards. They describe these partners only.";
+}
+function english(){
+ const key=get("sample").value,v=data.english[key].values;
+ rows("eng",["combined","astra","sol","terra","gemini2","gemma2","bge-guarded","bge-small"].filter(k=>k in v).map(k=>[k,v[k]]),1,pct);
+ get("engNote").textContent=key==="outside"?"No packed score exists for these 32 clues.":key==="fresh"?"Astra gained 4.8 percentage points over Combined. The 95% interval runs from −0.6 to +10.1.":"Share of intended cards recovered within the clue number. Each human clue counts equally.";
+}
+function opening(){
+ const judge=get("judge").value,peers=judge==="peers";
+ const values=peers?Object.entries(data.peers).map(([k,v])=>[k,...v]):["four","astra","sol","terra","bge"].map(k=>[k,data.openings[judge][k]]);
+ rows("openings",values,Math.max(3,...values.flatMap(r=>r.slice(1))),decimal);
+ get("ownerNote").textContent=peers?"Correct cards per opening. The same two other GPTs guess each pair of clues, so Four’s score differs by row.":"Correct cards per opening. "+(judge==="combinedProxy"?"The proxy uses EmbeddingGemma 2 for 12 of 279 public questions outside the table.":"The selected guesser interprets every author’s clue.");
+}
+rows("guesses",[["all","All 128"],["bank","First 10k"],["extra","Next 20k"],["outside","Outside 30k"]].map(([k,label])=>[label,data.cues[k].baseline,data.cues[k].candidate]),1,pct,true);
+get("survey").textContent="For 62 Italian cues, the share of eligible human responses found in the first ten legal cards rose from "+pct(data.human.baseline)+" to "+pct(data.human.candidate)+". This included 2,064 responses from a separate study, averaged by cue. It measures word associations outside the game.";
+for(const [id,fn] of Object.entries({depth:games,metric:games,sample:english,judge:opening}))get(id).addEventListener("change",fn);
+games();english();opening();
+</script>
+</html>

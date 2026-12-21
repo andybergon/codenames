@@ -1,0 +1,1087 @@
+{
+  "candidate": "vetsure",
+  "selection": "e2c6de9ff95a495c896d55990b359cce02a2776f0c54c4ada3279a6b3d0b9683",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 20261221
+  },
+  "manifestHashes": {
+    "e5": "1372f5daba926de1eef4e130bdedc55aea2d33f79e371f097deaf5b37071e1d6",
+    "vetsure": "5426f8f143254b772f0e70c0bad606bfc39c084c66e913ce600a94769b7a92a0"
+  },
+  "paired": {
+    "itbert-10000": {
+      "first": 25001,
+      "boards": 320,
+      "metrics": {
+        "turns": {
+          "baseline": 11.8625,
+          "candidate": 11.24375,
+          "delta": -0.61875,
+          "interval95": [
+            -1.328125,
+            0.071875
+          ]
+        },
+        "correct": {
+          "baseline": 0.591149,
+          "candidate": 0.862979,
+          "delta": 0.271831,
+          "interval95": [
+            0.243293,
+            0.301584
+          ]
+        },
+        "wrong": {
+          "baseline": 0.299526,
+          "candidate": 0.199555,
+          "delta": -0.099971,
+          "interval95": [
+            -0.118072,
+            -0.082138
+          ]
+        },
+        "neutral": {
+          "baseline": 0.285037,
+          "candidate": 0.249861,
+          "delta": -0.035176,
+          "interval95": [
+            -0.04893,
+            -0.021363
+          ]
+        },
+        "vet": {
+          "baseline": 0.64375,
+          "candidate": 0.4875,
+          "delta": -0.15625,
+          "interval95": [
+            -0.225,
+            -0.084375
+          ]
+        },
+        "multi": {
+          "baseline": 0.45785,
+          "candidate": 0.476932,
+          "delta": 0.019081,
+          "interval95": [
+            -0.008793,
+            0.045709
+          ]
+        },
+        "forced": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "baseline": {
+        "turns": 3796,
+        "correct": 2244,
+        "wrong": 1137,
+        "neutral": 1082,
+        "vet": 206,
+        "multi": 1738,
+        "forced": 0
+      },
+      "candidate": {
+        "turns": 3598,
+        "correct": 3105,
+        "wrong": 718,
+        "neutral": 899,
+        "vet": 156,
+        "multi": 1716,
+        "forced": 0
+      }
+    },
+    "use-10000": {
+      "first": 25001,
+      "boards": 320,
+      "metrics": {
+        "turns": {
+          "baseline": 11.7625,
+          "candidate": 11.340625,
+          "delta": -0.421875,
+          "interval95": [
+            -1.04375,
+            0.171875
+          ]
+        },
+        "correct": {
+          "baseline": 0.706961,
+          "candidate": 0.954257,
+          "delta": 0.247297,
+          "interval95": [
+            0.217846,
+            0.277506
+          ]
+        },
+        "wrong": {
+          "baseline": 0.24017,
+          "candidate": 0.16561,
+          "delta": -0.07456,
+          "interval95": [
+            -0.092006,
+            -0.056624
+          ]
+        },
+        "neutral": {
+          "baseline": 0.274176,
+          "candidate": 0.219895,
+          "delta": -0.054281,
+          "interval95": [
+            -0.067803,
+            -0.04109
+          ]
+        },
+        "vet": {
+          "baseline": 0.565625,
+          "candidate": 0.359375,
+          "delta": -0.20625,
+          "interval95": [
+            -0.275,
+            -0.1375
+          ]
+        },
+        "multi": {
+          "baseline": 0.453773,
+          "candidate": 0.462937,
+          "delta": 0.009165,
+          "interval95": [
+            -0.015085,
+            0.033556
+          ]
+        },
+        "forced": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "baseline": {
+        "turns": 3764,
+        "correct": 2661,
+        "wrong": 904,
+        "neutral": 1032,
+        "vet": 181,
+        "multi": 1708,
+        "forced": 0
+      },
+      "candidate": {
+        "turns": 3629,
+        "correct": 3463,
+        "wrong": 601,
+        "neutral": 798,
+        "vet": 115,
+        "multi": 1680,
+        "forced": 0
+      }
+    },
+    "bge3-10000": {
+      "first": 25001,
+      "boards": 320,
+      "metrics": {
+        "turns": {
+          "baseline": 11.6125,
+          "candidate": 10.9625,
+          "delta": -0.65,
+          "interval95": [
+            -1.06875,
+            -0.24375
+          ]
+        },
+        "correct": {
+          "baseline": 1.12352,
+          "candidate": 1.20667,
+          "delta": 0.083151,
+          "interval95": [
+            0.060551,
+            0.106128
+          ]
+        },
+        "wrong": {
+          "baseline": 0.08127,
+          "candidate": 0.085804,
+          "delta": 0.004534,
+          "interval95": [
+            -0.00659,
+            0.015557
+          ]
+        },
+        "neutral": {
+          "baseline": 0.14774,
+          "candidate": 0.117161,
+          "delta": -0.030579,
+          "interval95": [
+            -0.04428,
+            -0.016609
+          ]
+        },
+        "vet": {
+          "baseline": 0.159375,
+          "candidate": 0.103125,
+          "delta": -0.05625,
+          "interval95": [
+            -0.10625,
+            -0.00625
+          ]
+        },
+        "multi": {
+          "baseline": 0.414155,
+          "candidate": 0.456956,
+          "delta": 0.042801,
+          "interval95": [
+            0.020201,
+            0.064978
+          ]
+        },
+        "forced": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "baseline": {
+        "turns": 3716,
+        "correct": 4175,
+        "wrong": 302,
+        "neutral": 549,
+        "vet": 51,
+        "multi": 1539,
+        "forced": 0
+      },
+      "candidate": {
+        "turns": 3508,
+        "correct": 4233,
+        "wrong": 301,
+        "neutral": 411,
+        "vet": 33,
+        "multi": 1603,
+        "forced": 0
+      }
+    },
+    "same-10000": {
+      "first": 25001,
+      "boards": 320,
+      "metrics": {
+        "turns": {
+          "baseline": 11.871875,
+          "candidate": 11.375,
+          "delta": -0.496875,
+          "interval95": [
+            -0.703125,
+            -0.290547
+          ]
+        },
+        "correct": {
+          "baseline": 1.310082,
+          "candidate": 1.362363,
+          "delta": 0.052281,
+          "interval95": [
+            0.031058,
+            0.073542
+          ]
+        },
+        "wrong": {
+          "baseline": 0.001053,
+          "candidate": 0.000824,
+          "delta": -0.000229,
+          "interval95": [
+            -0.001324,
+            0.000868
+          ]
+        },
+        "neutral": {
+          "baseline": 0.00079,
+          "candidate": 0.009066,
+          "delta": 0.008276,
+          "interval95": [
+            0.005241,
+            0.01155
+          ]
+        },
+        "vet": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        },
+        "multi": {
+          "baseline": 0.402474,
+          "candidate": 0.439011,
+          "delta": 0.036537,
+          "interval95": [
+            0.017689,
+            0.055455
+          ]
+        },
+        "forced": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "baseline": {
+        "turns": 3799,
+        "correct": 4977,
+        "wrong": 4,
+        "neutral": 3,
+        "vet": 0,
+        "multi": 1529,
+        "forced": 0
+      },
+      "candidate": {
+        "turns": 3640,
+        "correct": 4959,
+        "wrong": 3,
+        "neutral": 33,
+        "vet": 0,
+        "multi": 1598,
+        "forced": 0
+      }
+    },
+    "qwen-10000": {
+      "first": 25001,
+      "boards": 160,
+      "metrics": {
+        "turns": {
+          "baseline": 11.91875,
+          "candidate": 10.90625,
+          "delta": -1.0125,
+          "interval95": [
+            -1.8,
+            -0.1875
+          ]
+        },
+        "correct": {
+          "baseline": 0.873099,
+          "candidate": 1.12149,
+          "delta": 0.248391,
+          "interval95": [
+            0.211619,
+            0.284889
+          ]
+        },
+        "wrong": {
+          "baseline": 0.1699,
+          "candidate": 0.112321,
+          "delta": -0.057579,
+          "interval95": [
+            -0.078183,
+            -0.036971
+          ]
+        },
+        "neutral": {
+          "baseline": 0.227583,
+          "candidate": 0.142693,
+          "delta": -0.084889,
+          "interval95": [
+            -0.104428,
+            -0.065266
+          ]
+        },
+        "vet": {
+          "baseline": 0.33125,
+          "candidate": 0.19375,
+          "delta": -0.1375,
+          "interval95": [
+            -0.225,
+            -0.05
+          ]
+        },
+        "multi": {
+          "baseline": 0.422129,
+          "candidate": 0.446991,
+          "delta": 0.024862,
+          "interval95": [
+            -0.00759,
+            0.057691
+          ]
+        },
+        "forced": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "baseline": {
+        "turns": 1907,
+        "correct": 1665,
+        "wrong": 324,
+        "neutral": 434,
+        "vet": 53,
+        "multi": 805,
+        "forced": 0
+      },
+      "candidate": {
+        "turns": 1745,
+        "correct": 1957,
+        "wrong": 196,
+        "neutral": 249,
+        "vet": 31,
+        "multi": 780,
+        "forced": 0
+      }
+    },
+    "labse-10000": {
+      "first": 25001,
+      "boards": 160,
+      "metrics": {
+        "turns": {
+          "baseline": 11.0375,
+          "candidate": 10.9625,
+          "delta": -0.075,
+          "interval95": [
+            -0.88125,
+            0.75
+          ]
+        },
+        "correct": {
+          "baseline": 0.880521,
+          "candidate": 1.125998,
+          "delta": 0.245477,
+          "interval95": [
+            0.205957,
+            0.285066
+          ]
+        },
+        "wrong": {
+          "baseline": 0.1812,
+          "candidate": 0.119156,
+          "delta": -0.062044,
+          "interval95": [
+            -0.083781,
+            -0.040127
+          ]
+        },
+        "neutral": {
+          "baseline": 0.210079,
+          "candidate": 0.143672,
+          "delta": -0.066408,
+          "interval95": [
+            -0.086817,
+            -0.046076
+          ]
+        },
+        "vet": {
+          "baseline": 0.45,
+          "candidate": 0.1875,
+          "delta": -0.2625,
+          "interval95": [
+            -0.35625,
+            -0.16875
+          ]
+        },
+        "multi": {
+          "baseline": 0.447905,
+          "candidate": 0.465222,
+          "delta": 0.017317,
+          "interval95": [
+            -0.01845,
+            0.053145
+          ]
+        },
+        "forced": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "baseline": {
+        "turns": 1766,
+        "correct": 1555,
+        "wrong": 320,
+        "neutral": 371,
+        "vet": 72,
+        "multi": 791,
+        "forced": 0
+      },
+      "candidate": {
+        "turns": 1754,
+        "correct": 1975,
+        "wrong": 209,
+        "neutral": 252,
+        "vet": 30,
+        "multi": 816,
+        "forced": 0
+      }
+    },
+    "bge3-3000": {
+      "first": 25001,
+      "boards": 128,
+      "metrics": {
+        "turns": {
+          "baseline": 12.6875,
+          "candidate": 12.90625,
+          "delta": 0.21875,
+          "interval95": [
+            -0.53125,
+            1.007812
+          ]
+        },
+        "correct": {
+          "baseline": 1.009852,
+          "candidate": 1.056901,
+          "delta": 0.047049,
+          "interval95": [
+            0.015955,
+            0.07849
+          ]
+        },
+        "wrong": {
+          "baseline": 0.075739,
+          "candidate": 0.075666,
+          "delta": -7.3e-05,
+          "interval95": [
+            -0.016635,
+            0.016578
+          ]
+        },
+        "neutral": {
+          "baseline": 0.162562,
+          "candidate": 0.116828,
+          "delta": -0.045733,
+          "interval95": [
+            -0.065134,
+            -0.02606
+          ]
+        },
+        "vet": {
+          "baseline": 0.195312,
+          "candidate": 0.101562,
+          "delta": -0.09375,
+          "interval95": [
+            -0.179688,
+            -0.007812
+          ]
+        },
+        "multi": {
+          "baseline": 0.311576,
+          "candidate": 0.288741,
+          "delta": -0.022835,
+          "interval95": [
+            -0.059487,
+            0.013479
+          ]
+        },
+        "forced": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "baseline": {
+        "turns": 1624,
+        "correct": 1640,
+        "wrong": 123,
+        "neutral": 264,
+        "vet": 25,
+        "multi": 506,
+        "forced": 0
+      },
+      "candidate": {
+        "turns": 1652,
+        "correct": 1746,
+        "wrong": 125,
+        "neutral": 193,
+        "vet": 13,
+        "multi": 477,
+        "forced": 0
+      }
+    },
+    "same-3000": {
+      "first": 25001,
+      "boards": 128,
+      "metrics": {
+        "turns": {
+          "baseline": 12.929688,
+          "candidate": 12.648438,
+          "delta": -0.28125,
+          "interval95": [
+            -0.671875,
+            0.117188
+          ]
+        },
+        "correct": {
+          "baseline": 1.198792,
+          "candidate": 1.222359,
+          "delta": 0.023568,
+          "interval95": [
+            -0.007229,
+            0.054874
+          ]
+        },
+        "wrong": {
+          "baseline": 0.000604,
+          "candidate": 0.001853,
+          "delta": 0.001249,
+          "interval95": [
+            -0.001187,
+            0.003734
+          ]
+        },
+        "neutral": {
+          "baseline": 0.001813,
+          "candidate": 0.009883,
+          "delta": 0.00807,
+          "interval95": [
+            0.002747,
+            0.013563
+          ]
+        },
+        "vet": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        },
+        "multi": {
+          "baseline": 0.299094,
+          "candidate": 0.282891,
+          "delta": -0.016203,
+          "interval95": [
+            -0.046061,
+            0.013257
+          ]
+        },
+        "forced": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "baseline": {
+        "turns": 1655,
+        "correct": 1984,
+        "wrong": 1,
+        "neutral": 3,
+        "vet": 0,
+        "multi": 495,
+        "forced": 0
+      },
+      "candidate": {
+        "turns": 1619,
+        "correct": 1979,
+        "wrong": 3,
+        "neutral": 16,
+        "vet": 0,
+        "multi": 458,
+        "forced": 0
+      }
+    },
+    "itbert-3000": {
+      "first": 25001,
+      "boards": 128,
+      "metrics": {
+        "turns": {
+          "baseline": 12.023438,
+          "candidate": 11.960938,
+          "delta": -0.0625,
+          "interval95": [
+            -1.304688,
+            1.179688
+          ]
+        },
+        "correct": {
+          "baseline": 0.578298,
+          "candidate": 0.794905,
+          "delta": 0.216608,
+          "interval95": [
+            0.179569,
+            0.25582
+          ]
+        },
+        "wrong": {
+          "baseline": 0.272255,
+          "candidate": 0.193338,
+          "delta": -0.078917,
+          "interval95": [
+            -0.104712,
+            -0.052618
+          ]
+        },
+        "neutral": {
+          "baseline": 0.268356,
+          "candidate": 0.21228,
+          "delta": -0.056077,
+          "interval95": [
+            -0.076116,
+            -0.037099
+          ]
+        },
+        "vet": {
+          "baseline": 0.664062,
+          "candidate": 0.53125,
+          "delta": -0.132812,
+          "interval95": [
+            -0.242188,
+            -0.015625
+          ]
+        },
+        "multi": {
+          "baseline": 0.339181,
+          "candidate": 0.308948,
+          "delta": -0.030233,
+          "interval95": [
+            -0.069818,
+            0.009436
+          ]
+        },
+        "forced": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "baseline": {
+        "turns": 1539,
+        "correct": 890,
+        "wrong": 419,
+        "neutral": 413,
+        "vet": 85,
+        "multi": 522,
+        "forced": 0
+      },
+      "candidate": {
+        "turns": 1531,
+        "correct": 1217,
+        "wrong": 296,
+        "neutral": 325,
+        "vet": 68,
+        "multi": 473,
+        "forced": 0
+      }
+    },
+    "use-3000": {
+      "first": 25001,
+      "boards": 128,
+      "metrics": {
+        "turns": {
+          "baseline": 12.414062,
+          "candidate": 12.648438,
+          "delta": 0.234375,
+          "interval95": [
+            -0.757812,
+            1.203125
+          ]
+        },
+        "correct": {
+          "baseline": 0.632473,
+          "candidate": 0.872143,
+          "delta": 0.23967,
+          "interval95": [
+            0.202755,
+            0.277705
+          ]
+        },
+        "wrong": {
+          "baseline": 0.235368,
+          "candidate": 0.154416,
+          "delta": -0.080952,
+          "interval95": [
+            -0.105504,
+            -0.056631
+          ]
+        },
+        "neutral": {
+          "baseline": 0.266205,
+          "candidate": 0.190859,
+          "delta": -0.075347,
+          "interval95": [
+            -0.093705,
+            -0.056469
+          ]
+        },
+        "vet": {
+          "baseline": 0.648438,
+          "candidate": 0.304688,
+          "delta": -0.34375,
+          "interval95": [
+            -0.4375,
+            -0.25
+          ]
+        },
+        "multi": {
+          "baseline": 0.324733,
+          "candidate": 0.300803,
+          "delta": -0.02393,
+          "interval95": [
+            -0.058775,
+            0.012801
+          ]
+        },
+        "forced": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "baseline": {
+        "turns": 1589,
+        "correct": 1005,
+        "wrong": 374,
+        "neutral": 423,
+        "vet": 83,
+        "multi": 516,
+        "forced": 0
+      },
+      "candidate": {
+        "turns": 1619,
+        "correct": 1412,
+        "wrong": 250,
+        "neutral": 309,
+        "vet": 39,
+        "multi": 487,
+        "forced": 0
+      }
+    }
+  },
+  "primaryListeners": [
+    "itbert",
+    "use"
+  ],
+  "mean": {
+    "3000": {
+      "boards": 128,
+      "partners": 2,
+      "metrics": {
+        "turns": {
+          "baseline": 12.21875,
+          "candidate": 12.304688,
+          "delta": 0.085938,
+          "interval95": [
+            -0.75,
+            0.925781
+          ]
+        },
+        "correct": {
+          "baseline": 0.605385,
+          "candidate": 0.833524,
+          "delta": 0.228139,
+          "interval95": [
+            0.199537,
+            0.257787
+          ]
+        },
+        "wrong": {
+          "baseline": 0.253811,
+          "candidate": 0.173877,
+          "delta": -0.079934,
+          "interval95": [
+            -0.096492,
+            -0.062493
+          ]
+        },
+        "neutral": {
+          "baseline": 0.267281,
+          "candidate": 0.201569,
+          "delta": -0.065712,
+          "interval95": [
+            -0.080001,
+            -0.051552
+          ]
+        },
+        "vet": {
+          "baseline": 0.65625,
+          "candidate": 0.417969,
+          "delta": -0.238281,
+          "interval95": [
+            -0.316406,
+            -0.15625
+          ]
+        },
+        "multi": {
+          "baseline": 0.331957,
+          "candidate": 0.304876,
+          "delta": -0.027081,
+          "interval95": [
+            -0.058819,
+            0.006456
+          ]
+        },
+        "forced": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "10000": {
+      "boards": 320,
+      "partners": 2,
+      "metrics": {
+        "turns": {
+          "baseline": 11.8125,
+          "candidate": 11.292188,
+          "delta": -0.520312,
+          "interval95": [
+            -1.015625,
+            -0.0375
+          ]
+        },
+        "correct": {
+          "baseline": 0.649055,
+          "candidate": 0.908618,
+          "delta": 0.259564,
+          "interval95": [
+            0.237614,
+            0.282688
+          ]
+        },
+        "wrong": {
+          "baseline": 0.269848,
+          "candidate": 0.182583,
+          "delta": -0.087265,
+          "interval95": [
+            -0.100672,
+            -0.073919
+          ]
+        },
+        "neutral": {
+          "baseline": 0.279607,
+          "candidate": 0.234878,
+          "delta": -0.044728,
+          "interval95": [
+            -0.054502,
+            -0.034992
+          ]
+        },
+        "vet": {
+          "baseline": 0.604688,
+          "candidate": 0.423438,
+          "delta": -0.18125,
+          "interval95": [
+            -0.229688,
+            -0.13125
+          ]
+        },
+        "multi": {
+          "baseline": 0.455811,
+          "candidate": 0.469935,
+          "delta": 0.014123,
+          "interval95": [
+            -0.006471,
+            0.034275
+          ]
+        },
+        "forced": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "duel": {
+    "bge3": {
+      "boards": 160,
+      "games": 320,
+      "wins": 188,
+      "winRate": 0.5875,
+      "interval95": [
+        0.534375,
+        0.640625
+      ],
+      "winsAsBlue": 91,
+      "winsAsRed": 97,
+      "wonOnVet": 15,
+      "lostOnVet": 15,
+      "wonOnCards": 173,
+      "lostOnCards": 117
+    },
+    "itbert": {
+      "boards": 160,
+      "games": 320,
+      "wins": 209,
+      "winRate": 0.653125,
+      "interval95": [
+        0.603125,
+        0.7
+      ],
+      "winsAsBlue": 102,
+      "winsAsRed": 107,
+      "wonOnVet": 103,
+      "lostOnVet": 82,
+      "wonOnCards": 106,
+      "lostOnCards": 29
+    },
+    "use": {
+      "boards": 160,
+      "games": 320,
+      "wins": 220,
+      "winRate": 0.6875,
+      "interval95": [
+        0.6375,
+        0.7375
+      ],
+      "winsAsBlue": 113,
+      "winsAsRed": 107,
+      "wonOnVet": 91,
+      "lostOnVet": 48,
+      "wonOnCards": 129,
+      "lostOnCards": 52
+    }
+  },
+  "gates": {
+    "primary": true,
+    "vet": true,
+    "bge3": true,
+    "bge3Vet": true,
+    "self": true,
+    "guesser": true
+  },
+  "accepted": true
+}

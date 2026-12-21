@@ -85,10 +85,11 @@ export const CANDIDATE_OPTIONS = Object.freeze([
   { count: 100_000, humanClueCoverage: 0.9627, indexBytes: 52_791_589 },
 ]);
 
+const ITALIAN_ASSOCIATION_BYTES = 2_696_204;
 export const ITALIAN_CANDIDATE_OPTIONS = Object.freeze(
   [
-    { count: 3_000, indexBytes: 1_587_237 },
-    { count: 10_000, indexBytes: 5_299_485 },
+    { count: 3_000, indexBytes: 1_587_237 + ITALIAN_ASSOCIATION_BYTES },
+    { count: 10_000, indexBytes: 5_299_485 + ITALIAN_ASSOCIATION_BYTES },
   ],
 );
 

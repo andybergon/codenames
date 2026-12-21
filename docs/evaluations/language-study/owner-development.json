@@ -1,0 +1,4953 @@
+{
+  "method": "Selection data only. Counts for intermediate positions and Vet losses. Other game statistics except turns are per-turn ratios. The 300-board comparison shares 135 board seeds with the position screen. It is not a new held-out result.",
+  "plan": "a403a3941ccd7aca7897ad6176cd3af5017c238a695d5153272a5ea5e5d3ccb8",
+  "openings": {
+    "backedanchor": {
+      "bge3": {
+        "correct": 1.58125,
+        "exact": 0.74375,
+        "wrong": 0.11875,
+        "neutral": 0.125,
+        "vet": 0.0125,
+        "recall": 0.78177,
+        "first": 0.94375,
+        "multi": 0.8625,
+        "number": 1.90625
+      },
+      "qwen": {
+        "correct": 1.4625,
+        "exact": 0.69375,
+        "wrong": 0.16875,
+        "neutral": 0.13125,
+        "vet": 0.00625,
+        "recall": 0.75156,
+        "first": 0.875,
+        "multi": 0.8625,
+        "number": 1.90625
+      },
+      "labse": {
+        "correct": 1.575,
+        "exact": 0.73125,
+        "wrong": 0.1375,
+        "neutral": 0.1125,
+        "vet": 0.01875,
+        "recall": 0.78854,
+        "first": 0.95,
+        "multi": 0.8625,
+        "number": 1.90625
+      }
+    },
+    "backedbalanced": {
+      "bge3": {
+        "correct": 1.61875,
+        "exact": 0.7375,
+        "wrong": 0.10625,
+        "neutral": 0.1375,
+        "vet": 0.01875,
+        "recall": 0.77552,
+        "first": 0.93125,
+        "multi": 0.9125,
+        "number": 1.96875
+      },
+      "qwen": {
+        "correct": 1.5375,
+        "exact": 0.6875,
+        "wrong": 0.175,
+        "neutral": 0.125,
+        "vet": 0.0125,
+        "recall": 0.74427,
+        "first": 0.9,
+        "multi": 0.9125,
+        "number": 1.96875
+      },
+      "labse": {
+        "correct": 1.59375,
+        "exact": 0.70625,
+        "wrong": 0.13125,
+        "neutral": 0.1375,
+        "vet": 0.025,
+        "recall": 0.78437,
+        "first": 0.94375,
+        "multi": 0.9125,
+        "number": 1.96875
+      }
+    },
+    "backedboth": {
+      "bge3": {
+        "correct": 1.59375,
+        "exact": 0.7625,
+        "wrong": 0.1,
+        "neutral": 0.125,
+        "vet": 0.0125,
+        "recall": 0.77708,
+        "first": 0.9375,
+        "multi": 0.8625,
+        "number": 1.89375
+      },
+      "qwen": {
+        "correct": 1.46875,
+        "exact": 0.69375,
+        "wrong": 0.175,
+        "neutral": 0.11875,
+        "vet": 0.0125,
+        "recall": 0.75313,
+        "first": 0.8875,
+        "multi": 0.8625,
+        "number": 1.89375
+      },
+      "labse": {
+        "correct": 1.575,
+        "exact": 0.7375,
+        "wrong": 0.1375,
+        "neutral": 0.1125,
+        "vet": 0.0125,
+        "recall": 0.80417,
+        "first": 0.95625,
+        "multi": 0.8625,
+        "number": 1.89375
+      }
+    },
+    "backedbrisk": {
+      "bge3": {
+        "correct": 1.525,
+        "exact": 0.7125,
+        "wrong": 0.125,
+        "neutral": 0.1375,
+        "vet": 0.025,
+        "recall": 0.74271,
+        "first": 0.89375,
+        "multi": 0.8875,
+        "number": 1.91875
+      },
+      "qwen": {
+        "correct": 1.41875,
+        "exact": 0.63125,
+        "wrong": 0.20625,
+        "neutral": 0.14375,
+        "vet": 0.01875,
+        "recall": 0.70937,
+        "first": 0.86875,
+        "multi": 0.8875,
+        "number": 1.91875
+      },
+      "labse": {
+        "correct": 1.6,
+        "exact": 0.73125,
+        "wrong": 0.125,
+        "neutral": 0.13125,
+        "vet": 0.0125,
+        "recall": 0.79167,
+        "first": 0.9625,
+        "multi": 0.8875,
+        "number": 1.91875
+      }
+    },
+    "backedbroad": {
+      "bge3": {
+        "correct": 1.59375,
+        "exact": 0.75,
+        "wrong": 0.11875,
+        "neutral": 0.11875,
+        "vet": 0.0125,
+        "recall": 0.78177,
+        "first": 0.94375,
+        "multi": 0.86875,
+        "number": 1.9125
+      },
+      "qwen": {
+        "correct": 1.46875,
+        "exact": 0.69375,
+        "wrong": 0.16875,
+        "neutral": 0.13125,
+        "vet": 0.00625,
+        "recall": 0.75156,
+        "first": 0.875,
+        "multi": 0.86875,
+        "number": 1.9125
+      },
+      "labse": {
+        "correct": 1.575,
+        "exact": 0.725,
+        "wrong": 0.1375,
+        "neutral": 0.11875,
+        "vet": 0.01875,
+        "recall": 0.78854,
+        "first": 0.95,
+        "multi": 0.86875,
+        "number": 1.9125
+      }
+    },
+    "backedlean": {
+      "bge3": {
+        "correct": 1.5625,
+        "exact": 0.7875,
+        "wrong": 0.06875,
+        "neutral": 0.11875,
+        "vet": 0.025,
+        "recall": 0.81979,
+        "first": 0.95625,
+        "multi": 0.80625,
+        "number": 1.81875
+      },
+      "qwen": {
+        "correct": 1.45,
+        "exact": 0.725,
+        "wrong": 0.14375,
+        "neutral": 0.11875,
+        "vet": 0.0125,
+        "recall": 0.77604,
+        "first": 0.9,
+        "multi": 0.80625,
+        "number": 1.81875
+      },
+      "labse": {
+        "correct": 1.525,
+        "exact": 0.75625,
+        "wrong": 0.09375,
+        "neutral": 0.1375,
+        "vet": 0.0125,
+        "recall": 0.81146,
+        "first": 0.95625,
+        "multi": 0.80625,
+        "number": 1.81875
+      }
+    },
+    "backedliteral": {
+      "bge3": {
+        "correct": 1.6,
+        "exact": 0.725,
+        "wrong": 0.1125,
+        "neutral": 0.14375,
+        "vet": 0.01875,
+        "recall": 0.75885,
+        "first": 0.9375,
+        "multi": 0.90625,
+        "number": 1.95
+      },
+      "qwen": {
+        "correct": 1.43125,
+        "exact": 0.64375,
+        "wrong": 0.19375,
+        "neutral": 0.1625,
+        "vet": 0.0,
+        "recall": 0.71615,
+        "first": 0.8625,
+        "multi": 0.90625,
+        "number": 1.95
+      },
+      "labse": {
+        "correct": 1.56875,
+        "exact": 0.7,
+        "wrong": 0.1375,
+        "neutral": 0.15,
+        "vet": 0.0125,
+        "recall": 0.77396,
+        "first": 0.9375,
+        "multi": 0.90625,
+        "number": 1.95
+      }
+    },
+    "backednarrow": {
+      "bge3": {
+        "correct": 1.525,
+        "exact": 0.75,
+        "wrong": 0.1,
+        "neutral": 0.13125,
+        "vet": 0.01875,
+        "recall": 0.78542,
+        "first": 0.9375,
+        "multi": 0.825,
+        "number": 1.8375
+      },
+      "qwen": {
+        "correct": 1.45,
+        "exact": 0.7125,
+        "wrong": 0.15,
+        "neutral": 0.125,
+        "vet": 0.0125,
+        "recall": 0.76354,
+        "first": 0.89375,
+        "multi": 0.825,
+        "number": 1.8375
+      },
+      "labse": {
+        "correct": 1.5375,
+        "exact": 0.74375,
+        "wrong": 0.10625,
+        "neutral": 0.125,
+        "vet": 0.025,
+        "recall": 0.80521,
+        "first": 0.9625,
+        "multi": 0.825,
+        "number": 1.8375
+      }
+    },
+    "backedquick": {
+      "bge3": {
+        "correct": 1.5,
+        "exact": 0.55,
+        "wrong": 0.2,
+        "neutral": 0.225,
+        "vet": 0.025,
+        "recall": 0.68177,
+        "first": 0.8625,
+        "multi": 0.99375,
+        "number": 2.11875
+      },
+      "qwen": {
+        "correct": 1.44375,
+        "exact": 0.55,
+        "wrong": 0.25,
+        "neutral": 0.175,
+        "vet": 0.025,
+        "recall": 0.67552,
+        "first": 0.81875,
+        "multi": 0.99375,
+        "number": 2.11875
+      },
+      "labse": {
+        "correct": 1.5625,
+        "exact": 0.61875,
+        "wrong": 0.14375,
+        "neutral": 0.21875,
+        "vet": 0.01875,
+        "recall": 0.73438,
+        "first": 0.86875,
+        "multi": 0.99375,
+        "number": 2.11875
+      }
+    },
+    "backedquiet": {
+      "bge3": {
+        "correct": 1.5625,
+        "exact": 0.76875,
+        "wrong": 0.0875,
+        "neutral": 0.11875,
+        "vet": 0.025,
+        "recall": 0.78385,
+        "first": 0.95625,
+        "multi": 0.80625,
+        "number": 1.85
+      },
+      "qwen": {
+        "correct": 1.4125,
+        "exact": 0.69375,
+        "wrong": 0.1625,
+        "neutral": 0.14375,
+        "vet": 0.0,
+        "recall": 0.75365,
+        "first": 0.8875,
+        "multi": 0.80625,
+        "number": 1.85
+      },
+      "labse": {
+        "correct": 1.51875,
+        "exact": 0.7375,
+        "wrong": 0.10625,
+        "neutral": 0.15,
+        "vet": 0.00625,
+        "recall": 0.82083,
+        "first": 0.94375,
+        "multi": 0.80625,
+        "number": 1.85
+      }
+    },
+    "backedsafer": {
+      "bge3": {
+        "correct": 1.54375,
+        "exact": 0.7875,
+        "wrong": 0.08125,
+        "neutral": 0.1125,
+        "vet": 0.01875,
+        "recall": 0.80833,
+        "first": 0.95625,
+        "multi": 0.775,
+        "number": 1.8
+      },
+      "qwen": {
+        "correct": 1.46875,
+        "exact": 0.7375,
+        "wrong": 0.1375,
+        "neutral": 0.11875,
+        "vet": 0.00625,
+        "recall": 0.78021,
+        "first": 0.925,
+        "multi": 0.775,
+        "number": 1.8
+      },
+      "labse": {
+        "correct": 1.53125,
+        "exact": 0.775,
+        "wrong": 0.13125,
+        "neutral": 0.09375,
+        "vet": 0.0,
+        "recall": 0.82812,
+        "first": 0.96875,
+        "multi": 0.775,
+        "number": 1.8
+      }
+    },
+    "backedstrict": {
+      "bge3": {
+        "correct": 1.45625,
+        "exact": 0.78125,
+        "wrong": 0.1,
+        "neutral": 0.10625,
+        "vet": 0.0125,
+        "recall": 0.82083,
+        "first": 0.9375,
+        "multi": 0.7125,
+        "number": 1.7375
+      },
+      "qwen": {
+        "correct": 1.39375,
+        "exact": 0.74375,
+        "wrong": 0.15,
+        "neutral": 0.1,
+        "vet": 0.00625,
+        "recall": 0.79271,
+        "first": 0.90625,
+        "multi": 0.7125,
+        "number": 1.7375
+      },
+      "labse": {
+        "correct": 1.5125,
+        "exact": 0.8125,
+        "wrong": 0.1,
+        "neutral": 0.0875,
+        "vet": 0.0,
+        "recall": 0.85,
+        "first": 0.975,
+        "multi": 0.7125,
+        "number": 1.7375
+      }
+    },
+    "backedswift": {
+      "bge3": {
+        "correct": 1.59375,
+        "exact": 0.68125,
+        "wrong": 0.1125,
+        "neutral": 0.18125,
+        "vet": 0.025,
+        "recall": 0.73177,
+        "first": 0.9125,
+        "multi": 0.95,
+        "number": 2.01875
+      },
+      "qwen": {
+        "correct": 1.475,
+        "exact": 0.61875,
+        "wrong": 0.2,
+        "neutral": 0.16875,
+        "vet": 0.0125,
+        "recall": 0.69427,
+        "first": 0.85625,
+        "multi": 0.95,
+        "number": 2.01875
+      },
+      "labse": {
+        "correct": 1.6125,
+        "exact": 0.6875,
+        "wrong": 0.1375,
+        "neutral": 0.1625,
+        "vet": 0.0125,
+        "recall": 0.75938,
+        "first": 0.93125,
+        "multi": 0.95,
+        "number": 2.01875
+      }
+    },
+    "backedtiny": {
+      "bge3": {
+        "correct": 1.35625,
+        "exact": 0.7875,
+        "wrong": 0.0875,
+        "neutral": 0.1125,
+        "vet": 0.0125,
+        "recall": 0.81563,
+        "first": 0.91875,
+        "multi": 0.65,
+        "number": 1.65
+      },
+      "qwen": {
+        "correct": 1.36875,
+        "exact": 0.775,
+        "wrong": 0.1,
+        "neutral": 0.1125,
+        "vet": 0.0125,
+        "recall": 0.825,
+        "first": 0.9375,
+        "multi": 0.65,
+        "number": 1.65
+      },
+      "labse": {
+        "correct": 1.38125,
+        "exact": 0.78125,
+        "wrong": 0.09375,
+        "neutral": 0.1125,
+        "vet": 0.0125,
+        "recall": 0.83437,
+        "first": 0.95,
+        "multi": 0.65,
+        "number": 1.65
+      }
+    },
+    "clean": {
+      "bge3": {
+        "correct": 1.4375,
+        "exact": 0.5125,
+        "wrong": 0.23125,
+        "neutral": 0.23125,
+        "vet": 0.025,
+        "recall": 0.61146,
+        "first": 0.8375,
+        "multi": 0.99375,
+        "number": 2.16875
+      },
+      "qwen": {
+        "correct": 1.5375,
+        "exact": 0.5625,
+        "wrong": 0.23125,
+        "neutral": 0.19375,
+        "vet": 0.0125,
+        "recall": 0.67865,
+        "first": 0.89375,
+        "multi": 0.99375,
+        "number": 2.16875
+      },
+      "labse": {
+        "correct": 1.5875,
+        "exact": 0.5875,
+        "wrong": 0.21875,
+        "neutral": 0.175,
+        "vet": 0.01875,
+        "recall": 0.67344,
+        "first": 0.9,
+        "multi": 0.99375,
+        "number": 2.16875
+      }
+    },
+    "e5": {
+      "bge3": {
+        "correct": 1.59375,
+        "exact": 0.6,
+        "wrong": 0.1375,
+        "neutral": 0.24375,
+        "vet": 0.01875,
+        "recall": 0.67812,
+        "first": 0.93125,
+        "multi": 0.96875,
+        "number": 2.08125
+      },
+      "qwen": {
+        "correct": 1.24375,
+        "exact": 0.41875,
+        "wrong": 0.25625,
+        "neutral": 0.30625,
+        "vet": 0.01875,
+        "recall": 0.51406,
+        "first": 0.78125,
+        "multi": 0.96875,
+        "number": 2.08125
+      },
+      "labse": {
+        "correct": 1.2375,
+        "exact": 0.425,
+        "wrong": 0.15,
+        "neutral": 0.39375,
+        "vet": 0.03125,
+        "recall": 0.55,
+        "first": 0.76875,
+        "multi": 0.96875,
+        "number": 2.08125
+      }
+    },
+    "gem24": {
+      "bge3": {
+        "correct": 1.7375,
+        "exact": 0.6625,
+        "wrong": 0.14375,
+        "neutral": 0.16875,
+        "vet": 0.025,
+        "recall": 0.75,
+        "first": 0.95,
+        "multi": 0.98125,
+        "number": 2.16875
+      },
+      "qwen": {
+        "correct": 1.475,
+        "exact": 0.55,
+        "wrong": 0.15625,
+        "neutral": 0.25625,
+        "vet": 0.0375,
+        "recall": 0.67188,
+        "first": 0.83125,
+        "multi": 0.98125,
+        "number": 2.16875
+      },
+      "labse": {
+        "correct": 1.56875,
+        "exact": 0.56875,
+        "wrong": 0.175,
+        "neutral": 0.24375,
+        "vet": 0.0125,
+        "recall": 0.66042,
+        "first": 0.90625,
+        "multi": 0.98125,
+        "number": 2.16875
+      }
+    },
+    "oagree": {
+      "bge3": {
+        "correct": 1.83125,
+        "exact": 0.725,
+        "wrong": 0.125,
+        "neutral": 0.14375,
+        "vet": 0.00625,
+        "recall": 0.76406,
+        "first": 0.95,
+        "multi": 0.99375,
+        "number": 2.18125
+      },
+      "qwen": {
+        "correct": 1.53125,
+        "exact": 0.5375,
+        "wrong": 0.2125,
+        "neutral": 0.23125,
+        "vet": 0.01875,
+        "recall": 0.65,
+        "first": 0.875,
+        "multi": 0.99375,
+        "number": 2.18125
+      },
+      "labse": {
+        "correct": 1.6,
+        "exact": 0.5625,
+        "wrong": 0.18125,
+        "neutral": 0.2375,
+        "vet": 0.01875,
+        "recall": 0.67292,
+        "first": 0.90625,
+        "multi": 0.99375,
+        "number": 2.18125
+      }
+    },
+    "oanchor": {
+      "bge3": {
+        "correct": 1.65,
+        "exact": 0.65,
+        "wrong": 0.16875,
+        "neutral": 0.15625,
+        "vet": 0.025,
+        "recall": 0.73854,
+        "first": 0.925,
+        "multi": 0.98125,
+        "number": 2.09375
+      },
+      "qwen": {
+        "correct": 1.4125,
+        "exact": 0.5,
+        "wrong": 0.23125,
+        "neutral": 0.24375,
+        "vet": 0.025,
+        "recall": 0.59844,
+        "first": 0.85,
+        "multi": 0.98125,
+        "number": 2.09375
+      },
+      "labse": {
+        "correct": 1.4125,
+        "exact": 0.50625,
+        "wrong": 0.16875,
+        "neutral": 0.29375,
+        "vet": 0.03125,
+        "recall": 0.63021,
+        "first": 0.86875,
+        "multi": 0.98125,
+        "number": 2.09375
+      }
+    },
+    "oassert": {
+      "bge3": {
+        "correct": 1.79375,
+        "exact": 0.66875,
+        "wrong": 0.125,
+        "neutral": 0.19375,
+        "vet": 0.0125,
+        "recall": 0.74479,
+        "first": 0.9625,
+        "multi": 1.0,
+        "number": 2.20625
+      },
+      "qwen": {
+        "correct": 1.44375,
+        "exact": 0.46875,
+        "wrong": 0.24375,
+        "neutral": 0.2625,
+        "vet": 0.025,
+        "recall": 0.5724,
+        "first": 0.85,
+        "multi": 1.0,
+        "number": 2.20625
+      },
+      "labse": {
+        "correct": 1.4125,
+        "exact": 0.46875,
+        "wrong": 0.1625,
+        "neutral": 0.3375,
+        "vet": 0.03125,
+        "recall": 0.5974,
+        "first": 0.825,
+        "multi": 1.0,
+        "number": 2.20625
+      }
+    },
+    "oboth": {
+      "bge3": {
+        "correct": 1.64375,
+        "exact": 0.6,
+        "wrong": 0.14375,
+        "neutral": 0.24375,
+        "vet": 0.0125,
+        "recall": 0.69948,
+        "first": 0.9125,
+        "multi": 1.0,
+        "number": 2.2
+      },
+      "qwen": {
+        "correct": 1.35625,
+        "exact": 0.4,
+        "wrong": 0.29375,
+        "neutral": 0.2875,
+        "vet": 0.01875,
+        "recall": 0.4974,
+        "first": 0.83125,
+        "multi": 1.0,
+        "number": 2.2
+      },
+      "labse": {
+        "correct": 1.33125,
+        "exact": 0.44375,
+        "wrong": 0.1625,
+        "neutral": 0.3625,
+        "vet": 0.03125,
+        "recall": 0.53958,
+        "first": 0.775,
+        "multi": 1.0,
+        "number": 2.2
+      }
+    },
+    "ocheck": {
+      "bge3": {
+        "correct": 1.65,
+        "exact": 0.5875,
+        "wrong": 0.14375,
+        "neutral": 0.25,
+        "vet": 0.01875,
+        "recall": 0.68437,
+        "first": 0.93125,
+        "multi": 1.0,
+        "number": 2.16875
+      },
+      "qwen": {
+        "correct": 1.3625,
+        "exact": 0.41875,
+        "wrong": 0.25625,
+        "neutral": 0.3125,
+        "vet": 0.0125,
+        "recall": 0.52292,
+        "first": 0.81875,
+        "multi": 1.0,
+        "number": 2.16875
+      },
+      "labse": {
+        "correct": 1.35625,
+        "exact": 0.4625,
+        "wrong": 0.1625,
+        "neutral": 0.35,
+        "vet": 0.025,
+        "recall": 0.54219,
+        "first": 0.8,
+        "multi": 1.0,
+        "number": 2.16875
+      }
+    },
+    "ocompact": {
+      "bge3": {
+        "correct": 1.76875,
+        "exact": 0.7,
+        "wrong": 0.14375,
+        "neutral": 0.14375,
+        "vet": 0.0125,
+        "recall": 0.77865,
+        "first": 0.9375,
+        "multi": 1.0,
+        "number": 2.175
+      },
+      "qwen": {
+        "correct": 1.5875,
+        "exact": 0.575,
+        "wrong": 0.2125,
+        "neutral": 0.19375,
+        "vet": 0.01875,
+        "recall": 0.65312,
+        "first": 0.88125,
+        "multi": 1.0,
+        "number": 2.175
+      },
+      "labse": {
+        "correct": 1.59375,
+        "exact": 0.575,
+        "wrong": 0.1625,
+        "neutral": 0.25625,
+        "vet": 0.00625,
+        "recall": 0.66042,
+        "first": 0.8875,
+        "multi": 1.0,
+        "number": 2.175
+      }
+    },
+    "oconfirm": {
+      "bge3": {
+        "correct": 1.825,
+        "exact": 0.7125,
+        "wrong": 0.125,
+        "neutral": 0.15,
+        "vet": 0.0125,
+        "recall": 0.77448,
+        "first": 0.9625,
+        "multi": 1.0,
+        "number": 2.18125
+      },
+      "qwen": {
+        "correct": 1.56875,
+        "exact": 0.55625,
+        "wrong": 0.15625,
+        "neutral": 0.25625,
+        "vet": 0.03125,
+        "recall": 0.62917,
+        "first": 0.89375,
+        "multi": 1.0,
+        "number": 2.18125
+      },
+      "labse": {
+        "correct": 1.5625,
+        "exact": 0.53125,
+        "wrong": 0.13125,
+        "neutral": 0.3,
+        "vet": 0.0375,
+        "recall": 0.65312,
+        "first": 0.90625,
+        "multi": 1.0,
+        "number": 2.18125
+      }
+    },
+    "odirect": {
+      "bge3": {
+        "correct": 1.65,
+        "exact": 0.63125,
+        "wrong": 0.11875,
+        "neutral": 0.225,
+        "vet": 0.025,
+        "recall": 0.70729,
+        "first": 0.94375,
+        "multi": 0.98125,
+        "number": 2.0875
+      },
+      "qwen": {
+        "correct": 1.31875,
+        "exact": 0.45,
+        "wrong": 0.25625,
+        "neutral": 0.275,
+        "vet": 0.01875,
+        "recall": 0.53802,
+        "first": 0.825,
+        "multi": 0.98125,
+        "number": 2.0875
+      },
+      "labse": {
+        "correct": 1.325,
+        "exact": 0.4625,
+        "wrong": 0.14375,
+        "neutral": 0.36875,
+        "vet": 0.025,
+        "recall": 0.58333,
+        "first": 0.8125,
+        "multi": 0.98125,
+        "number": 2.0875
+      }
+    },
+    "ofast": {
+      "bge3": {
+        "correct": 1.7125,
+        "exact": 0.63125,
+        "wrong": 0.15,
+        "neutral": 0.1875,
+        "vet": 0.03125,
+        "recall": 0.72187,
+        "first": 0.90625,
+        "multi": 1.0,
+        "number": 2.21875
+      },
+      "qwen": {
+        "correct": 1.54375,
+        "exact": 0.49375,
+        "wrong": 0.24375,
+        "neutral": 0.25625,
+        "vet": 0.00625,
+        "recall": 0.6349,
+        "first": 0.89375,
+        "multi": 1.0,
+        "number": 2.21875
+      },
+      "labse": {
+        "correct": 1.53125,
+        "exact": 0.51875,
+        "wrong": 0.14375,
+        "neutral": 0.3125,
+        "vet": 0.025,
+        "recall": 0.64531,
+        "first": 0.875,
+        "multi": 1.0,
+        "number": 2.21875
+      }
+    },
+    "ogem": {
+      "bge3": {
+        "correct": 1.83125,
+        "exact": 0.66875,
+        "wrong": 0.13125,
+        "neutral": 0.175,
+        "vet": 0.025,
+        "recall": 0.74375,
+        "first": 0.95,
+        "multi": 0.99375,
+        "number": 2.2875
+      },
+      "qwen": {
+        "correct": 1.6,
+        "exact": 0.5375,
+        "wrong": 0.21875,
+        "neutral": 0.21875,
+        "vet": 0.025,
+        "recall": 0.65625,
+        "first": 0.88125,
+        "multi": 0.99375,
+        "number": 2.2875
+      },
+      "labse": {
+        "correct": 1.63125,
+        "exact": 0.54375,
+        "wrong": 0.175,
+        "neutral": 0.25625,
+        "vet": 0.025,
+        "recall": 0.63073,
+        "first": 0.9125,
+        "multi": 0.99375,
+        "number": 2.2875
+      }
+    },
+    "ogem16": {
+      "bge3": {
+        "correct": 1.86875,
+        "exact": 0.675,
+        "wrong": 0.1375,
+        "neutral": 0.15,
+        "vet": 0.0375,
+        "recall": 0.7474,
+        "first": 0.9625,
+        "multi": 1.0,
+        "number": 2.31875
+      },
+      "qwen": {
+        "correct": 1.575,
+        "exact": 0.50625,
+        "wrong": 0.2375,
+        "neutral": 0.23125,
+        "vet": 0.025,
+        "recall": 0.6349,
+        "first": 0.86875,
+        "multi": 1.0,
+        "number": 2.31875
+      },
+      "labse": {
+        "correct": 1.625,
+        "exact": 0.51875,
+        "wrong": 0.19375,
+        "neutral": 0.25,
+        "vet": 0.0375,
+        "recall": 0.63698,
+        "first": 0.9,
+        "multi": 1.0,
+        "number": 2.31875
+      }
+    },
+    "ogem48": {
+      "bge3": {
+        "correct": 1.7625,
+        "exact": 0.61875,
+        "wrong": 0.175,
+        "neutral": 0.1875,
+        "vet": 0.01875,
+        "recall": 0.72083,
+        "first": 0.95,
+        "multi": 1.0,
+        "number": 2.29375
+      },
+      "qwen": {
+        "correct": 1.625,
+        "exact": 0.56875,
+        "wrong": 0.18125,
+        "neutral": 0.23125,
+        "vet": 0.01875,
+        "recall": 0.6349,
+        "first": 0.8875,
+        "multi": 1.0,
+        "number": 2.29375
+      },
+      "labse": {
+        "correct": 1.65625,
+        "exact": 0.5625,
+        "wrong": 0.18125,
+        "neutral": 0.225,
+        "vet": 0.03125,
+        "recall": 0.63802,
+        "first": 0.91875,
+        "multi": 1.0,
+        "number": 2.29375
+      }
+    },
+    "ogem8": {
+      "bge3": {
+        "correct": 1.675,
+        "exact": 0.66875,
+        "wrong": 0.1625,
+        "neutral": 0.1375,
+        "vet": 0.03125,
+        "recall": 0.72708,
+        "first": 0.9375,
+        "multi": 0.99375,
+        "number": 2.0875
+      },
+      "qwen": {
+        "correct": 1.44375,
+        "exact": 0.525,
+        "wrong": 0.25,
+        "neutral": 0.2,
+        "vet": 0.025,
+        "recall": 0.63958,
+        "first": 0.84375,
+        "multi": 0.99375,
+        "number": 2.0875
+      },
+      "labse": {
+        "correct": 1.525,
+        "exact": 0.56875,
+        "wrong": 0.14375,
+        "neutral": 0.2625,
+        "vet": 0.025,
+        "recall": 0.63333,
+        "first": 0.88125,
+        "multi": 0.99375,
+        "number": 2.0875
+      }
+    },
+    "ogembal": {
+      "bge3": {
+        "correct": 1.8,
+        "exact": 0.675,
+        "wrong": 0.15625,
+        "neutral": 0.1625,
+        "vet": 0.00625,
+        "recall": 0.75469,
+        "first": 0.95625,
+        "multi": 1.0,
+        "number": 2.2125
+      },
+      "qwen": {
+        "correct": 1.55,
+        "exact": 0.55,
+        "wrong": 0.19375,
+        "neutral": 0.225,
+        "vet": 0.03125,
+        "recall": 0.59844,
+        "first": 0.875,
+        "multi": 1.0,
+        "number": 2.2125
+      },
+      "labse": {
+        "correct": 1.46875,
+        "exact": 0.48125,
+        "wrong": 0.15625,
+        "neutral": 0.3125,
+        "vet": 0.05,
+        "recall": 0.59375,
+        "first": 0.85625,
+        "multi": 1.0,
+        "number": 2.2125
+      }
+    },
+    "ogemstrong": {
+      "bge3": {
+        "correct": 1.91875,
+        "exact": 0.60625,
+        "wrong": 0.15625,
+        "neutral": 0.21875,
+        "vet": 0.01875,
+        "recall": 0.73958,
+        "first": 0.95,
+        "multi": 1.0,
+        "number": 2.46875
+      },
+      "qwen": {
+        "correct": 1.70625,
+        "exact": 0.49375,
+        "wrong": 0.225,
+        "neutral": 0.25,
+        "vet": 0.03125,
+        "recall": 0.63385,
+        "first": 0.9125,
+        "multi": 1.0,
+        "number": 2.46875
+      },
+      "labse": {
+        "correct": 1.68125,
+        "exact": 0.48125,
+        "wrong": 0.16875,
+        "neutral": 0.30625,
+        "vet": 0.04375,
+        "recall": 0.60573,
+        "first": 0.9,
+        "multi": 1.0,
+        "number": 2.46875
+      }
+    },
+    "ohalf": {
+      "bge3": {
+        "correct": 1.63125,
+        "exact": 0.74375,
+        "wrong": 0.08125,
+        "neutral": 0.16875,
+        "vet": 0.00625,
+        "recall": 0.80417,
+        "first": 0.9625,
+        "multi": 0.875,
+        "number": 1.93125
+      },
+      "qwen": {
+        "correct": 1.48125,
+        "exact": 0.6625,
+        "wrong": 0.13125,
+        "neutral": 0.2,
+        "vet": 0.00625,
+        "recall": 0.7375,
+        "first": 0.9,
+        "multi": 0.875,
+        "number": 1.93125
+      },
+      "labse": {
+        "correct": 1.55,
+        "exact": 0.71875,
+        "wrong": 0.1,
+        "neutral": 0.16875,
+        "vet": 0.0125,
+        "recall": 0.76771,
+        "first": 0.925,
+        "multi": 0.875,
+        "number": 1.93125
+      }
+    },
+    "olocal": {
+      "bge3": {
+        "correct": 1.84375,
+        "exact": 0.7,
+        "wrong": 0.11875,
+        "neutral": 0.1625,
+        "vet": 0.01875,
+        "recall": 0.7625,
+        "first": 0.96875,
+        "multi": 1.0,
+        "number": 2.20625
+      },
+      "qwen": {
+        "correct": 1.5375,
+        "exact": 0.53125,
+        "wrong": 0.1875,
+        "neutral": 0.25625,
+        "vet": 0.025,
+        "recall": 0.63646,
+        "first": 0.8875,
+        "multi": 1.0,
+        "number": 2.20625
+      },
+      "labse": {
+        "correct": 1.5625,
+        "exact": 0.525,
+        "wrong": 0.1375,
+        "neutral": 0.31875,
+        "vet": 0.01875,
+        "recall": 0.65,
+        "first": 0.89375,
+        "multi": 1.0,
+        "number": 2.20625
+      }
+    },
+    "omedian": {
+      "bge3": {
+        "correct": 1.85625,
+        "exact": 0.6625,
+        "wrong": 0.14375,
+        "neutral": 0.175,
+        "vet": 0.01875,
+        "recall": 0.74427,
+        "first": 0.9625,
+        "multi": 1.0,
+        "number": 2.26875
+      },
+      "qwen": {
+        "correct": 1.5625,
+        "exact": 0.50625,
+        "wrong": 0.25,
+        "neutral": 0.225,
+        "vet": 0.01875,
+        "recall": 0.61562,
+        "first": 0.875,
+        "multi": 1.0,
+        "number": 2.26875
+      },
+      "labse": {
+        "correct": 1.5375,
+        "exact": 0.53125,
+        "wrong": 0.1875,
+        "neutral": 0.26875,
+        "vet": 0.0125,
+        "recall": 0.66615,
+        "first": 0.85,
+        "multi": 1.0,
+        "number": 2.26875
+      }
+    },
+    "oquiet": {
+      "bge3": {
+        "correct": 1.63125,
+        "exact": 0.66875,
+        "wrong": 0.125,
+        "neutral": 0.18125,
+        "vet": 0.025,
+        "recall": 0.73021,
+        "first": 0.9375,
+        "multi": 0.95,
+        "number": 2.03125
+      },
+      "qwen": {
+        "correct": 1.36875,
+        "exact": 0.51875,
+        "wrong": 0.21875,
+        "neutral": 0.24375,
+        "vet": 0.01875,
+        "recall": 0.5724,
+        "first": 0.85,
+        "multi": 0.95,
+        "number": 2.03125
+      },
+      "labse": {
+        "correct": 1.3125,
+        "exact": 0.48125,
+        "wrong": 0.16875,
+        "neutral": 0.325,
+        "vet": 0.025,
+        "recall": 0.60625,
+        "first": 0.825,
+        "multi": 0.95,
+        "number": 2.03125
+      }
+    },
+    "osmall": {
+      "bge3": {
+        "correct": 1.725,
+        "exact": 0.6875,
+        "wrong": 0.1375,
+        "neutral": 0.16875,
+        "vet": 0.00625,
+        "recall": 0.75625,
+        "first": 0.94375,
+        "multi": 1.0,
+        "number": 2.1125
+      },
+      "qwen": {
+        "correct": 1.45625,
+        "exact": 0.51875,
+        "wrong": 0.25,
+        "neutral": 0.21875,
+        "vet": 0.0125,
+        "recall": 0.6526,
+        "first": 0.85625,
+        "multi": 1.0,
+        "number": 2.1125
+      },
+      "labse": {
+        "correct": 1.55625,
+        "exact": 0.575,
+        "wrong": 0.1625,
+        "neutral": 0.24375,
+        "vet": 0.01875,
+        "recall": 0.67812,
+        "first": 0.9,
+        "multi": 1.0,
+        "number": 2.1125
+      }
+    },
+    "otame": {
+      "bge3": {
+        "correct": 1.56875,
+        "exact": 0.7125,
+        "wrong": 0.13125,
+        "neutral": 0.1375,
+        "vet": 0.01875,
+        "recall": 0.775,
+        "first": 0.89375,
+        "multi": 0.8875,
+        "number": 1.9625
+      },
+      "qwen": {
+        "correct": 1.45,
+        "exact": 0.59375,
+        "wrong": 0.18125,
+        "neutral": 0.225,
+        "vet": 0.0,
+        "recall": 0.70573,
+        "first": 0.91875,
+        "multi": 0.8875,
+        "number": 1.9625
+      },
+      "labse": {
+        "correct": 1.5125,
+        "exact": 0.65,
+        "wrong": 0.15625,
+        "neutral": 0.175,
+        "vet": 0.01875,
+        "recall": 0.72813,
+        "first": 0.91875,
+        "multi": 0.8875,
+        "number": 1.9625
+      }
+    },
+    "othree": {
+      "bge3": {
+        "correct": 1.8375,
+        "exact": 0.7,
+        "wrong": 0.125,
+        "neutral": 0.1625,
+        "vet": 0.0125,
+        "recall": 0.7526,
+        "first": 0.9625,
+        "multi": 1.0,
+        "number": 2.2
+      },
+      "qwen": {
+        "correct": 1.575,
+        "exact": 0.53125,
+        "wrong": 0.19375,
+        "neutral": 0.25625,
+        "vet": 0.01875,
+        "recall": 0.64896,
+        "first": 0.90625,
+        "multi": 1.0,
+        "number": 2.2
+      },
+      "labse": {
+        "correct": 1.60625,
+        "exact": 0.54375,
+        "wrong": 0.125,
+        "neutral": 0.30625,
+        "vet": 0.025,
+        "recall": 0.6625,
+        "first": 0.91875,
+        "multi": 1.0,
+        "number": 2.2
+      }
+    },
+    "otrust": {
+      "bge3": {
+        "correct": 1.61875,
+        "exact": 0.66875,
+        "wrong": 0.13125,
+        "neutral": 0.1875,
+        "vet": 0.0125,
+        "recall": 0.74271,
+        "first": 0.88125,
+        "multi": 0.98125,
+        "number": 2.0875
+      },
+      "qwen": {
+        "correct": 1.5125,
+        "exact": 0.5625,
+        "wrong": 0.2,
+        "neutral": 0.21875,
+        "vet": 0.01875,
+        "recall": 0.67344,
+        "first": 0.90625,
+        "multi": 0.98125,
+        "number": 2.0875
+      },
+      "labse": {
+        "correct": 1.6125,
+        "exact": 0.63125,
+        "wrong": 0.1625,
+        "neutral": 0.1875,
+        "vet": 0.01875,
+        "recall": 0.70781,
+        "first": 0.93125,
+        "multi": 0.98125,
+        "number": 2.0875
+      }
+    },
+    "otwo": {
+      "bge3": {
+        "correct": 1.80625,
+        "exact": 0.70625,
+        "wrong": 0.14375,
+        "neutral": 0.15,
+        "vet": 0.0,
+        "recall": 0.76198,
+        "first": 0.94375,
+        "multi": 1.0,
+        "number": 2.19375
+      },
+      "qwen": {
+        "correct": 1.59375,
+        "exact": 0.55625,
+        "wrong": 0.225,
+        "neutral": 0.2125,
+        "vet": 0.00625,
+        "recall": 0.66042,
+        "first": 0.89375,
+        "multi": 1.0,
+        "number": 2.19375
+      },
+      "labse": {
+        "correct": 1.625,
+        "exact": 0.575,
+        "wrong": 0.16875,
+        "neutral": 0.24375,
+        "vet": 0.0125,
+        "recall": 0.68125,
+        "first": 0.9125,
+        "multi": 1.0,
+        "number": 2.19375
+      }
+    },
+    "owide": {
+      "bge3": {
+        "correct": 1.79375,
+        "exact": 0.68125,
+        "wrong": 0.14375,
+        "neutral": 0.15625,
+        "vet": 0.01875,
+        "recall": 0.75781,
+        "first": 0.95625,
+        "multi": 0.99375,
+        "number": 2.225
+      },
+      "qwen": {
+        "correct": 1.6125,
+        "exact": 0.56875,
+        "wrong": 0.2125,
+        "neutral": 0.2,
+        "vet": 0.01875,
+        "recall": 0.64531,
+        "first": 0.8875,
+        "multi": 0.99375,
+        "number": 2.225
+      },
+      "labse": {
+        "correct": 1.64375,
+        "exact": 0.55,
+        "wrong": 0.16875,
+        "neutral": 0.26875,
+        "vet": 0.0125,
+        "recall": 0.65781,
+        "first": 0.925,
+        "multi": 0.99375,
+        "number": 2.225
+      }
+    },
+    "riskbaseboth": {
+      "bge3": {
+        "correct": 1.85,
+        "exact": 0.71875,
+        "wrong": 0.10625,
+        "neutral": 0.1625,
+        "vet": 0.0125,
+        "recall": 0.75885,
+        "first": 0.96875,
+        "multi": 1.0,
+        "number": 2.18125
+      },
+      "qwen": {
+        "correct": 1.56875,
+        "exact": 0.5375,
+        "wrong": 0.18125,
+        "neutral": 0.2625,
+        "vet": 0.01875,
+        "recall": 0.65,
+        "first": 0.9125,
+        "multi": 1.0,
+        "number": 2.18125
+      },
+      "labse": {
+        "correct": 1.59375,
+        "exact": 0.5625,
+        "wrong": 0.13125,
+        "neutral": 0.29375,
+        "vet": 0.0125,
+        "recall": 0.66771,
+        "first": 0.9,
+        "multi": 1.0,
+        "number": 2.18125
+      }
+    },
+    "riskbasedirect": {
+      "bge3": {
+        "correct": 1.825,
+        "exact": 0.725,
+        "wrong": 0.1,
+        "neutral": 0.1625,
+        "vet": 0.0125,
+        "recall": 0.7651,
+        "first": 0.95625,
+        "multi": 1.0,
+        "number": 2.15625
+      },
+      "qwen": {
+        "correct": 1.525,
+        "exact": 0.51875,
+        "wrong": 0.175,
+        "neutral": 0.2875,
+        "vet": 0.01875,
+        "recall": 0.63125,
+        "first": 0.90625,
+        "multi": 1.0,
+        "number": 2.15625
+      },
+      "labse": {
+        "correct": 1.5875,
+        "exact": 0.54375,
+        "wrong": 0.1375,
+        "neutral": 0.30625,
+        "vet": 0.0125,
+        "recall": 0.66667,
+        "first": 0.93125,
+        "multi": 1.0,
+        "number": 2.15625
+      }
+    },
+    "riskbaseguard": {
+      "bge3": {
+        "correct": 1.83125,
+        "exact": 0.725,
+        "wrong": 0.11875,
+        "neutral": 0.1375,
+        "vet": 0.01875,
+        "recall": 0.76615,
+        "first": 0.96875,
+        "multi": 0.99375,
+        "number": 2.15
+      },
+      "qwen": {
+        "correct": 1.5,
+        "exact": 0.53125,
+        "wrong": 0.18125,
+        "neutral": 0.2625,
+        "vet": 0.025,
+        "recall": 0.63438,
+        "first": 0.875,
+        "multi": 0.99375,
+        "number": 2.15
+      },
+      "labse": {
+        "correct": 1.54375,
+        "exact": 0.53125,
+        "wrong": 0.13125,
+        "neutral": 0.31875,
+        "vet": 0.01875,
+        "recall": 0.65938,
+        "first": 0.90625,
+        "multi": 0.99375,
+        "number": 2.15
+      }
+    },
+    "riskbaselinks": {
+      "bge3": {
+        "correct": 1.7875,
+        "exact": 0.7,
+        "wrong": 0.11875,
+        "neutral": 0.16875,
+        "vet": 0.0125,
+        "recall": 0.75677,
+        "first": 0.95,
+        "multi": 1.0,
+        "number": 2.16875
+      },
+      "qwen": {
+        "correct": 1.55,
+        "exact": 0.54375,
+        "wrong": 0.175,
+        "neutral": 0.2625,
+        "vet": 0.01875,
+        "recall": 0.6375,
+        "first": 0.90625,
+        "multi": 1.0,
+        "number": 2.16875
+      },
+      "labse": {
+        "correct": 1.51875,
+        "exact": 0.525,
+        "wrong": 0.14375,
+        "neutral": 0.3125,
+        "vet": 0.01875,
+        "recall": 0.64687,
+        "first": 0.88125,
+        "multi": 1.0,
+        "number": 2.16875
+      }
+    },
+    "riskbasemild": {
+      "bge3": {
+        "correct": 1.81875,
+        "exact": 0.70625,
+        "wrong": 0.1125,
+        "neutral": 0.16875,
+        "vet": 0.0125,
+        "recall": 0.7599,
+        "first": 0.95625,
+        "multi": 1.0,
+        "number": 2.18125
+      },
+      "qwen": {
+        "correct": 1.55,
+        "exact": 0.525,
+        "wrong": 0.2,
+        "neutral": 0.25625,
+        "vet": 0.01875,
+        "recall": 0.64375,
+        "first": 0.90625,
+        "multi": 1.0,
+        "number": 2.18125
+      },
+      "labse": {
+        "correct": 1.58125,
+        "exact": 0.54375,
+        "wrong": 0.14375,
+        "neutral": 0.29375,
+        "vet": 0.01875,
+        "recall": 0.65938,
+        "first": 0.90625,
+        "multi": 1.0,
+        "number": 2.18125
+      }
+    },
+    "riskcompactboth": {
+      "bge3": {
+        "correct": 1.79375,
+        "exact": 0.74375,
+        "wrong": 0.10625,
+        "neutral": 0.13125,
+        "vet": 0.01875,
+        "recall": 0.78281,
+        "first": 0.9625,
+        "multi": 0.99375,
+        "number": 2.10625
+      },
+      "qwen": {
+        "correct": 1.525,
+        "exact": 0.5625,
+        "wrong": 0.225,
+        "neutral": 0.19375,
+        "vet": 0.01875,
+        "recall": 0.64062,
+        "first": 0.88125,
+        "multi": 0.99375,
+        "number": 2.10625
+      },
+      "labse": {
+        "correct": 1.5625,
+        "exact": 0.58125,
+        "wrong": 0.1625,
+        "neutral": 0.24375,
+        "vet": 0.0125,
+        "recall": 0.68021,
+        "first": 0.9,
+        "multi": 0.99375,
+        "number": 2.10625
+      }
+    },
+    "riskcompactguard": {
+      "bge3": {
+        "correct": 1.8,
+        "exact": 0.78125,
+        "wrong": 0.09375,
+        "neutral": 0.1125,
+        "vet": 0.0125,
+        "recall": 0.79844,
+        "first": 0.96875,
+        "multi": 0.975,
+        "number": 2.06875
+      },
+      "qwen": {
+        "correct": 1.54375,
+        "exact": 0.60625,
+        "wrong": 0.19375,
+        "neutral": 0.18125,
+        "vet": 0.01875,
+        "recall": 0.65625,
+        "first": 0.8875,
+        "multi": 0.975,
+        "number": 2.06875
+      },
+      "labse": {
+        "correct": 1.54375,
+        "exact": 0.5875,
+        "wrong": 0.14375,
+        "neutral": 0.25625,
+        "vet": 0.0125,
+        "recall": 0.67604,
+        "first": 0.90625,
+        "multi": 0.975,
+        "number": 2.06875
+      }
+    },
+    "riskcompactmild": {
+      "bge3": {
+        "correct": 1.7875,
+        "exact": 0.71875,
+        "wrong": 0.11875,
+        "neutral": 0.15,
+        "vet": 0.0125,
+        "recall": 0.77656,
+        "first": 0.95625,
+        "multi": 1.0,
+        "number": 2.14375
+      },
+      "qwen": {
+        "correct": 1.5625,
+        "exact": 0.575,
+        "wrong": 0.2125,
+        "neutral": 0.2,
+        "vet": 0.0125,
+        "recall": 0.63958,
+        "first": 0.88125,
+        "multi": 1.0,
+        "number": 2.14375
+      },
+      "labse": {
+        "correct": 1.54375,
+        "exact": 0.55625,
+        "wrong": 0.1625,
+        "neutral": 0.26875,
+        "vet": 0.0125,
+        "recall": 0.65417,
+        "first": 0.8875,
+        "multi": 1.0,
+        "number": 2.14375
+      }
+    },
+    "riskmixedboth": {
+      "bge3": {
+        "correct": 1.76875,
+        "exact": 0.75625,
+        "wrong": 0.075,
+        "neutral": 0.15,
+        "vet": 0.01875,
+        "recall": 0.77969,
+        "first": 0.95,
+        "multi": 0.96875,
+        "number": 2.0875
+      },
+      "qwen": {
+        "correct": 1.54375,
+        "exact": 0.59375,
+        "wrong": 0.20625,
+        "neutral": 0.18125,
+        "vet": 0.01875,
+        "recall": 0.66563,
+        "first": 0.8875,
+        "multi": 0.96875,
+        "number": 2.0875
+      },
+      "labse": {
+        "correct": 1.55,
+        "exact": 0.5875,
+        "wrong": 0.16875,
+        "neutral": 0.23125,
+        "vet": 0.0125,
+        "recall": 0.67604,
+        "first": 0.90625,
+        "multi": 0.96875,
+        "number": 2.0875
+      }
+    },
+    "riskmixedguard": {
+      "bge3": {
+        "correct": 1.725,
+        "exact": 0.75,
+        "wrong": 0.1,
+        "neutral": 0.1375,
+        "vet": 0.0125,
+        "recall": 0.78073,
+        "first": 0.9375,
+        "multi": 0.95625,
+        "number": 2.0625
+      },
+      "qwen": {
+        "correct": 1.5125,
+        "exact": 0.6,
+        "wrong": 0.19375,
+        "neutral": 0.1875,
+        "vet": 0.01875,
+        "recall": 0.65521,
+        "first": 0.875,
+        "multi": 0.95625,
+        "number": 2.0625
+      },
+      "labse": {
+        "correct": 1.5125,
+        "exact": 0.575,
+        "wrong": 0.14375,
+        "neutral": 0.2625,
+        "vet": 0.01875,
+        "recall": 0.67083,
+        "first": 0.9,
+        "multi": 0.95625,
+        "number": 2.0625
+      }
+    },
+    "riskmixedmild": {
+      "bge3": {
+        "correct": 1.7875,
+        "exact": 0.725,
+        "wrong": 0.09375,
+        "neutral": 0.175,
+        "vet": 0.00625,
+        "recall": 0.77552,
+        "first": 0.95,
+        "multi": 0.99375,
+        "number": 2.1375
+      },
+      "qwen": {
+        "correct": 1.56875,
+        "exact": 0.575,
+        "wrong": 0.21875,
+        "neutral": 0.1875,
+        "vet": 0.01875,
+        "recall": 0.65729,
+        "first": 0.89375,
+        "multi": 0.99375,
+        "number": 2.1375
+      },
+      "labse": {
+        "correct": 1.575,
+        "exact": 0.575,
+        "wrong": 0.18125,
+        "neutral": 0.2375,
+        "vet": 0.00625,
+        "recall": 0.68646,
+        "first": 0.9125,
+        "multi": 0.99375,
+        "number": 2.1375
+      }
+    },
+    "risknativeboth": {
+      "bge3": {
+        "correct": 1.95,
+        "exact": 0.63125,
+        "wrong": 0.15625,
+        "neutral": 0.2,
+        "vet": 0.0125,
+        "recall": 0.74896,
+        "first": 0.96875,
+        "multi": 1.0,
+        "number": 2.4375
+      },
+      "qwen": {
+        "correct": 1.70625,
+        "exact": 0.50625,
+        "wrong": 0.20625,
+        "neutral": 0.2625,
+        "vet": 0.025,
+        "recall": 0.63958,
+        "first": 0.91875,
+        "multi": 1.0,
+        "number": 2.4375
+      },
+      "labse": {
+        "correct": 1.7,
+        "exact": 0.50625,
+        "wrong": 0.175,
+        "neutral": 0.2875,
+        "vet": 0.03125,
+        "recall": 0.63073,
+        "first": 0.91875,
+        "multi": 1.0,
+        "number": 2.4375
+      }
+    },
+    "risknativedirect": {
+      "bge3": {
+        "correct": 1.95625,
+        "exact": 0.63125,
+        "wrong": 0.14375,
+        "neutral": 0.20625,
+        "vet": 0.01875,
+        "recall": 0.75521,
+        "first": 0.9625,
+        "multi": 1.0,
+        "number": 2.45
+      },
+      "qwen": {
+        "correct": 1.69375,
+        "exact": 0.4875,
+        "wrong": 0.225,
+        "neutral": 0.25625,
+        "vet": 0.03125,
+        "recall": 0.64427,
+        "first": 0.91875,
+        "multi": 1.0,
+        "number": 2.45
+      },
+      "labse": {
+        "correct": 1.7,
+        "exact": 0.5,
+        "wrong": 0.175,
+        "neutral": 0.2875,
+        "vet": 0.0375,
+        "recall": 0.6224,
+        "first": 0.90625,
+        "multi": 1.0,
+        "number": 2.45
+      }
+    },
+    "risknativeguard": {
+      "bge3": {
+        "correct": 1.90625,
+        "exact": 0.625,
+        "wrong": 0.175,
+        "neutral": 0.18125,
+        "vet": 0.01875,
+        "recall": 0.7375,
+        "first": 0.96875,
+        "multi": 1.0,
+        "number": 2.4
+      },
+      "qwen": {
+        "correct": 1.65625,
+        "exact": 0.5125,
+        "wrong": 0.19375,
+        "neutral": 0.26875,
+        "vet": 0.025,
+        "recall": 0.62187,
+        "first": 0.89375,
+        "multi": 1.0,
+        "number": 2.4
+      },
+      "labse": {
+        "correct": 1.625,
+        "exact": 0.49375,
+        "wrong": 0.19375,
+        "neutral": 0.275,
+        "vet": 0.0375,
+        "recall": 0.6224,
+        "first": 0.8875,
+        "multi": 1.0,
+        "number": 2.4
+      }
+    },
+    "risknativelinks": {
+      "bge3": {
+        "correct": 1.95,
+        "exact": 0.63125,
+        "wrong": 0.1625,
+        "neutral": 0.19375,
+        "vet": 0.0125,
+        "recall": 0.75417,
+        "first": 0.975,
+        "multi": 1.0,
+        "number": 2.41875
+      },
+      "qwen": {
+        "correct": 1.70625,
+        "exact": 0.5125,
+        "wrong": 0.2125,
+        "neutral": 0.25,
+        "vet": 0.025,
+        "recall": 0.64375,
+        "first": 0.925,
+        "multi": 1.0,
+        "number": 2.41875
+      },
+      "labse": {
+        "correct": 1.7125,
+        "exact": 0.51875,
+        "wrong": 0.18125,
+        "neutral": 0.26875,
+        "vet": 0.03125,
+        "recall": 0.64427,
+        "first": 0.91875,
+        "multi": 1.0,
+        "number": 2.41875
+      }
+    },
+    "risknativemild": {
+      "bge3": {
+        "correct": 1.93125,
+        "exact": 0.625,
+        "wrong": 0.15625,
+        "neutral": 0.20625,
+        "vet": 0.0125,
+        "recall": 0.74375,
+        "first": 0.9625,
+        "multi": 1.0,
+        "number": 2.44375
+      },
+      "qwen": {
+        "correct": 1.70625,
+        "exact": 0.50625,
+        "wrong": 0.225,
+        "neutral": 0.24375,
+        "vet": 0.025,
+        "recall": 0.6401,
+        "first": 0.9125,
+        "multi": 1.0,
+        "number": 2.44375
+      },
+      "labse": {
+        "correct": 1.70625,
+        "exact": 0.50625,
+        "wrong": 0.175,
+        "neutral": 0.2875,
+        "vet": 0.03125,
+        "recall": 0.62865,
+        "first": 0.9125,
+        "multi": 1.0,
+        "number": 2.44375
+      }
+    },
+    "risksharedboth": {
+      "bge3": {
+        "correct": 1.76875,
+        "exact": 0.65,
+        "wrong": 0.13125,
+        "neutral": 0.20625,
+        "vet": 0.0125,
+        "recall": 0.73229,
+        "first": 0.95625,
+        "multi": 1.0,
+        "number": 2.20625
+      },
+      "qwen": {
+        "correct": 1.4375,
+        "exact": 0.46875,
+        "wrong": 0.24375,
+        "neutral": 0.2625,
+        "vet": 0.025,
+        "recall": 0.57552,
+        "first": 0.84375,
+        "multi": 1.0,
+        "number": 2.20625
+      },
+      "labse": {
+        "correct": 1.43125,
+        "exact": 0.475,
+        "wrong": 0.16875,
+        "neutral": 0.3375,
+        "vet": 0.01875,
+        "recall": 0.60677,
+        "first": 0.8375,
+        "multi": 1.0,
+        "number": 2.20625
+      }
+    },
+    "risksharedguard": {
+      "bge3": {
+        "correct": 1.73125,
+        "exact": 0.65,
+        "wrong": 0.1375,
+        "neutral": 0.2,
+        "vet": 0.0125,
+        "recall": 0.73646,
+        "first": 0.95625,
+        "multi": 1.0,
+        "number": 2.15
+      },
+      "qwen": {
+        "correct": 1.4125,
+        "exact": 0.4625,
+        "wrong": 0.25,
+        "neutral": 0.2625,
+        "vet": 0.025,
+        "recall": 0.58802,
+        "first": 0.85625,
+        "multi": 1.0,
+        "number": 2.15
+      },
+      "labse": {
+        "correct": 1.3875,
+        "exact": 0.46875,
+        "wrong": 0.18125,
+        "neutral": 0.31875,
+        "vet": 0.03125,
+        "recall": 0.59531,
+        "first": 0.83125,
+        "multi": 1.0,
+        "number": 2.15
+      }
+    },
+    "risksharedmild": {
+      "bge3": {
+        "correct": 1.775,
+        "exact": 0.65,
+        "wrong": 0.13125,
+        "neutral": 0.20625,
+        "vet": 0.0125,
+        "recall": 0.73854,
+        "first": 0.9625,
+        "multi": 1.0,
+        "number": 2.20625
+      },
+      "qwen": {
+        "correct": 1.4375,
+        "exact": 0.4625,
+        "wrong": 0.24375,
+        "neutral": 0.26875,
+        "vet": 0.025,
+        "recall": 0.58177,
+        "first": 0.85,
+        "multi": 1.0,
+        "number": 2.20625
+      },
+      "labse": {
+        "correct": 1.425,
+        "exact": 0.475,
+        "wrong": 0.16875,
+        "neutral": 0.33125,
+        "vet": 0.025,
+        "recall": 0.6099,
+        "first": 0.83125,
+        "multi": 1.0,
+        "number": 2.20625
+      }
+    },
+    "riskwideboth": {
+      "bge3": {
+        "correct": 1.675,
+        "exact": 0.725,
+        "wrong": 0.1125,
+        "neutral": 0.15625,
+        "vet": 0.00625,
+        "recall": 0.77969,
+        "first": 0.9625,
+        "multi": 0.9,
+        "number": 2.00625
+      },
+      "qwen": {
+        "correct": 1.50625,
+        "exact": 0.625,
+        "wrong": 0.2125,
+        "neutral": 0.14375,
+        "vet": 0.01875,
+        "recall": 0.73177,
+        "first": 0.91875,
+        "multi": 0.9,
+        "number": 2.00625
+      },
+      "labse": {
+        "correct": 1.55625,
+        "exact": 0.68125,
+        "wrong": 0.11875,
+        "neutral": 0.18125,
+        "vet": 0.01875,
+        "recall": 0.75833,
+        "first": 0.91875,
+        "multi": 0.9,
+        "number": 2.00625
+      }
+    },
+    "riskwideguard": {
+      "bge3": {
+        "correct": 1.61875,
+        "exact": 0.73125,
+        "wrong": 0.11875,
+        "neutral": 0.14375,
+        "vet": 0.00625,
+        "recall": 0.78594,
+        "first": 0.95,
+        "multi": 0.85,
+        "number": 1.95
+      },
+      "qwen": {
+        "correct": 1.4875,
+        "exact": 0.64375,
+        "wrong": 0.175,
+        "neutral": 0.1625,
+        "vet": 0.01875,
+        "recall": 0.74115,
+        "first": 0.93125,
+        "multi": 0.85,
+        "number": 1.95
+      },
+      "labse": {
+        "correct": 1.54375,
+        "exact": 0.725,
+        "wrong": 0.1,
+        "neutral": 0.1625,
+        "vet": 0.0125,
+        "recall": 0.77396,
+        "first": 0.9125,
+        "multi": 0.85,
+        "number": 1.95
+      }
+    },
+    "riskwidemild": {
+      "bge3": {
+        "correct": 1.6625,
+        "exact": 0.68125,
+        "wrong": 0.13125,
+        "neutral": 0.18125,
+        "vet": 0.00625,
+        "recall": 0.76667,
+        "first": 0.9625,
+        "multi": 0.925,
+        "number": 2.04375
+      },
+      "qwen": {
+        "correct": 1.48125,
+        "exact": 0.5875,
+        "wrong": 0.21875,
+        "neutral": 0.16875,
+        "vet": 0.025,
+        "recall": 0.70469,
+        "first": 0.89375,
+        "multi": 0.925,
+        "number": 2.04375
+      },
+      "labse": {
+        "correct": 1.56875,
+        "exact": 0.66875,
+        "wrong": 0.125,
+        "neutral": 0.19375,
+        "vet": 0.0125,
+        "recall": 0.75469,
+        "first": 0.90625,
+        "multi": 0.925,
+        "number": 2.04375
+      }
+    },
+    "wide": {
+      "bge3": {
+        "correct": 1.69375,
+        "exact": 0.63125,
+        "wrong": 0.15625,
+        "neutral": 0.20625,
+        "vet": 0.00625,
+        "recall": 0.73802,
+        "first": 0.95,
+        "multi": 0.975,
+        "number": 2.14375
+      },
+      "qwen": {
+        "correct": 1.4625,
+        "exact": 0.5125,
+        "wrong": 0.21875,
+        "neutral": 0.2375,
+        "vet": 0.03125,
+        "recall": 0.65937,
+        "first": 0.86875,
+        "multi": 0.975,
+        "number": 2.14375
+      },
+      "labse": {
+        "correct": 1.60625,
+        "exact": 0.6,
+        "wrong": 0.15625,
+        "neutral": 0.21875,
+        "vet": 0.025,
+        "recall": 0.69948,
+        "first": 0.9125,
+        "multi": 0.975,
+        "number": 2.14375
+      }
+    }
+  },
+  "positions": {
+    "assuredbalanced": {
+      "bge3": {
+        "positions": 135,
+        "correct": 182,
+        "wrong": 13,
+        "neutral": 27,
+        "vet": 2,
+        "pass": 0,
+        "multi": 90
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 180,
+        "wrong": 11,
+        "neutral": 31,
+        "vet": 2,
+        "pass": 0,
+        "multi": 90
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 173,
+        "wrong": 19,
+        "neutral": 24,
+        "vet": 5,
+        "pass": 0,
+        "multi": 90
+      },
+      "same": {
+        "positions": 135,
+        "correct": 219,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 12,
+        "multi": 90
+      }
+    },
+    "assuredclear": {
+      "bge3": {
+        "positions": 135,
+        "correct": 180,
+        "wrong": 11,
+        "neutral": 29,
+        "vet": 1,
+        "pass": 0,
+        "multi": 88
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 176,
+        "wrong": 15,
+        "neutral": 31,
+        "vet": 2,
+        "pass": 0,
+        "multi": 88
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 176,
+        "wrong": 18,
+        "neutral": 24,
+        "vet": 3,
+        "pass": 0,
+        "multi": 88
+      },
+      "same": {
+        "positions": 135,
+        "correct": 218,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 12,
+        "multi": 88
+      }
+    },
+    "assuredfast": {
+      "bge3": {
+        "positions": 135,
+        "correct": 182,
+        "wrong": 12,
+        "neutral": 29,
+        "vet": 3,
+        "pass": 0,
+        "multi": 92
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 180,
+        "wrong": 16,
+        "neutral": 30,
+        "vet": 3,
+        "pass": 0,
+        "multi": 92
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 173,
+        "wrong": 19,
+        "neutral": 27,
+        "vet": 4,
+        "pass": 0,
+        "multi": 92
+      },
+      "same": {
+        "positions": 135,
+        "correct": 224,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 12,
+        "multi": 92
+      }
+    },
+    "assuredlight": {
+      "bge3": {
+        "positions": 135,
+        "correct": 178,
+        "wrong": 9,
+        "neutral": 21,
+        "vet": 0,
+        "pass": 0,
+        "multi": 76
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 176,
+        "wrong": 9,
+        "neutral": 20,
+        "vet": 3,
+        "pass": 0,
+        "multi": 76
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 167,
+        "wrong": 13,
+        "neutral": 21,
+        "vet": 3,
+        "pass": 0,
+        "multi": 76
+      },
+      "same": {
+        "positions": 135,
+        "correct": 199,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 14,
+        "multi": 76
+      }
+    },
+    "assuredprudent": {
+      "bge3": {
+        "positions": 135,
+        "correct": 181,
+        "wrong": 11,
+        "neutral": 26,
+        "vet": 2,
+        "pass": 0,
+        "multi": 85
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 184,
+        "wrong": 9,
+        "neutral": 26,
+        "vet": 2,
+        "pass": 0,
+        "multi": 85
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 175,
+        "wrong": 21,
+        "neutral": 20,
+        "vet": 3,
+        "pass": 0,
+        "multi": 85
+      },
+      "same": {
+        "positions": 135,
+        "correct": 217,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 9,
+        "multi": 85
+      }
+    },
+    "assuredsmall": {
+      "bge3": {
+        "positions": 135,
+        "correct": 179,
+        "wrong": 12,
+        "neutral": 23,
+        "vet": 1,
+        "pass": 0,
+        "multi": 80
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 178,
+        "wrong": 13,
+        "neutral": 23,
+        "vet": 2,
+        "pass": 0,
+        "multi": 80
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 167,
+        "wrong": 13,
+        "neutral": 23,
+        "vet": 5,
+        "pass": 0,
+        "multi": 80
+      },
+      "same": {
+        "positions": 135,
+        "correct": 208,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 11,
+        "multi": 80
+      }
+    },
+    "assuredsolo": {
+      "bge3": {
+        "positions": 135,
+        "correct": 179,
+        "wrong": 19,
+        "neutral": 29,
+        "vet": 3,
+        "pass": 0,
+        "multi": 95
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 180,
+        "wrong": 21,
+        "neutral": 30,
+        "vet": 3,
+        "pass": 0,
+        "multi": 95
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 165,
+        "wrong": 27,
+        "neutral": 30,
+        "vet": 5,
+        "pass": 0,
+        "multi": 95
+      },
+      "same": {
+        "positions": 135,
+        "correct": 221,
+        "wrong": 0,
+        "neutral": 2,
+        "vet": 0,
+        "pass": 20,
+        "multi": 95
+      }
+    },
+    "assuredsprint": {
+      "bge3": {
+        "positions": 135,
+        "correct": 183,
+        "wrong": 15,
+        "neutral": 26,
+        "vet": 3,
+        "pass": 0,
+        "multi": 91
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 180,
+        "wrong": 14,
+        "neutral": 29,
+        "vet": 2,
+        "pass": 0,
+        "multi": 91
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 171,
+        "wrong": 22,
+        "neutral": 25,
+        "vet": 4,
+        "pass": 0,
+        "multi": 91
+      },
+      "same": {
+        "positions": 135,
+        "correct": 224,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 11,
+        "multi": 91
+      }
+    },
+    "assuredstrict": {
+      "bge3": {
+        "positions": 135,
+        "correct": 179,
+        "wrong": 14,
+        "neutral": 27,
+        "vet": 3,
+        "pass": 0,
+        "multi": 87
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 184,
+        "wrong": 10,
+        "neutral": 27,
+        "vet": 2,
+        "pass": 0,
+        "multi": 87
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 173,
+        "wrong": 21,
+        "neutral": 23,
+        "vet": 3,
+        "pass": 0,
+        "multi": 87
+      },
+      "same": {
+        "positions": 135,
+        "correct": 225,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 6,
+        "multi": 87
+      }
+    },
+    "backedanchor": {
+      "bge3": {
+        "positions": 135,
+        "correct": 166,
+        "wrong": 11,
+        "neutral": 17,
+        "vet": 2,
+        "pass": 0,
+        "multi": 64
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 169,
+        "wrong": 7,
+        "neutral": 19,
+        "vet": 1,
+        "pass": 0,
+        "multi": 64
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 167,
+        "wrong": 12,
+        "neutral": 14,
+        "vet": 3,
+        "pass": 0,
+        "multi": 64
+      },
+      "same": {
+        "positions": 135,
+        "correct": 199,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 2,
+        "multi": 64
+      }
+    },
+    "backedbalanced": {
+      "bge3": {
+        "positions": 135,
+        "correct": 173,
+        "wrong": 8,
+        "neutral": 17,
+        "vet": 2,
+        "pass": 0,
+        "multi": 67
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 171,
+        "wrong": 8,
+        "neutral": 19,
+        "vet": 3,
+        "pass": 0,
+        "multi": 67
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 167,
+        "wrong": 10,
+        "neutral": 18,
+        "vet": 4,
+        "pass": 0,
+        "multi": 67
+      },
+      "same": {
+        "positions": 135,
+        "correct": 203,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 2,
+        "multi": 67
+      }
+    },
+    "backedbrisk": {
+      "bge3": {
+        "positions": 135,
+        "correct": 167,
+        "wrong": 13,
+        "neutral": 21,
+        "vet": 1,
+        "pass": 0,
+        "multi": 69
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 172,
+        "wrong": 9,
+        "neutral": 18,
+        "vet": 5,
+        "pass": 0,
+        "multi": 69
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 162,
+        "wrong": 13,
+        "neutral": 19,
+        "vet": 3,
+        "pass": 0,
+        "multi": 69
+      },
+      "same": {
+        "positions": 135,
+        "correct": 203,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 5,
+        "multi": 69
+      }
+    },
+    "backedswift": {
+      "bge3": {
+        "positions": 135,
+        "correct": 172,
+        "wrong": 12,
+        "neutral": 22,
+        "vet": 3,
+        "pass": 0,
+        "multi": 76
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 174,
+        "wrong": 9,
+        "neutral": 22,
+        "vet": 2,
+        "pass": 0,
+        "multi": 76
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 171,
+        "wrong": 13,
+        "neutral": 18,
+        "vet": 4,
+        "pass": 0,
+        "multi": 76
+      },
+      "same": {
+        "positions": 135,
+        "correct": 209,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 5,
+        "multi": 76
+      }
+    },
+    "clean30": {
+      "bge3": {
+        "positions": 135,
+        "correct": 153,
+        "wrong": 22,
+        "neutral": 36,
+        "vet": 3,
+        "pass": 0,
+        "multi": 93
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 181,
+        "wrong": 17,
+        "neutral": 25,
+        "vet": 3,
+        "pass": 0,
+        "multi": 93
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 169,
+        "wrong": 20,
+        "neutral": 33,
+        "vet": 1,
+        "pass": 0,
+        "multi": 93
+      },
+      "same": {
+        "positions": 135,
+        "correct": 233,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 6,
+        "multi": 93
+      }
+    },
+    "e5": {
+      "bge3": {
+        "positions": 135,
+        "correct": 172,
+        "wrong": 15,
+        "neutral": 17,
+        "vet": 2,
+        "pass": 0,
+        "multi": 80
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 131,
+        "wrong": 20,
+        "neutral": 37,
+        "vet": 6,
+        "pass": 0,
+        "multi": 80
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 130,
+        "wrong": 19,
+        "neutral": 43,
+        "vet": 3,
+        "pass": 0,
+        "multi": 80
+      },
+      "same": {
+        "positions": 135,
+        "correct": 205,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 12,
+        "multi": 80
+      }
+    },
+    "jointconsensus": {
+      "bge3": {
+        "positions": 135,
+        "correct": 195,
+        "wrong": 10,
+        "neutral": 15,
+        "vet": 2,
+        "pass": 0,
+        "multi": 87
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 171,
+        "wrong": 16,
+        "neutral": 28,
+        "vet": 6,
+        "pass": 0,
+        "multi": 87
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 173,
+        "wrong": 12,
+        "neutral": 26,
+        "vet": 7,
+        "pass": 0,
+        "multi": 87
+      },
+      "same": {
+        "positions": 135,
+        "correct": 207,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 20,
+        "multi": 87
+      }
+    },
+    "jointdirect": {
+      "bge3": {
+        "positions": 135,
+        "correct": 190,
+        "wrong": 10,
+        "neutral": 17,
+        "vet": 4,
+        "pass": 0,
+        "multi": 88
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 168,
+        "wrong": 17,
+        "neutral": 30,
+        "vet": 6,
+        "pass": 0,
+        "multi": 88
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 163,
+        "wrong": 15,
+        "neutral": 30,
+        "vet": 8,
+        "pass": 0,
+        "multi": 88
+      },
+      "same": {
+        "positions": 135,
+        "correct": 204,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 25,
+        "multi": 88
+      }
+    },
+    "jointeven": {
+      "bge3": {
+        "positions": 135,
+        "correct": 182,
+        "wrong": 10,
+        "neutral": 21,
+        "vet": 3,
+        "pass": 0,
+        "multi": 84
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 172,
+        "wrong": 17,
+        "neutral": 23,
+        "vet": 6,
+        "pass": 0,
+        "multi": 84
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 169,
+        "wrong": 12,
+        "neutral": 26,
+        "vet": 8,
+        "pass": 0,
+        "multi": 84
+      },
+      "same": {
+        "positions": 135,
+        "correct": 213,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 13,
+        "multi": 84
+      }
+    },
+    "jointfree": {
+      "bge3": {
+        "positions": 135,
+        "correct": 198,
+        "wrong": 14,
+        "neutral": 20,
+        "vet": 2,
+        "pass": 0,
+        "multi": 95
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 173,
+        "wrong": 22,
+        "neutral": 28,
+        "vet": 4,
+        "pass": 0,
+        "multi": 95
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 164,
+        "wrong": 15,
+        "neutral": 38,
+        "vet": 7,
+        "pass": 0,
+        "multi": 95
+      },
+      "same": {
+        "positions": 135,
+        "correct": 206,
+        "wrong": 1,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 29,
+        "multi": 95
+      }
+    },
+    "jointguard": {
+      "bge3": {
+        "positions": 135,
+        "correct": 194,
+        "wrong": 11,
+        "neutral": 18,
+        "vet": 4,
+        "pass": 0,
+        "multi": 92
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 173,
+        "wrong": 15,
+        "neutral": 31,
+        "vet": 4,
+        "pass": 0,
+        "multi": 92
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 176,
+        "wrong": 14,
+        "neutral": 29,
+        "vet": 5,
+        "pass": 0,
+        "multi": 92
+      },
+      "same": {
+        "positions": 135,
+        "correct": 210,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 24,
+        "multi": 92
+      }
+    },
+    "jointhard": {
+      "bge3": {
+        "positions": 135,
+        "correct": 189,
+        "wrong": 11,
+        "neutral": 19,
+        "vet": 1,
+        "pass": 0,
+        "multi": 86
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 173,
+        "wrong": 17,
+        "neutral": 28,
+        "vet": 4,
+        "pass": 0,
+        "multi": 86
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 167,
+        "wrong": 14,
+        "neutral": 29,
+        "vet": 7,
+        "pass": 0,
+        "multi": 86
+      },
+      "same": {
+        "positions": 135,
+        "correct": 213,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 14,
+        "multi": 86
+      }
+    },
+    "jointhigh": {
+      "bge3": {
+        "positions": 135,
+        "correct": 195,
+        "wrong": 11,
+        "neutral": 19,
+        "vet": 3,
+        "pass": 0,
+        "multi": 95
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 173,
+        "wrong": 17,
+        "neutral": 31,
+        "vet": 5,
+        "pass": 0,
+        "multi": 95
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 170,
+        "wrong": 16,
+        "neutral": 32,
+        "vet": 6,
+        "pass": 0,
+        "multi": 95
+      },
+      "same": {
+        "positions": 135,
+        "correct": 215,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 23,
+        "multi": 95
+      }
+    },
+    "jointmain": {
+      "bge3": {
+        "positions": 135,
+        "correct": 191,
+        "wrong": 12,
+        "neutral": 17,
+        "vet": 3,
+        "pass": 0,
+        "multi": 92
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 172,
+        "wrong": 16,
+        "neutral": 31,
+        "vet": 5,
+        "pass": 0,
+        "multi": 92
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 170,
+        "wrong": 15,
+        "neutral": 31,
+        "vet": 5,
+        "pass": 0,
+        "multi": 92
+      },
+      "same": {
+        "positions": 135,
+        "correct": 213,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 21,
+        "multi": 92
+      }
+    },
+    "jointnative": {
+      "bge3": {
+        "positions": 135,
+        "correct": 194,
+        "wrong": 11,
+        "neutral": 17,
+        "vet": 3,
+        "pass": 0,
+        "multi": 93
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 172,
+        "wrong": 19,
+        "neutral": 29,
+        "vet": 5,
+        "pass": 0,
+        "multi": 93
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 167,
+        "wrong": 18,
+        "neutral": 29,
+        "vet": 5,
+        "pass": 0,
+        "multi": 93
+      },
+      "same": {
+        "positions": 135,
+        "correct": 211,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 22,
+        "multi": 93
+      }
+    },
+    "jointpace": {
+      "bge3": {
+        "positions": 135,
+        "correct": 195,
+        "wrong": 10,
+        "neutral": 17,
+        "vet": 3,
+        "pass": 0,
+        "multi": 93
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 168,
+        "wrong": 14,
+        "neutral": 35,
+        "vet": 4,
+        "pass": 0,
+        "multi": 93
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 170,
+        "wrong": 13,
+        "neutral": 31,
+        "vet": 5,
+        "pass": 0,
+        "multi": 93
+      },
+      "same": {
+        "positions": 135,
+        "correct": 199,
+        "wrong": 1,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 29,
+        "multi": 93
+      }
+    },
+    "jointquick": {
+      "bge3": {
+        "positions": 135,
+        "correct": 199,
+        "wrong": 12,
+        "neutral": 22,
+        "vet": 4,
+        "pass": 0,
+        "multi": 101
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 171,
+        "wrong": 15,
+        "neutral": 35,
+        "vet": 6,
+        "pass": 0,
+        "multi": 101
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 177,
+        "wrong": 11,
+        "neutral": 35,
+        "vet": 7,
+        "pass": 0,
+        "multi": 101
+      },
+      "same": {
+        "positions": 135,
+        "correct": 199,
+        "wrong": 1,
+        "neutral": 3,
+        "vet": 0,
+        "pass": 37,
+        "multi": 101
+      }
+    },
+    "jointsoft": {
+      "bge3": {
+        "positions": 135,
+        "correct": 194,
+        "wrong": 10,
+        "neutral": 18,
+        "vet": 5,
+        "pass": 0,
+        "multi": 94
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 176,
+        "wrong": 13,
+        "neutral": 32,
+        "vet": 6,
+        "pass": 0,
+        "multi": 94
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 176,
+        "wrong": 15,
+        "neutral": 28,
+        "vet": 6,
+        "pass": 0,
+        "multi": 94
+      },
+      "same": {
+        "positions": 135,
+        "correct": 201,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 34,
+        "multi": 94
+      }
+    },
+    "jointsprint": {
+      "bge3": {
+        "positions": 135,
+        "correct": 198,
+        "wrong": 11,
+        "neutral": 25,
+        "vet": 3,
+        "pass": 0,
+        "multi": 99
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 175,
+        "wrong": 20,
+        "neutral": 35,
+        "vet": 4,
+        "pass": 0,
+        "multi": 99
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 165,
+        "wrong": 19,
+        "neutral": 37,
+        "vet": 7,
+        "pass": 0,
+        "multi": 99
+      },
+      "same": {
+        "positions": 135,
+        "correct": 224,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 21,
+        "multi": 99
+      }
+    },
+    "jointsure": {
+      "bge3": {
+        "positions": 135,
+        "correct": 189,
+        "wrong": 12,
+        "neutral": 22,
+        "vet": 1,
+        "pass": 0,
+        "multi": 89
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 169,
+        "wrong": 17,
+        "neutral": 30,
+        "vet": 5,
+        "pass": 0,
+        "multi": 89
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 167,
+        "wrong": 15,
+        "neutral": 33,
+        "vet": 5,
+        "pass": 0,
+        "multi": 89
+      },
+      "same": {
+        "positions": 135,
+        "correct": 217,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 14,
+        "multi": 89
+      }
+    },
+    "jointtiny": {
+      "bge3": {
+        "positions": 135,
+        "correct": 177,
+        "wrong": 6,
+        "neutral": 15,
+        "vet": 1,
+        "pass": 0,
+        "multi": 68
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 150,
+        "wrong": 12,
+        "neutral": 28,
+        "vet": 4,
+        "pass": 0,
+        "multi": 68
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 155,
+        "wrong": 10,
+        "neutral": 27,
+        "vet": 3,
+        "pass": 0,
+        "multi": 68
+      },
+      "same": {
+        "positions": 135,
+        "correct": 183,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 20,
+        "multi": 68
+      }
+    },
+    "jointwide": {
+      "bge3": {
+        "positions": 135,
+        "correct": 196,
+        "wrong": 12,
+        "neutral": 18,
+        "vet": 3,
+        "pass": 0,
+        "multi": 96
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 169,
+        "wrong": 16,
+        "neutral": 34,
+        "vet": 5,
+        "pass": 0,
+        "multi": 96
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 172,
+        "wrong": 15,
+        "neutral": 33,
+        "vet": 5,
+        "pass": 0,
+        "multi": 96
+      },
+      "same": {
+        "positions": 135,
+        "correct": 215,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 23,
+        "multi": 96
+      }
+    },
+    "ohalfpair": {
+      "bge3": {
+        "positions": 135,
+        "correct": 172,
+        "wrong": 9,
+        "neutral": 21,
+        "vet": 2,
+        "pass": 0,
+        "multi": 71
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 160,
+        "wrong": 10,
+        "neutral": 26,
+        "vet": 3,
+        "pass": 0,
+        "multi": 71
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 162,
+        "wrong": 6,
+        "neutral": 28,
+        "vet": 4,
+        "pass": 0,
+        "multi": 71
+      },
+      "same": {
+        "positions": 135,
+        "correct": 188,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 20,
+        "multi": 71
+      }
+    },
+    "othreepair": {
+      "bge3": {
+        "positions": 135,
+        "correct": 200,
+        "wrong": 11,
+        "neutral": 24,
+        "vet": 4,
+        "pass": 0,
+        "multi": 101
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 164,
+        "wrong": 19,
+        "neutral": 39,
+        "vet": 6,
+        "pass": 0,
+        "multi": 101
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 168,
+        "wrong": 13,
+        "neutral": 43,
+        "vet": 5,
+        "pass": 0,
+        "multi": 101
+      },
+      "same": {
+        "positions": 135,
+        "correct": 177,
+        "wrong": 1,
+        "neutral": 2,
+        "vet": 0,
+        "pass": 61,
+        "multi": 101
+      }
+    },
+    "riskbaseboth": {
+      "bge3": {
+        "positions": 135,
+        "correct": 197,
+        "wrong": 8,
+        "neutral": 22,
+        "vet": 4,
+        "pass": 0,
+        "multi": 95
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 164,
+        "wrong": 17,
+        "neutral": 36,
+        "vet": 8,
+        "pass": 0,
+        "multi": 95
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 166,
+        "wrong": 14,
+        "neutral": 38,
+        "vet": 4,
+        "pass": 0,
+        "multi": 95
+      },
+      "same": {
+        "positions": 135,
+        "correct": 179,
+        "wrong": 1,
+        "neutral": 2,
+        "vet": 0,
+        "pass": 53,
+        "multi": 95
+      }
+    },
+    "riskwideguard": {
+      "bge3": {
+        "positions": 135,
+        "correct": 181,
+        "wrong": 10,
+        "neutral": 14,
+        "vet": 2,
+        "pass": 0,
+        "multi": 70
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 168,
+        "wrong": 9,
+        "neutral": 20,
+        "vet": 6,
+        "pass": 0,
+        "multi": 70
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 161,
+        "wrong": 12,
+        "neutral": 23,
+        "vet": 3,
+        "pass": 0,
+        "multi": 70
+      },
+      "same": {
+        "positions": 135,
+        "correct": 172,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 35,
+        "multi": 70
+      }
+    },
+    "vetconsensus": {
+      "bge3": {
+        "positions": 135,
+        "correct": 191,
+        "wrong": 9,
+        "neutral": 17,
+        "vet": 1,
+        "pass": 0,
+        "multi": 83
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 171,
+        "wrong": 16,
+        "neutral": 26,
+        "vet": 5,
+        "pass": 0,
+        "multi": 83
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 169,
+        "wrong": 14,
+        "neutral": 26,
+        "vet": 6,
+        "pass": 0,
+        "multi": 83
+      },
+      "same": {
+        "positions": 135,
+        "correct": 202,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 21,
+        "multi": 83
+      }
+    },
+    "vetdirect": {
+      "bge3": {
+        "positions": 135,
+        "correct": 192,
+        "wrong": 9,
+        "neutral": 16,
+        "vet": 3,
+        "pass": 0,
+        "multi": 84
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 168,
+        "wrong": 17,
+        "neutral": 27,
+        "vet": 5,
+        "pass": 0,
+        "multi": 84
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 159,
+        "wrong": 14,
+        "neutral": 33,
+        "vet": 6,
+        "pass": 0,
+        "multi": 84
+      },
+      "same": {
+        "positions": 135,
+        "correct": 199,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 26,
+        "multi": 84
+      }
+    },
+    "vetguard": {
+      "bge3": {
+        "positions": 135,
+        "correct": 190,
+        "wrong": 12,
+        "neutral": 19,
+        "vet": 2,
+        "pass": 0,
+        "multi": 90
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 171,
+        "wrong": 14,
+        "neutral": 33,
+        "vet": 4,
+        "pass": 0,
+        "multi": 90
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 173,
+        "wrong": 17,
+        "neutral": 30,
+        "vet": 4,
+        "pass": 0,
+        "multi": 90
+      },
+      "same": {
+        "positions": 135,
+        "correct": 208,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 24,
+        "multi": 90
+      }
+    },
+    "vethard": {
+      "bge3": {
+        "positions": 135,
+        "correct": 181,
+        "wrong": 11,
+        "neutral": 23,
+        "vet": 0,
+        "pass": 0,
+        "multi": 83
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 172,
+        "wrong": 16,
+        "neutral": 27,
+        "vet": 4,
+        "pass": 0,
+        "multi": 83
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 166,
+        "wrong": 16,
+        "neutral": 29,
+        "vet": 5,
+        "pass": 0,
+        "multi": 83
+      },
+      "same": {
+        "positions": 135,
+        "correct": 212,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 12,
+        "multi": 83
+      }
+    },
+    "vethigh": {
+      "bge3": {
+        "positions": 135,
+        "correct": 193,
+        "wrong": 9,
+        "neutral": 23,
+        "vet": 2,
+        "pass": 0,
+        "multi": 93
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 170,
+        "wrong": 16,
+        "neutral": 32,
+        "vet": 5,
+        "pass": 0,
+        "multi": 93
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 164,
+        "wrong": 19,
+        "neutral": 34,
+        "vet": 5,
+        "pass": 0,
+        "multi": 93
+      },
+      "same": {
+        "positions": 135,
+        "correct": 213,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 23,
+        "multi": 93
+      }
+    },
+    "vetsoft": {
+      "bge3": {
+        "positions": 135,
+        "correct": 186,
+        "wrong": 13,
+        "neutral": 23,
+        "vet": 1,
+        "pass": 0,
+        "multi": 89
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 167,
+        "wrong": 17,
+        "neutral": 30,
+        "vet": 6,
+        "pass": 0,
+        "multi": 89
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 165,
+        "wrong": 16,
+        "neutral": 33,
+        "vet": 5,
+        "pass": 0,
+        "multi": 89
+      },
+      "same": {
+        "positions": 135,
+        "correct": 216,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 15,
+        "multi": 89
+      }
+    },
+    "vetsprint": {
+      "bge3": {
+        "positions": 135,
+        "correct": 193,
+        "wrong": 12,
+        "neutral": 25,
+        "vet": 2,
+        "pass": 0,
+        "multi": 97
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 171,
+        "wrong": 19,
+        "neutral": 35,
+        "vet": 4,
+        "pass": 0,
+        "multi": 97
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 161,
+        "wrong": 19,
+        "neutral": 40,
+        "vet": 5,
+        "pass": 0,
+        "multi": 97
+      },
+      "same": {
+        "positions": 135,
+        "correct": 222,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 20,
+        "multi": 97
+      }
+    },
+    "vetsure": {
+      "bge3": {
+        "positions": 135,
+        "correct": 184,
+        "wrong": 12,
+        "neutral": 24,
+        "vet": 0,
+        "pass": 0,
+        "multi": 87
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 169,
+        "wrong": 16,
+        "neutral": 30,
+        "vet": 4,
+        "pass": 0,
+        "multi": 87
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 164,
+        "wrong": 17,
+        "neutral": 34,
+        "vet": 4,
+        "pass": 0,
+        "multi": 87
+      },
+      "same": {
+        "positions": 135,
+        "correct": 215,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 14,
+        "multi": 87
+      }
+    }
+  },
+  "finalists": {
+    "e5": {
+      "bge3": {
+        "correct": 1.13191,
+        "multi": 0.43577,
+        "wrong": 0.09669,
+        "neutral": 0.14503,
+        "vet": 21,
+        "games": 128,
+        "turns": 1448
+      },
+      "qwen": {
+        "correct": 0.86398,
+        "multi": 0.42912,
+        "wrong": 0.16794,
+        "neutral": 0.23819,
+        "vet": 51,
+        "games": 128,
+        "turns": 1566
+      },
+      "labse": {
+        "correct": 0.95318,
+        "multi": 0.45283,
+        "wrong": 0.15444,
+        "neutral": 0.20755,
+        "vet": 52,
+        "games": 128,
+        "turns": 1431
+      },
+      "same": {
+        "correct": 1.30749,
+        "multi": 0.40933,
+        "wrong": 0.00197,
+        "neutral": 0.00066,
+        "vet": 0,
+        "games": 128,
+        "turns": 1522
+      }
+    },
+    "clean30": {
+      "bge3": {
+        "correct": 1.11939,
+        "multi": 0.55933,
+        "wrong": 0.14616,
+        "neutral": 0.20333,
+        "vet": 21,
+        "games": 128,
+        "turns": 1382
+      },
+      "qwen": {
+        "correct": 1.17082,
+        "multi": 0.55026,
+        "wrong": 0.12698,
+        "neutral": 0.18745,
+        "vet": 32,
+        "games": 128,
+        "turns": 1323
+      },
+      "labse": {
+        "correct": 1.193,
+        "multi": 0.55619,
+        "wrong": 0.12622,
+        "neutral": 0.17101,
+        "vet": 36,
+        "games": 128,
+        "turns": 1228
+      },
+      "same": {
+        "correct": 1.54312,
+        "multi": 0.54157,
+        "wrong": 0.00078,
+        "neutral": 0.0,
+        "vet": 0,
+        "games": 128,
+        "turns": 1287
+      }
+    },
+    "widepair": {
+      "same": {
+        "correct": 1.15109,
+        "multi": 0.44856,
+        "wrong": 0.00647,
+        "neutral": 0.0147,
+        "vet": 1,
+        "games": 128,
+        "turns": 1701
+      },
+      "bge3": {
+        "correct": 1.25166,
+        "multi": 0.48933,
+        "wrong": 0.08094,
+        "neutral": 0.11773,
+        "vet": 16,
+        "games": 128,
+        "turns": 1359
+      },
+      "qwen": {
+        "correct": 1.17249,
+        "multi": 0.5131,
+        "wrong": 0.09534,
+        "neutral": 0.16521,
+        "vet": 25,
+        "games": 128,
+        "turns": 1374
+      },
+      "labse": {
+        "correct": 1.19369,
+        "multi": 0.48936,
+        "wrong": 0.09391,
+        "neutral": 0.135,
+        "vet": 24,
+        "games": 128,
+        "turns": 1363
+      }
+    },
+    "gem24pair": {
+      "same": {
+        "correct": 1.10747,
+        "multi": 0.42184,
+        "wrong": 0.01322,
+        "neutral": 0.02701,
+        "vet": 2,
+        "games": 128,
+        "turns": 1740
+      },
+      "bge3": {
+        "correct": 1.20877,
+        "multi": 0.46625,
+        "wrong": 0.09464,
+        "neutral": 0.119,
+        "vet": 12,
+        "games": 128,
+        "turns": 1437
+      },
+      "qwen": {
+        "correct": 1.13087,
+        "multi": 0.48151,
+        "wrong": 0.11238,
+        "neutral": 0.15718,
+        "vet": 21,
+        "games": 128,
+        "turns": 1406
+      },
+      "labse": {
+        "correct": 1.12491,
+        "multi": 0.47228,
+        "wrong": 0.11228,
+        "neutral": 0.15228,
+        "vet": 27,
+        "games": 128,
+        "turns": 1425
+      }
+    },
+    "otwopair": {
+      "same": {
+        "correct": 1.16806,
+        "multi": 0.49583,
+        "wrong": 0.00656,
+        "neutral": 0.02145,
+        "vet": 0,
+        "games": 128,
+        "turns": 1678
+      },
+      "bge3": {
+        "correct": 1.30625,
+        "multi": 0.56328,
+        "wrong": 0.09062,
+        "neutral": 0.13047,
+        "vet": 19,
+        "games": 128,
+        "turns": 1280
+      },
+      "qwen": {
+        "correct": 1.1514,
+        "multi": 0.56721,
+        "wrong": 0.12851,
+        "neutral": 0.1935,
+        "vet": 25,
+        "games": 128,
+        "turns": 1354
+      },
+      "labse": {
+        "correct": 1.20501,
+        "multi": 0.55277,
+        "wrong": 0.10782,
+        "neutral": 0.16477,
+        "vet": 28,
+        "games": 128,
+        "turns": 1317
+      }
+    },
+    "othreepair": {
+      "same": {
+        "correct": 1.17601,
+        "multi": 0.52745,
+        "wrong": 0.00418,
+        "neutral": 0.02148,
+        "vet": 0,
+        "games": 128,
+        "turns": 1676
+      },
+      "bge3": {
+        "correct": 1.30633,
+        "multi": 0.59336,
+        "wrong": 0.09414,
+        "neutral": 0.15278,
+        "vet": 14,
+        "games": 128,
+        "turns": 1296
+      },
+      "qwen": {
+        "correct": 1.1188,
+        "multi": 0.60602,
+        "wrong": 0.15263,
+        "neutral": 0.21278,
+        "vet": 28,
+        "games": 128,
+        "turns": 1330
+      },
+      "labse": {
+        "correct": 1.20465,
+        "multi": 0.61008,
+        "wrong": 0.13023,
+        "neutral": 0.18605,
+        "vet": 24,
+        "games": 128,
+        "turns": 1290
+      }
+    },
+    "ocompactpair": {
+      "same": {
+        "correct": 1.17005,
+        "multi": 0.48628,
+        "wrong": 0.00835,
+        "neutral": 0.02566,
+        "vet": 0,
+        "games": 128,
+        "turns": 1676
+      },
+      "bge3": {
+        "correct": 1.2974,
+        "multi": 0.5367,
+        "wrong": 0.07951,
+        "neutral": 0.12538,
+        "vet": 18,
+        "games": 128,
+        "turns": 1308
+      },
+      "qwen": {
+        "correct": 1.10678,
+        "multi": 0.55339,
+        "wrong": 0.12843,
+        "neutral": 0.19769,
+        "vet": 30,
+        "games": 128,
+        "turns": 1386
+      },
+      "labse": {
+        "correct": 1.1766,
+        "multi": 0.538,
+        "wrong": 0.10954,
+        "neutral": 0.16542,
+        "vet": 29,
+        "games": 128,
+        "turns": 1342
+      }
+    },
+    "oagreepair": {
+      "same": {
+        "correct": 1.14654,
+        "multi": 0.50703,
+        "wrong": 0.00879,
+        "neutral": 0.02755,
+        "vet": 1,
+        "games": 128,
+        "turns": 1706
+      },
+      "bge3": {
+        "correct": 1.3498,
+        "multi": 0.57647,
+        "wrong": 0.08471,
+        "neutral": 0.12627,
+        "vet": 17,
+        "games": 128,
+        "turns": 1275
+      },
+      "qwen": {
+        "correct": 1.13011,
+        "multi": 0.59182,
+        "wrong": 0.14349,
+        "neutral": 0.2052,
+        "vet": 26,
+        "games": 128,
+        "turns": 1345
+      },
+      "labse": {
+        "correct": 1.17664,
+        "multi": 0.57354,
+        "wrong": 0.13599,
+        "neutral": 0.17147,
+        "vet": 25,
+        "games": 128,
+        "turns": 1353
+      }
+    },
+    "otrustpair": {
+      "same": {
+        "correct": 1.24588,
+        "multi": 0.42079,
+        "wrong": 0.0,
+        "neutral": 0.0076,
+        "vet": 0,
+        "games": 128,
+        "turns": 1578
+      },
+      "bge3": {
+        "correct": 1.14595,
+        "multi": 0.42703,
+        "wrong": 0.08986,
+        "neutral": 0.14662,
+        "vet": 13,
+        "games": 128,
+        "turns": 1480
+      },
+      "qwen": {
+        "correct": 1.10882,
+        "multi": 0.45386,
+        "wrong": 0.11157,
+        "neutral": 0.15702,
+        "vet": 24,
+        "games": 128,
+        "turns": 1452
+      },
+      "labse": {
+        "correct": 1.11313,
+        "multi": 0.42877,
+        "wrong": 0.10335,
+        "neutral": 0.14735,
+        "vet": 27,
+        "games": 128,
+        "turns": 1432
+      }
+    },
+    "ohalfpair": {
+      "same": {
+        "correct": 1.21921,
+        "multi": 0.29433,
+        "wrong": 0.0,
+        "neutral": 0.00554,
+        "vet": 0,
+        "games": 128,
+        "turns": 1624
+      },
+      "bge3": {
+        "correct": 1.11301,
+        "multi": 0.28772,
+        "wrong": 0.05437,
+        "neutral": 0.09957,
+        "vet": 7,
+        "games": 128,
+        "turns": 1637
+      },
+      "qwen": {
+        "correct": 1.03202,
+        "multi": 0.30257,
+        "wrong": 0.08412,
+        "neutral": 0.13371,
+        "vet": 21,
+        "games": 128,
+        "turns": 1593
+      },
+      "labse": {
+        "correct": 1.07042,
+        "multi": 0.30602,
+        "wrong": 0.0781,
+        "neutral": 0.1146,
+        "vet": 18,
+        "games": 128,
+        "turns": 1562
+      }
+    },
+    "riskwideguard": {
+      "bge3": {
+        "correct": 1.16439,
+        "multi": 0.31839,
+        "wrong": 0.05133,
+        "neutral": 0.07797,
+        "vet": 9,
+        "games": 128,
+        "turns": 1539
+      },
+      "qwen": {
+        "correct": 1.07229,
+        "multi": 0.3253,
+        "wrong": 0.07356,
+        "neutral": 0.12746,
+        "vet": 21,
+        "games": 128,
+        "turns": 1577
+      },
+      "labse": {
+        "correct": 1.09974,
+        "multi": 0.32986,
+        "wrong": 0.0678,
+        "neutral": 0.11864,
+        "vet": 20,
+        "games": 128,
+        "turns": 1534
+      },
+      "same": {
+        "correct": 1.11303,
+        "multi": 0.29176,
+        "wrong": 0.00167,
+        "neutral": 0.00612,
+        "vet": 0,
+        "games": 128,
+        "turns": 1796
+      }
+    },
+    "riskcompactguard": {
+      "bge3": {
+        "correct": 1.23909,
+        "multi": 0.40748,
+        "wrong": 0.05821,
+        "neutral": 0.09148,
+        "vet": 12,
+        "games": 128,
+        "turns": 1443
+      },
+      "qwen": {
+        "correct": 1.08378,
+        "multi": 0.42627,
+        "wrong": 0.10456,
+        "neutral": 0.15751,
+        "vet": 26,
+        "games": 128,
+        "turns": 1492
+      },
+      "labse": {
+        "correct": 1.10559,
+        "multi": 0.43077,
+        "wrong": 0.1035,
+        "neutral": 0.14895,
+        "vet": 28,
+        "games": 128,
+        "turns": 1430
+      },
+      "same": {
+        "correct": 1.15118,
+        "multi": 0.37392,
+        "wrong": 0.00115,
+        "neutral": 0.01154,
+        "vet": 0,
+        "games": 128,
+        "turns": 1733
+      }
+    },
+    "riskbaseboth": {
+      "bge3": {
+        "correct": 1.28924,
+        "multi": 0.53662,
+        "wrong": 0.07997,
+        "neutral": 0.13827,
+        "vet": 13,
+        "games": 128,
+        "turns": 1338
+      },
+      "qwen": {
+        "correct": 1.12058,
+        "multi": 0.54657,
+        "wrong": 0.13574,
+        "neutral": 0.19134,
+        "vet": 28,
+        "games": 128,
+        "turns": 1385
+      },
+      "labse": {
+        "correct": 1.18341,
+        "multi": 0.54221,
+        "wrong": 0.11063,
+        "neutral": 0.18268,
+        "vet": 18,
+        "games": 128,
+        "turns": 1374
+      },
+      "same": {
+        "correct": 1.1652,
+        "multi": 0.49561,
+        "wrong": 0.00059,
+        "neutral": 0.01699,
+        "vet": 0,
+        "games": 128,
+        "turns": 1707
+      }
+    },
+    "riskmixedboth": {
+      "bge3": {
+        "correct": 1.26983,
+        "multi": 0.46459,
+        "wrong": 0.05807,
+        "neutral": 0.1119,
+        "vet": 7,
+        "games": 128,
+        "turns": 1412
+      },
+      "qwen": {
+        "correct": 1.11834,
+        "multi": 0.45398,
+        "wrong": 0.10035,
+        "neutral": 0.16055,
+        "vet": 26,
+        "games": 128,
+        "turns": 1445
+      },
+      "labse": {
+        "correct": 1.15363,
+        "multi": 0.45595,
+        "wrong": 0.0902,
+        "neutral": 0.1487,
+        "vet": 21,
+        "games": 128,
+        "turns": 1419
+      },
+      "same": {
+        "correct": 1.15802,
+        "multi": 0.42332,
+        "wrong": 0.00117,
+        "neutral": 0.01283,
+        "vet": 0,
+        "games": 128,
+        "turns": 1715
+      }
+    },
+    "backedanchor": {
+      "bge3": {
+        "correct": 1.0841,
+        "multi": 0.27179,
+        "wrong": 0.06094,
+        "neutral": 0.09567,
+        "vet": 14,
+        "games": 128,
+        "turns": 1641
+      },
+      "qwen": {
+        "correct": 1.0805,
+        "multi": 0.28176,
+        "wrong": 0.07044,
+        "neutral": 0.10126,
+        "vet": 20,
+        "games": 128,
+        "turns": 1590
+      },
+      "labse": {
+        "correct": 1.09032,
+        "multi": 0.29175,
+        "wrong": 0.06888,
+        "neutral": 0.09422,
+        "vet": 21,
+        "games": 128,
+        "turns": 1539
+      },
+      "same": {
+        "correct": 1.26186,
+        "multi": 0.27894,
+        "wrong": 0.0,
+        "neutral": 0.0,
+        "vet": 0,
+        "games": 128,
+        "turns": 1581
+      }
+    },
+    "backedboth": {
+      "bge3": {
+        "correct": 1.07965,
+        "multi": 0.27505,
+        "wrong": 0.06472,
+        "neutral": 0.09459,
+        "vet": 16,
+        "games": 128,
+        "turns": 1607
+      },
+      "qwen": {
+        "correct": 1.08223,
+        "multi": 0.27704,
+        "wrong": 0.07147,
+        "neutral": 0.09298,
+        "vet": 19,
+        "games": 128,
+        "turns": 1581
+      },
+      "labse": {
+        "correct": 1.08676,
+        "multi": 0.28245,
+        "wrong": 0.07045,
+        "neutral": 0.09198,
+        "vet": 20,
+        "games": 128,
+        "turns": 1533
+      },
+      "same": {
+        "correct": 1.25235,
+        "multi": 0.27244,
+        "wrong": 0.0,
+        "neutral": 0.0,
+        "vet": 0,
+        "games": 128,
+        "turns": 1593
+      }
+    },
+    "jointhard": {
+      "bge3": {
+        "correct": 1.23269,
+        "multi": 0.45111,
+        "wrong": 0.06781,
+        "neutral": 0.11349,
+        "vet": 19,
+        "games": 128,
+        "turns": 1401
+      },
+      "qwen": {
+        "correct": 1.16044,
+        "multi": 0.46374,
+        "wrong": 0.09524,
+        "neutral": 0.14212,
+        "vet": 28,
+        "games": 128,
+        "turns": 1365
+      },
+      "labse": {
+        "correct": 1.1769,
+        "multi": 0.46418,
+        "wrong": 0.0943,
+        "neutral": 0.13231,
+        "vet": 26,
+        "games": 128,
+        "turns": 1368
+      },
+      "same": {
+        "correct": 1.35783,
+        "multi": 0.43063,
+        "wrong": 0.00137,
+        "neutral": 0.00824,
+        "vet": 0,
+        "games": 128,
+        "turns": 1456
+      }
+    },
+    "jointsure": {
+      "bge3": {
+        "correct": 1.24373,
+        "multi": 0.46738,
+        "wrong": 0.07168,
+        "neutral": 0.11685,
+        "vet": 17,
+        "games": 128,
+        "turns": 1395
+      },
+      "qwen": {
+        "correct": 1.15894,
+        "multi": 0.4805,
+        "wrong": 0.10081,
+        "neutral": 0.15526,
+        "vet": 30,
+        "games": 128,
+        "turns": 1359
+      },
+      "labse": {
+        "correct": 1.19033,
+        "multi": 0.48699,
+        "wrong": 0.0974,
+        "neutral": 0.14275,
+        "vet": 26,
+        "games": 128,
+        "turns": 1345
+      },
+      "same": {
+        "correct": 1.38102,
+        "multi": 0.4508,
+        "wrong": 0.0007,
+        "neutral": 0.00977,
+        "vet": 0,
+        "games": 128,
+        "turns": 1433
+      }
+    },
+    "jointguard": {
+      "bge3": {
+        "correct": 1.27059,
+        "multi": 0.49559,
+        "wrong": 0.06985,
+        "neutral": 0.12059,
+        "vet": 19,
+        "games": 128,
+        "turns": 1360
+      },
+      "qwen": {
+        "correct": 1.16692,
+        "multi": 0.52221,
+        "wrong": 0.11639,
+        "neutral": 0.16156,
+        "vet": 33,
+        "games": 128,
+        "turns": 1306
+      },
+      "labse": {
+        "correct": 1.19971,
+        "multi": 0.49153,
+        "wrong": 0.08917,
+        "neutral": 0.14444,
+        "vet": 24,
+        "games": 128,
+        "turns": 1357
+      },
+      "same": {
+        "correct": 1.32331,
+        "multi": 0.45691,
+        "wrong": 0.00067,
+        "neutral": 0.01069,
+        "vet": 0,
+        "games": 128,
+        "turns": 1497
+      }
+    },
+    "jointsprint": {
+      "bge3": {
+        "correct": 1.27273,
+        "multi": 0.58777,
+        "wrong": 0.10502,
+        "neutral": 0.15204,
+        "vet": 24,
+        "games": 128,
+        "turns": 1276
+      },
+      "qwen": {
+        "correct": 1.2121,
+        "multi": 0.59194,
+        "wrong": 0.13065,
+        "neutral": 0.17581,
+        "vet": 37,
+        "games": 128,
+        "turns": 1240
+      },
+      "labse": {
+        "correct": 1.25589,
+        "multi": 0.60195,
+        "wrong": 0.11292,
+        "neutral": 0.17141,
+        "vet": 31,
+        "games": 128,
+        "turns": 1231
+      },
+      "same": {
+        "correct": 1.41495,
+        "multi": 0.5395,
+        "wrong": 0.00214,
+        "neutral": 0.01281,
+        "vet": 0,
+        "games": 128,
+        "turns": 1405
+      }
+    },
+    "vetsure": {
+      "bge3": {
+        "correct": 1.23201,
+        "multi": 0.44514,
+        "wrong": 0.07268,
+        "neutral": 0.10832,
+        "vet": 12,
+        "games": 128,
+        "turns": 1431
+      },
+      "qwen": {
+        "correct": 1.13582,
+        "multi": 0.4525,
+        "wrong": 0.10274,
+        "neutral": 0.15552,
+        "vet": 24,
+        "games": 128,
+        "turns": 1421
+      },
+      "labse": {
+        "correct": 1.17034,
+        "multi": 0.45888,
+        "wrong": 0.09985,
+        "neutral": 0.14023,
+        "vet": 23,
+        "games": 128,
+        "turns": 1362
+      },
+      "same": {
+        "correct": 1.3657,
+        "multi": 0.43664,
+        "wrong": 0.00069,
+        "neutral": 0.00895,
+        "vet": 0,
+        "games": 128,
+        "turns": 1452
+      }
+    },
+    "assuredstrict": {
+      "bge3": {
+        "correct": 1.19186,
+        "multi": 0.45411,
+        "wrong": 0.0842,
+        "neutral": 0.13527,
+        "vet": 15,
+        "games": 128,
+        "turns": 1449
+      },
+      "qwen": {
+        "correct": 1.14165,
+        "multi": 0.44741,
+        "wrong": 0.09958,
+        "neutral": 0.13885,
+        "vet": 25,
+        "games": 128,
+        "turns": 1426
+      },
+      "labse": {
+        "correct": 1.16425,
+        "multi": 0.4479,
+        "wrong": 0.09117,
+        "neutral": 0.13748,
+        "vet": 26,
+        "games": 128,
+        "turns": 1382
+      },
+      "same": {
+        "correct": 1.38456,
+        "multi": 0.41933,
+        "wrong": 0.0,
+        "neutral": 0.0,
+        "vet": 0,
+        "games": 128,
+        "turns": 1438
+      }
+    },
+    "assuredprudent": {
+      "bge3": {
+        "correct": 1.19888,
+        "multi": 0.44871,
+        "wrong": 0.08234,
+        "neutral": 0.12212,
+        "vet": 17,
+        "games": 128,
+        "turns": 1433
+      },
+      "qwen": {
+        "correct": 1.15532,
+        "multi": 0.45177,
+        "wrong": 0.09645,
+        "neutral": 0.13546,
+        "vet": 24,
+        "games": 128,
+        "turns": 1410
+      },
+      "labse": {
+        "correct": 1.15862,
+        "multi": 0.43691,
+        "wrong": 0.09517,
+        "neutral": 0.12473,
+        "vet": 25,
+        "games": 128,
+        "turns": 1387
+      },
+      "same": {
+        "correct": 1.37776,
+        "multi": 0.41229,
+        "wrong": 0.0,
+        "neutral": 0.00138,
+        "vet": 0,
+        "games": 128,
+        "turns": 1448
+      }
+    },
+    "assuredsmall": {
+      "bge3": {
+        "correct": 1.17309,
+        "multi": 0.38472,
+        "wrong": 0.06694,
+        "neutral": 0.10074,
+        "vet": 15,
+        "games": 128,
+        "turns": 1479
+      },
+      "qwen": {
+        "correct": 1.1285,
+        "multi": 0.38483,
+        "wrong": 0.08749,
+        "neutral": 0.11688,
+        "vet": 24,
+        "games": 128,
+        "turns": 1463
+      },
+      "labse": {
+        "correct": 1.15309,
+        "multi": 0.39466,
+        "wrong": 0.07654,
+        "neutral": 0.11306,
+        "vet": 22,
+        "games": 128,
+        "turns": 1424
+      },
+      "same": {
+        "correct": 1.32976,
+        "multi": 0.36997,
+        "wrong": 0.0,
+        "neutral": 0.00402,
+        "vet": 0,
+        "games": 128,
+        "turns": 1492
+      }
+    }
+  },
+  "transferOnly": {
+    "ogemstrong": {
+      "bge3": {
+        "correct": 1.42755,
+        "multi": 0.78086,
+        "wrong": 0.1288,
+        "neutral": 0.20572,
+        "vet": 23,
+        "games": 128,
+        "turns": 1118
+      },
+      "qwen": {
+        "correct": 1.17306,
+        "multi": 0.78517,
+        "wrong": 0.20034,
+        "neutral": 0.25831,
+        "vet": 36,
+        "games": 128,
+        "turns": 1173
+      },
+      "labse": {
+        "correct": 1.23822,
+        "multi": 0.77721,
+        "wrong": 0.19023,
+        "neutral": 0.23308,
+        "vet": 36,
+        "games": 128,
+        "turns": 1167
+      }
+    },
+    "omedian": {
+      "bge3": {
+        "correct": 1.33824,
+        "multi": 0.65033,
+        "wrong": 0.11275,
+        "neutral": 0.16095,
+        "vet": 19,
+        "games": 128,
+        "turns": 1224
+      },
+      "qwen": {
+        "correct": 1.12395,
+        "multi": 0.66871,
+        "wrong": 0.15608,
+        "neutral": 0.24407,
+        "vet": 37,
+        "games": 128,
+        "turns": 1307
+      },
+      "labse": {
+        "correct": 1.21163,
+        "multi": 0.67528,
+        "wrong": 0.13974,
+        "neutral": 0.21002,
+        "vet": 34,
+        "games": 128,
+        "turns": 1238
+      }
+    }
+  },
+  "additional": {
+    "e5": {
+      "bge3": {
+        "correct": 1.11037,
+        "multi": 0.41136,
+        "wrong": 0.0898,
+        "neutral": 0.14774,
+        "vet": 54,
+        "games": 300,
+        "turns": 3452
+      },
+      "same": {
+        "correct": 1.31035,
+        "multi": 0.39955,
+        "wrong": 0.00084,
+        "neutral": 0.00141,
+        "vet": 0,
+        "games": 300,
+        "turns": 3554
+      }
+    },
+    "vetsure": {
+      "bge3": {
+        "correct": 1.2082,
+        "multi": 0.46206,
+        "wrong": 0.07434,
+        "neutral": 0.12739,
+        "vet": 38,
+        "games": 300,
+        "turns": 3242
+      },
+      "same": {
+        "correct": 1.36551,
+        "multi": 0.4329,
+        "wrong": 0.00177,
+        "neutral": 0.00383,
+        "vet": 0,
+        "games": 300,
+        "turns": 3398
+      }
+    },
+    "assuredstrict": {
+      "bge3": {
+        "correct": 1.18019,
+        "multi": 0.45154,
+        "wrong": 0.08873,
+        "neutral": 0.13658,
+        "vet": 35,
+        "games": 300,
+        "turns": 3302
+      },
+      "same": {
+        "correct": 1.4024,
+        "multi": 0.43568,
+        "wrong": 0.0,
+        "neutral": 0.0009,
+        "vet": 0,
+        "games": 300,
+        "turns": 3335
+      }
+    }
+  }
+}

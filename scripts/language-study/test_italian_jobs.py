@@ -42,6 +42,32 @@ class Jobs(unittest.TestCase):
         self.assertEqual(result["candidate"],2)
         self.assertEqual(result["delta"],1)
 
+    def test_owner_protocol_uses_distinct_paths_and_seeds(self):
+        study = runpy.run_path(str(Path(__file__).with_name("owner-confirm.py")))
+        with patch.dict(study["STUDY"], {"validate":lambda _:None}):
+            with patch.dict(study["STUDY"]["games"].__globals__, {"validate":lambda _:None}):
+                baseline, candidate = [list(study["jobs"](arm)) for arm in ("e5","sample")]
+        self.assertEqual((len(baseline),len(candidate)),(66,96))
+        paths = {study["CHECK"]["file"](job) for job in baseline+candidate}
+        self.assertEqual(len(paths),162)
+        self.assertEqual(sum(job[4] for job in candidate),3072)
+        for a,b,_,start,count,_ in candidate:
+            low,high = (25001,25320) if a==b else (25501,25660)
+            self.assertTrue(low<=start<=start+count-1<=high)
+
+    def test_owner_means_use_paired_boards_and_separate_denominators(self):
+        study = runpy.run_path(str(Path(__file__).with_name("owner-confirm.py")))
+        def game(i,hits,turns):
+            row = dict.fromkeys(study["RESULT"]["COUNTS"],0)
+            return dict(row,board=i,correct=hits,turns=turns)
+        a = [game(1,2,1),game(2,2,3)]
+        b = [game(1,3,1),game(2,3,2)]
+        c = [game(1,1,1),game(2,1,3)]
+        metrics = study["across"]([(a,b),(a,c)])["metrics"]["correct"]
+        self.assertEqual((metrics["baseline"],metrics["candidate"]),(1,1.25))
+        with self.assertRaises(AssertionError):
+            study["across"]([(a,b),(a,c[::-1])])
+
     def test_color_swap_resampling(self):
         game = lambda i,w: dict(board=i,winner=w,vet=int(i==1))
         rows = [game(1,"blue"),game(2,"red")]

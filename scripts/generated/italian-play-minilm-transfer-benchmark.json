@@ -1,9 +1,215 @@
 {
-  "generatedAt": "2026-07-26T23:01:29.592Z",
+  "schemaVersion": 2,
+  "artifactKind": "play-benchmark-result",
+  "generatedAt": "2026-12-21T16:27:11.604Z",
+  "configuration": {
+    "schemaVersion": 2,
+    "evidence": {
+      "split": "custom",
+      "splitRole": "unspecified",
+      "boardOffset": 0,
+      "boardCount": 100,
+      "heldOutProtocol": null
+    },
+    "implementation": {
+      "files": [
+        {
+          "file": "src/board-share.js",
+          "sha256": "c5760a235e45c17296f801e8b15d2562ed64ef1b87d18d63f8bcd7e1f6f9aaf7"
+        },
+        {
+          "file": "src/clue-index.js",
+          "sha256": "d11624c9be591317dd23f69cb5ed1d2af2e2c1727dd65e0951f39daaa4d51dad"
+        },
+        {
+          "file": "src/embeddings.js",
+          "sha256": "9a1ed10d867ccde86802fb645b2ef9667c422536b82fc6f3871b84a4cde5058f"
+        },
+        {
+          "file": "src/italian-associations.js",
+          "sha256": "c377b10ba9d1a26c3df9a1a2d827842673e3a38adb43597f17f3722921fa6289"
+        },
+        {
+          "file": "src/model.js",
+          "sha256": "caad41ce4f6d38ce7965987d767e56891e0cc3a18a4ef9d5c4b44bf6e83abe6c"
+        },
+        {
+          "file": "src/play/bots.js",
+          "sha256": "832c6a9b89f7c8749973edd7a45e5d05bdcb1d8e69b83e2ed42b21ef28a56736"
+        },
+        {
+          "file": "src/play/concept-ranking.js",
+          "sha256": "8876c230ae1e46dd3e7120fce4668b7a3ec05e6a4819e11380e7a78df54fc10f"
+        },
+        {
+          "file": "src/play/game-state.js",
+          "sha256": "c65ffa69648aeb6e95948323f7f381268a1c11f696e57661920d42f87be4995a"
+        },
+        {
+          "file": "src/play/settings.js",
+          "sha256": "b2b8263fee9ed2778a2e5ac63f0471edb392d3e15c543ca2c2fe479e0f122e70"
+        },
+        {
+          "file": "src/word-data.js",
+          "sha256": "154154502bbbc69414a9f99f77e0bc403a514399aca027084c532ab33fd70133"
+        }
+      ],
+      "contentSha256": "d02b176da9adfec09eddd911d9f8b2de67c3ffb1e17fd1dbc8010466faec3101"
+    },
+    "board": {
+      "language": "it",
+      "wordSet": "extended",
+      "wordCount": 800,
+      "wordContentSha256": "e289aa10dbf959355dafa884e7cc97aea36b123ea0769ee1c25c36417f379166",
+      "cardCount": 25,
+      "order": "random",
+      "wordReusePolicy": "fully-random",
+      "wordReuseHistoryBoards": 0,
+      "generationSeed": {
+        "deterministic": true,
+        "scheme": "Eight bytes: ASCII CODE followed by a big-endian 1-based board index.",
+        "firstBoardIndex": 0,
+        "lastBoardIndex": 99
+      }
+    },
+    "game": {
+      "simulationContractVersion": 1,
+      "startingSide": "blue",
+      "simulatedHumanSeat": {
+        "side": "blue",
+        "role": "spymaster"
+      },
+      "maxActionsPerGame": 100,
+      "forcedProgressAfterConsecutivePasses": 2,
+      "forcedProgressChoice": "highest-ranked-available-guess",
+      "fallbackClue": {
+        "enabled": true,
+        "number": 1,
+        "selection": "nearest-legal-indexed-clue-to-one-friendly-card"
+      }
+    },
+    "spymaster": {
+      "modelIndex": {
+        "id": "multilingual-e5-small",
+        "model": "Xenova/multilingual-e5-small",
+        "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+        "provider": "local",
+        "dimensions": 384,
+        "directory": "public/data/model-lab/it/multilingual-e5-small",
+        "manifestSha256": "79468b1101c39be5064844666530d540ebf5810b622e8ab6d9a939413372810d",
+        "selectedShards": [
+          {
+            "start": 0,
+            "end": 3000,
+            "file": "clues-0-3000.json",
+            "bytes": 1587237,
+            "sha256": "beb3a5e33729b72f63070877dd1b17131fdc356e3d765e08794f3e12256669a3"
+          },
+          {
+            "start": 3000,
+            "end": 10000,
+            "file": "clues-3000-10000.json",
+            "bytes": 3712248,
+            "sha256": "9d5a7daa8976b4efb867ce770274814f39053b9aa3c904fe1c48bea03d4af8c1"
+          }
+        ],
+        "auxiliaryAssets": [
+          {
+            "file": "associations-v1.json",
+            "bytes": 2696204,
+            "sha256": "83a58849d65a3f450c74478c515c8ee2da4fa5fc553fe78e451488e166f31bed"
+          }
+        ],
+        "embeddingRuntime": "transformers",
+        "taskPrefix": "query: ",
+        "quantization": {
+          "type": "symmetric-int8",
+          "scale": 127
+        },
+        "centeringMethod": "30000-italian-clue-corpus-mean"
+      },
+      "vocabularySize": 10000,
+      "cluePolicyVariants": [
+        "current",
+        "hybrid"
+      ],
+      "comparisonPolicy": "hybrid",
+      "clueScoring": {
+        "current": "current-v1",
+        "hybrid": "hybrid-v1"
+      },
+      "clueSelection": "tempo",
+      "clueReranker": null,
+      "clueRandomShortlistSize": null,
+      "multiClueTolerance": 10,
+      "clueRepeatPolicy": "never",
+      "missedTargetTiming": "late",
+      "resultsPerTargetSize": 6
+    },
+    "operative": {
+      "modelIndex": {
+        "id": "minilm-l6",
+        "model": "Xenova/all-MiniLM-L6-v2",
+        "revision": null,
+        "provider": "local",
+        "dimensions": 384,
+        "directory": "public/data/model-lab/minilm-l6",
+        "manifestSha256": "f647de4eff2b36e82cca94ee234a47ddc4520379b202d7ab1925875375eea5d7",
+        "selectedShards": [],
+        "embeddingRuntime": "transformers",
+        "taskPrefix": null,
+        "quantization": {
+          "type": "symmetric-int8",
+          "scale": 127
+        },
+        "centeringMethod": "30000-clue-corpus-mean"
+      },
+      "aggression": "dynamic",
+      "additionalAggressionVariants": [
+        "conservative",
+        "aggressive",
+        "dynamic"
+      ],
+      "conceptBridges": {
+        "playSetting": "guarded",
+        "requested": "concept",
+        "resolved": "direct",
+        "asset": null
+      },
+      "reranker": null,
+      "guessVariation": "none",
+      "guessVariationRange": {
+        "minimum": 0,
+        "maximum": 0
+      },
+      "extraGuessPolicy": "pass"
+    },
+    "scoring": {
+      "similarityCalibration": {
+        "scale": 1,
+        "offset": 0
+      }
+    },
+    "randomness": {
+      "deterministic": true,
+      "boardSeed": "board-index",
+      "decisionSeed": "game-seed, turn-number, and event-history-length",
+      "operativeVariationSeed": "decision-seed",
+      "clueSelectionRandomized": false
+    }
+  },
+  "configurationFingerprint": "5aac6aba5b82cb53d275abb363df99141ff1003bec3c0db0182a38872a74f181",
+  "configurationLabels": {
+    "modelIndex": "multilingual-e5-small 10k",
+    "board": "it extended",
+    "clue": "hybrid, tempo, tolerance 10, repeats never",
+    "operative": "minilm-l6, dynamic, direct, variation none, extra pass",
+    "split": "custom 100 boards at 0"
+  },
   "environment": {
-    "node": "v26.5.0",
+    "node": "v26.15.1",
     "platform": "darwin",
-    "release": "25.5.0",
+    "release": "25.6.0",
     "architecture": "arm64",
     "cpu": "Apple M5 Pro",
     "logicalCores": 18
@@ -12,6 +218,8 @@
     "boardCount": 100,
     "boardOffset": 0,
     "split": "custom",
+    "splitRole": "unspecified",
+    "heldOutProtocol": null,
     "gamesPerPolicy": 100,
     "pairedBoards": true,
     "comparisonOnly": false,
@@ -23,16 +231,25 @@
     "dimensions": 384,
     "indexDirectory": "public/data/model-lab/it/multilingual-e5-small",
     "candidateCount": 10000,
+    "associations": {
+      "file": "associations-v1.json",
+      "bytes": 2696204,
+      "sha256": "83a58849d65a3f450c74478c515c8ee2da4fa5fc553fe78e451488e166f31bed"
+    },
     "resultsPerTargetSize": 6,
     "boardSeed": "Eight deterministic bytes: ASCII CODE followed by a big-endian 1-based board index.",
     "decisionSeed": "Matches Play runtime: board seed, turn number, and history length for each action.",
-    "clueSelection": "Prefer the highest-scoring multi clue when it is within 5 points of the best clue; otherwise choose the best clue.",
+    "clueSelection": "Prefer the highest-scoring multi clue when it is within 10 points of the best clue; otherwise choose the best clue.",
+    "subscriptionClueReranker": null,
     "bonusGuesses": "Pass after reaching the declared clue number.",
-    "operative": "The bot guesser sees only centered clue-to-unrevealed-word similarities from Xenova/all-MiniLM-L6-v2.",
+    "operative": "The bot guesser sees only public clue and unrevealed-card data from Xenova/all-MiniLM-L6-v2.",
+    "operativeRanking": "The requested concept ranker is unavailable for this model or calibration, so every turn uses centered direct clue-to-card similarity.",
+    "reranker": null,
     "operativeAggression": "Policy comparison uses dynamic for the clue-policy rows and holds hybrid clue scoring fixed across all three operative modes.",
+    "operativeNoise": "Operative candidates retain their exact association-score order.",
     "missedTargetTiming": "Clue ranking uses late missed-target timing. The fresh-target bias is based on unresolved intended targets from prior clues and fades as never-targeted friendly cards run out.",
     "repeatedClues": "The spymaster excludes every clue previously given by the same team before analysis, ranking, and fallback selection.",
-    "stalledGameResolution": "After two consecutive passes, the next operative takes its highest-similarity available guess. This keeps cross-model simulations bounded and is counted separately.",
+    "stalledGameResolution": "After two consecutive passes, the next operative takes its highest-ranked available guess. This keeps cross-model simulations bounded and is counted separately.",
     "operativeAggressionModes": {
       "conservative": "Uses the highest similarity and separation thresholds and does not adapt to score.",
       "aggressive": "Uses the former production thresholds and pursues the declared clue number unless confidence is extremely low.",
@@ -128,152 +345,152 @@
       "completedGames": 100,
       "stalledGames": 0,
       "stallRate": 0,
-      "clueCount": 1423,
+      "clueCount": 1475,
       "clueNumberDistribution": {
-        "1": 1212,
-        "2": 204,
+        "1": 1226,
+        "2": 242,
         "3": 7
       },
-      "multiClueRate": 0.148278,
-      "meanClueNumber": 1.153197,
-      "firstHalfMeanClueNumber": 1.169377,
-      "correctCardsPerTurn": 0.614898,
-      "wrongTeamHits": 222,
-      "wrongTeamHitsPerGame": 2.22,
-      "wrongTeamGuessRate": 0.152787,
-      "neutralHits": 296,
-      "neutralHitsPerGame": 2.96,
-      "assassinHits": 60,
-      "assassinRate": 0.6,
-      "closeFinishRate": 0.42,
-      "meanLosingAgentsRemaining": 3.62,
-      "meanTurnsPerGame": 14.23,
-      "meanGuessesPerTurn": 1.021082,
-      "passesPerGame": 8.13,
+      "multiClueRate": 0.168814,
+      "meanClueNumber": 1.173559,
+      "firstHalfMeanClueNumber": 1.252646,
+      "correctCardsPerTurn": 0.629153,
+      "wrongTeamHits": 243,
+      "wrongTeamHitsPerGame": 2.43,
+      "wrongTeamGuessRate": 0.159554,
+      "neutralHits": 308,
+      "neutralHitsPerGame": 3.08,
+      "assassinHits": 44,
+      "assassinRate": 0.44,
+      "closeFinishRate": 0.45,
+      "meanLosingAgentsRemaining": 3.36,
+      "meanTurnsPerGame": 14.75,
+      "meanGuessesPerTurn": 1.032542,
+      "passesPerGame": 8.38,
       "fallbackClues": 0,
       "fallbackClueRate": 0,
-      "forcedProgressGuesses": 2,
-      "forcedProgressGuessesPerGame": 0.02,
+      "forcedProgressGuesses": 0,
+      "forcedProgressGuessesPerGame": 0,
       "bonusGuesses": 0,
       "bonusGuessesPerGame": 0,
       "correctBonusGuessRate": 0,
       "operativeGuessQuality": {
-        "acceptedGuesses": 1453,
-        "meanAcceptedSimilarity": 0.349727,
-        "tenthPercentileAcceptedSimilarity": 0.17710034181605339,
-        "minimumAcceptedSimilarity": 0.06478401993641149,
+        "acceptedGuesses": 1523,
+        "meanAcceptedSimilarity": 0.358828,
+        "tenthPercentileAcceptedSimilarity": 0.1904070950846359,
+        "minimumAcceptedSimilarity": 0.07386274328609035,
         "weakSimilarityThreshold": 0.25,
-        "weakGuesses": 409,
-        "weakGuessRate": 0.281487,
-        "declaredFillGuesses": 1241,
-        "weakDeclaredFillGuesses": 343,
-        "weakDeclaredFillRate": 0.27639,
-        "preDeclaredDecisions": 1537,
-        "preDeclaredPasses": 84,
-        "preDeclaredPassRate": 0.054652
+        "weakGuesses": 390,
+        "weakGuessRate": 0.256074,
+        "declaredFillGuesses": 1274,
+        "weakDeclaredFillGuesses": 338,
+        "weakDeclaredFillRate": 0.265306,
+        "preDeclaredDecisions": 1615,
+        "preDeclaredPasses": 92,
+        "preDeclaredPassRate": 0.056966
       },
       "missedTargetRecovery": {
-        "opportunities": 1035,
-        "retries": 462,
-        "retryRate": 0.446377,
-        "earlyOpportunities": 360,
-        "earlyRetries": 4,
-        "earlyRetryRate": 0.011111
+        "opportunities": 1097,
+        "retries": 504,
+        "retryRate": 0.459435,
+        "earlyOpportunities": 388,
+        "earlyRetries": 2,
+        "earlyRetryRate": 0.005155
       },
       "clueNumberByOwnRemaining": {
         "1": {
-          "clues": 75,
+          "clues": 97,
           "meanNumber": 1,
           "multiClueRate": 0,
           "multiAvailableRate": 0,
           "meanBestMultiAdvantage": 0
         },
         "2": {
-          "clues": 119,
-          "meanNumber": 1.05042,
-          "multiClueRate": 0.05042,
-          "multiAvailableRate": 0.428571,
-          "meanBestMultiAdvantage": -21.844065
+          "clues": 132,
+          "meanNumber": 1.030303,
+          "multiClueRate": 0.030303,
+          "multiAvailableRate": 0.19697,
+          "meanBestMultiAdvantage": -30.130392
         },
         "3": {
-          "clues": 133,
-          "meanNumber": 1.075188,
-          "multiClueRate": 0.075188,
-          "multiAvailableRate": 0.699248,
-          "meanBestMultiAdvantage": -21.699404
+          "clues": 163,
+          "meanNumber": 1.08589,
+          "multiClueRate": 0.08589,
+          "multiAvailableRate": 0.582822,
+          "meanBestMultiAdvantage": -30.807884
         },
         "4": {
-          "clues": 186,
-          "meanNumber": 1.155914,
-          "multiClueRate": 0.150538,
-          "multiAvailableRate": 0.919355,
-          "meanBestMultiAdvantage": -19.742784
+          "clues": 172,
+          "meanNumber": 1.093023,
+          "multiClueRate": 0.093023,
+          "multiAvailableRate": 0.819767,
+          "meanBestMultiAdvantage": -27.552588
         },
         "5": {
-          "clues": 172,
-          "meanNumber": 1.151163,
-          "multiClueRate": 0.151163,
-          "multiAvailableRate": 0.994186,
-          "meanBestMultiAdvantage": -16.8316
+          "clues": 187,
+          "meanNumber": 1.13369,
+          "multiClueRate": 0.13369,
+          "multiAvailableRate": 0.935829,
+          "meanBestMultiAdvantage": -24.280963
         },
         "6": {
-          "clues": 200,
-          "meanNumber": 1.16,
-          "multiClueRate": 0.155,
-          "multiAvailableRate": 1,
-          "meanBestMultiAdvantage": -16.083083
+          "clues": 190,
+          "meanNumber": 1.157895,
+          "multiClueRate": 0.157895,
+          "multiAvailableRate": 0.989474,
+          "meanBestMultiAdvantage": -25.203232
         },
         "7": {
-          "clues": 193,
-          "meanNumber": 1.150259,
-          "multiClueRate": 0.145078,
-          "multiAvailableRate": 0.994819,
-          "meanBestMultiAdvantage": -16.970971
+          "clues": 199,
+          "meanNumber": 1.155779,
+          "multiClueRate": 0.155779,
+          "multiAvailableRate": 0.98995,
+          "meanBestMultiAdvantage": -20.937741
         },
         "8": {
-          "clues": 211,
-          "meanNumber": 1.232227,
-          "multiClueRate": 0.222749,
+          "clues": 191,
+          "meanNumber": 1.335079,
+          "multiClueRate": 0.319372,
           "multiAvailableRate": 1,
-          "meanBestMultiAdvantage": -13.804502
+          "meanBestMultiAdvantage": -16.387882
         },
         "9": {
-          "clues": 134,
-          "meanNumber": 1.276119,
-          "multiClueRate": 0.261194,
+          "clues": 144,
+          "meanNumber": 1.5,
+          "multiClueRate": 0.472222,
           "multiAvailableRate": 1,
-          "meanBestMultiAdvantage": -13.737906
+          "meanBestMultiAdvantage": -11.355441
         }
       },
       "wins": {
-        "blue": 37,
-        "red": 63
+        "blue": 41,
+        "red": 59
       },
       "fun": {
         "objectiveVersion": 1,
-        "score": 18.075,
+        "score": 18.8522,
         "selectionScore": null,
         "components": {
-          "ambition": 0,
+          "ambition": 2.6323,
           "momentum": 0,
-          "suspense": 45.75,
-          "flow": 44.25
+          "suspense": 53.5,
+          "flow": 31.25
         },
         "guardrailsPassed": false,
         "violations": [
           {
             "metric": "assassinRate",
-            "actual": 0.6,
+            "actual": 0.44,
             "limit": 0.02
           },
           {
             "metric": "wrongTeamHitsPerGame",
-            "actual": 2.22,
+            "actual": 2.43,
             "limit": 0.15
           },
           {
             "metric": "neutralHitsPerGame",
-            "actual": 2.96,
+            "actual": 3.08,
             "limit": 0.35
           }
         ]
@@ -284,152 +501,152 @@
       "completedGames": 100,
       "stalledGames": 0,
       "stallRate": 0,
-      "clueCount": 1361,
+      "clueCount": 1336,
       "clueNumberDistribution": {
-        "1": 902,
-        "2": 439,
-        "3": 20
+        "1": 713,
+        "2": 602,
+        "3": 21
       },
-      "multiClueRate": 0.337252,
-      "meanClueNumber": 1.351947,
-      "firstHalfMeanClueNumber": 1.46959,
-      "correctCardsPerTurn": 0.608376,
-      "wrongTeamHits": 258,
-      "wrongTeamHitsPerGame": 2.58,
-      "wrongTeamGuessRate": 0.177442,
-      "neutralHits": 313,
-      "neutralHitsPerGame": 3.13,
-      "assassinHits": 55,
-      "assassinRate": 0.55,
-      "closeFinishRate": 0.42,
-      "meanLosingAgentsRemaining": 3.71,
-      "meanTurnsPerGame": 13.61,
-      "meanGuessesPerTurn": 1.068332,
-      "passesPerGame": 7.04,
+      "multiClueRate": 0.466317,
+      "meanClueNumber": 1.482036,
+      "firstHalfMeanClueNumber": 1.692308,
+      "correctCardsPerTurn": 0.623503,
+      "wrongTeamHits": 276,
+      "wrongTeamHitsPerGame": 2.76,
+      "wrongTeamGuessRate": 0.185859,
+      "neutralHits": 327,
+      "neutralHitsPerGame": 3.27,
+      "assassinHits": 49,
+      "assassinRate": 0.49,
+      "closeFinishRate": 0.46,
+      "meanLosingAgentsRemaining": 3.59,
+      "meanTurnsPerGame": 13.36,
+      "meanGuessesPerTurn": 1.111527,
+      "passesPerGame": 6.41,
       "fallbackClues": 0,
       "fallbackClueRate": 0,
-      "forcedProgressGuesses": 1,
-      "forcedProgressGuessesPerGame": 0.01,
+      "forcedProgressGuesses": 0,
+      "forcedProgressGuessesPerGame": 0,
       "bonusGuesses": 0,
       "bonusGuessesPerGame": 0,
       "correctBonusGuessRate": 0,
       "operativeGuessQuality": {
-        "acceptedGuesses": 1454,
-        "meanAcceptedSimilarity": 0.336252,
-        "tenthPercentileAcceptedSimilarity": 0.18151640447621328,
-        "minimumAcceptedSimilarity": 0.060411869098919796,
+        "acceptedGuesses": 1485,
+        "meanAcceptedSimilarity": 0.339393,
+        "tenthPercentileAcceptedSimilarity": 0.18379226150281855,
+        "minimumAcceptedSimilarity": 0.08555256783761045,
         "weakSimilarityThreshold": 0.25,
-        "weakGuesses": 438,
-        "weakGuessRate": 0.301238,
-        "declaredFillGuesses": 994,
-        "weakDeclaredFillGuesses": 302,
-        "weakDeclaredFillRate": 0.303823,
-        "preDeclaredDecisions": 1615,
-        "preDeclaredPasses": 161,
-        "preDeclaredPassRate": 0.09969
+        "weakGuesses": 402,
+        "weakGuessRate": 0.270707,
+        "declaredFillGuesses": 856,
+        "weakDeclaredFillGuesses": 243,
+        "weakDeclaredFillRate": 0.283879,
+        "preDeclaredDecisions": 1681,
+        "preDeclaredPasses": 196,
+        "preDeclaredPassRate": 0.116597
       },
       "missedTargetRecovery": {
-        "opportunities": 1108,
-        "retries": 542,
-        "retryRate": 0.48917,
-        "earlyOpportunities": 353,
-        "earlyRetries": 4,
-        "earlyRetryRate": 0.011331
+        "opportunities": 1085,
+        "retries": 612,
+        "retryRate": 0.564055,
+        "earlyOpportunities": 311,
+        "earlyRetries": 20,
+        "earlyRetryRate": 0.064309
       },
       "clueNumberByOwnRemaining": {
         "1": {
-          "clues": 77,
+          "clues": 100,
           "meanNumber": 1,
           "multiClueRate": 0,
           "multiAvailableRate": 0,
           "meanBestMultiAdvantage": 0
         },
         "2": {
-          "clues": 128,
-          "meanNumber": 1.054688,
-          "multiClueRate": 0.054688,
-          "multiAvailableRate": 0.34375,
-          "meanBestMultiAdvantage": -19.887505
+          "clues": 110,
+          "meanNumber": 1.036364,
+          "multiClueRate": 0.036364,
+          "multiAvailableRate": 0.209091,
+          "meanBestMultiAdvantage": -35.447845
         },
         "3": {
-          "clues": 141,
-          "meanNumber": 1.156028,
-          "multiClueRate": 0.156028,
-          "multiAvailableRate": 0.673759,
-          "meanBestMultiAdvantage": -16.12668
+          "clues": 139,
+          "meanNumber": 1.115108,
+          "multiClueRate": 0.115108,
+          "multiAvailableRate": 0.366906,
+          "meanBestMultiAdvantage": -26.672334
         },
         "4": {
-          "clues": 159,
-          "meanNumber": 1.194969,
-          "multiClueRate": 0.188679,
-          "multiAvailableRate": 0.899371,
-          "meanBestMultiAdvantage": -15.380832
+          "clues": 155,
+          "meanNumber": 1.309677,
+          "multiClueRate": 0.309677,
+          "multiAvailableRate": 0.683871,
+          "meanBestMultiAdvantage": -14.996864
         },
         "5": {
-          "clues": 161,
-          "meanNumber": 1.378882,
-          "multiClueRate": 0.354037,
-          "multiAvailableRate": 0.993789,
-          "meanBestMultiAdvantage": -11.058932
+          "clues": 172,
+          "meanNumber": 1.401163,
+          "multiClueRate": 0.395349,
+          "multiAvailableRate": 0.883721,
+          "meanBestMultiAdvantage": -14.862888
         },
         "6": {
-          "clues": 173,
-          "meanNumber": 1.364162,
-          "multiClueRate": 0.358382,
-          "multiAvailableRate": 1,
-          "meanBestMultiAdvantage": -9.460658
+          "clues": 184,
+          "meanNumber": 1.570652,
+          "multiClueRate": 0.565217,
+          "multiAvailableRate": 0.983696,
+          "meanBestMultiAdvantage": -9.373994
         },
         "7": {
-          "clues": 195,
-          "meanNumber": 1.4,
-          "multiClueRate": 0.4,
+          "clues": 167,
+          "meanNumber": 1.694611,
+          "multiClueRate": 0.682635,
           "multiAvailableRate": 1,
-          "meanBestMultiAdvantage": -7.192401
+          "meanBestMultiAdvantage": -3.664456
         },
         "8": {
-          "clues": 174,
-          "meanNumber": 1.597701,
-          "multiClueRate": 0.557471,
+          "clues": 167,
+          "meanNumber": 1.850299,
+          "multiClueRate": 0.808383,
           "multiAvailableRate": 1,
-          "meanBestMultiAdvantage": -2.437264
+          "meanBestMultiAdvantage": 4.505798
         },
         "9": {
-          "clues": 153,
-          "meanNumber": 1.738562,
-          "multiClueRate": 0.69281,
+          "clues": 142,
+          "meanNumber": 2.014085,
+          "multiClueRate": 0.943662,
           "multiAvailableRate": 1,
-          "meanBestMultiAdvantage": 1.566334
+          "meanBestMultiAdvantage": 13.103936
         }
       },
       "wins": {
-        "blue": 52,
-        "red": 48
+        "blue": 41,
+        "red": 59
       },
       "fun": {
         "objectiveVersion": 1,
-        "score": 32.3408,
+        "score": 40.959,
         "selectionScore": null,
         "components": {
-          "ambition": 30.636,
+          "ambition": 57.905,
           "momentum": 0,
-          "suspense": 56.75,
-          "flow": 59.75
+          "suspense": 54.75,
+          "flow": 66
         },
         "guardrailsPassed": false,
         "violations": [
           {
             "metric": "assassinRate",
-            "actual": 0.55,
+            "actual": 0.49,
             "limit": 0.02
           },
           {
             "metric": "wrongTeamHitsPerGame",
-            "actual": 2.58,
+            "actual": 2.76,
             "limit": 0.15
           },
           {
             "metric": "neutralHitsPerGame",
-            "actual": 3.13,
+            "actual": 3.27,
             "limit": 0.35
           }
         ]
@@ -439,167 +656,49 @@
   "operativeAggression": {
     "conservative": {
       "gameCount": 100,
-      "correctCardsPerTurn": 0.57969,
-      "wrongTeamHitsPerGame": 2.37,
-      "neutralHitsPerGame": 3.17,
-      "assassinRate": 0.57,
+      "correctCardsPerTurn": 0.594875,
+      "wrongTeamHitsPerGame": 2.72,
+      "neutralHitsPerGame": 3.13,
+      "assassinRate": 0.45,
       "stallRate": 0,
-      "meanTurnsPerGame": 14.18,
-      "passesPerGame": 7.72,
-      "forcedProgressGuessesPerGame": 0.01,
-      "operativeGuessQuality": {
-        "acceptedGuesses": 1433,
-        "meanAcceptedSimilarity": 0.34095,
-        "tenthPercentileAcceptedSimilarity": 0.18343991681983202,
-        "minimumAcceptedSimilarity": 0.07808787900323819,
-        "weakSimilarityThreshold": 0.25,
-        "weakGuesses": 438,
-        "weakGuessRate": 0.305652,
-        "declaredFillGuesses": 956,
-        "weakDeclaredFillGuesses": 295,
-        "weakDeclaredFillRate": 0.308577,
-        "preDeclaredDecisions": 1680,
-        "preDeclaredPasses": 247,
-        "preDeclaredPassRate": 0.147024
-      },
-      "fun": {
-        "objectiveVersion": 1,
-        "score": 28.6296,
-        "selectionScore": null,
-        "components": {
-          "ambition": 30.5986,
-          "momentum": 0,
-          "suspense": 50.5,
-          "flow": 45.5
-        },
-        "guardrailsPassed": false,
-        "violations": [
-          {
-            "metric": "assassinRate",
-            "actual": 0.57,
-            "limit": 0.02
-          },
-          {
-            "metric": "wrongTeamHitsPerGame",
-            "actual": 2.37,
-            "limit": 0.15
-          },
-          {
-            "metric": "neutralHitsPerGame",
-            "actual": 3.17,
-            "limit": 0.35
-          }
-        ]
-      },
-      "wins": {
-        "blue": 43,
-        "red": 57
-      }
-    },
-    "aggressive": {
-      "gameCount": 100,
-      "correctCardsPerTurn": 0.658238,
-      "wrongTeamHitsPerGame": 2.7,
-      "neutralHitsPerGame": 3.22,
-      "assassinRate": 0.62,
-      "stallRate": 0,
-      "meanTurnsPerGame": 12.26,
-      "passesPerGame": 5.44,
+      "meanTurnsPerGame": 14.44,
+      "passesPerGame": 7.7,
       "forcedProgressGuessesPerGame": 0,
       "operativeGuessQuality": {
-        "acceptedGuesses": 1461,
-        "meanAcceptedSimilarity": 0.323045,
-        "tenthPercentileAcceptedSimilarity": 0.17455578740132122,
-        "minimumAcceptedSimilarity": 0.037399721336852855,
+        "acceptedGuesses": 1489,
+        "meanAcceptedSimilarity": 0.344151,
+        "tenthPercentileAcceptedSimilarity": 0.18183930302603288,
+        "minimumAcceptedSimilarity": 0.10602569208259557,
         "weakSimilarityThreshold": 0.25,
-        "weakGuesses": 498,
-        "weakGuessRate": 0.340862,
-        "declaredFillGuesses": 1019,
-        "weakDeclaredFillGuesses": 363,
-        "weakDeclaredFillRate": 0.356232,
-        "preDeclaredDecisions": 1474,
-        "preDeclaredPasses": 13,
-        "preDeclaredPassRate": 0.00882
+        "weakGuesses": 417,
+        "weakGuessRate": 0.280054,
+        "declaredFillGuesses": 830,
+        "weakDeclaredFillGuesses": 250,
+        "weakDeclaredFillRate": 0.301205,
+        "preDeclaredDecisions": 1806,
+        "preDeclaredPasses": 317,
+        "preDeclaredPassRate": 0.175526
       },
       "fun": {
         "objectiveVersion": 1,
-        "score": 37.7103,
+        "score": 35.7922,
         "selectionScore": null,
         "components": {
-          "ambition": 33.326,
+          "ambition": 56.6825,
           "momentum": 0,
-          "suspense": 54.75,
-          "flow": 93.5
+          "suspense": 51.75,
+          "flow": 39
         },
         "guardrailsPassed": false,
         "violations": [
           {
             "metric": "assassinRate",
-            "actual": 0.62,
+            "actual": 0.45,
             "limit": 0.02
           },
           {
             "metric": "wrongTeamHitsPerGame",
-            "actual": 2.7,
-            "limit": 0.15
-          },
-          {
-            "metric": "neutralHitsPerGame",
-            "actual": 3.22,
-            "limit": 0.35
-          }
-        ]
-      },
-      "wins": {
-        "blue": 46,
-        "red": 54
-      }
-    },
-    "dynamic": {
-      "gameCount": 100,
-      "correctCardsPerTurn": 0.608376,
-      "wrongTeamHitsPerGame": 2.58,
-      "neutralHitsPerGame": 3.13,
-      "assassinRate": 0.55,
-      "stallRate": 0,
-      "meanTurnsPerGame": 13.61,
-      "passesPerGame": 7.04,
-      "forcedProgressGuessesPerGame": 0.01,
-      "operativeGuessQuality": {
-        "acceptedGuesses": 1454,
-        "meanAcceptedSimilarity": 0.336252,
-        "tenthPercentileAcceptedSimilarity": 0.18151640447621328,
-        "minimumAcceptedSimilarity": 0.060411869098919796,
-        "weakSimilarityThreshold": 0.25,
-        "weakGuesses": 438,
-        "weakGuessRate": 0.301238,
-        "declaredFillGuesses": 994,
-        "weakDeclaredFillGuesses": 302,
-        "weakDeclaredFillRate": 0.303823,
-        "preDeclaredDecisions": 1615,
-        "preDeclaredPasses": 161,
-        "preDeclaredPassRate": 0.09969
-      },
-      "fun": {
-        "objectiveVersion": 1,
-        "score": 32.3408,
-        "selectionScore": null,
-        "components": {
-          "ambition": 30.636,
-          "momentum": 0,
-          "suspense": 56.75,
-          "flow": 59.75
-        },
-        "guardrailsPassed": false,
-        "violations": [
-          {
-            "metric": "assassinRate",
-            "actual": 0.55,
-            "limit": 0.02
-          },
-          {
-            "metric": "wrongTeamHitsPerGame",
-            "actual": 2.58,
+            "actual": 2.72,
             "limit": 0.15
           },
           {
@@ -610,47 +709,165 @@
         ]
       },
       "wins": {
-        "blue": 52,
-        "red": 48
+        "blue": 38,
+        "red": 62
+      }
+    },
+    "aggressive": {
+      "gameCount": 100,
+      "correctCardsPerTurn": 0.692699,
+      "wrongTeamHitsPerGame": 2.98,
+      "neutralHitsPerGame": 3.18,
+      "assassinRate": 0.49,
+      "stallRate": 0,
+      "meanTurnsPerGame": 11.78,
+      "passesPerGame": 4.69,
+      "forcedProgressGuessesPerGame": 0.01,
+      "operativeGuessQuality": {
+        "acceptedGuesses": 1481,
+        "meanAcceptedSimilarity": 0.323411,
+        "tenthPercentileAcceptedSimilarity": 0.1710853361908813,
+        "minimumAcceptedSimilarity": -0.009671591216095066,
+        "weakSimilarityThreshold": 0.25,
+        "weakGuesses": 491,
+        "weakGuessRate": 0.331533,
+        "declaredFillGuesses": 898,
+        "weakDeclaredFillGuesses": 345,
+        "weakDeclaredFillRate": 0.384187,
+        "preDeclaredDecisions": 1495,
+        "preDeclaredPasses": 14,
+        "preDeclaredPassRate": 0.009365
+      },
+      "fun": {
+        "objectiveVersion": 1,
+        "score": 44.855,
+        "selectionScore": null,
+        "components": {
+          "ambition": 60.9751,
+          "momentum": 0,
+          "suspense": 46.25,
+          "flow": 100
+        },
+        "guardrailsPassed": false,
+        "violations": [
+          {
+            "metric": "assassinRate",
+            "actual": 0.49,
+            "limit": 0.02
+          },
+          {
+            "metric": "wrongTeamHitsPerGame",
+            "actual": 2.98,
+            "limit": 0.15
+          },
+          {
+            "metric": "neutralHitsPerGame",
+            "actual": 3.18,
+            "limit": 0.35
+          }
+        ]
+      },
+      "wins": {
+        "blue": 40,
+        "red": 60
+      }
+    },
+    "dynamic": {
+      "gameCount": 100,
+      "correctCardsPerTurn": 0.623503,
+      "wrongTeamHitsPerGame": 2.76,
+      "neutralHitsPerGame": 3.27,
+      "assassinRate": 0.49,
+      "stallRate": 0,
+      "meanTurnsPerGame": 13.36,
+      "passesPerGame": 6.41,
+      "forcedProgressGuessesPerGame": 0,
+      "operativeGuessQuality": {
+        "acceptedGuesses": 1485,
+        "meanAcceptedSimilarity": 0.339393,
+        "tenthPercentileAcceptedSimilarity": 0.18379226150281855,
+        "minimumAcceptedSimilarity": 0.08555256783761045,
+        "weakSimilarityThreshold": 0.25,
+        "weakGuesses": 402,
+        "weakGuessRate": 0.270707,
+        "declaredFillGuesses": 856,
+        "weakDeclaredFillGuesses": 243,
+        "weakDeclaredFillRate": 0.283879,
+        "preDeclaredDecisions": 1681,
+        "preDeclaredPasses": 196,
+        "preDeclaredPassRate": 0.116597
+      },
+      "fun": {
+        "objectiveVersion": 1,
+        "score": 40.959,
+        "selectionScore": null,
+        "components": {
+          "ambition": 57.905,
+          "momentum": 0,
+          "suspense": 54.75,
+          "flow": 66
+        },
+        "guardrailsPassed": false,
+        "violations": [
+          {
+            "metric": "assassinRate",
+            "actual": 0.49,
+            "limit": 0.02
+          },
+          {
+            "metric": "wrongTeamHitsPerGame",
+            "actual": 2.76,
+            "limit": 0.15
+          },
+          {
+            "metric": "neutralHitsPerGame",
+            "actual": 3.27,
+            "limit": 0.35
+          }
+        ]
+      },
+      "wins": {
+        "blue": 41,
+        "red": 59
       }
     }
   },
   "operativeAggressionVsDynamic": {
     "conservative": {
-      "correctCardsPerTurn": -0.028686,
-      "wrongTeamHitsPerGame": -0.21,
-      "neutralHitsPerGame": 0.04,
-      "assassinRate": 0.02,
+      "correctCardsPerTurn": -0.028628,
+      "wrongTeamHitsPerGame": -0.04,
+      "neutralHitsPerGame": -0.14,
+      "assassinRate": -0.04,
       "stallRate": 0,
-      "meanTurnsPerGame": 0.57,
-      "passesPerGame": 0.68,
+      "meanTurnsPerGame": 1.08,
+      "passesPerGame": 1.29,
       "forcedProgressGuessesPerGame": 0
     },
     "aggressive": {
-      "correctCardsPerTurn": 0.049862,
-      "wrongTeamHitsPerGame": 0.12,
-      "neutralHitsPerGame": 0.09,
-      "assassinRate": 0.07,
+      "correctCardsPerTurn": 0.069196,
+      "wrongTeamHitsPerGame": 0.22,
+      "neutralHitsPerGame": -0.09,
+      "assassinRate": 0,
       "stallRate": 0,
-      "meanTurnsPerGame": -1.35,
-      "passesPerGame": -1.6,
-      "forcedProgressGuessesPerGame": -0.01
+      "meanTurnsPerGame": -1.58,
+      "passesPerGame": -1.72,
+      "forcedProgressGuessesPerGame": 0.01
     }
   },
   "hybridMinusCurrent": {
-    "multiClueRate": 0.188974,
-    "meanClueNumber": 0.19875,
-    "firstHalfMeanClueNumber": 0.300213,
-    "correctCardsPerTurn": -0.006522,
-    "wrongTeamHitsPerGame": 0.36,
-    "wrongTeamGuessRate": 0.024655,
-    "neutralHitsPerGame": 0.17,
-    "assassinRate": -0.05,
-    "closeFinishRate": 0,
-    "meanLosingAgentsRemaining": 0.09,
-    "meanTurnsPerGame": -0.62,
-    "meanGuessesPerTurn": 0.04725,
-    "passesPerGame": -1.09,
+    "multiClueRate": 0.297503,
+    "meanClueNumber": 0.308477,
+    "firstHalfMeanClueNumber": 0.439662,
+    "correctCardsPerTurn": -0.00565,
+    "wrongTeamHitsPerGame": 0.33,
+    "wrongTeamGuessRate": 0.026305,
+    "neutralHitsPerGame": 0.19,
+    "assassinRate": 0.05,
+    "closeFinishRate": 0.01,
+    "meanLosingAgentsRemaining": 0.23,
+    "meanTurnsPerGame": -1.39,
+    "meanGuessesPerTurn": 0.078985,
+    "passesPerGame": -1.97,
     "fallbackClueRate": 0,
     "stallRate": 0,
     "bonusGuessesPerGame": 0,

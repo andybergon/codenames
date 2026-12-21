@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treats · Italian and English play tests</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,CanvasText);font:14px/1.45 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+main{max-width:950px;margin:auto;--sub:var(--muted-foreground,GrayText);--line:var(--border,ButtonBorder);--a:var(--chart-1,#3773cd);--b:var(--chart-2,#00876a);--c:var(--chart-4,#a8781e)}
+@media (prefers-color-scheme:dark){body{color-scheme:dark}}
+h2{font-size:16px;line-height:1.35;letter-spacing:-.25px;margin:0}
+small,summary,.note{color:var(--sub);font-size:12px}
+section{padding:15px 0;border-top:1px solid var(--line)}
+section:first-child{border:0;padding-top:4px}
+header,.key,.filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.key{justify-content:flex-start;gap:5px 16px;margin:8px 0;color:var(--sub);font-size:12px}
+.key span:before{content:"";display:inline-block;background:var(--a);border-radius:2px;height:9px;width:9px;margin-right:5px}
+.key span+span:before{background:var(--b)}
+.filters{justify-content:flex-start}
+select{max-width:100%;height:34px;padding:0 6px;border-radius:6px;border:1px solid var(--line);font:inherit;font-size:13px;color:inherit;background:var(--card,Canvas)}
+:focus-visible{outline:2px solid var(--ring,Highlight);outline-offset:3px}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr) 108px;align-items:center;min-height:31px;gap:10px;font-size:13px}
+.row.first{font-weight:650}
+.label{line-height:1.2}
+.val{text-align:right;white-space:nowrap;display:flex;justify-content:flex-end;align-items:center;gap:5px}
+.val span:first-child:not(:only-child){color:var(--sub);font-weight:400}
+.bar{display:grid;gap:3px;position:relative;background:repeating-linear-gradient(90deg,var(--line),var(--line) 1px,transparent 1px,transparent 25%);padding:3px 0}
+i{border-radius:0 2px 2px 0;background:var(--a);height:7px;min-width:0}
+i+i,.single i{background:var(--b)}
+.single{grid-template-columns:164px minmax(0,1fr) 58px;min-height:28px}
+.single i{height:10px}
+.single .control{background:var(--a)}
+.single .plain{background:var(--sub);opacity:.62}
+.note{margin:8px 0 0}
+summary{cursor:pointer;min-height:25px;padding-top:5px}
+details div{padding-top:5px;max-width:86ch;font-size:13px}
+@media(max-width:550px){
+ header{gap:9px}.row{grid-template-columns:97px minmax(0,1fr) 96px;gap:6px;font-size:12px;min-height:33px}
+ .single{grid-template-columns:137px minmax(0,1fr) 49px;min-height:29px}
+ .filters{gap:7px} select{font-size:12px;height:38px}.val{gap:3px}
+}
+</style>
+<main>
+<section>
+<header><h2>1a · Italian clue giving</h2>
+<div class="filters">
+<select id="depth" aria-label="Size of clue vocabulary"><option value="10000">10k clues</option><option value="3000">3k clues</option></select>
+<select id="metric" aria-label="Italian game metric"><option value="correct">Correct / turn</option><option value="vet">Vet losses</option><option value="wrong">Opponent / turn</option><option value="neutral">Neutral / turn</option><option value="multi">Multi-card clues</option><option value="turns">Turns / game</option></select>
+</div></header>
+<div class="key"><span>E5 alone</span><span>Separate scores for giving and guessing</span></div>
+<div id="games" aria-live="polite"></div>
+<p class="note" id="gameNote"></p>
+<details><summary>How to read the game results</summary><div id="gameDetails"></div></details>
+</section>
+<section>
+<header><h2>1b · Italian guessing</h2><small>30k typed clues · 800 cards</small></header>
+<div class="key"><span>E5 alone</span><span>E5 with associations</span></div>
+<div id="guesses"></div>
+<p class="note">Target recall across 128 authored clues, each tested on eight boards. The Owner searches up to 10k words.</p>
+<details><summary>Independent human word associations</summary><div id="survey"></div></details>
+</section>
+<section>
+<header><h2>2a · English target recall</h2>
+<select id="sample" aria-label="English clue sample">
+<option value="cc">Mixed · 160 clues</option><option value="cc1">Singles · 64</option><option value="cc2">Doubles · 64</option><option value="cc3">Triples · 32</option><option value="strategy">Strategy triples · 80</option><option value="fresh">New triples · 56</option><option value="outside">Outside bank · 32</option>
+</select></header>
+<div class="key"><span>Current hosted guesser</span><span>GPTs</span>Gray bars show individual models</div>
+<div id="eng" aria-live="polite"></div>
+<p class="note" id="engNote"></p>
+</section>
+<section>
+<header><h2>2b · English opening clues</h2><select id="judge" aria-label="Guesser for English opening clues">
+<option value="combinedProxy">Combined proxy</option><option value="local">BGE-small</option><option value="qwen">Qwen3 Embedding</option><option value="gemma2">EmbeddingGemma 2</option><option value="qwenLM">Qwen3 8B</option><option value="peers">Other GPTs</option></select></header>
+<div class="key"><span>Four</span><span>GPT clue givers</span></div>
+<div id="openings" aria-live="polite"></div>
+<p class="note" id="ownerNote"></p>
+<details><summary>What the 64 openings measure</summary><div>Correct cards before the first miss or the declared number. Invalid clues and guesses score zero. Four and BGE-small search 30k clues. GPTs can supply new words. These are simulated openings. No human played these games.</div></details>
+</section>
+</main>
+<script>
+const data=/*AGGREGATES*/;
+const get=id=>document.getElementById(id);
+const pct=x=>(x*100).toFixed(1)+"%";
+const decimal=x=>x.toFixed(2);
+const pp=x=>(x*100).toFixed(1);
+const names={astra:"Astra",sol:"Sol",terra:"Terra",combined:"Combined + SWOW",four:"Four",bge:"BGE-small",gemma2:"EmbeddingGemma 2",gemini2:"Gemini Embedding 2","bge-guarded":"BGE + concepts","bge-small":"BGE-small"};
+function rows(id,values,max,format,first=false){
+ get(id).replaceChildren(...values.map(([key,a,b],idx)=>{
+  const row=document.createElement("div");
+  const pair=b!==undefined;
+  const kind=["combined","four"].includes(key)?"control":["astra","sol","terra"].includes(key)?"":"plain";
+  row.className="row"+(pair?"":" single")+(first&&idx===0?" first":"");
+  const label=document.createElement("span");
+  label.className="label"; label.textContent=names[key]||key;
+  const bar=document.createElement("div"); bar.className="bar"; bar.setAttribute("aria-hidden","true");
+  const value=document.createElement("div");value.className="val";
+  for(const n of pair?[a,b]:[a]){
+    const rect=document.createElement("i");rect.style.width=n/max*100+"%";if(!pair)rect.className=kind;bar.append(rect);
+    const v=document.createElement("span");v.textContent=format(n);value.append(v);
+    if(pair&&value.children.length===1)value.append(" → ");
+  }
+  row.append(label,bar,value);return row;
+ }));
+}
+function games(){
+ const set=data.italian[get("depth").value],metric=get("metric").value;
+ const values=Object.entries(set).map(([k,v])=>[k,...v[metric].slice(0,2)]);
+ const rate=["vet","multi"].includes(metric),unit=rate?" percentage points":"";
+ const fmt=rate?pp:metric==="correct"||metric==="turns"?decimal:x=>x.toFixed(3);
+ const max={correct:1.6,vet:.6,multi:1,turns:22,wrong:.25,neutral:.32}[metric];
+ rows("games",values,Math.max(max,...values.flatMap(r=>r.slice(1))),rate?pct:fmt,true);
+ const g=set["New partners"],[a,b,lo,hi]=g[metric];
+ const sign=x=>(x>0?"+":"")+fmt(x);
+ get("gameNote").textContent="New partners · Mean of Italian SBERT and DistilUSE on "+g.n+" paired boards. Change "+sign(b-a)+unit+" (95% interval "+sign(lo)+" to "+sign(hi)+").";
+ get("gameDetails").textContent="Each row compares the same boards. Transfer guessers pick through the clue number or first miss. Self-play allows passing. A Vet loss ends a game immediately, so shorter games can mean more losses. "+(set.LaBSE?"Qwen3 and LaBSE use 160 boards each. ":"")+"The intervals resample paired boards. They describe these partners only.";
+}
+function english(){
+ const key=get("sample").value,v=data.english[key].values;
+ rows("eng",["combined","astra","sol","terra","gemini2","gemma2","bge-guarded","bge-small"].filter(k=>k in v).map(k=>[k,v[k]]),1,pct);
+ get("engNote").textContent=key==="outside"?"No packed score exists for these 32 clues.":key==="fresh"?"Astra gained 4.8 percentage points over Combined. The 95% interval runs from −0.6 to +10.1.":"Share of intended cards recovered within the clue number. Each human clue counts equally.";
+}
+function opening(){
+ const judge=get("judge").value,peers=judge==="peers";
+ const values=peers?Object.entries(data.peers).map(([k,v])=>[k,...v]):["four","astra","sol","terra","bge"].map(k=>[k,data.openings[judge][k]]);
+ rows("openings",values,Math.max(3,...values.flatMap(r=>r.slice(1))),decimal);
+ get("ownerNote").textContent=peers?"Correct cards per opening. The same two other GPTs guess each pair of clues, so Four’s score differs by row.":"Correct cards per opening. "+(judge==="combinedProxy"?"The proxy uses EmbeddingGemma 2 for 12 of 279 public questions outside the table.":"The selected guesser interprets every author’s clue.");
+}
+rows("guesses",[["all","All 128"],["bank","First 10k"],["extra","Next 20k"],["outside","Outside 30k"]].map(([k,label])=>[label,data.cues[k].baseline,data.cues[k].candidate]),1,pct,true);
+get("survey").textContent="For 62 Italian cues, the share of eligible human responses found in the first ten legal cards rose from "+pct(data.human.baseline)+" to "+pct(data.human.candidate)+". This included 2,064 responses from a separate study, averaged by cue. It measures word associations outside the game.";
+for(const [id,fn] of Object.entries({depth:games,metric:games,sample:english,judge:opening}))get(id).addEventListener("change",fn);
+games();english();opening();
+</script>
+</html>

@@ -14,7 +14,8 @@ const start = Number(first);
 const count = Number(n);
 const depth = Number(k);
 const paired = partner === "same";
-assert.ok(["qwen","labse","same","e5","bge3"].includes(partner) && count>0 && count<=2048 && start>=1);
+assert.ok(["qwen","labse","same","e5","bge3","itbert","use"].includes(partner) &&
+  count>0 && count<=2048 && start>=1);
 const indexes = Object.fromEntries([...new Set([blue,red])].map(a=>[a,createIndex(a,depth)]));
 const all = depth === 10000 ? indexes[blue].clues : createIndex("e5", 10000).clues;
 const position = new Map(all.map((w,i)=>[w,i]));

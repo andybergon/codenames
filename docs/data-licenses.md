@@ -52,6 +52,12 @@ The project extracts lowercase single-word frequency rows, removes function word
 
 Both clue candidates and board terms use the model's symmetric `query: ` task prefix. Model weights load from Hugging Face into the browser cache and are not checked into this repository.
 
+### Italian associations
+
+`associations-v1.json` uses the same attributed Leipzig corpus and original 800 cards. The generator keeps 30,000 filtered terms in index order and stores 24 quantized links per term for the guesser. It also stores 16 links per term for the Owner over the first 10,000 terms. The additional 20,000 terms serve typed clues. Training and bot clue search still use the existing shards.
+
+Offline inputs include [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2/tree/f9972ac22e696a105c482202646979e33e4b5a1e), [multilingual MPNet](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2/tree/4328cf26390c98c5e3c738b4460a05b95f4911f5) and [Qwen3 8B, MLX 4-bit](https://huggingface.co/mlx-community/Qwen3-8B-4bit/tree/545dc4251c05440727734bcd94334791f6ab0192). The model cards list Apache 2.0. The table contains terms and scores only. The study keeps model weights, intermediate outputs, English private packs, human response data and game records out of this asset. See the [evaluation and build instructions](evaluations/language-study/README.md).
+
 ## Official Italian vocabulary
 
 No official Italian Codenames word list is included. The preset remains unavailable until Cranio Creations or Czech Games Edition supplies the current list with written permission for public redistribution and generated embedding indexes.

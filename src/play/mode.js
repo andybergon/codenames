@@ -618,6 +618,7 @@ export function createPlayMode(options = {}) {
   let pendingAnalysis = null;
   let boardVectors = null;
   let centeringMean = null;
+  let italianLinks = null;
   let postGameAnalysisRun = 0;
   let botTimer = 0;
   let botBusy = false;
@@ -1505,6 +1506,7 @@ export function createPlayMode(options = {}) {
     pendingAnalysis = null;
     boardVectors = null;
     centeringMean = null;
+    italianLinks = null;
     activeModelId = null;
     selectedSuggestion = null;
     suggestionsExpanded = false;
@@ -1681,6 +1683,7 @@ export function createPlayMode(options = {}) {
         if (!isCurrent()) return;
         boardVectors = centered;
         centeringMean = index.centering.mean;
+        italianLinks = index.italianLinks;
         if (withClues) {
           result = analyzeEmbeddedBoard(boardForSide(cards, side), centered, index, {
             excludedClues, limit: RESULTS_PER_SIZE, language,
@@ -1868,6 +1871,7 @@ export function createPlayMode(options = {}) {
             done: false,
           })),
           centeringMean: manifest.centering.mean,
+          italianLinks: manifest.italianLinks,
           clue: turn.clue,
           clueNumber: turn.number,
           embeddingOptions,
@@ -2217,6 +2221,7 @@ export function createPlayMode(options = {}) {
             centeringMean,
             clue,
             clueNumber: 1,
+            italianLinks,
             embeddingOptions,
             includeRevealed,
           });

@@ -4,6 +4,7 @@ import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { env, pipeline } from "@huggingface/transformers";
+import { decodeItalianAssociations } from "../src/italian-associations.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_WORDS_PATH = resolve(ROOT, "scripts/italian/extended-words.txt");
@@ -60,8 +61,48 @@ if (candidates.length < CENTERING_COUNT) {
   );
 }
 
-await writeGeneratedWordData(boardWords, candidates);
-await writeClueIndex(candidates.slice(0, CENTERING_COUNT));
+const vocabulary = candidates.slice(0, CENTERING_COUNT).map(({ word }) => word);
+if (process.argv.includes("--vocabulary-only")) {
+  // Reuse the exact same pinned ordering for offline association experiments.
+  await writeFile(resolve(CACHE_DIR, "vocabulary.json"), JSON.stringify(vocabulary));
+} else if (process.argv.includes("--install-associations")) {
+  const study = resolve(ROOT, "docs/evaluations/language-study");
+  const guesser = JSON.parse(await readFile(resolve(study, "selection.json")));
+  const frozen = await readFile(resolve(study, "owner-selection.json"));
+  const selection = JSON.parse(frozen);
+  const results = JSON.parse(await readFile(resolve(study, "owner-confirmation.json")));
+  if (results.accepted !== true || selection.name !== results.candidate ||
+      !/^[a-z0-9]+$/.test(selection.name) || selection.guesser !== guesser.sha256 ||
+      results.selection !== createHash("sha256").update(frozen).digest("hex")) {
+    throw new Error("No confirmed Italian association table");
+  }
+  const raw = await readFile(resolve(ROOT, ".cache/treats-language/it", selection.name + ".json"));
+  const associations = await associationMetadata(raw);
+  if (associations.sha256 !== selection.sha256 || associations.bytes !== selection.bytes) {
+    throw new Error("Italian selection digest mismatch");
+  }
+  const path = resolve(OUTPUT_DIR, "manifest.json");
+  const manifest = JSON.parse(await readFile(path));
+  await writeFile(resolve(OUTPUT_DIR, associations.file), raw);
+  await writeFile(path, JSON.stringify({ ...manifest, associations }, null, 2) + "\n");
+} else {
+  const associations = await associationMetadata(await readFile(resolve(OUTPUT_DIR, "associations-v1.json")));
+  await writeGeneratedWordData(boardWords, candidates);
+  await writeClueIndex(candidates.slice(0, CENTERING_COUNT), associations);
+}
+
+async function associationMetadata(raw) {
+  const metadata = {
+    file: "associations-v1.json",
+    bytes: raw.length,
+    sha256: createHash("sha256").update(raw).digest("hex"),
+  };
+  const links = await decodeItalianAssociations(raw, metadata);
+  if (vocabulary.some((term, id) => links.id(term) !== id)) {
+    throw new Error("Rebuild Italian associations for the new vocabulary before regenerating shards");
+  }
+  return metadata;
+}
 
 async function ensurePinnedArchive() {
   try {
@@ -196,7 +237,7 @@ export const ITALIAN_WORD_REPORT = Object.freeze(${JSON.stringify(
   await writeFile(GENERATED_WORDS_PATH, content);
 }
 
-async function writeClueIndex(candidates) {
+async function writeClueIndex(candidates, associations) {
   console.log(`Loading ${MODEL_ID} at ${MODEL_REVISION}`);
   const extractor = await pipeline("feature-extraction", MODEL_ID, {
     dtype: "q8",
@@ -279,6 +320,7 @@ async function writeClueIndex(candidates) {
       availableCandidates: candidates.length,
     },
     shards,
+    associations,
   };
   await writeFile(
     resolve(OUTPUT_DIR, "manifest.json"),

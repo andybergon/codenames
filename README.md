@@ -13,7 +13,7 @@ A local-first word-association trainer and one-human game. Cat Owners give clues
 - ☁️ **[Cloud Play](docs/cloud-play.md)** · Guests use local bots. Select **Sign in with Google** in [Play](https://treats.andybergon.me/) to use Vercel bots. Each Google account gets its own [bot request limits](docs/resource-admission.md#cloud-play). The server uses a private 30k index and Cloudflare's EmbeddingGemma 2 for uncached human clues. [Comparison and measurements](docs/evaluations/association-study/cloud.md).
 - 🐾 **[Human teammates](docs/clue-engine.md#human-teammates)** · On a host with both private tables, English Core starts with Four giving you clues or Combined + SWOW guessing yours. The opposing bots use BGE-small. **Use local bots** remembers your choice on this device. To switch back, choose the pairing in **Settings → All bots → Run bots**.
 - 🖥️ **Private server** · The optional [English Play host](docs/clue-engine.md#private-server-play) can also run the original BGE and EmbeddingGemma 2 pairing.
-- 🧠 **Train model** · MiniLM-L6 for English · Multilingual E5 small for Italian · browser-local inference
+- 🧠 **Train model** · MiniLM-L6 for English · Multilingual E5 small with word associations for Italian · browser-local inference
 - 📚 **Clue index** · selectable 3k, 10k, 30k, and experimental 100k tiers
 - 🛡️ **Recommendations** · safe clues for one to three targets · stretch clues for four to nine
 - 💬 **Explanations** · clue-to-target and clue-to-guess relationships · score-based danger stays separate
@@ -23,7 +23,9 @@ A local-first word-association trainer and one-human game. Cat Owners give clues
 - 🎨 **Appearance** · system, light, and dark modes
 - 🔒 **[Privacy](public/privacy.html)** · Sign-in lasts seven days on this browser. Saves stay on the device. Server inference needs the key for clues and only public information for guesses. Play links and [analytics snapshots](docs/play-analytics.md) contain the key and history, including when you play as a guest.
 
-The first model load is cached by the browser. Italian Train and Play load about 123.6 MB on a cold browser, primarily the 118.3 MB E5 model. Training progress is session-local. Play progress, including language, is saved after every event and can be resumed or discarded from setup. During an active game, history can move backward and forward. Board-only links open Train without Play history. Play links reopen the current phase, revealed cards, and complete history so far. Completed games are also kept in a bounded local archive.
+Italian Train and Play score clues and guesses separately. The Owner searches 3,000 or 10,000 clues and checks which dangerous cards a teammate might pick. The guesser can look up 30,000 clues and uses E5 directly for unfamiliar words. At 10,000 candidates the model and index total about 126.3 MB before compression, mostly the 118.3 MB E5 model. The browser caches the model.
+
+Training progress is session-local. Play progress, including language, is saved after every event and can be resumed or discarded from setup. During an active game, history can move backward and forward. Board-only links open Train without Play history. Play links reopen the current phase, revealed cards, and complete history so far. Completed games are also kept in a bounded local archive.
 
 ## Public theme and compatibility
 
@@ -39,6 +41,7 @@ The public theme maps Cat team to the stable `blue` side and Dog team to `red`. 
 - [Play clue number analysis](docs/play-clue-number-analysis.md) records the controlled Play-policy evidence.
 - [Play fun optimization](docs/play-fun-optimization.md) defines the Fun Index and hosted-model promotion gates.
 - [Italian language support](docs/italian-language-support.md) evaluates vocabulary rights, multilingual models, compatibility, cost, and staged implementation.
+- [Italian associations and English model tests](docs/evaluations/language-study/README.md) compares Italian scoring strategies and Astra, Sol and Terra with the English bots.
 - [TODO.md](TODO.md) tracks unfinished gameplay, calibration, vocabulary, and model work.
 
 ## Run

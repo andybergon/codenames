@@ -17,6 +17,7 @@ import {
 } from "@huggingface/transformers";
 import { BOARD_ORDER, createGeneratedBoardState } from "../src/board-share.js";
 import { hydrateClueShards } from "../src/clue-index.js";
+import { decodeItalianAssociations } from "../src/italian-associations.js";
 import { centerEmbeddings, embedTerms } from "../src/embeddings.js";
 import {
   SIDE,
@@ -49,6 +50,7 @@ import {
 import { conceptShardForTerm } from "../src/play/concept-shards.js";
 import {
   DEFAULT_PLAY_BOT_SETTINGS,
+  normalizePlayBotSettings,
   PLAY_BONUS_POLICY,
   PLAY_CLUE_REPEAT_POLICY,
   PLAY_MISSED_TARGET_TIMING,
@@ -183,7 +185,7 @@ const shardArtifacts = await Promise.all(
   ),
 );
 const auxiliaryArtifacts = await Promise.all(
-  [manifest.boardVectors?.file]
+  [manifest.boardVectors?.file, manifest.associations?.file]
     .filter(Boolean)
     .map((file) =>
       readAsset(resolve(manifestDirectory, file), file),
@@ -192,7 +194,17 @@ const auxiliaryArtifacts = await Promise.all(
 const shards = shardArtifacts.map(({ bytes }) =>
   JSON.parse(bytes.toString("utf8")),
 );
-const clueIndex = hydrateClueShards(manifest, shards, options.candidates);
+const associationAsset = auxiliaryArtifacts.find(({ file }) => file === manifest.associations?.file);
+if (manifest.associations && (manifest.language !== "it" || !associationAsset ||
+    associationAsset.sha256 !== manifest.associations.sha256)) {
+  throw new Error("Mismatched Italian association table");
+}
+const clueIndex = hydrateClueShards(
+  associationAsset
+    ? { ...manifest, italianLinks: await decodeItalianAssociations(associationAsset.bytes, manifest.associations) }
+    : manifest,
+  shards, options.candidates,
+);
 const listenerSearch = options.listenerSearch
   ? await (await import(options.listenerSearch.startsWith("plan-")
       ? "./association-study/partner-plan.mjs" : "./association-study/listener-search.mjs"))
@@ -510,6 +522,7 @@ const report = {
     dimensions: manifest.dimensions,
     indexDirectory: manifestDirectoryLabel,
     candidateCount: options.candidates,
+    ...(manifest.associations && { associations: manifest.associations }),
     resultsPerTargetSize: listenerSearch?.identity.config.shortlist ?? RESULTS_PER_SIZE,
     ...(listenerSearch && { listenerSearch: listenerSearch.identity }),
     boardSeed:
@@ -536,7 +549,9 @@ const report = {
     operative:
       `The bot guesser sees only public clue and unrevealed-card data from ${operativeContext.model}.`,
     operativeRanking:
-      benchmarkReranker
+      options.operativeModel === "same" && clueIndex.italianLinks
+        ? "Centered E5 with packed Italian associations for covered words and direct E5 for unknown terms."
+        : benchmarkReranker
         ? "Weak multi-card clues use the local WordNet sense bridge, then the top eight associations receive a capped 0.04 local cross-encoder adjustment."
         : conceptRankingEnabled
         ? "Weak multi-card clues use the local WordNet sense bridge when every direct card similarity is below 0.20. Other turns retain exact direct ranking."
@@ -871,23 +886,20 @@ async function simulateGame({
       game.currentTurn.clue,
       operativeContext,
     );
-    const directCandidates = game.cards.map((card, index) => ({
-      layoutId: card.layoutId,
-      done: card.done,
-      similarity:
-        options.operativeModel === "same"
-          ? calibrateSimilarity(
-              dotVectors(
-                clueVector,
-                operativeContext.boardVectors[index],
-              ),
-              similarityCalibration,
-            )
-          : calibrateSimilarity(
-              dotVectors(clueVector, operativeContext.boardVectors[index]),
-              partnerPolicy?.transform,
-            ),
-    }));
+    const sameModel = options.operativeModel === "same";
+    const links = sameModel ? activeClueIndex.italianLinks : null;
+    const row = links?.id(game.currentTurn.clue);
+    const directCandidates = game.cards.map(({ layoutId, done, word }, index) => {
+      const direct = calibrateSimilarity(
+        dotVectors(clueVector, operativeContext.boardVectors[index]),
+        sameModel ? similarityCalibration : partnerPolicy?.transform,
+      );
+      return {
+        layoutId,
+        done,
+        similarity: row === undefined ? direct : links.score(row, links.id(word), direct),
+      };
+    });
     const rankedCandidates =
       conceptRankingEnabled
         ? await buildConceptualGuessCandidates({
@@ -1656,6 +1668,9 @@ function parseOptions(args) {
     throw new Error("--gemma-review requires a non-test comparison split, explicit output and English BGE 30k tempo.");
   }
   if (values.language === LANGUAGE.ITALIAN) {
+    if (!explicit.has("candidates")) {
+      values.candidates = normalizePlayBotSettings({}, values.language).candidateCount;
+    }
     if (!explicit.has("model")) {
       values.modelId = ITALIAN_MODEL_ID;
     }
@@ -2292,6 +2307,7 @@ async function behaviorImplementationIdentity() {
     "src/board-share.js",
     "src/clue-index.js",
     "src/embeddings.js",
+    ...(options.language === LANGUAGE.ITALIAN ? ["src/italian-associations.js"] : []),
     "src/model.js",
     "src/play/bots.js",
     "src/play/concept-ranking.js",

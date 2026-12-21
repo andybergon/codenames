@@ -1,0 +1,44 @@
+{
+  "name": "vetsure",
+  "owner": {
+    "scale": 1.28,
+    "blend": 1,
+    "tail": 0.32,
+    "width": 16,
+    "warnDirect": 1.2,
+    "warnAssociation": 0.92,
+    "extraVet": 0.55
+  },
+  "sha256": "83a58849d65a3f450c74478c515c8ee2da4fa5fc553fe78e451488e166f31bed",
+  "bytes": 2696204,
+  "reason": "With three transfer partners on 128 boards this improved correct cards and reduced wrong, neutral and Vet picks against E5 for each. Across the extra 300 boards with BGE-M3 it averaged 1.208 correct, 0.074 opponent and 0.127 neutral per turn vs 1.180, 0.089 and 0.137 for assuredstrict, with 38 vs 35 Vet losses. The latter was stronger with its own guesser. Favor transfer across partners, accepting the small self-play error increase. Both beat E5 on self-play pace without a Vet loss.",
+  "guesser": "bdcd653e664759614b82e46e4d5ae037cf7d356bc58349646e265561da11154b",
+  "frozenAt": "2026-12-21T16:16:49.255642+00:00",
+  "sources": {
+    "src/model.js": "caad41ce4f6d38ce7965987d767e56891e0cc3a18a4ef9d5c4b44bf6e83abe6c",
+    "src/italian-associations.js": "c377b10ba9d1a26c3df9a1a2d827842673e3a38adb43597f17f3722921fa6289",
+    "src/play/bots.js": "832c6a9b89f7c8749973edd7a45e5d05bdcb1d8e69b83e2ed42b21ef28a56736",
+    "src/play/concept-ranking.js": "8876c230ae1e46dd3e7120fce4668b7a3ec05e6a4819e11380e7a78df54fc10f",
+    "src/play/settings.js": "b2b8263fee9ed2778a2e5ac63f0471edb392d3e15c543ca2c2fe479e0f122e70",
+    "src/play/game-state.js": "c65ffa69648aeb6e95948323f7f381268a1c11f696e57661920d42f87be4995a",
+    "scripts/language-study/italian-check.py": "04a6950100936835048af19cf0c4ebea22d3f929e0ff3b9c78f9d195dd2164d6",
+    "scripts/language-study/italian-games.mjs": "7036454e180b151d1f1ab84d6a77d134ff9174035606bcbc11bbb0c4e0ae1ad4",
+    "scripts/language-study/italian-results.py": "3650995a30f14d0c6d2267c746d47baf3d76c8fc1dbe8e34918a16afa7514d1e",
+    "scripts/language-study/italian-runtime.mjs": "56cdc5b23dd4d7d7b171fb32e501dba2d6938d5ba38ae9af761d219869a4da5e",
+    "scripts/language-study/owner-study.py": "52229b282fa1e7afb87f6ba55d8b43fb9554d679d372444dba598ed182766999",
+    "scripts/language-study/owner-confirm.py": "a683635ae5a3b26c69f21a26a299bb24db2fb25d17a2b1571c6a583a7475a567",
+    "scripts/language-study/owner-tables.py": "8f4cf6de443ee29539e2ffb66db10fa74064ea4ade2f142eba45c15bfb4d7ac4",
+    "docs/evaluations/language-study/selection.json": "e597944f3a65befa919f9a3a489bf347dd68324c56dc496e75a5644ba5757317",
+    "docs/evaluations/language-study/italian-confirmation.json": "cc7e3f0f1ff171a5ed353590161c6947a9f9581e5b0fbfce8b4e5c27299c9783",
+    "docs/evaluations/language-study/owner-protocol.json": "a403a3941ccd7aca7897ad6176cd3af5017c238a695d5153272a5ea5e5d3ccb8",
+    "docs/evaluations/language-study/owner-development.json": "d23c838312d96026c9354c639f1f1840f33081e1bcf68d9b54c091c81f7bdb9d"
+  },
+  "matrices": {
+    "matrix-e5.bin": "5ce9e0583dfd6a7b2dd835ae657edee035d0d52ff89b07b3f0e17d6d18398059",
+    "matrix-bge3.bin": "fdfc611867ea4937140343cbc559a5f2780cf9d4f23782f966f4d1ac30054daa",
+    "matrix-itbert.bin": "6503d64c8b95cfdd24d3182c496b0b34dfddb21158169cbbde4fb33710028830",
+    "matrix-use.bin": "ff62e6eed9c32df589ff664c6ce95bd5f66e774457c2017a13b282790fa0663d",
+    "matrix-labse.bin": "b832a28d94217def74029dcf16c5b2ebba65c29be934d872fadf6fd78c336348",
+    "matrix-qwen.bin": "222690c4e06a17c8d9b4aa6b64d464d1d5b5cdcd77a9fda10fe9340270277e64"
+  }
+}

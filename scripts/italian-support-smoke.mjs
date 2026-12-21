@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { decodeItalianAssociations, readItalianAssociations } from "../src/italian-associations.js";
+import { ITALIAN_CANDIDATE_OPTIONS } from "../src/model-lab.js";
+import { buildConceptualGuessCandidates } from "../src/play/concept-ranking.js";
+import { boardForSide, SIDE } from "../src/gameplay.js";
 import {
   BOARD_ORDER,
   createGeneratedBoardState,
@@ -11,6 +15,7 @@ import {
 import {
   adjustSemanticSimilarity,
   analyzeEmbeddedBoard,
+  analyzeEmbeddedBoardPair,
   isForbiddenClue,
   isOrthographicFalseFriend,
   normalizeTerm,
@@ -271,5 +276,115 @@ assert.deepEqual(
     [3_000, 10_000],
   ],
 );
+
+const directory = resolve(ROOT, "public/data/model-lab/it/multilingual-e5-small");
+const metadata = manifest.associations;
+const bytes = await readFile(resolve(directory, metadata.file));
+const links = await decodeItalianAssociations(bytes, metadata);
+assert.equal(links.size, 30_000);
+assert.equal(links.id("  CAFFE\u0300 "), links.id("caffè"));
+assert.ok(links.id("caffè") < 800);
+assert.equal(links.id("zzzzprova"), undefined);
+assert.equal(links.score(undefined, links.id("miele"), 0.398), 0.398);
+assert.equal(links.score(links.id("gioielli"), undefined, 0.398), 0.398);
+assert.equal(links.score(links.id("gioielli"), links.id("agrumi"), 0.398), 0.398);
+assert.ok(links.id("agrumi") > 10_000);
+assert.ok(links.score(links.id("agrumi"), links.id("limone"), 0) > 0.2);
+await assert.rejects(decodeItalianAssociations(bytes.subarray(1), metadata), /Truncated/);
+await assert.rejects(decodeItalianAssociations(bytes, { ...metadata, sha256: "0".repeat(64) }), /digest/);
+const raw = JSON.parse(bytes);
+const ownerPolicy = JSON.parse(await readFile(resolve(ROOT,
+  "docs/evaluations/language-study/owner-selection.json")));
+assert.equal(metadata.sha256, ownerPolicy.sha256);
+const { data: packedOwner, ...weights } = raw.owner;
+assert.deepEqual(weights, ownerPolicy.owner);
+assert.equal(links.extraVet, weights.extraVet);
+const rain = links.id("pioggia"), umbrella = links.id("ombrello"), beach = links.id("spiaggia");
+assert.ok(links.score(rain, umbrella, .01) > links.score(rain, beach, .35));
+assert.ok(links.score(links.id("ape"), links.id("miele"), 0) >
+          links.score(links.id("ape"), links.id("gorilla"), 0));
+const owner = Buffer.from(packedOwner, "base64");
+const codes = Array.from({ length: weights.width }, (_, i) =>
+  owner.readUInt16LE(2 * (rain * weights.width + i)));
+const entry = codes.find(code => (code & 1023) === umbrella);
+assert.ok(entry);
+assert.equal(links.clueScore(rain, umbrella, .01), weights.scale * ((entry >>> 10) / 100));
+assert.equal(links.warning(rain, umbrella, .01, 0), weights.warnAssociation * links.score(rain, umbrella, .01));
+assert.equal(links.warning(rain, beach, .8, 0), weights.warnDirect * .8);
+assert.equal(links.warning(rain, beach, .01, 1), 1);
+assert.equal(links.clueScore(links.id("agrumi"), links.id("limone"), .24), .24);
+assert.equal(links.warning(rain, undefined, .24, .45), .24);
+assert.throws(() => readItalianAssociations({ ...raw, owner: null }), /metadata/);
+assert.throws(() => readItalianAssociations({ ...raw, owner: { ...raw.owner, extraVet: -1 } }), /hazard/);
+assert.throws(() => readItalianAssociations({ ...raw, owner: { ...raw.owner, data: "" } }), /table/);
+assert.throws(() => readItalianAssociations({ ...raw, width: 0 }), /metadata/);
+assert.throws(() => readItalianAssociations({ ...raw, blend: -1 }), /metadata/);
+assert.throws(() => readItalianAssociations({ ...raw, data: "" }), /table/);
+const damaged = Buffer.from(raw.data, "base64");
+damaged.writeUInt16LE(1023);
+assert.throws(() => readItalianAssociations({ ...raw, data: damaged.toString("base64") }), /column/);
+
+// The guesser must ignore the key, even when a client accidentally supplies it.
+const visible = ["anello", "giocattolo", "gatto"].map((word, layoutId) => ({
+  layoutId, word, done: layoutId === 2,
+}));
+const vectors = [0.2, 0.25, 0.1].map(score => Float32Array.of(score));
+const rank = (cards, italianLinks, clue = "gioielli") =>
+  buildConceptualGuessCandidates({
+    cards, clue, clueVector: Float32Array.of(1), clueNumber: 1, boardVectors: vectors, italianLinks,
+  });
+const direct = await rank(visible);
+const assisted = await rank(visible, links);
+assert.ok(direct[0].rankingScore < direct[1].rankingScore);
+assert.ok(assisted[0].rankingScore > assisted[1].rankingScore);
+assert.deepEqual(assisted, await rank(visible.map((card, i) => ({
+  ...card, team: ["assassin", "friendly", "enemy"][i], intended: i !== 0,
+})), links));
+assert.deepEqual(await rank(visible, links, "zzzzprova"), direct);
+
+// Verify the real loader, including a guess-only request and simultaneous
+// Train loads. This fetch serves only the checked public index.
+const savedFetch = globalThis.fetch;
+const savedLocation = globalThis.location;
+const hits = new Map();
+try {
+  globalThis.location = { origin: "https://treats.invalid" };
+  globalThis.fetch = async (url) => {
+    const file = new URL(url, location.origin).pathname.slice(1);
+    assert.ok(["manifest.json", metadata.file, ...manifest.shards.map(s => s.file)].includes(file));
+    hits.set(file, (hits.get(file) ?? 0) + 1);
+    return new Response(await readFile(resolve(directory, file)));
+  };
+  const { loadClueIndexManifest, loadShardedClueIndex, hydrateClueShards } =
+    await import("../src/clue-index.js?italian-test");
+  const guessOnly = await loadClueIndexManifest("/manifest.json");
+  assert.equal(hits.size, 2);
+  const indices = await Promise.all(ITALIAN_CANDIDATE_OPTIONS.map(({count}) =>
+    loadShardedClueIndex("/manifest.json", count)));
+  for (const [i, index] of indices.entries()) {
+    const option = ITALIAN_CANDIDATE_OPTIONS[i];
+    assert.equal(index.clues.length, option.count);
+    assert.equal(index.loadedBytes, option.indexBytes);
+    assert.equal(index.italianLinks, guessOnly.italianLinks);
+  }
+  assert.ok([...hits.values()].every(n => n === 1));
+  // The key changes across sides. Shared support and risk arrays must give
+  // exactly the same decisions as two independent searches.
+  const [small] = indices;
+  const board = italianBoard.cards;
+  const zeroes = board.map(() => new Float32Array(small.dimensions));
+  const blue = { language: LANGUAGE.ITALIAN, limit: 3 };
+  const red = { ...blue, excludedClues: ["pioggia", "musica"] };
+  const pair = analyzeEmbeddedBoardPair(board, zeroes, small, { blue, red });
+  assert.ok(pair.blue.suggestions.length && pair.red.suggestions.length);
+  assert.deepEqual(pair.blue, analyzeEmbeddedBoard(board, zeroes, small, blue));
+  assert.deepEqual(pair.red, analyzeEmbeddedBoard(boardForSide(board, SIDE.RED), zeroes, small, red));
+  assert.throws(() => hydrateClueShards(guessOnly, [{clues:["wrong"], frequencies:[1]}], 1),
+    /do not match/);
+} finally {
+  globalThis.fetch = savedFetch;
+  if (savedLocation === undefined) delete globalThis.location;
+  else globalThis.location = savedLocation;
+}
 
 console.log("Italian support implementation smoke checks passed");

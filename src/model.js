@@ -153,6 +153,11 @@ function analyzeBoard(board, boardVectors, clueIndex, options, workspace, fixed)
   let geometry = workspace.get(geometryKey);
   if (!geometry) {
     geometry = { computed: new Set(), board: buildBoardSimilarities(entries, similarityCalibration) };
+    if (options.language === LANGUAGE.ITALIAN && clueIndex.italianLinks?.warning) {
+      // Train shares both matrices across sides. Select which one to use only
+      // once the friendly and opposing cards are known for this side.
+      geometry.warnings = new Float32Array(clueIndex.clues.length * entries.length);
+    }
     workspace.set(geometryKey, geometry);
   }
   if (fixed) {
@@ -166,6 +171,7 @@ function analyzeBoard(board, boardVectors, clueIndex, options, workspace, fixed)
       options.language,
       similarityCalibration,
       geometry.candidates,
+      geometry.warnings,
     );
     for (const index of missingCandidates) geometry.computed.add(index);
   }
@@ -174,6 +180,8 @@ function analyzeBoard(board, boardVectors, clueIndex, options, workspace, fixed)
   const preparedCandidates = prepareCandidates({
     candidateIndices,
     candidateSimilarities,
+    hazardSimilarities: geometry.warnings,
+    extraVet: options.language === LANGUAGE.ITALIAN ? clueIndex.italianLinks?.extraVet : 0,
     entries,
     friendlies,
     hazards,
@@ -726,6 +734,7 @@ function buildCandidateSimilarities(
   language,
   similarityCalibration,
   existingSimilarities,
+  warnings,
 ) {
   const similarities = existingSimilarities ?? new Float32Array(clueIndex.clues.length * entries.length);
   if (!candidateIndices.length) return similarities;
@@ -742,6 +751,7 @@ function buildCandidateSimilarities(
   const useItalianGuard = language === LANGUAGE.ITALIAN;
   const links = useItalianGuard && clueIndex.italianLinks;
   const columns = links && entries.map(({ word }) => links.id(word));
+  const clueScore = links && (links.clueScore ?? links.score);
   const entryForms = useItalianGuard
     ? entries.map(({ word }) => italianOrthographicForm(word))
     : [];
@@ -773,15 +783,16 @@ function buildCandidateSimilarities(
         totals[entry.entryIndex] / scale,
         similarityCalibration,
       );
-      similarities[rowOffset + entry.entryIndex] = useItalianGuard
-        ? adjustItalianOrthographicSimilarity(
-            clueForm,
-            entryForms[entry.entryIndex],
-            links
-              ? links.score(row, columns[entry.entryIndex], calibratedSimilarity)
-              : calibratedSimilarity,
-          )
+      const offset = rowOffset + entry.entryIndex;
+      const support = links
+        ? clueScore(row, columns[entry.entryIndex], calibratedSimilarity)
         : calibratedSimilarity;
+      similarities[offset] = useItalianGuard
+        ? adjustItalianOrthographicSimilarity(clueForm, entryForms[entry.entryIndex], support)
+        : support;
+      if (warnings) {
+        warnings[offset] = links.warning(row, columns[entry.entryIndex], calibratedSimilarity, support);
+      }
     }
   }
 
@@ -846,6 +857,8 @@ function buildBoardSimilarities(entries, similarityCalibration) {
 function prepareCandidates({
   candidateIndices,
   candidateSimilarities,
+  hazardSimilarities = candidateSimilarities,
+  extraVet = 0,
   entries,
   friendlies,
   hazards,
@@ -868,8 +881,9 @@ function prepareCandidates({
     let assassin = null;
 
     for (const hazard of hazards) {
-      const sim = candidateSimilarities[rowOffset + hazard.entryIndex];
-      const weighted = applyDangerPenalty(sim, hazard.team);
+      const sim = hazardSimilarities[rowOffset + hazard.entryIndex];
+      const penalty = hazard.team === "assassin" && extraVet ? Math.max(0, sim) * extraVet : 0;
+      const weighted = applyDangerPenalty(sim, hazard.team) + penalty;
       const scoredHazard = {
         word: hazard.word,
         team: hazard.team,

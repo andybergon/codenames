@@ -1,0 +1,22 @@
+{
+  "node": "v26.15.1",
+  "cpu": "Apple M5 Pro",
+  "boards": 64,
+  "rounds": 2,
+  "first": 22001,
+  "method": "Single Node process, 10k clues, 6 warmups per arm, alternating order, cached vectors. Milliseconds.",
+  "table": {
+    "bytes": 2696204,
+    "gzip": 1864101
+  },
+  "baseline": {
+    "p50": 60.418,
+    "p95": 64.941,
+    "agreement": 1
+  },
+  "candidate": {
+    "p50": 64.915,
+    "p95": 69.635,
+    "agreement": 1
+  }
+}

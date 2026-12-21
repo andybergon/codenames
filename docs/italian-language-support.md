@@ -18,13 +18,14 @@ English remains the production default. Italian is an explicit Train and Play be
 - **Vocabulary:** `it:extended-v1` contains 800 unique single-word entries authored for this project across ten semantic categories. It is not copied from or aligned to an official list.
 - **Clue corpus:** Leipzig Italian News 2024 100K supplies the CC BY 4.0 frequency tail. The generated manifest pins archive SHA-256 `669acde110a865bbdcd974ccff6838461ed3aff9106a9a743bde22153e6b7a6c`.
 - **Model:** `Xenova/multilingual-e5-small` is pinned at revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78` with q8 model SHA-256 `f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193`. Board and clue terms both use the `query: ` prefix.
-- **Assets:** 3,000 and 10,000 candidate tiers use one mean over 30,000 Italian candidates. The 10k index is 5.30 MB.
+- The 3,000 and 10,000 candidate tiers share one mean over 30,000 Italian candidates. The 10k vectors and metadata total 5.30 MB. Both tiers load another 2.70 MB of word associations.
+- Train and Play use separate scores for giving clues and guessing in one [local association table](evaluations/language-study/README.md). The Owner checks hazards against both direct and association scores. The guesser can look up 30,000 user-entered clues for 800 original words. Unfamiliar clues and cards outside this deck keep direct E5 scoring.
 - **Compatibility:** v1 through v3 remain English. V4 encodes Italian, asset version 1, Extended, layout, roles, and UTF-8 custom words. Unsupported asset versions fail closed.
 - **Legality:** normalization preserves Unicode. Accent-folded comparison, Italian inflection stems, checked irregular families, and stem containment block examples such as `citta` against `città`, `attrice` against `attore`, and `abbraccia` against `braccio`.
 - **Interface:** the top-right EN/IT control applies to Train and Play. Primary setup, action, status, history, board, recommendation, and model copy use locale dictionaries. Italian Play is visibly marked experimental.
 - **Play:** new Italian games use Extended, Multilingual E5 small, and the 3k or 10k Italian clue index. The game language persists with the session and v4 board shares.
 
-The in-app Chromium verification loaded real Italian Train and Play boards with 10,000 candidates. Train retained 9,915 legal candidates and scored its board in 845 to 874 ms after model load. Post-analysis JavaScript heap was 115.4 MB used and 118.8 MB allocated. At viewport overrides 390x844, 768x1024, and 1440x900, both modes had no horizontal overflow, the EN/IT control remained visible, and every five-column card stayed within the board.
+The original E5-only Chromium verification loaded real Italian Train and Play boards with 10,000 candidates. Train retained 9,915 legal candidates and scored its board in 845 to 874 ms after model load. Post-analysis JavaScript heap was 115.4 MB used and 118.8 MB allocated. At viewport overrides 390x844, 768x1024, and 1440x900, both modes had no horizontal overflow, the EN/IT control remained visible, and every five-column card stayed within the board.
 
 The beta label is material. The 800 words and Italian interface copy still require two native reviewers, the human evaluation fixture still needs at least 100 reviewed turns, and the cross-model stress result is not safe enough to treat bot self-play as a human outcome estimate.
 
@@ -240,14 +241,15 @@ Versions 1 through 3 remain English and decode exactly as they do now. Add v4 on
 
 ### Caching and deployment cost
 
-The 384-dimensional 10,000-clue index remains approximately 5.27 MB, regardless of language. The measured Multilingual E5 q8 model is 118.3 MB, so a default Italian first load is approximately 123.6 MB before normal application assets. The current BGE-small Play model plus 10k index is approximately 39.3 MB.
+The 384-dimensional 10,000-clue Italian index and word associations total approximately 8.00 MB. The measured Multilingual E5 q8 model is 118.3 MB, so a default Italian first load is approximately 126.3 MB before compression and normal application assets. The BGE-small Play model plus 10k index is approximately 39.3 MB.
 
 | 📦 Asset | 🎯 Rating | 📏 Transfer | 🗄️ Cache | 💰 Cost owner |
 | --- | --- | --- | --- | --- |
-| 📚 10k Italian index | 🟢 4.5 | 5.27 MB | Browser and Vercel CDN | Vercel transfer |
-| 📚 30k Italian index | 🟡 3.5 | 15.82 MB | Browser and Vercel CDN | Vercel transfer |
+| 📚 10k Italian vector shards | 🟢 4.5 | 5.30 MB | Browser and Vercel CDN | Vercel transfer |
+| 🧩 30k guesser and 10k Owner associations | 🟢 Small | 2.70 MB | Browser and Vercel CDN | Vercel transfer |
+| 📚 30k Italian vectors, projected | 🟡 3.5 | 15.82 MB | Browser and Vercel CDN | Vercel transfer |
 | 🧠 E5 q8 model | 🟠 3 | 118.3 MB | Browser Cache API | Model host |
-| 📚 100k Italian index | 🔴 2 | 52.79 MB | Browser and Vercel CDN | Vercel transfer |
+| 📚 100k Italian vectors, projected | 🔴 2 | 52.79 MB | Browser and Vercel CDN | Vercel transfer |
 
 Transformers.js exposes browser model caching through its Cache API according to the [official environment documentation](https://huggingface.co/docs/transformers.js/en/api/env). Pin the model revision and checksum so a mutable upstream model cannot silently invalidate generated vectors.
 

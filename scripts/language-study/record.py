@@ -1,4 +1,4 @@
-"""Build the four aggregate comparison records from the frozen source reports."""
+"""Build the aggregate comparison records from the frozen source reports."""
 import argparse
 import hashlib
 import json
@@ -161,9 +161,62 @@ def italian():
                           "italian-human-plan","italian-human","execution"])
 
 
+def italian_owner():
+    r=read("owner-confirmation")
+    main=r["mean"]["10000"]
+    items=[]
+    for key,label,unit,direction in [
+        ("correct","Correct cards","cards/turn","higher"),("wrong","Wrong team","cards/turn","lower"),
+        ("neutral","Neutral","cards/turn","lower"),("vet","Vet losses","fraction of games","lower"),
+        ("turns","Game length","turns/game","lower"),("multi","Multi-card clues","fraction of clues","neutral")]:
+        t=main["metrics"][key]
+        items.append(metric("gameplay",label,"Mean of Italian SBERT and DistilUSE rates on the same boards.",
+                            t["baseline"],t["candidate"],unit,direction,t["interval95"],main["boards"]))
+    for label,listener in [("Italian SBERT","itbert"),("DistilUSE","use"),("BGE-M3","bge3"),("Self","same")]:
+        row=r["paired"][listener+"-10000"]
+        for key,unit,direction in [("correct","cards/turn","higher"),("vet","fraction of games","lower")]:
+            t=row["metrics"][key]
+            items.append(metric("gameplay",label+" "+key,"Both sides combined with "+label+" as guesser.",
+                                t["baseline"],t["candidate"],unit,direction,t["interval95"],row["boards"]))
+    s=r["paired"]["same-10000"]
+    items.append(metric("reliability","Forced guesses","Backup picks after two successive passes in self-play.",
+                        s["baseline"]["forced"],s["candidate"]["forced"],"events","lower"))
+    times=read("owner-performance")
+    for family,key,label,unit,direction in [
+        ("latency","p50","Warm search","ms","lower"),("latency","p95","Warm search p95","ms","lower"),
+        ("generation_stability","agreement","Identical reruns","fraction","higher")]:
+        items.append(metric(family,label,"Repeated 10k opening search with board vectors available.",
+                         times["baseline"][key],times["candidate"][key],unit,direction,n=times["boards"]))
+    t=read("italian-human")["all"]["metrics"]["top10"]
+    items.append(metric("human_alignment","Free associations","Unchanged guesser from round one. "
+                        "Mean top-ten recovery over 62 Italian cues. No game outcomes.",
+                        t["baseline"],t["candidate"],"fraction",ci=t["interval95"],n=62))
+    t=read("italian-confirmation")["typed"]["groups"]["all"]["metrics"]["recall"]
+    items.append(metric("task_quality","Entered clues","Unchanged guesser from round one. "
+                        "Target recall across 128 authored groups, eight boards each.",
+                        t["baseline"],t["candidate"],"fraction",ci=t["interval95"],n=128))
+    description=f"With two new simulated guessers, {items[0]['delta']:+.3f} correct cards per turn."
+    decision="Use separate clue and guess scoring in the Italian beta." if r["accepted"] else "Keep E5."
+    context=dict(roles=["guesser","clue giver"],language="it",candidates=[10000,3000],
+                 primary=["Italian SBERT","DistilUSE"],extra=["BGE-M3","LaBSE","Qwen3 Embedding 0.6B","self"],
+                 indices=read("owner-selection"),transport="Local matrices",newPlayers=0,
+                 compulsory="Through declared count in transfer. Dynamic aggression in self-play.",
+                 subscriptionRequests=0)
+    record("it-owner","Italian E5","Italian E5 with separate clue and guess scoring",description,decision,
+           "Paired complete games on 320 boards for each new guesser. Also test BGE-M3 and self-play, "
+           "160 side-swapped pairs per transfer partner and the smaller 3k clue bank.",
+           context,items,["owner-protocol","owner-development","owner-selection","owner-performance",
+                          "owner-confirmation","italian-human","italian-confirmation"])
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--skill",type=Path,default=Path.home()/".agents/skills/llm-benchmark")
-    p.add_argument("key",choices=["astra","sol","terra","italian"])
+    p.add_argument("key",choices=["astra","sol","terra","italian","owner"])
     args=p.parse_args()
-    italian() if args.key=="italian" else english(args.key)
+    if args.key=="owner":
+        italian_owner()
+    elif args.key=="italian":
+        italian()
+    else:
+        english(args.key)

@@ -14,7 +14,7 @@ env.allowRemoteModels = false;
 env.cacheDir = resolve(".cache/huggingface");
 const { name,sha256 } = JSON.parse(readFileSync("docs/evaluations/language-study/selection.json"));
 const bytes = readFileSync(dir+name+".json");
-const selected = await decodeItalianAssociations(bytes, {sha256, bytes:bytes.length});
+const selected = await decodeItalianAssociations(bytes, {sha256, bytes:bytes.length}, {guesserOnly:true});
 const {centering:{mean}} = createIndex("e5",10000);
 const cues = JSON.parse(readFileSync(0,"utf8"));
 assert.equal(new Set(cues).size,62);

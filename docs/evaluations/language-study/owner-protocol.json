@@ -1,0 +1,75 @@
+{
+  "version": 2,
+  "date": "2026-12-21",
+  "motivation": "Round one failed on the reserved BGE-M3 listener. It remains a required replication check on new boards but is now a known partner. Keep the two original files selection.json and italian-confirmation.json unchanged.",
+  "fixed": "The guesser is the exact clean30 table from round one, including its E5 fallback. No human association data, survey-derived choices or typed targets enter selection. Only the Owner changes. Do not feed BGE-M3, Qwen3 Embedding, LaBSE, DistilUSE or Italian SBERT vectors to the Owner.",
+  "development": {
+    "openings": [
+      22001,
+      22160
+    ],
+    "games": [
+      24101,
+      24228
+    ],
+    "additional": [
+      24301,
+      24600
+    ],
+    "partners": [
+      "bge3",
+      "qwen",
+      "labse",
+      "same"
+    ],
+    "selection": "Prioritize fewer wrong picks, lower Vet losses and higher correct cards per turn with the three transfer partners, while preserving self-play. Prefer a single shared table if close. Freeze one policy before running confirmation."
+  },
+  "confirmation": {
+    "primary": "Arithmetic mean of the two ratios of friendly cards per turn on the same 320 boards with new Italian SBERT and DistilUSE guessers. Stop on the first miss. Force guesses up to the number. Neither listener participates in choosing the recipe.",
+    "games": [
+      25001,
+      25320
+    ],
+    "newListeners": [
+      "itbert",
+      "use"
+    ],
+    "replication": [
+      "bge3",
+      "same"
+    ],
+    "otherGames": [
+      25001,
+      25160
+    ],
+    "otherListeners": [
+      "qwen",
+      "labse"
+    ],
+    "smallGames": [
+      25001,
+      25128
+    ],
+    "smallListeners": [
+      "bge3",
+      "same",
+      "itbert",
+      "use"
+    ],
+    "duel": [
+      25501,
+      25660
+    ],
+    "duelListeners": [
+      "bge3",
+      "itbert",
+      "use"
+    ],
+    "paired": "Compare with plain E5 throughout. In each resample use the same board IDs for both policies and both new listeners. In head-to-head games swap sides on each board. Bootstrap entire pairs. Report differences for each listener separately.",
+    "accept": "Require a positive lower two-sided 95% bound on mean improvement with the two new listeners, lower mean Vet loss, a positive lower bound and lower Vet loss with BGE-M3, no more than 0.02 lower self-play and unchanged clean30 guesser. Publish any individual regression. Keep human trials separate.",
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 20261221
+    }
+  }
+}

@@ -1,0 +1,52 @@
+# Language benchmark harness
+
+[Results](../../docs/evaluations/language-study/README.md) · [English protocol and first Italian test](../../docs/evaluations/language-study/protocol.json) · [Second Italian test](../../docs/evaluations/language-study/owner-protocol.json)
+
+Run commands at the repository root with the usual Node dependencies and Python 3.12 with NumPy and SciPy. A clean checkout can use the installed public table and read all aggregate results. The historical research requires private inputs. The app does not load the research scripts.
+
+## Verify the public build
+
+```sh
+python3 -m unittest discover -s scripts/language-study
+python3 scripts/language-study/chart.py --check
+node scripts/italian-support-smoke.mjs
+npm test
+```
+
+With a built static preview running, `node scripts/language-study/italian-browser.mjs http://127.0.0.1:3535` checks the real local E5 pipeline in Chromium. It needs the pinned model and tokenizer in `.cache/huggingface` and uses the installed ONNX Runtime. It blocks other external traffic. It verifies a hand-constructed typed clue, on-demand hints, a bot-generated clue and Train. Screenshots go to the ignored `.cache/treats-language/browser` folder. This is a browser test, separate from the offline benchmark.
+
+`npm run benchmark:play:italian` and `npm run benchmark:play:italian-transfer` refresh the standard 100-board reports. The latter uses an English MiniLM guesser with passing. The experimental transfer games below force picks until the declared number or first miss. Compare each condition only with the same condition.
+
+## Private evidence and resource limits
+
+Keep requests, downloaded models, survey files, embedded words, response rows and private decision packs out of version control. The local study uses `.cache/treats-language/{en,it,requests}` and the existing association study fixtures. Preserve the request bank on resume. Never reuse an output whose request, settings or input digests differ. Never clear a failed-request marker to retry automatically.
+
+**Use existing artifacts first.** The original vector, pivot, pair grading, likelihood and referee scripts document the historical inputs. They load models and can use many gigabytes. Do not start them on the personal Mac. For a missing large or uncertain input, use an approved hosted service matching the exact model and prompt within the task's budget. A different implementation, format or revision gets its own comparison. No large model is needed for routine scoring, verification or gameplay. Set a small BLAS thread count for array work and budget the peak across all processes. Run the lightweight Node game simulations with bounded concurrency.
+
+### 1. Italian
+
+1. The generator's `--vocabulary-only` mode uses the pinned Leipzig source. The first 800 terms are the deck, the first 10,000 match the ordered shards and all 30,000 share the E5 centering mean. A one-board benchmark creates the vector cache if needed. Its identity includes the manifest. The model revision, prefix and asset digests must match.
+2. [Model revisions](italian-vectors.py) and [input checks](italian_evidence.py) identify the Italian and translated banks. The native mixture weights EmbeddingGemma 2 at 0.625 and multilingual MPNet at 0.375 after aligning scales with the non-deck portion of E5. The first table uses 72% native and 28% English translation in the bilingual score. It mixes 88% of that score with 12% of the generated-response embedding compared to the Italian card. Explicit associations add a frequency-adjusted bonus. The 24 strongest pairs can receive a penalty of up to 0.21 or a bonus of up to 0.03 from pair ratings.
+3. [Link generation](italian-links.py) records the first-round ablations. The `--fusion` pass yields `clean`. [The extension](italian-extend.py) with argument `clean` uses the native mixture for 20,000 extra words and yields `clean30`. Terms and sparse links are the only public outputs. Experimental geometry checks also use [Italian word similarity files](https://github.com/nmrksic/eval-multilingual-simlex/tree/357851b264ca5c031c707a4f2b0acd9344aa287e/evaluation) kept privately. The [survey plan](../../docs/evaluations/language-study/italian-human-plan.json) identifies the survey file by digest. Only stimulus words reach the JS ranker.
+4. [First-round selection](italian-development.py), [confirmation](italian-check.py) and [paired scoring](italian-results.py) compare against the original E5 engine. The first frozen source hashes refer to commit `7aec7b6`. That round failed its transfer test. Keep its confirmation data unchanged.
+5. [Separate Owner generation](owner-tables.py) uses the cached inputs. Its `--joint` pass builds the joint variants and `--vet` adds the positive Vet penalty. `vetsure` combines 43% aligned EmbeddingGemma 2, 42% E5 and 15% of the guesser score divided by 1.70. With `a = clip((guesser − 0.15) / 0.135, 0, 1)`, target support is `1.53 × mixture + 0.08 × a − 0.20 × (1 − a)`. Each row stores the best 16 links, quantized after dividing by 1.28. [Runtime scoring](../../docs/clue-engine.md) applies separate warnings to hazardous cards.
+
+[Round two](owner-study.py) takes explicit arm names for `open`, `games`, `measure` and `export`. [Position tests](owner-positions.mjs) use 135 partially revealed boards. [Confirmation](owner-confirm.py) separates `baseline`, `freeze`, `confirm` and `score`. It verifies input hashes, disjoint seed ranges, table identity and results by board, with 10,000 paired resamples. A 32-board batch is named by both policies, listener, depth, first board and count in that order. Existing chunks must validate before reuse. Writes use exclusive creation. Original selection and confirmation files are immutable. Use a new protocol and new seed ranges for a new selection.
+
+The runtime pack for a confirmed version installs with `node scripts/generate-italian-data.mjs --install-associations`. The generator validates the selection, accepted result, hash, byte count and ordered vocabulary before copying. The normal generator preserves the table and refuses a vocabulary mismatch. After a table change, synchronize picker sizes, refresh both standard benchmarks and test again.
+
+For the second round the published evidence uses repository-relative paths. Only seven absolute source names and the resulting reference digest changed. The original selection SHA-256 is `2386a5910ab5d8dd9a14372187264ffa5a4bc6e1e2f0ea320943bad73ec855c1`. The unmodified confirmation SHA-256 is `bed95ec7d8d355c3e0d15d7c01c269ac9eec21f5adb1f28e9fb7849be6440d4e`. Recompute the published result from saved batches using a relative entry point at the matching source revision.
+
+```sh
+PYTHONPATH=scripts/language-study python3 -c 'import runpy; runpy.run_path("scripts/language-study/owner-confirm.py")["summarize"]()'
+```
+
+### 2. English
+
+[The sampler](english.py) prepares family-separated public boards from the private fixtures. [The transport](play_cli.py) fingerprints the selector, CLI version, exact instruction, schema, input, effort and repeat index. Paid keys are absent. A cached answer must match the request and checksum. Live submission requires explicit research-mode invocation. The original 180-call cap per selector includes the probe, English tests and Italian screening. Never replay these calls to rebuild a report.
+
+[Target scoring](english_scores.py) evaluates the declared number with no role information in the model input. [The follow-up](english-triples.py) checks 56 additional three-card clues. [Owner generation](english-owners.mjs), [public panel projection](english-panel.py) and [opening scoring](owner_scores.py) separate decisions from labels and hold the guesser fixed in each contrast. [Sensitivity checks](english-sensitivity.py) control for invalid answers, coverage and clue number. [Usage accounting](usage.py) verifies the original request bank. The open-ended language models see public words with no embeddings or shortlist. A warm local score and an end-to-end subscription response have different timing boundaries.
+
+### 3. Reports
+
+[The study directory](../../docs/evaluations/language-study/) contains only protocols, hashes, aggregate scores and derived displays. `record.py` builds the benchmark ledger records for each selector and Italian comparison. `chart.py` embeds aggregate values in an offline HTML page. Use its `--check` option for validation without rewrites.

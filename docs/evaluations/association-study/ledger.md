@@ -65,3 +65,6 @@
 <!-- llm-benchmark:2026-12-21-treats-it-links:start -->
 | 2026-12-21 | 2026-12-21-treats-it-links | 2 · Screen | Play decision engine | complete | $0 | $0 | `b8f801d9466b` | [JSON](../language-study/it-links-report.json) · [Markdown](../language-study/it-links-report.md) · [HTML](../language-study/it-links-report.html) |
 <!-- llm-benchmark:2026-12-21-treats-it-links:end -->
+<!-- llm-benchmark:2026-12-21-treats-it-owner:start -->
+| 2026-12-21 | 2026-12-21-treats-it-owner | 2 · Screen | Play decision engine | complete | $0 | $0 | `f5549522fc1f` | [JSON](../language-study/it-owner-report.json) · [Markdown](../language-study/it-owner-report.md) · [HTML](../language-study/it-owner-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-it-owner:end -->
