@@ -41,11 +41,23 @@ For the second round the published evidence uses repository-relative paths. Only
 PYTHONPATH=scripts/language-study python3 -c 'import runpy; runpy.run_path("scripts/language-study/owner-confirm.py")["summarize"]()'
 ```
 
+#### 1a. Meaning and spelling
+
+The [third round](../../docs/evaluations/language-study/meaning-protocol.json) keeps the 30,000-row guesser identical and checks one change to clue giving. [Table construction](semantic-tables.py) uses existing vector matrices, translations, generated Italian associates and pair ratings. The base, `--focus`, `--selective` and `--graded` passes write different variants. They do not start a model. Reuse the earlier development screens to select one table. The `weakEcho` count is a feature diagnostic, since the candidate also uses translation and spelling. Use a separate public-board test to evaluate interpretability.
+
+The selected `semrich` variant starts from round-two support. It rewards translated and association agreement and discounts a spelling match only if the English translation and Italian response list both provide weak evidence. A direct response can shield a pair. It caps support at `1.26 × guesser score + 0.045` before quantization. No translation or pair rating runs in the app.
+
+[The runner](meaning_study.py) exports `development`, then `freeze` pins a single selection and hashes. The `baseline` and `prior` stages measure E5 and the second version. These controls can run before selection without examining their scores. The `confirm` stage runs the selected variant and color swaps. The `score` stage verifies the manifests before computing paired rates. The size comparison uses the common 96 boards, including all guesses up to a miss or the declared number in transfer. Use the same board weights for every partner. The game phases accept `--workers` from 1 to 6. Keep total simultaneous jobs within the machine's memory budget.
+
+The [blind follow-up](meaning_panel.py) runs only after the local tests pass. Its `--prepare` mode only creates missing public openings. With no flags it verifies stored responses, reconstructs the exact public requests, then checks scores against the aggregate. The separate `--live` mode is for the original subscription experiment. It requires the pinned CLI, included Pro capacity, an isolated response bank and a 35% subscription reserve. Every request has a completion or interruption record. Never repeat an interrupted request without evidence that it did not run. No private human data is sent in this panel.
+
 ### 2. English
 
 [The sampler](english.py) prepares family-separated public boards from the private fixtures. [The transport](play_cli.py) fingerprints the selector, CLI version, exact instruction, schema, input, effort and repeat index. Paid keys are absent. A cached answer must match the request and checksum. Live submission requires explicit research-mode invocation. The original 180-call cap per selector includes the probe, English tests and Italian screening. Never replay these calls to rebuild a report.
 
 [Target scoring](english_scores.py) evaluates the declared number with no role information in the model input. [The follow-up](english-triples.py) checks 56 additional three-card clues. [Owner generation](english-owners.mjs), [public panel projection](english-panel.py) and [opening scoring](owner_scores.py) separate decisions from labels and hold the guesser fixed in each contrast. [Sensitivity checks](english-sensitivity.py) control for invalid answers, coverage and clue number. [Usage accounting](usage.py) verifies the original request bank. The open-ended language models see public words with no embeddings or shortlist. A warm local score and an end-to-end subscription response have different timing boundaries.
+
+The [extra English controls](english-followup.py) compare the same 56 cases against frozen BGE, Gemini and Gemma vectors. The guarded BGE list comes from `english-local.mjs triples` on all 64 eligible openings. Scoring uses only the 56 also sent to the language models. The voting analysis reuses existing predictions without a second inference pass.
 
 ### 3. Reports
 

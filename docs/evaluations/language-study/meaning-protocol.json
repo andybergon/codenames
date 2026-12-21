@@ -1,0 +1,86 @@
+{
+  "version": 3,
+  "date": "2026-12-21",
+  "motivation": "A diagnostic opening on board 26101 produced CHIUDE for CHIODO and SCUDO. Transfer to other embedding models can reward the same spelling artifact. Test interpretation through another model family before choosing the local beta.",
+  "fixed": "The spelling penalty, policy, deck, E5, legal terms and 30k clean30 guesser stay fixed. Only the 10k Owner links and associated weights vary. If no pair clears the scoring thresholds, the bot can use one legal fallback. Track this separately. Reuse earlier development boards, including the diagnostic. Never use public answer strings from the independent listeners to generate a table.",
+  "development": {
+    "openings": [
+      22001,
+      22160
+    ],
+    "positions": [
+      24301,
+      24435
+    ],
+    "full": [
+      24101,
+      24228
+    ],
+    "partners": [
+      "bge3",
+      "qwen",
+      "labse",
+      "same"
+    ],
+    "weakEcho": "Descriptive count of intended links sharing at least two adjacent letters at the start or end, or two distinct bigrams, with average centered cosine across Gemma and MPNet for the translations below 0.135. This diagnostic helped choose rules. It is not independent evidence.",
+    "selection": "Prefer a large reduction in unsupported spelling matches, a manageable number of one-card fallbacks, preservation of self-play and gains across multiple partners. The known BGE-M3 transfer case is sensitive to spelling. Report any regression."
+  },
+  "confirmation": {
+    "frozen": "Archive one candidate before opening any final cases. E5 and vetsure are the prior two controls. The 10k policy is primary. Secondary analyses use the 3k version. Do not select among alternatives on this sample.",
+    "gameBoards": [
+      27001,
+      27256
+    ],
+    "smallBoards": [
+      27001,
+      27096
+    ],
+    "transfer": [
+      "bge3",
+      "qwen",
+      "labse",
+      "itbert",
+      "use"
+    ],
+    "small": [
+      "bge3",
+      "same",
+      "itbert",
+      "use"
+    ],
+    "duelBoards": [
+      27401,
+      27528
+    ],
+    "duel": [
+      "bge3",
+      "itbert",
+      "use"
+    ],
+    "openings": [
+      27601,
+      27696
+    ],
+    "endpoint": "Correct picks before the first error per initial clue, averaged equally between Astra and Sol on 96 previously unused public Italian boards. Compare to the second-round selection and E5 with the same boards and guesses. No author or key is sent to a listener. Average within board before resampling. Invalid answers get zero. Secondary results include exact intended cards, error types, number, wrong and Vet rates and side-swapped games.",
+    "accept": "Require a positive lower bound for blind interpretation against vetsure and E5, a positive lower bound on mean full-game correct cards per turn across the five transfer partners versus E5, a lower mean Vet loss versus E5, self-play correct cards per turn within 0.02 of E5 or better, and unmodified guesser data. Report every partner and differences from vetsure even on success. A failure leaves the prior choice in place.",
+    "inference": {
+      "source": "Separate follow-up using only included ChatGPT Pro usage. No paid API or credits, retries, model switches or local large models. Original 540 call ledger unchanged.",
+      "selectors": [
+        "gpt-6.3-astra",
+        "gpt-6.2-sol"
+      ],
+      "effort": "low",
+      "batch": 8,
+      "maxCallsPerSelector": 36,
+      "minimumReservePercent": 35,
+      "maxMeteredUsd": 0,
+      "runAfter": "Finish local transfer and self-play gates before any live follow-up. Stop on subscription or validation failure. Use the existing no-tools prompt and cache. Deduplicate identical board, clue and number questions."
+    },
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 20261221,
+      "unit": "board",
+      "tail": "two-sided 95% percentile"
+    }
+  }
+}

@@ -11,7 +11,10 @@ import { dir, language, byWord, settings, createIndex, makeBoard } from "./itali
 
 const docs = "docs/evaluations/language-study/";
 const roundTwo = process.argv.includes("--owner");
-const { name, sha256 } = JSON.parse(readFileSync(docs+(roundTwo?"owner-selection.json":"selection.json")));
+const roundThree = process.argv.includes("--meaning");
+assert.ok(!roundTwo || !roundThree);
+const which = roundThree ? "meaning-" : roundTwo ? "owner-" : "";
+const { name, sha256 } = JSON.parse(readFileSync(docs+which+"selection.json"));
 const bytes = readFileSync(dir+name+".json");
 assert.equal(createHash("sha256").update(bytes).digest("hex"), sha256);
 const entries = ["baseline", "candidate"];
@@ -54,5 +57,5 @@ for (const key of entries) {
     p95:+ms[Math.ceil(ms.length*.95)-1].toFixed(3),agreement:stable/mid};
 }
 console.log(report);
-writeFileSync(docs+(roundTwo?"owner-performance.json":"italian-performance.json"),
+writeFileSync(docs+(which || "italian-")+"performance.json",
   JSON.stringify(report,null,2)+"\n",{flag:"wx"});

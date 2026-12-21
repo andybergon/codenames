@@ -1,0 +1,1985 @@
+{
+  "protocol": "bd87eb40e470005f55e15828134702ced95baaa0c608dc30606dd2cddf72f8f0",
+  "openings": {
+    "e5": {
+      "diagnostic": {
+        "pairs": 333,
+        "weak": 267,
+        "weakEcho": 138
+      },
+      "correct": {
+        "bge3": 1.59375,
+        "qwen": 1.24375,
+        "labse": 1.2375
+      }
+    },
+    "vetsure": {
+      "diagnostic": {
+        "pairs": 333,
+        "weak": 143,
+        "weakEcho": 100
+      },
+      "correct": {
+        "bge3": 1.75,
+        "qwen": 1.525,
+        "labse": 1.63125
+      }
+    },
+    "semadapt": {
+      "diagnostic": {
+        "pairs": 331,
+        "weak": 33,
+        "weakEcho": 11
+      },
+      "correct": {
+        "bge3": 1.4125,
+        "qwen": 1.525,
+        "labse": 1.61875
+      }
+    },
+    "semcalib": {
+      "diagnostic": {
+        "pairs": 346,
+        "weak": 39,
+        "weakEcho": 20
+      },
+      "correct": {
+        "bge3": 1.51875,
+        "qwen": 1.50625,
+        "labse": 1.625
+      }
+    },
+    "semcalm": {
+      "diagnostic": {
+        "pairs": 300,
+        "weak": 25,
+        "weakEcho": 11
+      },
+      "correct": {
+        "bge3": 1.38125,
+        "qwen": 1.4,
+        "labse": 1.49375
+      }
+    },
+    "semclear": {
+      "diagnostic": {
+        "pairs": 335,
+        "weak": 28,
+        "weakEcho": 10
+      },
+      "correct": {
+        "bge3": 1.43125,
+        "qwen": 1.5,
+        "labse": 1.6
+      }
+    },
+    "semclip": {
+      "diagnostic": {
+        "pairs": 344,
+        "weak": 46,
+        "weakEcho": 27
+      },
+      "correct": {
+        "bge3": 1.5125,
+        "qwen": 1.48125,
+        "labse": 1.63125
+      }
+    },
+    "semclose": {
+      "diagnostic": {
+        "pairs": 340,
+        "weak": 39,
+        "weakEcho": 13
+      },
+      "correct": {
+        "bge3": 1.425,
+        "qwen": 1.50625,
+        "labse": 1.5875
+      }
+    },
+    "semcore": {
+      "diagnostic": {
+        "pairs": 334,
+        "weak": 50,
+        "weakEcho": 21
+      },
+      "correct": {
+        "bge3": 1.5,
+        "qwen": 1.49375,
+        "labse": 1.625
+      }
+    },
+    "semcredit": {
+      "diagnostic": {
+        "pairs": 339,
+        "weak": 49,
+        "weakEcho": 27
+      },
+      "correct": {
+        "bge3": 1.59375,
+        "qwen": 1.5125,
+        "labse": 1.61875
+      }
+    },
+    "semcross": {
+      "diagnostic": {
+        "pairs": 325,
+        "weak": 30,
+        "weakEcho": 12
+      },
+      "correct": {
+        "bge3": 1.44375,
+        "qwen": 1.475,
+        "labse": 1.58125
+      }
+    },
+    "semextra": {
+      "diagnostic": {
+        "pairs": 311,
+        "weak": 16,
+        "weakEcho": 7
+      },
+      "correct": {
+        "bge3": 1.3375,
+        "qwen": 1.45625,
+        "labse": 1.5375
+      }
+    },
+    "semfast": {
+      "diagnostic": {
+        "pairs": 349,
+        "weak": 48,
+        "weakEcho": 26
+      },
+      "correct": {
+        "bge3": 1.51875,
+        "qwen": 1.48125,
+        "labse": 1.6125
+      }
+    },
+    "semfirm": {
+      "diagnostic": {
+        "pairs": 317,
+        "weak": 30,
+        "weakEcho": 13
+      },
+      "correct": {
+        "bge3": 1.41875,
+        "qwen": 1.44375,
+        "labse": 1.54375
+      }
+    },
+    "semflow": {
+      "diagnostic": {
+        "pairs": 329,
+        "weak": 26,
+        "weakEcho": 10
+      },
+      "correct": {
+        "bge3": 1.43125,
+        "qwen": 1.50625,
+        "labse": 1.61875
+      }
+    },
+    "semfocus": {
+      "diagnostic": {
+        "pairs": 317,
+        "weak": 26,
+        "weakEcho": 13
+      },
+      "correct": {
+        "bge3": 1.43125,
+        "qwen": 1.425,
+        "labse": 1.55625
+      }
+    },
+    "semform": {
+      "diagnostic": {
+        "pairs": 325,
+        "weak": 92,
+        "weakEcho": 36
+      },
+      "correct": {
+        "bge3": 1.5375,
+        "qwen": 1.3875,
+        "labse": 1.55625
+      }
+    },
+    "semguard": {
+      "diagnostic": {
+        "pairs": 321,
+        "weak": 47,
+        "weakEcho": 18
+      },
+      "correct": {
+        "bge3": 1.50625,
+        "qwen": 1.525,
+        "labse": 1.575
+      }
+    },
+    "semhard": {
+      "diagnostic": {
+        "pairs": 314,
+        "weak": 22,
+        "weakEcho": 7
+      },
+      "correct": {
+        "bge3": 1.36875,
+        "qwen": 1.4875,
+        "labse": 1.53125
+      }
+    },
+    "semhigh": {
+      "diagnostic": {
+        "pairs": 348,
+        "weak": 36,
+        "weakEcho": 18
+      },
+      "correct": {
+        "bge3": 1.49375,
+        "qwen": 1.48125,
+        "labse": 1.60625
+      }
+    },
+    "semjoint": {
+      "diagnostic": {
+        "pairs": 338,
+        "weak": 45,
+        "weakEcho": 18
+      },
+      "correct": {
+        "bge3": 1.49375,
+        "qwen": 1.475,
+        "labse": 1.6125
+      }
+    },
+    "semlead": {
+      "diagnostic": {
+        "pairs": 335,
+        "weak": 46,
+        "weakEcho": 17
+      },
+      "correct": {
+        "bge3": 1.5,
+        "qwen": 1.51875,
+        "labse": 1.6375
+      }
+    },
+    "semlight": {
+      "diagnostic": {
+        "pairs": 333,
+        "weak": 48,
+        "weakEcho": 20
+      },
+      "correct": {
+        "bge3": 1.4625,
+        "qwen": 1.525,
+        "labse": 1.6125
+      }
+    },
+    "semlink": {
+      "diagnostic": {
+        "pairs": 320,
+        "weak": 29,
+        "weakEcho": 13
+      },
+      "correct": {
+        "bge3": 1.3875,
+        "qwen": 1.48125,
+        "labse": 1.55625
+      }
+    },
+    "semnative": {
+      "diagnostic": {
+        "pairs": 349,
+        "weak": 31,
+        "weakEcho": 14
+      },
+      "correct": {
+        "bge3": 1.4375,
+        "qwen": 1.5125,
+        "labse": 1.6125
+      }
+    },
+    "semplain": {
+      "diagnostic": {
+        "pairs": 319,
+        "weak": 30,
+        "weakEcho": 15
+      },
+      "correct": {
+        "bge3": 1.4375,
+        "qwen": 1.425,
+        "labse": 1.5375
+      }
+    },
+    "semplus": {
+      "diagnostic": {
+        "pairs": 339,
+        "weak": 41,
+        "weakEcho": 13
+      },
+      "correct": {
+        "bge3": 1.45625,
+        "qwen": 1.5375,
+        "labse": 1.6375
+      }
+    },
+    "semprecise": {
+      "diagnostic": {
+        "pairs": 336,
+        "weak": 35,
+        "weakEcho": 11
+      },
+      "correct": {
+        "bge3": 1.45625,
+        "qwen": 1.49375,
+        "labse": 1.61875
+      }
+    },
+    "semprime": {
+      "diagnostic": {
+        "pairs": 315,
+        "weak": 28,
+        "weakEcho": 13
+      },
+      "correct": {
+        "bge3": 1.40625,
+        "qwen": 1.4125,
+        "labse": 1.55625
+      }
+    },
+    "semquick": {
+      "diagnostic": {
+        "pairs": 336,
+        "weak": 33,
+        "weakEcho": 14
+      },
+      "correct": {
+        "bge3": 1.38125,
+        "qwen": 1.50625,
+        "labse": 1.525
+      }
+    },
+    "semrely": {
+      "diagnostic": {
+        "pairs": 342,
+        "weak": 54,
+        "weakEcho": 30
+      },
+      "correct": {
+        "bge3": 1.6,
+        "qwen": 1.5375,
+        "labse": 1.63125
+      }
+    },
+    "semrescue": {
+      "diagnostic": {
+        "pairs": 350,
+        "weak": 38,
+        "weakEcho": 17
+      },
+      "correct": {
+        "bge3": 1.475,
+        "qwen": 1.5375,
+        "labse": 1.65625
+      }
+    },
+    "semrich": {
+      "diagnostic": {
+        "pairs": 341,
+        "weak": 34,
+        "weakEcho": 16
+      },
+      "correct": {
+        "bge3": 1.49375,
+        "qwen": 1.5125,
+        "labse": 1.63125
+      }
+    },
+    "semselect": {
+      "diagnostic": {
+        "pairs": 281,
+        "weak": 21,
+        "weakEcho": 8
+      },
+      "correct": {
+        "bge3": 1.4,
+        "qwen": 1.38125,
+        "labse": 1.50625
+      }
+    },
+    "semsignal": {
+      "diagnostic": {
+        "pairs": 335,
+        "weak": 28,
+        "weakEcho": 11
+      },
+      "correct": {
+        "bge3": 1.40625,
+        "qwen": 1.51875,
+        "labse": 1.575
+      }
+    },
+    "semsoft": {
+      "diagnostic": {
+        "pairs": 326,
+        "weak": 65,
+        "weakEcho": 39
+      },
+      "correct": {
+        "bge3": 1.5875,
+        "qwen": 1.53125,
+        "labse": 1.64375
+      }
+    },
+    "semspeed": {
+      "diagnostic": {
+        "pairs": 348,
+        "weak": 66,
+        "weakEcho": 35
+      },
+      "correct": {
+        "bge3": 1.6,
+        "qwen": 1.5375,
+        "labse": 1.6625
+      }
+    },
+    "semsteady": {
+      "diagnostic": {
+        "pairs": 304,
+        "weak": 23,
+        "weakEcho": 10
+      },
+      "correct": {
+        "bge3": 1.425,
+        "qwen": 1.3875,
+        "labse": 1.525
+      }
+    },
+    "semsure": {
+      "diagnostic": {
+        "pairs": 313,
+        "weak": 26,
+        "weakEcho": 10
+      },
+      "correct": {
+        "bge3": 1.3875,
+        "qwen": 1.45,
+        "labse": 1.51875
+      }
+    },
+    "semtarget": {
+      "diagnostic": {
+        "pairs": 342,
+        "weak": 39,
+        "weakEcho": 19
+      },
+      "correct": {
+        "bge3": 1.525,
+        "qwen": 1.4875,
+        "labse": 1.6125
+      }
+    },
+    "semtight": {
+      "diagnostic": {
+        "pairs": 317,
+        "weak": 18,
+        "weakEcho": 7
+      },
+      "correct": {
+        "bge3": 1.35625,
+        "qwen": 1.5,
+        "labse": 1.51875
+      }
+    },
+    "semtrust": {
+      "diagnostic": {
+        "pairs": 328,
+        "weak": 30,
+        "weakEcho": 10
+      },
+      "correct": {
+        "bge3": 1.45625,
+        "qwen": 1.5375,
+        "labse": 1.63125
+      }
+    },
+    "semverify": {
+      "diagnostic": {
+        "pairs": 316,
+        "weak": 24,
+        "weakEcho": 10
+      },
+      "correct": {
+        "bge3": 1.35625,
+        "qwen": 1.45625,
+        "labse": 1.48125
+      }
+    },
+    "semveto": {
+      "diagnostic": {
+        "pairs": 336,
+        "weak": 60,
+        "weakEcho": 26
+      },
+      "correct": {
+        "bge3": 1.56875,
+        "qwen": 1.45625,
+        "labse": 1.6
+      }
+    },
+    "semwide": {
+      "diagnostic": {
+        "pairs": 313,
+        "weak": 29,
+        "weakEcho": 14
+      },
+      "correct": {
+        "bge3": 1.40625,
+        "qwen": 1.425,
+        "labse": 1.5375
+      }
+    }
+  },
+  "positions": {
+    "e5": {
+      "bge3": {
+        "positions": 135,
+        "correct": 172,
+        "wrong": 15,
+        "neutral": 17,
+        "vet": 2,
+        "pass": 0,
+        "multi": 80
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 131,
+        "wrong": 20,
+        "neutral": 37,
+        "vet": 6,
+        "pass": 0,
+        "multi": 80
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 130,
+        "wrong": 19,
+        "neutral": 43,
+        "vet": 3,
+        "pass": 0,
+        "multi": 80
+      },
+      "same": {
+        "positions": 135,
+        "correct": 205,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 12,
+        "multi": 80
+      }
+    },
+    "vetsure": {
+      "bge3": {
+        "positions": 135,
+        "correct": 184,
+        "wrong": 12,
+        "neutral": 24,
+        "vet": 0,
+        "pass": 0,
+        "multi": 87
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 169,
+        "wrong": 16,
+        "neutral": 30,
+        "vet": 4,
+        "pass": 0,
+        "multi": 87
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 164,
+        "wrong": 17,
+        "neutral": 34,
+        "vet": 4,
+        "pass": 0,
+        "multi": 87
+      },
+      "same": {
+        "positions": 135,
+        "correct": 215,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 14,
+        "multi": 87
+      }
+    },
+    "semadapt": {
+      "bge3": {
+        "positions": 135,
+        "correct": 150,
+        "wrong": 24,
+        "neutral": 26,
+        "vet": 4,
+        "pass": 0,
+        "multi": 77
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 168,
+        "wrong": 15,
+        "neutral": 20,
+        "vet": 4,
+        "pass": 0,
+        "multi": 77
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 157,
+        "wrong": 19,
+        "neutral": 23,
+        "vet": 1,
+        "pass": 0,
+        "multi": 77
+      },
+      "same": {
+        "positions": 135,
+        "correct": 215,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 2,
+        "multi": 77
+      }
+    },
+    "semclear": {
+      "bge3": {
+        "positions": 135,
+        "correct": 148,
+        "wrong": 28,
+        "neutral": 27,
+        "vet": 2,
+        "pass": 0,
+        "multi": 76
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 167,
+        "wrong": 13,
+        "neutral": 28,
+        "vet": 1,
+        "pass": 0,
+        "multi": 76
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 157,
+        "wrong": 15,
+        "neutral": 27,
+        "vet": 2,
+        "pass": 0,
+        "multi": 76
+      },
+      "same": {
+        "positions": 135,
+        "correct": 215,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 3,
+        "multi": 76
+      }
+    },
+    "semextra": {
+      "bge3": {
+        "positions": 135,
+        "correct": 145,
+        "wrong": 23,
+        "neutral": 22,
+        "vet": 4,
+        "pass": 0,
+        "multi": 65
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 166,
+        "wrong": 12,
+        "neutral": 17,
+        "vet": 1,
+        "pass": 0,
+        "multi": 65
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 155,
+        "wrong": 13,
+        "neutral": 23,
+        "vet": 2,
+        "pass": 0,
+        "multi": 65
+      },
+      "same": {
+        "positions": 135,
+        "correct": 203,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 1,
+        "multi": 65
+      }
+    },
+    "semform": {
+      "bge3": {
+        "positions": 135,
+        "correct": 172,
+        "wrong": 12,
+        "neutral": 28,
+        "vet": 1,
+        "pass": 0,
+        "multi": 80
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 165,
+        "wrong": 15,
+        "neutral": 27,
+        "vet": 2,
+        "pass": 0,
+        "multi": 80
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 164,
+        "wrong": 17,
+        "neutral": 23,
+        "vet": 4,
+        "pass": 0,
+        "multi": 80
+      },
+      "same": {
+        "positions": 135,
+        "correct": 211,
+        "wrong": 0,
+        "neutral": 2,
+        "vet": 0,
+        "pass": 8,
+        "multi": 80
+      }
+    },
+    "semguard": {
+      "bge3": {
+        "positions": 135,
+        "correct": 158,
+        "wrong": 17,
+        "neutral": 25,
+        "vet": 1,
+        "pass": 0,
+        "multi": 69
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 166,
+        "wrong": 13,
+        "neutral": 20,
+        "vet": 1,
+        "pass": 0,
+        "multi": 69
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 160,
+        "wrong": 15,
+        "neutral": 20,
+        "vet": 1,
+        "pass": 0,
+        "multi": 69
+      },
+      "same": {
+        "positions": 135,
+        "correct": 208,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 1,
+        "multi": 69
+      }
+    },
+    "semhard": {
+      "bge3": {
+        "positions": 135,
+        "correct": 152,
+        "wrong": 21,
+        "neutral": 22,
+        "vet": 1,
+        "pass": 0,
+        "multi": 66
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 167,
+        "wrong": 11,
+        "neutral": 15,
+        "vet": 1,
+        "pass": 0,
+        "multi": 66
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 159,
+        "wrong": 15,
+        "neutral": 18,
+        "vet": 2,
+        "pass": 0,
+        "multi": 66
+      },
+      "same": {
+        "positions": 135,
+        "correct": 204,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 1,
+        "multi": 66
+      }
+    },
+    "semlight": {
+      "bge3": {
+        "positions": 135,
+        "correct": 156,
+        "wrong": 23,
+        "neutral": 26,
+        "vet": 2,
+        "pass": 0,
+        "multi": 77
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 170,
+        "wrong": 12,
+        "neutral": 22,
+        "vet": 3,
+        "pass": 0,
+        "multi": 77
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 156,
+        "wrong": 17,
+        "neutral": 26,
+        "vet": 1,
+        "pass": 0,
+        "multi": 77
+      },
+      "same": {
+        "positions": 135,
+        "correct": 217,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 1,
+        "multi": 77
+      }
+    },
+    "semlink": {
+      "bge3": {
+        "positions": 135,
+        "correct": 153,
+        "wrong": 24,
+        "neutral": 21,
+        "vet": 3,
+        "pass": 0,
+        "multi": 70
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 168,
+        "wrong": 12,
+        "neutral": 20,
+        "vet": 2,
+        "pass": 0,
+        "multi": 70
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 148,
+        "wrong": 20,
+        "neutral": 24,
+        "vet": 1,
+        "pass": 0,
+        "multi": 70
+      },
+      "same": {
+        "positions": 135,
+        "correct": 210,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 1,
+        "multi": 70
+      }
+    },
+    "semprecise": {
+      "bge3": {
+        "positions": 135,
+        "correct": 153,
+        "wrong": 23,
+        "neutral": 30,
+        "vet": 2,
+        "pass": 0,
+        "multi": 77
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 165,
+        "wrong": 11,
+        "neutral": 28,
+        "vet": 2,
+        "pass": 0,
+        "multi": 77
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 161,
+        "wrong": 13,
+        "neutral": 27,
+        "vet": 1,
+        "pass": 0,
+        "multi": 77
+      },
+      "same": {
+        "positions": 135,
+        "correct": 215,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 2,
+        "multi": 77
+      }
+    },
+    "semquick": {
+      "bge3": {
+        "positions": 135,
+        "correct": 155,
+        "wrong": 25,
+        "neutral": 24,
+        "vet": 1,
+        "pass": 0,
+        "multi": 75
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 169,
+        "wrong": 14,
+        "neutral": 23,
+        "vet": 1,
+        "pass": 0,
+        "multi": 75
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 155,
+        "wrong": 15,
+        "neutral": 27,
+        "vet": 2,
+        "pass": 0,
+        "multi": 75
+      },
+      "same": {
+        "positions": 135,
+        "correct": 214,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 2,
+        "multi": 75
+      }
+    },
+    "semrich": {
+      "bge3": {
+        "positions": 135,
+        "correct": 157,
+        "wrong": 22,
+        "neutral": 28,
+        "vet": 3,
+        "pass": 0,
+        "multi": 82
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 175,
+        "wrong": 14,
+        "neutral": 22,
+        "vet": 5,
+        "pass": 0,
+        "multi": 82
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 165,
+        "wrong": 16,
+        "neutral": 27,
+        "vet": 1,
+        "pass": 0,
+        "multi": 82
+      },
+      "same": {
+        "positions": 135,
+        "correct": 219,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 4,
+        "multi": 82
+      }
+    },
+    "semsignal": {
+      "bge3": {
+        "positions": 135,
+        "correct": 150,
+        "wrong": 25,
+        "neutral": 26,
+        "vet": 4,
+        "pass": 0,
+        "multi": 75
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 168,
+        "wrong": 9,
+        "neutral": 29,
+        "vet": 1,
+        "pass": 0,
+        "multi": 75
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 155,
+        "wrong": 17,
+        "neutral": 26,
+        "vet": 1,
+        "pass": 0,
+        "multi": 75
+      },
+      "same": {
+        "positions": 135,
+        "correct": 213,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 3,
+        "multi": 75
+      }
+    },
+    "semsoft": {
+      "bge3": {
+        "positions": 135,
+        "correct": 173,
+        "wrong": 16,
+        "neutral": 25,
+        "vet": 1,
+        "pass": 0,
+        "multi": 81
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 177,
+        "wrong": 12,
+        "neutral": 24,
+        "vet": 1,
+        "pass": 0,
+        "multi": 81
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 169,
+        "wrong": 16,
+        "neutral": 25,
+        "vet": 3,
+        "pass": 0,
+        "multi": 81
+      },
+      "same": {
+        "positions": 135,
+        "correct": 219,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 4,
+        "multi": 81
+      }
+    },
+    "semspeed": {
+      "bge3": {
+        "positions": 135,
+        "correct": 166,
+        "wrong": 20,
+        "neutral": 30,
+        "vet": 3,
+        "pass": 0,
+        "multi": 88
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 174,
+        "wrong": 13,
+        "neutral": 29,
+        "vet": 5,
+        "pass": 0,
+        "multi": 88
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 164,
+        "wrong": 16,
+        "neutral": 31,
+        "vet": 2,
+        "pass": 0,
+        "multi": 88
+      },
+      "same": {
+        "positions": 135,
+        "correct": 224,
+        "wrong": 0,
+        "neutral": 1,
+        "vet": 0,
+        "pass": 6,
+        "multi": 88
+      }
+    },
+    "semsure": {
+      "bge3": {
+        "positions": 135,
+        "correct": 154,
+        "wrong": 22,
+        "neutral": 22,
+        "vet": 2,
+        "pass": 0,
+        "multi": 69
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 170,
+        "wrong": 11,
+        "neutral": 18,
+        "vet": 2,
+        "pass": 0,
+        "multi": 69
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 151,
+        "wrong": 19,
+        "neutral": 22,
+        "vet": 1,
+        "pass": 0,
+        "multi": 69
+      },
+      "same": {
+        "positions": 135,
+        "correct": 209,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 1,
+        "multi": 69
+      }
+    },
+    "semtight": {
+      "bge3": {
+        "positions": 135,
+        "correct": 145,
+        "wrong": 25,
+        "neutral": 21,
+        "vet": 3,
+        "pass": 0,
+        "multi": 66
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 166,
+        "wrong": 10,
+        "neutral": 20,
+        "vet": 1,
+        "pass": 0,
+        "multi": 66
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 152,
+        "wrong": 13,
+        "neutral": 25,
+        "vet": 2,
+        "pass": 0,
+        "multi": 66
+      },
+      "same": {
+        "positions": 135,
+        "correct": 205,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 1,
+        "multi": 66
+      }
+    },
+    "semverify": {
+      "bge3": {
+        "positions": 135,
+        "correct": 158,
+        "wrong": 22,
+        "neutral": 19,
+        "vet": 2,
+        "pass": 0,
+        "multi": 67
+      },
+      "qwen": {
+        "positions": 135,
+        "correct": 164,
+        "wrong": 13,
+        "neutral": 21,
+        "vet": 2,
+        "pass": 0,
+        "multi": 67
+      },
+      "labse": {
+        "positions": 135,
+        "correct": 154,
+        "wrong": 18,
+        "neutral": 20,
+        "vet": 1,
+        "pass": 0,
+        "multi": 67
+      },
+      "same": {
+        "positions": 135,
+        "correct": 207,
+        "wrong": 0,
+        "neutral": 0,
+        "vet": 0,
+        "pass": 1,
+        "multi": 67
+      }
+    }
+  },
+  "games": {
+    "e5": {
+      "bge3": {
+        "correct": 1.13191,
+        "multi": 0.43577,
+        "wrong": 0.09669,
+        "neutral": 0.14503,
+        "vet": 21,
+        "games": 128,
+        "turns": 1448,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 0.86398,
+        "multi": 0.42912,
+        "wrong": 0.16794,
+        "neutral": 0.23819,
+        "vet": 51,
+        "games": 128,
+        "turns": 1566,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 0.95318,
+        "multi": 0.45283,
+        "wrong": 0.15444,
+        "neutral": 0.20755,
+        "vet": 52,
+        "games": 128,
+        "turns": 1431,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.30749,
+        "multi": 0.40933,
+        "wrong": 0.00197,
+        "neutral": 0.00066,
+        "vet": 0,
+        "games": 128,
+        "turns": 1522,
+        "fallbacks": 0
+      }
+    },
+    "vetsure": {
+      "bge3": {
+        "correct": 1.23201,
+        "multi": 0.44514,
+        "wrong": 0.07268,
+        "neutral": 0.10832,
+        "vet": 12,
+        "games": 128,
+        "turns": 1431,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 1.13582,
+        "multi": 0.4525,
+        "wrong": 0.10274,
+        "neutral": 0.15552,
+        "vet": 24,
+        "games": 128,
+        "turns": 1421,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.17034,
+        "multi": 0.45888,
+        "wrong": 0.09985,
+        "neutral": 0.14023,
+        "vet": 23,
+        "games": 128,
+        "turns": 1362,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.3657,
+        "multi": 0.43664,
+        "wrong": 0.00069,
+        "neutral": 0.00895,
+        "vet": 0,
+        "games": 128,
+        "turns": 1452,
+        "fallbacks": 0
+      }
+    },
+    "semadapt": {
+      "bge3": {
+        "correct": 1.04756,
+        "multi": 0.39653,
+        "wrong": 0.11761,
+        "neutral": 0.16067,
+        "vet": 17,
+        "games": 128,
+        "turns": 1556,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 1.06346,
+        "multi": 0.41004,
+        "wrong": 0.10879,
+        "neutral": 0.15969,
+        "vet": 35,
+        "games": 128,
+        "turns": 1434,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.09577,
+        "multi": 0.39507,
+        "wrong": 0.10211,
+        "neutral": 0.14577,
+        "vet": 25,
+        "games": 128,
+        "turns": 1420,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.39225,
+        "multi": 0.38099,
+        "wrong": 0.0,
+        "neutral": 0.00141,
+        "vet": 0,
+        "games": 128,
+        "turns": 1420,
+        "fallbacks": 0
+      }
+    },
+    "semclear": {
+      "bge3": {
+        "correct": 1.01482,
+        "multi": 0.40399,
+        "wrong": 0.12758,
+        "neutral": 0.17397,
+        "vet": 22,
+        "games": 128,
+        "turns": 1552,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 1.07219,
+        "multi": 0.43171,
+        "wrong": 0.11323,
+        "neutral": 0.16561,
+        "vet": 35,
+        "games": 128,
+        "turns": 1413,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.08853,
+        "multi": 0.40227,
+        "wrong": 0.11119,
+        "neutral": 0.15227,
+        "vet": 31,
+        "games": 128,
+        "turns": 1412,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.40099,
+        "multi": 0.39038,
+        "wrong": 0.00071,
+        "neutral": 0.00283,
+        "vet": 0,
+        "games": 128,
+        "turns": 1414,
+        "fallbacks": 0
+      }
+    },
+    "semcredit": {
+      "bge3": {
+        "correct": 1.09993,
+        "multi": 0.44148,
+        "wrong": 0.11704,
+        "neutral": 0.1499,
+        "vet": 16,
+        "games": 128,
+        "turns": 1461,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 1.11522,
+        "multi": 0.45377,
+        "wrong": 0.10455,
+        "neutral": 0.16287,
+        "vet": 30,
+        "games": 128,
+        "turns": 1406,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.13362,
+        "multi": 0.42999,
+        "wrong": 0.09737,
+        "neutral": 0.14712,
+        "vet": 24,
+        "games": 128,
+        "turns": 1407,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.42041,
+        "multi": 0.42327,
+        "wrong": 0.00143,
+        "neutral": 0.00428,
+        "vet": 0,
+        "games": 128,
+        "turns": 1401,
+        "fallbacks": 0
+      }
+    },
+    "semextra": {
+      "bge3": {
+        "correct": 0.90603,
+        "multi": 0.25928,
+        "wrong": 0.11543,
+        "neutral": 0.16821,
+        "vet": 36,
+        "games": 128,
+        "turns": 1724,
+        "fallbacks": 5
+      },
+      "qwen": {
+        "correct": 0.9674,
+        "multi": 0.25461,
+        "wrong": 0.08487,
+        "neutral": 0.15314,
+        "vet": 35,
+        "games": 128,
+        "turns": 1626,
+        "fallbacks": 3
+      },
+      "labse": {
+        "correct": 1.00986,
+        "multi": 0.25339,
+        "wrong": 0.0857,
+        "neutral": 0.1233,
+        "vet": 27,
+        "games": 128,
+        "turns": 1622,
+        "fallbacks": 6
+      },
+      "same": {
+        "correct": 1.26615,
+        "multi": 0.25775,
+        "wrong": 0.00065,
+        "neutral": 0.00065,
+        "vet": 0,
+        "games": 128,
+        "turns": 1548,
+        "fallbacks": 5
+      }
+    },
+    "semflow": {
+      "bge3": {
+        "correct": 0.98065,
+        "multi": 0.34281,
+        "wrong": 0.11669,
+        "neutral": 0.17836,
+        "vet": 24,
+        "games": 128,
+        "turns": 1654,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 1.00463,
+        "multi": 0.37013,
+        "wrong": 0.11699,
+        "neutral": 0.17713,
+        "vet": 43,
+        "games": 128,
+        "turns": 1513,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.06356,
+        "multi": 0.36714,
+        "wrong": 0.10007,
+        "neutral": 0.15213,
+        "vet": 27,
+        "games": 128,
+        "turns": 1479,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.35945,
+        "multi": 0.35533,
+        "wrong": 0.0,
+        "neutral": 0.0,
+        "vet": 0,
+        "games": 128,
+        "turns": 1455,
+        "fallbacks": 0
+      }
+    },
+    "semguard": {
+      "bge3": {
+        "correct": 1.03419,
+        "multi": 0.29609,
+        "wrong": 0.08059,
+        "neutral": 0.13187,
+        "vet": 19,
+        "games": 128,
+        "turns": 1638,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 1.04514,
+        "multi": 0.31469,
+        "wrong": 0.08519,
+        "neutral": 0.12778,
+        "vet": 29,
+        "games": 128,
+        "turns": 1573,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.08457,
+        "multi": 0.31529,
+        "wrong": 0.07037,
+        "neutral": 0.11976,
+        "vet": 27,
+        "games": 128,
+        "turns": 1478,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.31071,
+        "multi": 0.30672,
+        "wrong": 0.0,
+        "neutral": 0.002,
+        "vet": 0,
+        "games": 128,
+        "turns": 1503,
+        "fallbacks": 0
+      }
+    },
+    "semprecise": {
+      "bge3": {
+        "correct": 1.04525,
+        "multi": 0.40984,
+        "wrong": 0.12656,
+        "neutral": 0.16,
+        "vet": 17,
+        "games": 128,
+        "turns": 1525,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 1.07387,
+        "multi": 0.41394,
+        "wrong": 0.10523,
+        "neutral": 0.16167,
+        "vet": 31,
+        "games": 128,
+        "turns": 1435,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.10308,
+        "multi": 0.40802,
+        "wrong": 0.10451,
+        "neutral": 0.14817,
+        "vet": 28,
+        "games": 128,
+        "turns": 1397,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.3913,
+        "multi": 0.38289,
+        "wrong": 0.0,
+        "neutral": 0.0014,
+        "vet": 0,
+        "games": 128,
+        "turns": 1426,
+        "fallbacks": 0
+      }
+    },
+    "semprime": {
+      "bge3": {
+        "correct": 0.96368,
+        "multi": 0.26011,
+        "wrong": 0.09842,
+        "neutral": 0.15407,
+        "vet": 25,
+        "games": 128,
+        "turns": 1707,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 0.99747,
+        "multi": 0.28834,
+        "wrong": 0.09379,
+        "neutral": 0.14766,
+        "vet": 30,
+        "games": 128,
+        "turns": 1578,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.03388,
+        "multi": 0.28013,
+        "wrong": 0.07752,
+        "neutral": 0.13029,
+        "vet": 25,
+        "games": 128,
+        "turns": 1535,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.28357,
+        "multi": 0.27705,
+        "wrong": 0.0,
+        "neutral": 0.0,
+        "vet": 0,
+        "games": 128,
+        "turns": 1534,
+        "fallbacks": 0
+      }
+    },
+    "semrescue": {
+      "bge3": {
+        "correct": 1.07957,
+        "multi": 0.46325,
+        "wrong": 0.12542,
+        "neutral": 0.17195,
+        "vet": 24,
+        "games": 128,
+        "turns": 1483,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 1.13739,
+        "multi": 0.49099,
+        "wrong": 0.11862,
+        "neutral": 0.16892,
+        "vet": 30,
+        "games": 128,
+        "turns": 1332,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.14233,
+        "multi": 0.46148,
+        "wrong": 0.11299,
+        "neutral": 0.15334,
+        "vet": 26,
+        "games": 128,
+        "turns": 1363,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.4595,
+        "multi": 0.44919,
+        "wrong": 0.00147,
+        "neutral": 0.00368,
+        "vet": 0,
+        "games": 128,
+        "turns": 1358,
+        "fallbacks": 0
+      }
+    },
+    "semrich": {
+      "bge3": {
+        "correct": 1.06597,
+        "multi": 0.40758,
+        "wrong": 0.10777,
+        "neutral": 0.16264,
+        "vet": 20,
+        "games": 128,
+        "turns": 1531,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 1.11701,
+        "multi": 0.45422,
+        "wrong": 0.10974,
+        "neutral": 0.16134,
+        "vet": 34,
+        "games": 128,
+        "turns": 1376,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.13173,
+        "multi": 0.4228,
+        "wrong": 0.09348,
+        "neutral": 0.14731,
+        "vet": 26,
+        "games": 128,
+        "turns": 1412,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.42631,
+        "multi": 0.41409,
+        "wrong": 0.00072,
+        "neutral": 0.00072,
+        "vet": 0,
+        "games": 128,
+        "turns": 1391,
+        "fallbacks": 0
+      }
+    },
+    "semsignal": {
+      "bge3": {
+        "correct": 1.0092,
+        "multi": 0.41787,
+        "wrong": 0.1406,
+        "neutral": 0.17674,
+        "vet": 22,
+        "games": 128,
+        "turns": 1522,
+        "fallbacks": 1
+      },
+      "qwen": {
+        "correct": 1.05371,
+        "multi": 0.42191,
+        "wrong": 0.11661,
+        "neutral": 0.17385,
+        "vet": 38,
+        "games": 128,
+        "turns": 1415,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.07989,
+        "multi": 0.39738,
+        "wrong": 0.11364,
+        "neutral": 0.15771,
+        "vet": 26,
+        "games": 128,
+        "turns": 1452,
+        "fallbacks": 1
+      },
+      "same": {
+        "correct": 1.40297,
+        "multi": 0.38669,
+        "wrong": 0.0,
+        "neutral": 0.0,
+        "vet": 0,
+        "games": 128,
+        "turns": 1412,
+        "fallbacks": 2
+      }
+    },
+    "semsoft": {
+      "bge3": {
+        "correct": 1.10581,
+        "multi": 0.36512,
+        "wrong": 0.08361,
+        "neutral": 0.12476,
+        "vet": 18,
+        "games": 128,
+        "turns": 1531,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 1.11626,
+        "multi": 0.39515,
+        "wrong": 0.09272,
+        "neutral": 0.12696,
+        "vet": 34,
+        "games": 128,
+        "turns": 1402,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.12998,
+        "multi": 0.36758,
+        "wrong": 0.07966,
+        "neutral": 0.1181,
+        "vet": 19,
+        "games": 128,
+        "turns": 1431,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.35106,
+        "multi": 0.35651,
+        "wrong": 0.0,
+        "neutral": 0.00409,
+        "vet": 0,
+        "games": 128,
+        "turns": 1467,
+        "fallbacks": 0
+      }
+    },
+    "semspeed": {
+      "bge3": {
+        "correct": 1.14195,
+        "multi": 0.47458,
+        "wrong": 0.11158,
+        "neutral": 0.14689,
+        "vet": 25,
+        "games": 128,
+        "turns": 1416,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 1.1658,
+        "multi": 0.49216,
+        "wrong": 0.10605,
+        "neutral": 0.15235,
+        "vet": 29,
+        "games": 128,
+        "turns": 1339,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.16883,
+        "multi": 0.44517,
+        "wrong": 0.08947,
+        "neutral": 0.14141,
+        "vet": 24,
+        "games": 128,
+        "turns": 1386,
+        "fallbacks": 0
+      },
+      "same": {
+        "correct": 1.43331,
+        "multi": 0.44845,
+        "wrong": 0.00144,
+        "neutral": 0.00433,
+        "vet": 0,
+        "games": 128,
+        "turns": 1387,
+        "fallbacks": 0
+      }
+    },
+    "semsure": {
+      "bge3": {
+        "correct": 0.96848,
+        "multi": 0.27879,
+        "wrong": 0.09879,
+        "neutral": 0.15333,
+        "vet": 26,
+        "games": 128,
+        "turns": 1650,
+        "fallbacks": 2
+      },
+      "qwen": {
+        "correct": 1.01073,
+        "multi": 0.28707,
+        "wrong": 0.07886,
+        "neutral": 0.14322,
+        "vet": 32,
+        "games": 128,
+        "turns": 1585,
+        "fallbacks": 1
+      },
+      "labse": {
+        "correct": 1.04224,
+        "multi": 0.2833,
+        "wrong": 0.07667,
+        "neutral": 0.12671,
+        "vet": 27,
+        "games": 128,
+        "turns": 1539,
+        "fallbacks": 1
+      },
+      "same": {
+        "correct": 1.29211,
+        "multi": 0.28092,
+        "wrong": 0.0,
+        "neutral": 0.0,
+        "vet": 0,
+        "games": 128,
+        "turns": 1520,
+        "fallbacks": 2
+      }
+    },
+    "semtarget": {
+      "bge3": {
+        "correct": 1.07437,
+        "multi": 0.41633,
+        "wrong": 0.10624,
+        "neutral": 0.16268,
+        "vet": 21,
+        "games": 128,
+        "turns": 1506,
+        "fallbacks": 0
+      },
+      "qwen": {
+        "correct": 1.11236,
+        "multi": 0.44171,
+        "wrong": 0.10604,
+        "neutral": 0.16081,
+        "vet": 25,
+        "games": 128,
+        "turns": 1424,
+        "fallbacks": 0
+      },
+      "labse": {
+        "correct": 1.13163,
+        "multi": 0.42321,
+        "wrong": 0.1005,
+        "neutral": 0.14013,
+        "vet": 22,
+        "games": 128,
+        "turns": 1413,
+        "fallbacks": 1
+      },
+      "same": {
+        "correct": 1.42468,
+        "multi": 0.41894,
+        "wrong": 0.00072,
+        "neutral": 0.00143,
+        "vet": 0,
+        "games": 128,
+        "turns": 1394,
+        "fallbacks": 1
+      }
+    }
+  }
+}

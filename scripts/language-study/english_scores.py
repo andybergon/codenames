@@ -44,13 +44,18 @@ def saved(stage, name, cases):
     return result["results"]
 
 
-def embedding_controls(cases):
+def vector_answers(cases):
     p = observed([(t["clue"],t["remaining"]) for t in cases])
     answers = {}
     for model in ["bge-small", "gemma2", "gemini2"]:
         ordered = rank(score(p, vectors(model)), p.mask)
         answers[model] = [[TERMS[p.cards[i,j]] for j in row[:t["number"]]]
                           for i,(row,t) in enumerate(zip(ordered,cases))]
+    return answers
+
+
+def embedding_controls(cases):
+    answers = vector_answers(cases)
     packed = read("english-lookup")
     assert packed["inputs"] == filehash("english")
     guarded = read("english-bge")

@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+from decision_metrics import valid_guess
 from play_cli import ROOT, MODELS, invoke, identity, path_for, digest, write_json, encode, projection
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "association-study"))
 from public_board import Study, INDEX, TERMS, family, vectors
@@ -79,11 +80,6 @@ def sample():
     write_json(CASES, packs)
     print("Selected", len(packs), collections.Counter(t["slice"] for t in packs), "disjoint families, openings")
     print("Public input digest", digest(encode([projection(t, "guess") for t in packs]).encode()))
-
-
-def valid_guess(t, answer):
-    words = [w.lower().strip() for w in answer["words"]]
-    return words if len(set(words)) == len(words) == t["number"] and set(words) <= set(t["remaining"]) else []
 
 
 def run_cases(model, role, rows, live, repeat=0, language="English", batch=None):

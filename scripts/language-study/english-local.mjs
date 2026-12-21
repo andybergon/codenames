@@ -44,6 +44,6 @@ for (const stage of process.argv.slice(2)) {
     guesses.push(choices);
   }
   const data={inputs:createHash("sha256").update(inputs).digest("hex"),results:guesses,changed};
-  writeFileSync(dir+stage+"-bge.json",JSON.stringify(data),{mode:0o600});
+  writeFileSync(dir+stage+"-bge.json",JSON.stringify(data),{mode:0o600,flag:"wx"});
   console.log(stage, guesses.length, "local guesses,",changed,"changed by concepts");
 }
