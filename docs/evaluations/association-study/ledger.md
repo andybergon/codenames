@@ -89,3 +89,15 @@
 <!-- llm-benchmark:2026-12-21-treats-it-combined:start -->
 | 2026-12-21 | 2026-12-21-treats-it-combined | 2 · Screen | Play decision engine | complete | $0 | $0 | `59afcd744c27` | [JSON](../language-study/italian-plus/it-combined-report.json) · [Markdown](../language-study/italian-plus/it-combined-report.md) · [HTML](../language-study/italian-plus/it-combined-report.html) |
 <!-- llm-benchmark:2026-12-21-treats-it-combined:end -->
+<!-- llm-benchmark:2026-12-21-treats-it-semantic30:start -->
+| 2026-12-21 | 2026-12-21-treats-it-semantic30 | 2 · Screen | Play decision engine | complete | $0 | $0 | `f6c72295083c` | [JSON](../language-study/italian-quality/it-semantic30-report.json) · [Markdown](../language-study/italian-quality/it-semantic30-report.md) · [HTML](../language-study/italian-quality/it-semantic30-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-it-semantic30:end -->
+<!-- llm-benchmark:2026-12-21-treats-it-meanings30:start -->
+| 2026-12-21 | 2026-12-21-treats-it-meanings30 | 2 · Screen | Play decision engine | complete | $0 | $0 | `3ef1b14fecb0` | [JSON](../language-study/italian-quality/it-meanings30-report.json) · [Markdown](../language-study/italian-quality/it-meanings30-report.md) · [HTML](../language-study/italian-quality/it-meanings30-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-it-meanings30:end -->
+<!-- llm-benchmark:2026-12-21-treats-it-semantic30-control:start -->
+| 2026-12-21 | 2026-12-21-treats-it-semantic30-control | 2 · Screen | Play decision engine | complete | $0 | $0 | `8534d3c6daa3` | [JSON](../language-study/italian-quality/it-semantic30-control-report.json) · [Markdown](../language-study/italian-quality/it-semantic30-control-report.md) · [HTML](../language-study/italian-quality/it-semantic30-control-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-it-semantic30-control:end -->
+<!-- llm-benchmark:2026-12-21-treats-it-guided-semantic30:start -->
+| 2026-12-21 | 2026-12-21-treats-it-guided-semantic30 | 2 · Screen | Play decision engine | complete | $0 | $0 | `3ebf98a040d3` | [JSON](../language-study/italian-quality/it-guided-semantic30-report.json) · [Markdown](../language-study/italian-quality/it-guided-semantic30-report.md) · [HTML](../language-study/italian-quality/it-guided-semantic30-report.html) |
+<!-- llm-benchmark:2026-12-21-treats-it-guided-semantic30:end -->

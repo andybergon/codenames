@@ -1,0 +1,1334 @@
+{
+  "selection": "3db3020c39567cb97c8dd9c3ead18a57a1ada8e322c1907b076d189379001ede",
+  "boards": 256,
+  "count": 26624,
+  "comparisons": {
+    "wide-control": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 756,
+        "losses": 780,
+        "winRate": {
+          "estimate": 0.4921875,
+          "low": 0.469401,
+          "high": 0.5143392,
+          "confidence": 0.95
+        },
+        "opponentVet": 153,
+        "ownVet": 282,
+        "completedWins": 603,
+        "completedLosses": 498,
+        "wonBoth": 187,
+        "split": 382,
+        "lostBoth": 199
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 172,
+        "losses": 340,
+        "winRate": {
+          "estimate": 0.3359375,
+          "low": 0.296875,
+          "high": 0.375,
+          "confidence": 0.95
+        },
+        "opponentVet": 58,
+        "ownVet": 134,
+        "completedWins": 114,
+        "completedLosses": 206,
+        "wonBoth": 24,
+        "split": 124,
+        "lostBoth": 108
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 221,
+        "losses": 291,
+        "winRate": {
+          "estimate": 0.4316406,
+          "low": 0.390625,
+          "high": 0.4726562,
+          "confidence": 0.95
+        },
+        "opponentVet": 66,
+        "ownVet": 112,
+        "completedWins": 155,
+        "completedLosses": 179,
+        "wonBoth": 42,
+        "split": 137,
+        "lostBoth": 77
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 363,
+        "losses": 149,
+        "winRate": {
+          "estimate": 0.7089844,
+          "low": 0.671875,
+          "high": 0.7441406,
+          "confidence": 0.95
+        },
+        "opponentVet": 29,
+        "ownVet": 36,
+        "completedWins": 334,
+        "completedLosses": 113,
+        "wonBoth": 121,
+        "split": 121,
+        "lostBoth": 14
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 444,
+        "losses": 68,
+        "winRate": {
+          "estimate": 0.8671875,
+          "low": 0.8398438,
+          "high": 0.8945312,
+          "confidence": 0.95
+        },
+        "opponentVet": 0,
+        "ownVet": 0,
+        "completedWins": 444,
+        "completedLosses": 68,
+        "wonBoth": 189,
+        "split": 66,
+        "lostBoth": 1
+      }
+    },
+    "revised-control": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 786,
+        "losses": 750,
+        "winRate": {
+          "estimate": 0.5117188,
+          "low": 0.4941406,
+          "high": 0.5286458,
+          "confidence": 0.95
+        },
+        "opponentVet": 187,
+        "ownVet": 188,
+        "completedWins": 599,
+        "completedLosses": 562,
+        "wonBoth": 119,
+        "split": 548,
+        "lostBoth": 101
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 274,
+        "losses": 238,
+        "winRate": {
+          "estimate": 0.5351562,
+          "low": 0.5039062,
+          "high": 0.5683594,
+          "confidence": 0.95
+        },
+        "opponentVet": 74,
+        "ownVet": 69,
+        "completedWins": 200,
+        "completedLosses": 169,
+        "wonBoth": 44,
+        "split": 186,
+        "lostBoth": 26
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 261,
+        "losses": 251,
+        "winRate": {
+          "estimate": 0.5097656,
+          "low": 0.4765625,
+          "high": 0.5429688,
+          "confidence": 0.95
+        },
+        "opponentVet": 71,
+        "ownVet": 77,
+        "completedWins": 190,
+        "completedLosses": 174,
+        "wonBoth": 38,
+        "split": 185,
+        "lostBoth": 33
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 251,
+        "losses": 261,
+        "winRate": {
+          "estimate": 0.4902344,
+          "low": 0.4550781,
+          "high": 0.5234375,
+          "confidence": 0.95
+        },
+        "opponentVet": 42,
+        "ownVet": 42,
+        "completedWins": 209,
+        "completedLosses": 219,
+        "wonBoth": 37,
+        "split": 177,
+        "lostBoth": 42
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 286,
+        "losses": 226,
+        "winRate": {
+          "estimate": 0.5585938,
+          "low": 0.5351562,
+          "high": 0.5820312,
+          "confidence": 0.95
+        },
+        "opponentVet": 0,
+        "ownVet": 0,
+        "completedWins": 286,
+        "completedLosses": 226,
+        "wonBoth": 36,
+        "split": 214,
+        "lostBoth": 6
+      }
+    },
+    "revised-wide": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 804,
+        "losses": 732,
+        "winRate": {
+          "estimate": 0.5234375,
+          "low": 0.500651,
+          "high": 0.546224,
+          "confidence": 0.95
+        },
+        "opponentVet": 274,
+        "ownVet": 166,
+        "completedWins": 530,
+        "completedLosses": 566,
+        "wonBoth": 210,
+        "split": 384,
+        "lostBoth": 174
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 346,
+        "losses": 166,
+        "winRate": {
+          "estimate": 0.6757812,
+          "low": 0.6367188,
+          "high": 0.7128906,
+          "confidence": 0.95
+        },
+        "opponentVet": 133,
+        "ownVet": 61,
+        "completedWins": 213,
+        "completedLosses": 105,
+        "wonBoth": 110,
+        "split": 126,
+        "lostBoth": 20
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 315,
+        "losses": 197,
+        "winRate": {
+          "estimate": 0.6152344,
+          "low": 0.5761719,
+          "high": 0.6542969,
+          "confidence": 0.95
+        },
+        "opponentVet": 114,
+        "ownVet": 68,
+        "completedWins": 201,
+        "completedLosses": 129,
+        "wonBoth": 86,
+        "split": 143,
+        "lostBoth": 27
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 143,
+        "losses": 369,
+        "winRate": {
+          "estimate": 0.2792969,
+          "low": 0.2421875,
+          "high": 0.3164062,
+          "confidence": 0.95
+        },
+        "opponentVet": 27,
+        "ownVet": 37,
+        "completedWins": 116,
+        "completedLosses": 332,
+        "wonBoth": 14,
+        "split": 115,
+        "lostBoth": 127
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 77,
+        "losses": 435,
+        "winRate": {
+          "estimate": 0.1503906,
+          "low": 0.1230469,
+          "high": 0.1796875,
+          "confidence": 0.95
+        },
+        "opponentVet": 0,
+        "ownVet": 0,
+        "completedWins": 77,
+        "completedLosses": 435,
+        "wonBoth": 0,
+        "split": 77,
+        "lostBoth": 179
+      }
+    },
+    "revisedHuman-wideHuman": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 788,
+        "losses": 748,
+        "winRate": {
+          "estimate": 0.5130208,
+          "low": 0.4902344,
+          "high": 0.5351562,
+          "confidence": 0.95
+        },
+        "opponentVet": 267,
+        "ownVet": 170,
+        "completedWins": 521,
+        "completedLosses": 578,
+        "wonBoth": 196,
+        "split": 396,
+        "lostBoth": 176
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 337,
+        "losses": 175,
+        "winRate": {
+          "estimate": 0.6582031,
+          "low": 0.6191406,
+          "high": 0.6972656,
+          "confidence": 0.95
+        },
+        "opponentVet": 130,
+        "ownVet": 65,
+        "completedWins": 207,
+        "completedLosses": 110,
+        "wonBoth": 105,
+        "split": 127,
+        "lostBoth": 24
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 298,
+        "losses": 214,
+        "winRate": {
+          "estimate": 0.5820312,
+          "low": 0.5429688,
+          "high": 0.6210938,
+          "confidence": 0.95
+        },
+        "opponentVet": 108,
+        "ownVet": 67,
+        "completedWins": 190,
+        "completedLosses": 147,
+        "wonBoth": 75,
+        "split": 148,
+        "lostBoth": 33
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 153,
+        "losses": 359,
+        "winRate": {
+          "estimate": 0.2988281,
+          "low": 0.2617188,
+          "high": 0.3359375,
+          "confidence": 0.95
+        },
+        "opponentVet": 29,
+        "ownVet": 38,
+        "completedWins": 124,
+        "completedLosses": 321,
+        "wonBoth": 16,
+        "split": 121,
+        "lostBoth": 119
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 75,
+        "losses": 437,
+        "winRate": {
+          "estimate": 0.1464844,
+          "low": 0.1191406,
+          "high": 0.1738281,
+          "confidence": 0.95
+        },
+        "opponentVet": 0,
+        "ownVet": 0,
+        "completedWins": 75,
+        "completedLosses": 437,
+        "wonBoth": 0,
+        "split": 75,
+        "lostBoth": 181
+      }
+    },
+    "revisedHuman-revised": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 767,
+        "losses": 769,
+        "winRate": {
+          "estimate": 0.499349,
+          "low": 0.4908854,
+          "high": 0.5078125,
+          "confidence": 0.95
+        },
+        "opponentVet": 191,
+        "ownVet": 191,
+        "completedWins": 576,
+        "completedLosses": 578,
+        "wonBoth": 23,
+        "split": 721,
+        "lostBoth": 24
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 257,
+        "losses": 255,
+        "winRate": {
+          "estimate": 0.5019531,
+          "low": 0.484375,
+          "high": 0.5195312,
+          "confidence": 0.95
+        },
+        "opponentVet": 73,
+        "ownVet": 73,
+        "completedWins": 184,
+        "completedLosses": 182,
+        "wonBoth": 11,
+        "split": 235,
+        "lostBoth": 10
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 257,
+        "losses": 255,
+        "winRate": {
+          "estimate": 0.5019531,
+          "low": 0.4902344,
+          "high": 0.5136719,
+          "confidence": 0.95
+        },
+        "opponentVet": 75,
+        "ownVet": 72,
+        "completedWins": 182,
+        "completedLosses": 183,
+        "wonBoth": 5,
+        "split": 247,
+        "lostBoth": 4
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 253,
+        "losses": 259,
+        "winRate": {
+          "estimate": 0.4941406,
+          "low": 0.4785156,
+          "high": 0.5097656,
+          "confidence": 0.95
+        },
+        "opponentVet": 43,
+        "ownVet": 46,
+        "completedWins": 210,
+        "completedLosses": 213,
+        "wonBoth": 7,
+        "split": 239,
+        "lostBoth": 10
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 255,
+        "losses": 257,
+        "winRate": {
+          "estimate": 0.4980469,
+          "low": 0.4902344,
+          "high": 0.5039062,
+          "confidence": 0.95
+        },
+        "opponentVet": 0,
+        "ownVet": 0,
+        "completedWins": 255,
+        "completedLosses": 257,
+        "wonBoth": 1,
+        "split": 253,
+        "lostBoth": 2
+      }
+    },
+    "fourWide-control": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 814,
+        "losses": 722,
+        "winRate": {
+          "estimate": 0.5299479,
+          "low": 0.5065104,
+          "high": 0.5527344,
+          "confidence": 0.95
+        },
+        "opponentVet": 199,
+        "ownVet": 182,
+        "completedWins": 615,
+        "completedLosses": 540,
+        "wonBoth": 204,
+        "split": 406,
+        "lostBoth": 158
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 200,
+        "losses": 312,
+        "winRate": {
+          "estimate": 0.390625,
+          "low": 0.3496094,
+          "high": 0.4316406,
+          "confidence": 0.95
+        },
+        "opponentVet": 85,
+        "ownVet": 104,
+        "completedWins": 115,
+        "completedLosses": 208,
+        "wonBoth": 34,
+        "split": 132,
+        "lostBoth": 90
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 282,
+        "losses": 230,
+        "winRate": {
+          "estimate": 0.5507812,
+          "low": 0.5097656,
+          "high": 0.5917969,
+          "confidence": 0.95
+        },
+        "opponentVet": 78,
+        "ownVet": 49,
+        "completedWins": 204,
+        "completedLosses": 181,
+        "wonBoth": 70,
+        "split": 142,
+        "lostBoth": 44
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 332,
+        "losses": 180,
+        "winRate": {
+          "estimate": 0.6484375,
+          "low": 0.609375,
+          "high": 0.6875,
+          "confidence": 0.95
+        },
+        "opponentVet": 36,
+        "ownVet": 29,
+        "completedWins": 296,
+        "completedLosses": 151,
+        "wonBoth": 100,
+        "split": 132,
+        "lostBoth": 24
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 92,
+        "losses": 420,
+        "winRate": {
+          "estimate": 0.1796875,
+          "low": 0.1484375,
+          "high": 0.2109375,
+          "confidence": 0.95
+        },
+        "opponentVet": 0,
+        "ownVet": 0,
+        "completedWins": 92,
+        "completedLosses": 420,
+        "wonBoth": 3,
+        "split": 86,
+        "lostBoth": 167
+      }
+    },
+    "fourWide-wide": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 830,
+        "losses": 706,
+        "winRate": {
+          "estimate": 0.5403646,
+          "low": 0.516276,
+          "high": 0.5644531,
+          "confidence": 0.95
+        },
+        "opponentVet": 263,
+        "ownVet": 147,
+        "completedWins": 567,
+        "completedLosses": 559,
+        "wonBoth": 226,
+        "split": 378,
+        "lostBoth": 164
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 276,
+        "losses": 236,
+        "winRate": {
+          "estimate": 0.5390625,
+          "low": 0.4960938,
+          "high": 0.5800781,
+          "confidence": 0.95
+        },
+        "opponentVet": 132,
+        "ownVet": 90,
+        "completedWins": 144,
+        "completedLosses": 146,
+        "wonBoth": 72,
+        "split": 132,
+        "lostBoth": 52
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 351,
+        "losses": 161,
+        "winRate": {
+          "estimate": 0.6855469,
+          "low": 0.6464844,
+          "high": 0.7226562,
+          "confidence": 0.95
+        },
+        "opponentVet": 103,
+        "ownVet": 39,
+        "completedWins": 248,
+        "completedLosses": 122,
+        "wonBoth": 115,
+        "split": 121,
+        "lostBoth": 20
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 203,
+        "losses": 309,
+        "winRate": {
+          "estimate": 0.3964844,
+          "low": 0.3535156,
+          "high": 0.4394531,
+          "confidence": 0.95
+        },
+        "opponentVet": 28,
+        "ownVet": 18,
+        "completedWins": 175,
+        "completedLosses": 291,
+        "wonBoth": 39,
+        "split": 125,
+        "lostBoth": 92
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 10,
+        "losses": 502,
+        "winRate": {
+          "estimate": 0.0195312,
+          "low": 0.0078125,
+          "high": 0.03125,
+          "confidence": 0.95
+        },
+        "opponentVet": 0,
+        "ownVet": 0,
+        "completedWins": 10,
+        "completedLosses": 502,
+        "wonBoth": 0,
+        "split": 10,
+        "lostBoth": 246
+      }
+    },
+    "all-control": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 830,
+        "losses": 706,
+        "winRate": {
+          "estimate": 0.5403646,
+          "low": 0.5175781,
+          "high": 0.5625,
+          "confidence": 0.95
+        },
+        "opponentVet": 202,
+        "ownVet": 176,
+        "completedWins": 628,
+        "completedLosses": 530,
+        "wonBoth": 211,
+        "split": 408,
+        "lostBoth": 149
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 211,
+        "losses": 301,
+        "winRate": {
+          "estimate": 0.4121094,
+          "low": 0.3710938,
+          "high": 0.4512207,
+          "confidence": 0.95
+        },
+        "opponentVet": 86,
+        "ownVet": 99,
+        "completedWins": 125,
+        "completedLosses": 202,
+        "wonBoth": 37,
+        "split": 137,
+        "lostBoth": 82
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 283,
+        "losses": 229,
+        "winRate": {
+          "estimate": 0.5527344,
+          "low": 0.5117188,
+          "high": 0.59375,
+          "confidence": 0.95
+        },
+        "opponentVet": 79,
+        "ownVet": 49,
+        "completedWins": 204,
+        "completedLosses": 180,
+        "wonBoth": 71,
+        "split": 141,
+        "lostBoth": 44
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 336,
+        "losses": 176,
+        "winRate": {
+          "estimate": 0.65625,
+          "low": 0.6171875,
+          "high": 0.6933594,
+          "confidence": 0.95
+        },
+        "opponentVet": 37,
+        "ownVet": 28,
+        "completedWins": 299,
+        "completedLosses": 148,
+        "wonBoth": 103,
+        "split": 130,
+        "lostBoth": 23
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 96,
+        "losses": 416,
+        "winRate": {
+          "estimate": 0.1875,
+          "low": 0.15625,
+          "high": 0.21875,
+          "confidence": 0.95
+        },
+        "opponentVet": 0,
+        "ownVet": 0,
+        "completedWins": 96,
+        "completedLosses": 416,
+        "wonBoth": 4,
+        "split": 88,
+        "lostBoth": 164
+      }
+    },
+    "guidedNew-guidedOld": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 793,
+        "losses": 743,
+        "winRate": {
+          "estimate": 0.516276,
+          "low": 0.4967448,
+          "high": 0.5351562,
+          "confidence": 0.95
+        },
+        "opponentVet": 192,
+        "ownVet": 164,
+        "completedWins": 601,
+        "completedLosses": 579,
+        "wonBoth": 114,
+        "split": 565,
+        "lostBoth": 89
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 282,
+        "losses": 230,
+        "winRate": {
+          "estimate": 0.5507812,
+          "low": 0.5195312,
+          "high": 0.5820312,
+          "confidence": 0.95
+        },
+        "opponentVet": 99,
+        "ownVet": 91,
+        "completedWins": 183,
+        "completedLosses": 139,
+        "wonBoth": 47,
+        "split": 188,
+        "lostBoth": 21
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 259,
+        "losses": 253,
+        "winRate": {
+          "estimate": 0.5058594,
+          "low": 0.4746094,
+          "high": 0.5371094,
+          "confidence": 0.95
+        },
+        "opponentVet": 55,
+        "ownVet": 43,
+        "completedWins": 204,
+        "completedLosses": 210,
+        "wonBoth": 34,
+        "split": 191,
+        "lostBoth": 31
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 252,
+        "losses": 260,
+        "winRate": {
+          "estimate": 0.4921875,
+          "low": 0.4609375,
+          "high": 0.5234375,
+          "confidence": 0.95
+        },
+        "opponentVet": 38,
+        "ownVet": 30,
+        "completedWins": 214,
+        "completedLosses": 230,
+        "wonBoth": 33,
+        "split": 186,
+        "lostBoth": 37
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 189,
+        "losses": 323,
+        "winRate": {
+          "estimate": 0.3691406,
+          "low": 0.3398438,
+          "high": 0.3984375,
+          "confidence": 0.95
+        },
+        "opponentVet": 0,
+        "ownVet": 0,
+        "completedWins": 189,
+        "completedLosses": 323,
+        "wonBoth": 4,
+        "split": 181,
+        "lostBoth": 71
+      }
+    },
+    "guidedNew-fourWide": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 756,
+        "losses": 780,
+        "winRate": {
+          "estimate": 0.4921875,
+          "low": 0.46875,
+          "high": 0.514974,
+          "confidence": 0.95
+        },
+        "opponentVet": 199,
+        "ownVet": 162,
+        "completedWins": 557,
+        "completedLosses": 618,
+        "wonBoth": 156,
+        "split": 444,
+        "lostBoth": 168
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 280,
+        "losses": 232,
+        "winRate": {
+          "estimate": 0.546875,
+          "low": 0.5058594,
+          "high": 0.5878906,
+          "confidence": 0.95
+        },
+        "opponentVet": 112,
+        "ownVet": 93,
+        "completedWins": 168,
+        "completedLosses": 139,
+        "wonBoth": 70,
+        "split": 140,
+        "lostBoth": 46
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 246,
+        "losses": 266,
+        "winRate": {
+          "estimate": 0.4804688,
+          "low": 0.4414062,
+          "high": 0.5195312,
+          "confidence": 0.95
+        },
+        "opponentVet": 55,
+        "ownVet": 41,
+        "completedWins": 191,
+        "completedLosses": 225,
+        "wonBoth": 46,
+        "split": 154,
+        "lostBoth": 56
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 230,
+        "losses": 282,
+        "winRate": {
+          "estimate": 0.4492188,
+          "low": 0.4101562,
+          "high": 0.4882812,
+          "confidence": 0.95
+        },
+        "opponentVet": 32,
+        "ownVet": 28,
+        "completedWins": 198,
+        "completedLosses": 254,
+        "wonBoth": 40,
+        "split": 150,
+        "lostBoth": 66
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 396,
+        "losses": 116,
+        "winRate": {
+          "estimate": 0.7734375,
+          "low": 0.7402344,
+          "high": 0.8047363,
+          "confidence": 0.95
+        },
+        "opponentVet": 1,
+        "ownVet": 1,
+        "completedWins": 395,
+        "completedLosses": 115,
+        "wonBoth": 144,
+        "split": 108,
+        "lostBoth": 4
+      }
+    },
+    "guidedNew-revised": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 813,
+        "losses": 723,
+        "winRate": {
+          "estimate": 0.5292969,
+          "low": 0.5071615,
+          "high": 0.5520833,
+          "confidence": 0.95
+        },
+        "opponentVet": 187,
+        "ownVet": 160,
+        "completedWins": 626,
+        "completedLosses": 563,
+        "wonBoth": 190,
+        "split": 433,
+        "lostBoth": 145
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 205,
+        "losses": 307,
+        "winRate": {
+          "estimate": 0.4003906,
+          "low": 0.3632812,
+          "high": 0.4375,
+          "confidence": 0.95
+        },
+        "opponentVet": 71,
+        "ownVet": 79,
+        "completedWins": 134,
+        "completedLosses": 228,
+        "wonBoth": 28,
+        "split": 149,
+        "lostBoth": 79
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 301,
+        "losses": 211,
+        "winRate": {
+          "estimate": 0.5878906,
+          "low": 0.5488281,
+          "high": 0.6269531,
+          "confidence": 0.95
+        },
+        "opponentVet": 83,
+        "ownVet": 47,
+        "completedWins": 218,
+        "completedLosses": 164,
+        "wonBoth": 80,
+        "split": 141,
+        "lostBoth": 35
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 307,
+        "losses": 205,
+        "winRate": {
+          "estimate": 0.5996094,
+          "low": 0.5605469,
+          "high": 0.6386719,
+          "confidence": 0.95
+        },
+        "opponentVet": 33,
+        "ownVet": 34,
+        "completedWins": 274,
+        "completedLosses": 171,
+        "wonBoth": 82,
+        "split": 143,
+        "lostBoth": 31
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 174,
+        "losses": 338,
+        "winRate": {
+          "estimate": 0.3398438,
+          "low": 0.3046875,
+          "high": 0.375,
+          "confidence": 0.95
+        },
+        "opponentVet": 0,
+        "ownVet": 0,
+        "completedWins": 174,
+        "completedLosses": 338,
+        "wonBoth": 17,
+        "split": 140,
+        "lostBoth": 99
+      }
+    },
+    "guidedNewHuman-guidedOldHuman": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 793,
+        "losses": 743,
+        "winRate": {
+          "estimate": 0.516276,
+          "low": 0.4973958,
+          "high": 0.5345052,
+          "confidence": 0.95
+        },
+        "opponentVet": 198,
+        "ownVet": 159,
+        "completedWins": 595,
+        "completedLosses": 584,
+        "wonBoth": 109,
+        "split": 575,
+        "lostBoth": 84
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 280,
+        "losses": 232,
+        "winRate": {
+          "estimate": 0.546875,
+          "low": 0.515625,
+          "high": 0.578125,
+          "confidence": 0.95
+        },
+        "opponentVet": 100,
+        "ownVet": 88,
+        "completedWins": 180,
+        "completedLosses": 144,
+        "wonBoth": 46,
+        "split": 188,
+        "lostBoth": 22
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 262,
+        "losses": 250,
+        "winRate": {
+          "estimate": 0.5117188,
+          "low": 0.4804688,
+          "high": 0.5429688,
+          "confidence": 0.95
+        },
+        "opponentVet": 56,
+        "ownVet": 43,
+        "completedWins": 206,
+        "completedLosses": 207,
+        "wonBoth": 35,
+        "split": 192,
+        "lostBoth": 29
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 251,
+        "losses": 261,
+        "winRate": {
+          "estimate": 0.4902344,
+          "low": 0.4609375,
+          "high": 0.5195801,
+          "confidence": 0.95
+        },
+        "opponentVet": 42,
+        "ownVet": 28,
+        "completedWins": 209,
+        "completedLosses": 233,
+        "wonBoth": 28,
+        "split": 195,
+        "lostBoth": 33
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 189,
+        "losses": 323,
+        "winRate": {
+          "estimate": 0.3691406,
+          "low": 0.3398438,
+          "high": 0.3984375,
+          "confidence": 0.95
+        },
+        "opponentVet": 0,
+        "ownVet": 0,
+        "completedWins": 189,
+        "completedLosses": 323,
+        "wonBoth": 5,
+        "split": 179,
+        "lostBoth": 72
+      }
+    },
+    "guidedNewHuman-guidedNew": {
+      "outside": {
+        "boards": 256,
+        "readerBoardPairs": 768,
+        "games": 1536,
+        "wins": 759,
+        "losses": 777,
+        "winRate": {
+          "estimate": 0.4941406,
+          "low": 0.485026,
+          "high": 0.5032552,
+          "confidence": 0.95
+        },
+        "opponentVet": 176,
+        "ownVet": 163,
+        "completedWins": 583,
+        "completedLosses": 614,
+        "wonBoth": 24,
+        "split": 711,
+        "lostBoth": 33
+      },
+      "itbert": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 259,
+        "losses": 253,
+        "winRate": {
+          "estimate": 0.5058594,
+          "low": 0.4882812,
+          "high": 0.5234375,
+          "confidence": 0.95
+        },
+        "opponentVet": 101,
+        "ownVet": 89,
+        "completedWins": 158,
+        "completedLosses": 164,
+        "wonBoth": 12,
+        "split": 235,
+        "lostBoth": 9
+      },
+      "use": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 257,
+        "losses": 255,
+        "winRate": {
+          "estimate": 0.5019531,
+          "low": 0.4863281,
+          "high": 0.5175781,
+          "confidence": 0.95
+        },
+        "opponentVet": 48,
+        "ownVet": 45,
+        "completedWins": 209,
+        "completedLosses": 210,
+        "wonBoth": 8,
+        "split": 241,
+        "lostBoth": 7
+      },
+      "m3": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 243,
+        "losses": 269,
+        "winRate": {
+          "estimate": 0.4746094,
+          "low": 0.4570312,
+          "high": 0.4921875,
+          "confidence": 0.95
+        },
+        "opponentVet": 27,
+        "ownVet": 29,
+        "completedWins": 216,
+        "completedLosses": 240,
+        "wonBoth": 4,
+        "split": 235,
+        "lostBoth": 17
+      },
+      "same": {
+        "boards": 256,
+        "readerBoardPairs": 256,
+        "games": 512,
+        "wins": 255,
+        "losses": 257,
+        "winRate": {
+          "estimate": 0.4980469,
+          "low": 0.4863281,
+          "high": 0.5097656,
+          "confidence": 0.95
+        },
+        "opponentVet": 0,
+        "ownVet": 0,
+        "completedWins": 255,
+        "completedLosses": 257,
+        "wonBoth": 4,
+        "split": 247,
+        "lostBoth": 5
+      }
+    }
+  },
+  "definition": "Win share of the first named strategy, pairing both colors on each seed."
+}

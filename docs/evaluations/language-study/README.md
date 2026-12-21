@@ -1,6 +1,6 @@
 # Treats language tests · 2026-12-21
 
-[Offline charts](comparison.html) · [Italian final round](meaning.md) · [English detail](english.md) · [How to reproduce](../../../scripts/language-study/README.md)
+[Offline charts](comparison.html) · [Italian meaning filter](meaning.md) · [Extra Italian clues](italian-quality/README.md) · [English detail](english.md) · [How to reproduce](../../../scripts/language-study/README.md)
 
 **The local Italian beta searches 10,000 clues, checks their meaning and keeps a separate 30,000-word dictionary for guesses.** The third version passed the [six checks](meaning-confirmation.json) chosen before the final test. BGE-M3 was the main exception to the overall improvement. The English defaults stay the same.
 
@@ -9,6 +9,8 @@
 | 1a | Separate Italian clue giving from guessing | One shared score improved self-play but lost against BGE-M3. The second version passed all six checks. |
 | 1b | Use associations when interpreting Italian clues | Target recall improved from 26.5% to 51.1% on authored cases. The benefit depended on vocabulary coverage. |
 | [1c](meaning.md) | Check the meaning of Italian clues before giving them | On 96 unseen boards Astra and Sol went from 0.55 correct picks with E5 to 1.08 with separate scores and 1.65 after filtering spelling matches. |
+| [1d](italian-plus/README.md) | Distinguish built-in and outside guessers | The original extension to 30k won 87.0% against 10k with the existing bot, but its extra words were hard for Astra and Sol. |
+| [1e](italian-quality/README.md) | Check meanings on the extra 20k words | In a fresh blind comparison, exact recovery rose from 19.4% to 56.9% when both clue givers had to use those words. |
 | 2a | Keep Combined + SWOW for English guesses | It led on mixed clues. Astra's lead on triples narrowed on the second sample. |
 | 2b | Keep Four for English clues | Sol and Astra did well with other GPTs. That advantage did not carry over to unrelated guessers. |
 
@@ -70,6 +72,10 @@ The improvement over split scores varied by partner. Italian SBERT and DistilUSE
 ## 1d. Italian Four, 30,000 clues and speaker associations
 
 The [eight-way comparison](italian-plus/README.md) tested all combinations with the same 800 cards. The larger bank won 891 of 1,024 follow-up games with the existing bot, but Astra and Sol recovered only 29.3% of intended pairs against 52.7% with the current bank. Four improved play with some other embedding models. The Padova data had too little coverage to establish a gameplay gain. Keep the current meaning filter for clues shown to people. The [interactive chart](italian-plus/comparison.html) separates the different guessers.
+
+## 1e. Meaning checks on all 30,000 Italian clues
+
+The [rerun](italian-quality/README.md) changed only the clue giver's scores for the extra 20,000 words. On 240 fresh boards, Astra and Sol found 1.57 correct cards per opening with the revision, 1.21 with the previous 30k and 1.58 with the current 10k. The previous 30k remains stronger with the built-in guesser. The [interactive chart](italian-quality/comparison.html) separates normal openings, extra-only clues, identical targets and complete games.
 
 ## 2. English
 

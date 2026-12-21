@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italian clue quality | Treats</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:var(--foreground,light-dark(#192727,#e5eeed));--dim:var(--muted-foreground,light-dark(#516265,#adbfbf));
+  --line:var(--border,light-dark(#dce5e4,#374541));--track:var(--muted,light-dark(#eaf0ef,#293835));
+  --plot:var(--chart-2,light-dark(#107963,#58cfac));--other:var(--chart-1,light-dark(#4e73ad,#91acfc));
+  --ref:var(--chart-3,light-dark(#a26b32,#d9af73));--radius-ui:var(--radius,10px)
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+main{max-width:920px;margin:auto}
+body.standalone{margin:24px 48px}
+@media(max-width:890px){body.standalone{margin:20px 32px}}
+@media(max-width:570px){body.standalone{margin:10px 24px}}
+#content .controls select{min-width:0}
+@media(max-width:380px){nav{row-gap:0!important}nav button{font-size:11.5px!important}}
+h2,h3,p{margin:0}h2{font-size:17px;line-height:1.28;letter-spacing:-.02em}h3{font-size:14px}
+p,small,summary{font-size:12px;color:var(--dim)}small{line-height:1.4}strong{font-weight:650}
+nav,.head,.controls,.m-head,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{justify-content:flex-start;border-bottom:1px solid var(--line);gap:18px;margin-bottom:16px}
+button,select{font:inherit;color:inherit;background:transparent;cursor:pointer}
+button{border:none;padding:7px 0 9px;border-bottom:2px solid transparent;font-size:13px;font-weight:600;color:var(--dim)}
+button[aria-pressed=true]{color:var(--ink);border-color:var(--plot)}
+select{width:auto;max-width:100%;border:1px solid var(--line);padding:6px;border-radius:calc(var(--radius-ui)*.68);font-size:12px;font-weight:550}
+option{background:var(--background,Canvas);color:var(--ink)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ring,var(--plot));outline-offset:3px}
+.controls{margin:10px 0 4px;justify-content:flex-start}
+.meta{margin:6px 0 0}.m{padding:16px 0 14px;border-bottom:1px solid var(--line)}
+.m-head{margin-bottom:5px}.m-head small{font-size:12px}.m-head b{color:var(--ink)}
+.bar{display:grid;grid-template-columns:119px minmax(35px,1fr) 59px;gap:9px;min-height:26px;align-items:center;font-size:12px}
+.bar .label{overflow-wrap:anywhere}.bar b{text-align:right;font-size:13px}
+.rail{height:9px;border-radius:3px;background:var(--track);position:relative}
+.fill{display:block;height:100%;background:var(--other);border-radius:3px}
+.revised .fill,.guidedNew .fill{background:var(--plot)}.control .fill{background:var(--ref)}
+.revised .label,.guidedNew .label{font-weight:680}
+.long .bar{grid-template-columns:minmax(155px,36%) 1fr 64px;min-height:27px}
+.no{font-size:11px;color:var(--dim)}
+.foot{margin-top:5px}
+.axis,.forest{display:grid;grid-template-columns:120px minmax(80px,1fr) 57px;align-items:center;gap:8px}
+.axis{color:var(--dim);font-size:11px;margin:17px 0 0}
+.axis div{display:flex;justify-content:space-between}
+.forest{font-size:12px;min-height:39px}
+.forest strong{text-align:right}
+.track{height:39px;background:linear-gradient(to right,transparent calc(50% - .5px),var(--dim) calc(50% - .5px),var(--dim) calc(50% + .5px),transparent calc(50% + .5px));position:relative}
+.track::before{content:"";position:absolute;left:0;right:0;top:19px;border-top:1px solid var(--line)}
+.range,.dot{position:absolute;background:var(--plot);display:block;height:3px;top:18px}
+.dot{width:9px;height:9px;border-radius:50%;top:15px;transform:translateX(-50%)}
+.compare{margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.compare .m{padding-top:0;border-bottom:0}
+.compare .bar{grid-template-columns:minmax(78px,40%) 1fr 47px;gap:6px}
+footer{padding:12px 0 4px;gap:5px 12px;color:var(--dim);font-size:11px}
+details{margin-top:9px}summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p{margin:7px 0}
+[hidden]{display:none!important}
+@media (max-width:570px){
+  nav{gap:12px}button{font-size:12px}
+  .head{align-items:flex-start}h2{font-size:16px}
+  .compare{display:block}.axis,.forest{grid-template-columns:90px minmax(45px,1fr) 50px;gap:6px}
+  .bar{grid-template-columns:99px minmax(25px,1fr) 51px;gap:6px}
+  .long .bar{grid-template-columns:minmax(114px,41%) 1fr 49px;gap:6px}
+  .m-head{gap:2px 6px}.m-head h3{flex-basis:100%}.long .label{font-size:11.5px}
+  .controls{gap:6px}select{font-size:12px}.m{padding:13px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Comparison views">
+  <button type="button" aria-pressed="true" data-page="clues">1 · Clue quality</button>
+  <button type="button" aria-pressed="false" data-page="games">2 · Games</button>
+  <button type="button" aria-pressed="false" data-page="methods">3 · Strategies</button>
+</nav>
+<div id="content"></div>
+<footer><span id="counts"></span><span>Offline tests · No new human play</span></footer>
+</main>
+<script type="application/json" id="results"><!--AGGREGATES--></script>
+<script>
+if(location.protocol==="file:" && !getComputedStyle(document.documentElement).getPropertyValue("--foreground"))document.body.classList.add("standalone");
+const data=JSON.parse(document.getElementById("results").textContent);
+const content=document.getElementById("content");
+const base=["control","wide","revised"];
+const core=["same","outside","itbert","use","m3"];
+const state={page:"clues",readset:"first",reader:"pooled",match:"revised-wide",sample:1,game:"same",metric:0};
+const pct=x=>(x*100).toFixed(1)+"%";
+const num=x=>x.toFixed(2);
+const sign=(x,p=false)=>(x<0?"−":x>0?"+":"")+(Math.abs(x)*(p?100:1)).toFixed(p?1:2);
+const mapTo=(list,fn)=>list.map(fn).join("");
+const format=(v,isRate)=>isRate?pct(v):num(v);
+function select(key,label,options,selected){
+  return '<select aria-label="'+label+'" data-control="'+key+'">'+mapTo(options,([id,word])=>
+    '<option value="'+id+'" '+(String(id)===String(selected)?"selected":"")+'>'+word+'</option>')+'</select>';
+}
+const chooseReader=(key,ids)=>select(key,"Guesser",ids.map(id=>[id,data.panels[id].label]),state[key]);
+function bar(id,x,scale,rate){
+  const value=x==null?"n/a":format(x,rate);
+  return '<div class="bar '+id+'"><span class="label">'+(id==="fallback"?"With fallback":data.labels[id])+'</span>'+
+    (x==null?'<span class="no">Ineligible</span>':'<div class="rail"><span class="fill" style="width:'+Math.min(100,x*100/scale)+'%"></span></div>')+
+    '<b>'+value+'</b></div>';
+}
+function difference(e,rate){
+  return '<small><b>'+sign(e.estimate,rate)+(rate?" pp":"")+'</b> · '+(100*e.confidence).toFixed(e.confidence===.975?1:0)+
+    '% CI ['+sign(e.low,rate)+', '+sign(e.high,rate)+']</small>';
+}
+function panel(title,vals,rate,scale,delta,note){
+  return '<section class="m"><div class="m-head"><h3>'+title+'</h3>'+(delta?difference(delta,rate):"")+
+  '</div>'+mapTo(vals,([key,x])=>bar(key,x,scale,rate))+'<p class="foot">'+note+'</p></section>';
+}
+function matched(){
+  const m=data.matched, s=m.panels[state.reader];
+  const row=(obj,second="revised")=>[["wide",obj.wide],[second,obj[second]]];
+  return '<p class="meta">The current 10k bot chose the same two targets for both versions. Both had to use the extra words. Changes compare each option against previous 30k.</p>'+
+    panel("1a · Both targets on all assigned boards",row(s.assigned),true,1,s.assigned["revised-wide"],
+      "The 10k bot supplied a pair on "+m.assigned+" of "+m.boards+" boards. A missing clue or invalid answer counts as a miss.")+
+    panel("1b · Able to offer a clue",[["wide",m.wideOffers/m.assigned],["revised",m.revisedOffers/m.assigned]],true,1,null,
+      "A stricter meaning check can leave the bot without a clue for those two cards.")+
+    panel("1c · Both targets when both bots found a clue",row(s.bothOffered),true,1,s.bothOffered["revised-wide"],
+      "Descriptive only. Both bots found a clue on "+s.bothOffered.pairs+" boards and gave the same clue on "+m.sameClue+"."+
+      (s.differentClues?" On the "+s.differentClues.pairs+" boards with different clues, recovery went from "+pct(s.differentClues.wide)+" to "+pct(s.differentClues.revised)+".":""))+
+    panel("1d · Both targets with a fallback",row(s.assigned,"fallback"),true,1,s.assigned["fallback-wide"],
+      "If the revised strategy found no clue, try the previous scores. This supplied "+(m.fallbackOffers-m.revisedOffers)+" more clues on the same assigned boards.")+
+    '<p class="meta">The intervals resample paired boards. In normal games the clue giver can choose a different pair.</p>';
+}
+function clues(){
+  const blind=["pooled","astra","sol"].includes(state.reader);
+  const again=blind && state.readset==="repeat";
+  const p=(again?data.readingRepeat:data.panels)[state.reader];
+  const other=blind?(again?data.panels:data.readingRepeat)[state.reader]:null;
+  const row=(i,keys=base)=>keys.map(k=>[k,p.values[k][i]]);
+  const options=blind?[["first","First 128 boards"],["repeat","Fresh 240 boards"]]:[["first","512 boards"]];
+  options.push(["matched","Same targets · "+data.matched.boards]);
+  const test=select("readset","Sample",options,state.readset);
+  const title='<div class="head"><h2>Italian clues on the same boards</h2><div class="controls" style="margin:0">'+chooseReader("reader",Object.keys(data.panels))+test+'</div></div>';
+  if(state.readset==="matched")return title+matched();
+  return title+'<p class="meta">'+p.n+' boards · '+(blind?"Blind model readings":"Embedding rankings")+' · Changes compare revised 30k with previous 30k.</p>'+
+    panel("1a · Both targets using only extra words",row(2,base.slice(1)),true,1,p.effects[2],
+      "Only the extra 20,000 words qualify. A missing clue scores zero.")+
+    panel("1b · Correct cards per opening",row(0),false,Math.max(2,...row(0).map(x=>x[1])),p.effects[0],
+      "The bot chooses the clue and number. The first wrong card ends the turn."+
+      '<br>Revised vs current 10k · '+difference(p.againstCurrent,false))+
+    (again?"":panel("1c · Both targets with the full vocabulary",row(1),true,1,p.effects[1],
+      "All strategies ask for exactly two cards. A missing pair counts as zero."))+
+    (p.fixed?panel("1d · Both targets when the 10k bot picks the pair",[["wide",p.fixed.wide],["revised",p.fixed.revised]],true,1,p.fixed.difference,
+      "Same two intended cards on "+p.fixed.pairs+" boards. Both extensions must use the extra words."):"")+
+    '<p class="meta">Extra words on ordinary openings · Previous <strong>'+pct(p.values.wide[3])+'</strong> · Revised <strong>'+pct(p.values.revised[3])+'</strong></p>'+
+    (other?'<p class="meta">'+(again?"First sample":"Fresh repeat")+' · '+other.n+' boards · Both targets using the extra words went from '+pct(other.values.wide[2])+' to '+pct(other.values.revised[2])+'. Ordinary openings went from '+num(other.values.wide[0])+' to '+num(other.values.revised[0])+' correct cards.</p>':"")+
+    '<details><summary>How to read the changes</summary><p>Each bar starts at zero. The percentages count both intended cards, even when other friendly cards would also be safe. Changes use percentage points (pp) or cards. Confidence intervals (CI) resample entire boards. The two planned pooled comparisons against previous 30k (1a and 1b) use 97.5% intervals on both blind samples. Other intervals use 95%. The fresh sample tests regular openings against 10k and repeats the extra-only test.</p>'+
+    (p.fallback?'<p>On '+data.fallbackBoards.toLocaleString("en-US")+' further assigned pairs, the previous scorer reached '+pct(p.fallback.wide)+', the revision '+pct(p.fallback.revised)+' and the revision with fallback '+pct(p.fallback.fallback)+'. The fallback tries the previous scores only if the revision offers no clue.</p>':"")+
+    (p.distinct?'<p>On ordinary openings, the previous strategy used '+p.distinct.wide+' distinct extra words and the revised strategy used '+p.distinct.revised+'.</p>':"")+
+    '<p>In the extra-only test the bot found a two-card clue on '+pct(p.values.wide[5])+' of boards with previous scores and '+pct(p.values.revised[5])+' with revised scores. Built-in opening rankings use the announced count. Full games also model passing.</p></details>';
+}
+function games(){
+  const sets=data.duels[state.match];
+  const sample=sets.length===1?0:state.sample;
+  const map=sets[sample];
+  const [a,b]=state.match.split("-");
+  const readers=[...core];
+  const result=map[state.game];
+  const duelOptions=Object.keys(data.duels).sort((a,b)=>data.duels[b].length-data.duels[a].length)
+    .map(id=>[id,id.split("-").map(k=>data.labels[k].replace("30k · ","").replace("10k · current","10k")).join(" vs ")]);
+  const bars=key=>[data.games[state.game][a][key],data.games[state.game][b][key]];
+  const graph='<div class="axis"><span>Guesser</span><div><span>0%</span><span>50%</span><span>100%</span></div><span>Wins</span></div>'+
+    mapTo(readers,k=>{
+      const o=map[k],precise=o.wins+" / "+o.n+" wins, 95% CI "+pct(o.low)+" to "+pct(o.high);
+      return '<div class="forest" title="'+precise+'"><span>'+data.panels[k].label+'</span>'+
+        '<div class="track" role="img" aria-label="'+precise+'"><i class="range" style="left:'+100*o.low+'%;width:'+100*(o.high-o.low)+'%"></i>'+
+        '<i class="dot" style="left:'+100*o.estimate+'%"></i></div><strong>'+pct(o.estimate)+'</strong></div>';
+    });
+  const duo=(i,rate,scale)=>panel(["Cards per turn","Turns per game","Extra words used","Early passes","Vet endings","Opponent hits per turn","Neutral hits per turn","Multi-card clues"][i],
+    [b,a].map(k=>[k,data.games[state.game][k][i]]),rate,Math.max(scale,...bars(i)),null,"");
+  return '<h2>2a · Win rate for the first strategy</h2><div class="controls">'+select("match","Match",duelOptions,state.match)+
+    (sets.length===2?select("sample","Seed set",[[1,"Fresh repeat"],[0,"First set"]],state.sample):"<small>First set only</small>")+'</div>'+
+    '<p class="meta"><strong>'+data.labels[a]+'</strong> vs '+data.labels[b]+'</p>'+graph+
+    '<p>'+map.same.n+' games per reader. The outside average pools the three embeddings below. Colors swap on every board. Lines show 95% intervals.</p>'+
+    '<section class="m"><div class="head"><h2>2b · How the games ended</h2>'+chooseReader("game",core)+'</div>'+
+    '<p id="reasons" class="meta"><strong>'+result.wins+' wins in '+result.n+' games.</strong> The first team won '+result.completedWins+' by clearing its cards and '+result.opponentVet+' when the other team hit the Vet. It lost '+result.completedLosses+' on cards and '+result.ownVet+' on the Vet.</p></section>'+
+    '<section class="m"><h2>2c · Pace and safety</h2>'+
+    '<p class="meta">'+data.panels[state.game].label+' · '+data.size+' separate boards per reader. Both sides use the same clue strategy.</p>'+
+    '<div class="compare">'+duo(0,false,2)+duo(1,false,20)+duo(7,true,1)+duo(4,true,1)+duo(2,true,1)+duo(3,true,1)+'</div>'+
+    '<p>Only the built-in guesser can pass early. Hitting the Vet ends the game immediately.</p></section>';
+}
+function methods(){
+  const p=data.panels[state.reader],index=state.metric;
+  const opts=["Correct cards per opening","Both targets · any clue","Both targets · extra only","Extra words used","Vet hits per opening"];
+  const rows=data.games[state.reader];
+  if(rows)opts.push("Cards per turn","Turns per game","Extra words per turn","Early passes","Vet endings","Opponent picks per turn","Neutral picks per turn","Multi-card clues");
+  const whole=index>=5;
+  const source=whole?rows:p.values;
+  const col=whole?index-5:index;
+  const vals=Object.keys(data.labels).filter(k=>source[k]?.[col]!=null).map(k=>[k,source[k][col]]);
+  const max=Math.max(([2,1,1,1,.05,2,20,1,1,.1,.1,.1,1])[index],...vals.map(e=>e[1]));
+  const rate=![0,5,6,10,11].includes(index);
+  const hint=["Higher is better.","Higher is better.","Higher is better.","Share of ordinary clues from the extra words.","Lower is safer.","Higher is better.","Vet endings can shorten games.","Share of all clues from the extra words.","Fraction of turns with an early pass.","Lower is safer.","Lower is safer.","Lower is safer.","Share of turns asking for at least two cards."][index];
+  return '<h2>3a · All clue strategies</h2><div class="controls">'+chooseReader("reader",Object.keys(data.panels))+
+    select("metric","Measure",opts.map((t,i)=>[i,t]),index)+'</div><p>'+(whole?data.size:p.n)+' boards · '+vals.length+' measured strategies · '+hint+'</p>'+
+    '<div class="long m">'+mapTo(vals,([k,x])=>bar(k,x,max,rate))+'</div>'+
+    '<details><summary>Strategy definitions</summary><p>Four combines four embedding models. Guided Four also uses the clue scores and an estimate of whether the bot will stop. Both guided variants search 30,000 words. Padova adds recorded Italian word associations.</p><p>The learned filter transfers scores from the first 10k. Ratings score links directly. The meanings variant adds translations and spontaneous associations to the learned filter. The reduction-only version cannot make any existing link stronger.</p><p>The revised scorer balances grades with associations, word familiarity and similarity. Grounded blends grade and meaning evidence. Stricter filter caps uncertain links. The English links variant adds English associations. Agreement rewards corroborating signals. Only the embedding readers evaluated those four.</p></details>';
+}
+function draw(){
+  content.innerHTML=({clues,games,methods})[state.page]();
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.page===state.page));
+}
+document.querySelector("nav").addEventListener("click",e=>{if(e.target.dataset.page){state.page=e.target.dataset.page;draw()}});
+content.addEventListener("change",e=>{
+  const key=e.target.dataset.control;
+  if(!key)return;
+  state[key]=["sample","metric"].includes(key)?Number(e.target.value):e.target.value;
+  if(state.metric>=5 && !data.games[state.reader])state.metric=0;
+  if(state.readset==="repeat" && data.games[state.reader])state.readset="first";
+  draw();content.querySelector('[data-control="'+key+'"]').focus({preventScroll:true});
+});
+document.getElementById("counts").textContent=data.count.toLocaleString("en-US")+" simulated games";
+draw();
+</script>
+</body>
+</html>

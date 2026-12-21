@@ -1,0 +1,508 @@
+{
+  "selection": "3db3020c39567cb97c8dd9c3ead18a57a1ada8e322c1907b076d189379001ede",
+  "plan": "7439dd6b885e00bd8d316e34a3dac9c0b779a5dedc25309b961a559a3bee8e67",
+  "scripts": {
+    "matched.mjs": "900dedcb333aac90efb8ca3f607d67a50a83245e425a7433f35ba8b337bfa25e",
+    "matched.py": "ab17c6d9f06af8872b6d3213aefc506eed40f22b128e5bcaff7f4705e68b133c"
+  },
+  "words": "88638747e78d5a36670ff720fba1990d535c38bf9ea08b3c9b4d50a500d4bcd8",
+  "boards": 224,
+  "assigned": 223,
+  "distinct": 304,
+  "offers": 357,
+  "callsPerReader": 38,
+  "previousPerReader": 240,
+  "prompts": "321fc9c960901cf18692b740f18b462ff1d32ba78d3c4efeceedcf433622db61",
+  "references": "c13e94a72fef331d68bbdab799367894bc44232905324aca75ca22f1c1451697",
+  "sample": "138ad24ba0cffda1ab8a77bd267d22d937d0b8acc41149c1ead194e75b1947f9",
+  "execution": {
+    "astra": {
+      "selector": "gpt-6.3-astra",
+      "calls": 38,
+      "effort": "low",
+      "transport": "codex-cli 0.179.0",
+      "invalid": 0,
+      "seconds": 267.0980458,
+      "medianSeconds": 6.8632051,
+      "tokens": {
+        "input_tokens": 563399,
+        "cached_input_tokens": 253440,
+        "output_tokens": 5671
+      },
+      "digest": "16c28884dc93302183fa90666c687c9f0f4136a2be1dc2ceb61c78086cf24053"
+    },
+    "sol": {
+      "selector": "gpt-6.2-sol",
+      "calls": 38,
+      "effort": "low",
+      "transport": "codex-cli 0.179.0",
+      "invalid": 0,
+      "seconds": 309.1648788,
+      "medianSeconds": 8.0498411,
+      "tokens": {
+        "input_tokens": 637931,
+        "cached_input_tokens": 562176,
+        "output_tokens": 9551
+      },
+      "digest": "3d9831f872fba7fee86604ae2406810e5e94e1827a456ad9e7bfb482c30462f8"
+    }
+  },
+  "meteredUsd": 0,
+  "retries": 0,
+  "fallbacks": 0,
+  "wideOffers": 202,
+  "revisedOffers": 155,
+  "bothOffered": 153,
+  "sameClue": 53,
+  "fallbackOffers": 204,
+  "panels": {
+    "pooled": {
+      "assigned": {
+        "pairs": 223,
+        "wide": 0.367713,
+        "revised": 0.4125561,
+        "fallback": 0.4282511,
+        "revised-wide": {
+          "estimate": 0.044843,
+          "low": -0.0,
+          "high": 0.0919283,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.0605381,
+          "low": 0.0179372,
+          "high": 0.103139,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 153,
+        "wide": 0.5130719,
+        "revised": 0.6013072,
+        "fallback": 0.6013072,
+        "revised-wide": {
+          "estimate": 0.0882353,
+          "low": 0.0261438,
+          "high": 0.1503268,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.0882353,
+          "low": 0.0261438,
+          "high": 0.1503268,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 100,
+        "wide": 0.465,
+        "revised": 0.6,
+        "fallback": 0.6,
+        "revised-wide": {
+          "estimate": 0.135,
+          "low": 0.045,
+          "high": 0.23,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.135,
+          "low": 0.045,
+          "high": 0.23,
+          "confidence": 0.95
+        }
+      }
+    },
+    "astra": {
+      "assigned": {
+        "pairs": 223,
+        "wide": 0.367713,
+        "revised": 0.4125561,
+        "fallback": 0.426009,
+        "revised-wide": {
+          "estimate": 0.044843,
+          "low": -0.0044843,
+          "high": 0.0941704,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.058296,
+          "low": 0.0089686,
+          "high": 0.1076233,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 153,
+        "wide": 0.5163399,
+        "revised": 0.6013072,
+        "fallback": 0.6013072,
+        "revised-wide": {
+          "estimate": 0.0849673,
+          "low": 0.0130719,
+          "high": 0.1568627,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.0849673,
+          "low": 0.0130719,
+          "high": 0.1568627,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 100,
+        "wide": 0.46,
+        "revised": 0.59,
+        "fallback": 0.59,
+        "revised-wide": {
+          "estimate": 0.13,
+          "low": 0.02,
+          "high": 0.24,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.13,
+          "low": 0.02,
+          "high": 0.24,
+          "confidence": 0.95
+        }
+      }
+    },
+    "sol": {
+      "assigned": {
+        "pairs": 223,
+        "wide": 0.367713,
+        "revised": 0.4125561,
+        "fallback": 0.4304933,
+        "revised-wide": {
+          "estimate": 0.044843,
+          "low": -0.0044843,
+          "high": 0.0941704,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.0627803,
+          "low": 0.0179372,
+          "high": 0.1076233,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 153,
+        "wide": 0.5098039,
+        "revised": 0.6013072,
+        "fallback": 0.6013072,
+        "revised-wide": {
+          "estimate": 0.0915033,
+          "low": 0.0261438,
+          "high": 0.1568627,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.0915033,
+          "low": 0.0261438,
+          "high": 0.1568627,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 100,
+        "wide": 0.47,
+        "revised": 0.61,
+        "fallback": 0.61,
+        "revised-wide": {
+          "estimate": 0.14,
+          "low": 0.04,
+          "high": 0.24,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.14,
+          "low": 0.04,
+          "high": 0.24,
+          "confidence": 0.95
+        }
+      }
+    },
+    "outside": {
+      "assigned": {
+        "pairs": 223,
+        "wide": 0.3512706,
+        "revised": 0.32287,
+        "fallback": 0.3721973,
+        "revised-wide": {
+          "estimate": -0.0284006,
+          "low": -0.0657698,
+          "high": 0.0074738,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.0209268,
+          "low": -0.0089686,
+          "high": 0.0523169,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 153,
+        "wide": 0.4400871,
+        "revised": 0.4684096,
+        "fallback": 0.4684096,
+        "revised-wide": {
+          "estimate": 0.0283224,
+          "low": -0.0174292,
+          "high": 0.0718954,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.0283224,
+          "low": -0.0174292,
+          "high": 0.0718954,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 100,
+        "wide": 0.4033333,
+        "revised": 0.4466667,
+        "fallback": 0.4466667,
+        "revised-wide": {
+          "estimate": 0.0433333,
+          "low": -0.0233333,
+          "high": 0.11,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.0433333,
+          "low": -0.0233333,
+          "high": 0.11,
+          "confidence": 0.95
+        }
+      }
+    },
+    "itbert": {
+      "assigned": {
+        "pairs": 223,
+        "wide": 0.2556054,
+        "revised": 0.3004484,
+        "fallback": 0.3318386,
+        "revised-wide": {
+          "estimate": 0.044843,
+          "low": -0.0134529,
+          "high": 0.103139,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.0762332,
+          "low": 0.0267937,
+          "high": 0.1300448,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 153,
+        "wide": 0.3267974,
+        "revised": 0.4379085,
+        "fallback": 0.4379085,
+        "revised-wide": {
+          "estimate": 0.1111111,
+          "low": 0.0326797,
+          "high": 0.1895425,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.1111111,
+          "low": 0.0326797,
+          "high": 0.1895425,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 100,
+        "wide": 0.27,
+        "revised": 0.44,
+        "fallback": 0.44,
+        "revised-wide": {
+          "estimate": 0.17,
+          "low": 0.06,
+          "high": 0.28,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.17,
+          "low": 0.06,
+          "high": 0.28,
+          "confidence": 0.95
+        }
+      }
+    },
+    "use": {
+      "assigned": {
+        "pairs": 223,
+        "wide": 0.3721973,
+        "revised": 0.32287,
+        "fallback": 0.367713,
+        "revised-wide": {
+          "estimate": -0.0493274,
+          "low": -0.103139,
+          "high": 0.0044843,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": -0.0044843,
+          "low": -0.0493274,
+          "high": 0.0403587,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 153,
+        "wide": 0.4771242,
+        "revised": 0.4705882,
+        "fallback": 0.4705882,
+        "revised-wide": {
+          "estimate": -0.0065359,
+          "low": -0.0718954,
+          "high": 0.0588235,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": -0.0065359,
+          "low": -0.0718954,
+          "high": 0.0588235,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 100,
+        "wide": 0.42,
+        "revised": 0.41,
+        "fallback": 0.41,
+        "revised-wide": {
+          "estimate": -0.01,
+          "low": -0.11,
+          "high": 0.09,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": -0.01,
+          "low": -0.11,
+          "high": 0.09,
+          "confidence": 0.95
+        }
+      }
+    },
+    "m3": {
+      "assigned": {
+        "pairs": 223,
+        "wide": 0.426009,
+        "revised": 0.3452915,
+        "fallback": 0.4170404,
+        "revised-wide": {
+          "estimate": -0.0807175,
+          "low": -0.1390135,
+          "high": -0.0179372,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": -0.0089686,
+          "low": -0.058296,
+          "high": 0.0403587,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 153,
+        "wide": 0.5163399,
+        "revised": 0.496732,
+        "fallback": 0.496732,
+        "revised-wide": {
+          "estimate": -0.0196078,
+          "low": -0.0915033,
+          "high": 0.0522876,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": -0.0196078,
+          "low": -0.0915033,
+          "high": 0.0522876,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 100,
+        "wide": 0.52,
+        "revised": 0.49,
+        "fallback": 0.49,
+        "revised-wide": {
+          "estimate": -0.03,
+          "low": -0.14,
+          "high": 0.08,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": -0.03,
+          "low": -0.14,
+          "high": 0.08,
+          "confidence": 0.95
+        }
+      }
+    },
+    "same": {
+      "assigned": {
+        "pairs": 223,
+        "wide": 0.9058296,
+        "revised": 0.6950673,
+        "fallback": 0.9147982,
+        "revised-wide": {
+          "estimate": -0.2107623,
+          "low": -0.2690583,
+          "high": -0.1524664,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.0089686,
+          "low": 0.0,
+          "high": 0.0224215,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 153,
+        "wide": 1.0,
+        "revised": 1.0,
+        "fallback": 1.0,
+        "revised-wide": {
+          "estimate": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 100,
+        "wide": 1.0,
+        "revised": 1.0,
+        "fallback": 1.0,
+        "revised-wide": {
+          "estimate": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "confidence": 0.95
+        },
+        "fallback-wide": {
+          "estimate": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "confidence": 0.95
+        }
+      }
+    }
+  }
+}

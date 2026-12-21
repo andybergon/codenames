@@ -1,6 +1,6 @@
 # Reproduce the Italian clue quality study
 
-[Study design](../../../docs/evaluations/language-study/italian-quality/protocol.json) · [Selection and controls](../../../docs/evaluations/language-study/italian-quality/method.json) · [Original comparison](../italian-plus/README.md)
+[Results](../../../docs/evaluations/language-study/italian-quality/README.md) · [Study design](../../../docs/evaluations/language-study/italian-quality/protocol.json) · [Selection and controls](../../../docs/evaluations/language-study/italian-quality/method.json) · [Original comparison](../italian-plus/README.md)
 
 ## 1. What changes
 
@@ -19,6 +19,9 @@ Use the repository root, Node with synchronous module hooks, Python 3.12 and the
 ```sh
 q=scripts/language-study/italian-quality
 export PYTHONPATH="$q:scripts/language-study/italian-plus:scripts/language-study"
+if [ -d .cache/treats-language/italian-plus/extra ]; then
+  export PYTHONPATH="$PYTHONPATH:.cache/treats-language/italian-plus/extra"
+fi
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1
 ```
@@ -142,3 +145,22 @@ python3 "$q/matched.py"
 ```
 
 Only `matched.py --collect` sends new batches. It checks all three earlier stages against the original 300-request allowance per reader. No request goes to a model for the fallback comparison. The script reuses the saved answer to the previous clue if the revised policy found none.
+
+## 8. Check the report
+
+[Results and decision](../../../docs/evaluations/language-study/italian-quality/README.md) · [Interactive comparison](../../../docs/evaluations/language-study/italian-quality/comparison.html)
+
+Run the timing command after the simulations finish. It isolates each strategy in a separate Node process. For the three ordinary strategies it also requires the chosen clue, number and target IDs to match the application path on every timing board. The other timing results describe the simulator only.
+
+```sh
+node "$q/table-timing.mjs"
+python3 "$q/chart.py"
+python3 "$q/verify-public.py"
+node "$q/check-chart.mjs"
+python3 "$q/examples.py"
+python3 "$q/records.py"
+```
+
+- [Aggregate checks](verify-public.py) use the standard library and the repository alone. [Chart checks](check-chart.mjs) require the project's Playwright Chromium installation. They run offline at four widths and verify the selectable samples, readers, matchups and strategy lists.
+- The [example generator](examples.py) reads cached responses and writes `.cache/treats-language/italian-quality/italian-clue-examples.md`. It includes changes in both directions, ties and missing clues. The totals must agree with the aggregate results. Keep this file local.
+- [Comparison records](records.py) require the `llm-benchmark` skill and update its repository ledger. All four records share a single request budget. Each record shows the study total. Do not add those totals together.

@@ -36,7 +36,7 @@ The public theme maps Cat team to the stable `blue` side and Dog team to `red`. 
 ## Docs
 
 - [Italian strategy results](docs/evaluations/language-study/italian-plus/README.md) compare Four, 30,000 clues and Italian word associations with the current bot, outside embeddings and two blinded models. The [reproduction guide](scripts/language-study/italian-plus/README.md) covers the offline experiments.
-- [Italian clue quality](scripts/language-study/italian-quality/README.md) tests meaning checks for the extra 20,000 words while keeping the guesser and existing 10,000 clues fixed.
+- [Italian clue quality](docs/evaluations/language-study/italian-quality/README.md) tests meaning checks for the extra 20,000 words while keeping the guesser and existing 10,000 clues fixed.
 
 - [Clue engine](docs/clue-engine.md) explains the embedding pipeline, legality filter, scoring contract, model assets, and evaluation commands.
 - [Association strategies](docs/evaluations/association-study/strategy-followup.md) compares concept links, mobile lookup, BGE planning and clue generation for unfamiliar partners. The [interactive charts](docs/evaluations/association-study/strategy-results.html) cover the vocabulary tiers. The [first public-board study](docs/evaluations/association-study/strategies.md) explains the corrected metric and earlier experiments.

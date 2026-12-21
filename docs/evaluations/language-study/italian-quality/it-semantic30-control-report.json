@@ -1,0 +1,1256 @@
+{
+  "artifacts": [
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/protocol.json",
+      "sha256": "7f9fc2ddee67b2de2b4b516c10841f67ffed751f6fd5733a705895b094fb6a89"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/method.json",
+      "sha256": "0d8c91bd7f7287fe5ea5ae00102f1daa0b1c5652f64799ac125eff629a57386b"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/development.json",
+      "sha256": "8fa751fa5b13cfda02c9e0a39923324905ed5c40a631b6854335bd68e9cafee8"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/freeze.json",
+      "sha256": "3db3020c39567cb97c8dd9c3ead18a57a1ada8e322c1907b076d189379001ede"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/blind.json",
+      "sha256": "cd8b10975a3daeeea9a8bd47b1f2c18f2eef743792a50e9f7bf97e1c27afc4de"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/openings.json",
+      "sha256": "d76bb036d655436640d441a2d80c7332f3d2c375f9f4b98b8d24f6eb71e50294"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/games.json",
+      "sha256": "866a75f649c4027884fe2bdbbdba680841569d4adb178660f163f58b4024bc0c"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/duels.json",
+      "sha256": "c7e17817bd468e881523ddfa98123d493e73437b15db36f74bda1b7d7a8c2033"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/replication.json",
+      "sha256": "340b5e034ea8e54886c3fd6478bed8add41fb9c8bda499e00f00d92f715cd370"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/timing.json",
+      "sha256": "5b5f1b51099a8d021daf5fa9ca5fd4c0057681311949b98f438f532142eb0f62"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/table-timing.json",
+      "sha256": "b5ae510425290afd2aa2cda7b5414c5a6183bbbfc354e1706bbeb26ddf1e19d5"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/repeat-plan.json",
+      "sha256": "5540429892708c0e8835c362f6a887c9419114531a892dfe1b50b0c1d4ae0a0a"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/repeat.json",
+      "sha256": "bab5aa4e788f27de5bf641289428be5fe305ae5e37f951a3000596013bfe1ee4"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/matched-plan.json",
+      "sha256": "7439dd6b885e00bd8d316e34a3dac9c0b779a5dedc25309b961a559a3bee8e67"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/matched.json",
+      "sha256": "a3270216de493dd4ebcb836011de0abf2749c0893311f74c0aa7347f3d7600ca"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/lexical-validation.json",
+      "sha256": "91e69d3d4092e533d816f682f743e6e2c0dbdb7dc0bda255b3fcbfad267049b5"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/audit.json",
+      "sha256": "7f8c3437e23c24fd8fdef2356523dc91dc54baf1765274fa93a7ca06e8d131e2"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/checks.json",
+      "sha256": "24dd722a3a5086b8620d8a769ae67769215f639dcbe5d9d4da9688fd2eae9627"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/exposure.json",
+      "sha256": "d757cbdd6d2fc7bbac2df5574083985d959f1adfecfa8914930193a888d4487e"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/fixed-pairs.json",
+      "sha256": "5a111f721c6c9fc6385baa74937b45b990ad7b311f573cacbbc910243c6a4447"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/gloss-plan.json",
+      "sha256": "733e0f6f183e7dd0335634437b45a862e4be8517b6af7dd1c1c6aada4a2342ae"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/sensitivity-plan.json",
+      "sha256": "7d3e03ae2a6962030a1f870df38ea0b28fe780ac9f932573fcb33b6a667968e3"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/supplement.json",
+      "sha256": "74af15caa6f1608ef0f67fbd222dd72126cb2e7036b3fdecc8ef5a6aaf7db128"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/fallback-plan.json",
+      "sha256": "5bf134c0e2f650cf3a514a16c3831e17b5da6e756f654fb131834e786c78f1f9"
+    },
+    {
+      "kind": "aggregate or protocol",
+      "path": "docs/evaluations/language-study/italian-quality/fallback.json",
+      "sha256": "0cc07821691d15aef111c5992a35f9a1b6ffd37f9a15f09c5f50349a81f4ecb4"
+    }
+  ],
+  "baselineReuse": null,
+  "budget": {
+    "actualCostUsd": 0.0,
+    "approvedEstimateUsd": null,
+    "approvedMaxSpendUsd": null,
+    "approvedScopeSha256": null,
+    "estimateCorrection": null,
+    "estimateReconfirmationRequired": false,
+    "estimatedCostUsd": 0.0,
+    "maxSpendUsd": null,
+    "paidAuthorizationPricingEligible": false,
+    "paidCallsMade": false,
+    "paidCallsPlanned": false,
+    "pricingSnapshots": [],
+    "reconfirmationThresholdMultiplier": 2.0,
+    "requiredSpendCeilingUsd": null,
+    "spendCapOverrun": null
+  },
+  "comparison": {
+    "allowedDifferences": [
+      "model"
+    ],
+    "baselineLabel": "Current 10k",
+    "candidateLabel": "Revised 30k",
+    "factor": "Play decision engine",
+    "observedDifferences": [
+      "model.id"
+    ]
+  },
+  "configuration": {
+    "baseline": {
+      "model": {
+        "id": "Current 10k"
+      }
+    },
+    "candidate": {
+      "model": {
+        "id": "Revised 30k"
+      }
+    },
+    "test": {
+      "context": {
+        "appBase": "48aa52507f3ce644e4c9a5a760588213bbf61603",
+        "automaticFallback": false,
+        "batches": {
+          "astra": 278,
+          "sol": 278,
+          "terra": 472
+        },
+        "blind": {
+          "batch": 8,
+          "design": "128 paired boards for 10k, old and new 30k. Include natural choices, fixed pairs and forced extra-word pairs before selecting any exploratory comparisons. Add matched guided Four and original combinations as quota permits. Lock the panel before reviewing responses.",
+          "effort": "low",
+          "fallback": null,
+          "maxCallsPerSelector": 300,
+          "maxMeteredUsd": 0,
+          "minimumReservePercent": 35,
+          "prompt": "Same isolated public Italian projection as the previous study, shuffled cards, no repeated board in a batch, deduplicate identical public cases. The scorer alone sees the answer key.",
+          "retries": 0,
+          "selectors": [
+            "gpt-6.3-astra",
+            "gpt-6.2-sol"
+          ]
+        },
+        "boardPool": "Italian extended, 800 cards",
+        "configuration": {
+          "control": {
+            "bank": "original",
+            "policy": {
+              "depth": 10000
+            }
+          },
+          "revised": {
+            "bank": "pace",
+            "policy": {
+              "depth": 30000
+            }
+          }
+        },
+        "controlSide": "Same guesser and board, colors swapped",
+        "family": "Italian extra-word quality",
+        "hardware": "Apple M5 Pro",
+        "language": "Italian",
+        "newPlayers": 0,
+        "phase": "Opening and complete game",
+        "primary": [
+          "Secondary comparison on the same board samples."
+        ],
+        "readers": [
+          "itbert",
+          "use",
+          "m3",
+          "same"
+        ],
+        "retryCount": 0,
+        "runtime": "v26.15.1",
+        "sampling": {
+          "blind": [
+            54001,
+            54128
+          ],
+          "developmentBlind": [
+            50401,
+            50440
+          ],
+          "developmentGames": [
+            50301,
+            50348
+          ],
+          "developmentOpenings": [
+            50101,
+            50260
+          ],
+          "duels": [
+            53001,
+            53256
+          ],
+          "extraBlind": [
+            58001,
+            58240
+          ],
+          "fallback": [
+            56001,
+            57024
+          ],
+          "games": [
+            52001,
+            52256
+          ],
+          "matched": [
+            59001,
+            59224
+          ],
+          "openings": [
+            51001,
+            51512
+          ],
+          "replication": [
+            55001,
+            55256
+          ],
+          "times": [
+            50501,
+            50532
+          ]
+        },
+        "selection": "3db3020c39567cb97c8dd9c3ead18a57a1ada8e322c1907b076d189379001ede",
+        "sharedWorkload": "All records report the project total including development and shared evaluations. Count it only once.",
+        "sources": {
+          "fallback": null,
+          "goals": "Produce isolated everyday English glosses and spontaneous Italian associates. Separately rate likely links with shuffled columns and unconnected controls. Screen each on hand-authored contrasts first. Do not retry malformed calls. Keep gaps explicit and keep a conservative score for unverified links.",
+          "input": "Single public Italian words or shuffled candidate links to public vocabulary. No board, key, player, held-out example, guess or context from the trial enters the evidence bank.",
+          "maxCalls": 552,
+          "maxMeteredUsd": 0,
+          "maximumUsedPercentBeforeCall": 59,
+          "openai": "gpt-6.1-terra",
+          "retries": 0,
+          "timeoutSeconds": 220,
+          "transport": "codex-cli 0.179.0, isolated subscription calls, low effort, no tools"
+        },
+        "subscriptionRequests": 1028,
+        "tokenLimits": null,
+        "transport": "Node game engine. Subscription CLI for lexical evidence and two blinded readers."
+      },
+      "domain": "Treats",
+      "fixtures": {
+        "audit.json": "7f8c3437e23c24fd8fdef2356523dc91dc54baf1765274fa93a7ca06e8d131e2",
+        "blind.json": "cd8b10975a3daeeea9a8bd47b1f2c18f2eef743792a50e9f7bf97e1c27afc4de",
+        "checks.json": "24dd722a3a5086b8620d8a769ae67769215f639dcbe5d9d4da9688fd2eae9627",
+        "development.json": "8fa751fa5b13cfda02c9e0a39923324905ed5c40a631b6854335bd68e9cafee8",
+        "duels.json": "c7e17817bd468e881523ddfa98123d493e73437b15db36f74bda1b7d7a8c2033",
+        "exposure.json": "d757cbdd6d2fc7bbac2df5574083985d959f1adfecfa8914930193a888d4487e",
+        "fallback-plan.json": "5bf134c0e2f650cf3a514a16c3831e17b5da6e756f654fb131834e786c78f1f9",
+        "fallback.json": "0cc07821691d15aef111c5992a35f9a1b6ffd37f9a15f09c5f50349a81f4ecb4",
+        "fixed-pairs.json": "5a111f721c6c9fc6385baa74937b45b990ad7b311f573cacbbc910243c6a4447",
+        "freeze.json": "3db3020c39567cb97c8dd9c3ead18a57a1ada8e322c1907b076d189379001ede",
+        "games.json": "866a75f649c4027884fe2bdbbdba680841569d4adb178660f163f58b4024bc0c",
+        "gloss-plan.json": "733e0f6f183e7dd0335634437b45a862e4be8517b6af7dd1c1c6aada4a2342ae",
+        "lexical-validation.json": "91e69d3d4092e533d816f682f743e6e2c0dbdb7dc0bda255b3fcbfad267049b5",
+        "matched-plan.json": "7439dd6b885e00bd8d316e34a3dac9c0b779a5dedc25309b961a559a3bee8e67",
+        "matched.json": "a3270216de493dd4ebcb836011de0abf2749c0893311f74c0aa7347f3d7600ca",
+        "method.json": "0d8c91bd7f7287fe5ea5ae00102f1daa0b1c5652f64799ac125eff629a57386b",
+        "openings.json": "d76bb036d655436640d441a2d80c7332f3d2c375f9f4b98b8d24f6eb71e50294",
+        "protocol.json": "7f9fc2ddee67b2de2b4b516c10841f67ffed751f6fd5733a705895b094fb6a89",
+        "repeat-plan.json": "5540429892708c0e8835c362f6a887c9419114531a892dfe1b50b0c1d4ae0a0a",
+        "repeat.json": "bab5aa4e788f27de5bf641289428be5fe305ae5e37f951a3000596013bfe1ee4",
+        "replication.json": "340b5e034ea8e54886c3fd6478bed8add41fb9c8bda499e00f00d92f715cd370",
+        "sensitivity-plan.json": "7d3e03ae2a6962030a1f870df38ea0b28fe780ac9f932573fcb33b6a667968e3",
+        "supplement.json": "74af15caa6f1608ef0f67fbd222dd72126cb2e7036b3fdecc8ef5a6aaf7db128",
+        "table-timing.json": "b5ae510425290afd2aa2cda7b5414c5a6183bbbfc354e1706bbeb26ddf1e19d5",
+        "timing.json": "5b5f1b51099a8d021daf5fa9ca5fd4c0057681311949b98f438f532142eb0f62"
+      },
+      "outcomeContract": "Add 20,000 words with revised scores to the current 10k vocabulary. This contrast includes both size and scoring. Keep identical cards, legality and guessers. Compare 128 blind openings, 512 embedding openings, 256 full games per reader and two sets of 256 color-swapped boards per reader. Repeat ordinary openings on 240 unseen boards.",
+      "requiredContextDimensions": [
+        "language",
+        "phase",
+        "boardPool",
+        "family",
+        "selection",
+        "configuration",
+        "primary",
+        "sampling",
+        "readers",
+        "controlSide",
+        "newPlayers",
+        "transport",
+        "blind",
+        "sources",
+        "batches",
+        "subscriptionRequests",
+        "sharedWorkload",
+        "hardware",
+        "runtime",
+        "tokenLimits",
+        "retryCount",
+        "automaticFallback",
+        "appBase"
+      ],
+      "scoring": {
+        "agreement": "Invalid model decisions score zero",
+        "combineSources": false,
+        "method": "10,000 paired resamples by board, or by clue for repeated typed tests"
+      }
+    }
+  },
+  "fingerprints": {
+    "baselineConfigurationSha256": "e9e0a24d128588dfd3750bda2bf1c6be4e6d8bb35185b01a9772cd680f011bff",
+    "budgetApprovalScopeSha256": "715ca9b9156424ced433896043c2811e033b840e8de88fa98a6d89ef79685c87",
+    "candidateConfigurationSha256": "50d9a8152ffce719e7c3e4638b0fa93c37921453837d7c2206a8988432c16d61",
+    "comparisonControlSha256": "8534d3c6daa3e4ea2d85c9fc982c4890e207d594bde120d761413e04d941db27",
+    "testConfigurationSha256": "b82a100655d7dccab26e4f91a7347a42303840f2570f6346e3cb7dfbb4f26335"
+  },
+  "levelPlans": [
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "The harness is valid and the candidate could matter",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 1,
+      "providerCallCount": 0,
+      "runPlan": "Static contract, fixture, fingerprint, and estimate validation",
+      "stageTotalUsd": 0,
+      "stopCondition": "Invalid contract, implausible mechanism, or excessive estimate",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation and included subscription usage"
+        }
+      ]
+    },
+    {
+      "actionability": "complete",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": 0,
+      "escalationCondition": "A useful positive signal could change a decision",
+      "estimateKind": "exact",
+      "largeRelativeToScreen": false,
+      "level": 2,
+      "providerCallCount": 1028,
+      "runPlan": "Add 20,000 words with revised scores to the current 10k vocabulary. This contrast includes both size and scoring. Keep identical cards, legality and guessers. Compare 128 blind openings, 512 embedding openings, 256 full games per reader and two sets of 256 color-swapped boards per reader. Repeat ordinary openings on 240 unseen boards.",
+      "stageTotalUsd": 0,
+      "stopCondition": "Neutral primary signal, reliability regression, or incomplete pairs",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": 0,
+          "label": "Local computation and included subscription usage"
+        }
+      ]
+    },
+    {
+      "actionability": "actionable",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": null,
+      "escalationCondition": "Evidence supports a high-consequence promotion check",
+      "estimateKind": "unavailable",
+      "largeRelativeToScreen": false,
+      "level": 3,
+      "providerCallCount": null,
+      "runPlan": "A new sample with different partners, stability and latency checks. No paid stage planned.",
+      "stageTotalUsd": null,
+      "stopCondition": "A required interval or gate fails, or instability persists",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": null,
+          "label": "Incremental deep evidence"
+        }
+      ]
+    },
+    {
+      "actionability": "planning-only",
+      "cheaperDesign": null,
+      "cumulativeWorstCaseUsd": null,
+      "escalationCondition": "No automatic escalation",
+      "estimateKind": "unavailable",
+      "largeRelativeToScreen": false,
+      "level": 4,
+      "providerCallCount": null,
+      "runPlan": "A blinded comparison with new human players before a human quality claim.",
+      "stageTotalUsd": null,
+      "stopCondition": "The promotion decision is resolved or any hard gate fails",
+      "workloadCosts": [
+        {
+          "estimatedCostUsd": null,
+          "label": "Incremental promotion evidence"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "baseline": 1.5039062,
+      "benefitDirection": "higher",
+      "candidate": 1.578125,
+      "definition": "The bot chooses the clue and number. Stop on the first error. Count every assigned board.",
+      "delta": 0.074219,
+      "family": "task_quality",
+      "interval95": [
+        0.0,
+        0.1484375
+      ],
+      "label": "Astra and Sol correct cards per opening",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 128,
+      "status": "measured",
+      "unit": "cards/opening"
+    },
+    {
+      "baseline": 0.4335938,
+      "benefitDirection": "higher",
+      "candidate": 0.4492188,
+      "definition": "Require a clue for two cards from the entire available vocabulary. Both intended cards must be selected.",
+      "delta": 0.015625,
+      "family": "task_quality",
+      "interval95": [
+        -0.0390625,
+        0.0742188
+      ],
+      "label": "Astra and Sol on unrestricted pairs",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 128,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "neutral",
+      "candidate": 0.2734375,
+      "definition": "Share of ordinary opening clues drawn from the extra 20,000 words. This measures exposure.",
+      "delta": 0.273438,
+      "family": "task_quality",
+      "interval95": [
+        0.1953125,
+        0.3515625
+      ],
+      "label": "Astra and Sol use of extra words",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 128,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 1.4902344,
+      "benefitDirection": "higher",
+      "candidate": 1.5130208,
+      "definition": "The bot chooses the clue and number. Stop on the first error. Count every assigned board.",
+      "delta": 0.022786,
+      "family": "task_quality",
+      "interval95": [
+        -0.0052083,
+        0.0501302
+      ],
+      "label": "Three outside embeddings correct cards per opening",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 512,
+      "status": "measured",
+      "unit": "cards/opening"
+    },
+    {
+      "baseline": 0.4420573,
+      "benefitDirection": "higher",
+      "candidate": 0.4427083,
+      "definition": "Require a clue for two cards from the entire available vocabulary. Both intended cards must be selected.",
+      "delta": 0.000651,
+      "family": "task_quality",
+      "interval95": [
+        -0.0208333,
+        0.0227865
+      ],
+      "label": "Three outside embeddings on unrestricted pairs",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 512,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "neutral",
+      "candidate": 0.3222656,
+      "definition": "Share of ordinary opening clues drawn from the extra 20,000 words. This measures exposure.",
+      "delta": 0.322266,
+      "family": "task_quality",
+      "interval95": [
+        0.2832031,
+        0.3632812
+      ],
+      "label": "Three outside embeddings use of extra words",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 512,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 1.431127,
+      "benefitDirection": "higher",
+      "candidate": 1.4780362,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.046909,
+      "family": "gameplay",
+      "interval95": [
+        0.0329035,
+        0.0609751
+      ],
+      "label": "Built-in friendly cards",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "cards/turn"
+    },
+    {
+      "baseline": 10.9179688,
+      "benefitDirection": "neutral",
+      "candidate": 10.5820312,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": -0.335938,
+      "family": "gameplay",
+      "interval95": [
+        -0.4492188,
+        -0.2226562
+      ],
+      "label": "Built-in game length",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "turns/game"
+    },
+    {
+      "baseline": 0.4307692,
+      "benefitDirection": "neutral",
+      "candidate": 0.4743448,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.043576,
+      "family": "gameplay",
+      "interval95": [
+        0.0308457,
+        0.0564169
+      ],
+      "label": "Built-in multi-card clues",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of turns"
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "lower",
+      "candidate": 0.0003691,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.000369,
+      "family": "gameplay",
+      "interval95": [
+        0.0,
+        0.0011186
+      ],
+      "label": "Built-in opponent picks",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "cards/turn"
+    },
+    {
+      "baseline": 0.0010733,
+      "benefitDirection": "lower",
+      "candidate": 0.0007383,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": -0.000335,
+      "family": "gameplay",
+      "interval95": [
+        -0.0010751,
+        5.02e-05
+      ],
+      "label": "Built-in neutral picks",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "cards/turn"
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "lower",
+      "candidate": 0.0,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.0,
+      "family": "gameplay",
+      "interval95": [
+        0.0,
+        0.0
+      ],
+      "label": "Built-in Vet endings",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of games"
+    },
+    {
+      "baseline": 0.0225403,
+      "benefitDirection": "neutral",
+      "candidate": 0.0239941,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.001454,
+      "family": "gameplay",
+      "interval95": [
+        -0.0036812,
+        0.0067488
+      ],
+      "label": "Built-in early passes",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of turns"
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "neutral",
+      "candidate": 0.3953488,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.395349,
+      "family": "gameplay",
+      "interval95": [
+        0.37686,
+        0.4136404
+      ],
+      "label": "Built-in use of extra words",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of turns"
+    },
+    {
+      "baseline": 0.44140619999999997,
+      "benefitDirection": "higher",
+      "candidate": 0.5585938,
+      "definition": "Both colors on each seed. The candidate won 286 of 512 games. The difference in opposing win shares is twice the candidate share minus one.",
+      "delta": 0.117188,
+      "family": "gameplay",
+      "interval95": [
+        0.070312,
+        0.164062
+      ],
+      "label": "Built-in win share on the first set",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 0.43164060000000004,
+      "benefitDirection": "higher",
+      "candidate": 0.5683594,
+      "definition": "Both colors on each seed. The candidate won 291 of 512 games. The difference in opposing win shares is twice the candidate share minus one.",
+      "delta": 0.136719,
+      "family": "gameplay",
+      "interval95": [
+        0.082031,
+        0.191406
+      ],
+      "label": "Built-in win share on the fresh repeat",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 1.0241287,
+      "benefitDirection": "higher",
+      "candidate": 1.0767679,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.052639,
+      "family": "gameplay",
+      "interval95": [
+        0.0388256,
+        0.0663507
+      ],
+      "label": "Outside friendly cards",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "cards/turn"
+    },
+    {
+      "baseline": 11.1705729,
+      "benefitDirection": "neutral",
+      "candidate": 10.9739583,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": -0.196615,
+      "family": "gameplay",
+      "interval95": [
+        -0.4348958,
+        0.0377604
+      ],
+      "label": "Outside game length",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "turns/game"
+    },
+    {
+      "baseline": 0.4470218,
+      "benefitDirection": "neutral",
+      "candidate": 0.4979829,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.050961,
+      "family": "gameplay",
+      "interval95": [
+        0.0386148,
+        0.0633944
+      ],
+      "label": "Outside multi-card clues",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of turns"
+    },
+    {
+      "baseline": 0.1416249,
+      "benefitDirection": "lower",
+      "candidate": 0.141196,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": -0.000429,
+      "family": "gameplay",
+      "interval95": [
+        -0.0078782,
+        0.0070837
+      ],
+      "label": "Outside opponent picks",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "cards/turn"
+    },
+    {
+      "baseline": 0.1851032,
+      "benefitDirection": "lower",
+      "candidate": 0.187233,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.00213,
+      "family": "gameplay",
+      "interval95": [
+        -0.0054322,
+        0.009615
+      ],
+      "label": "Outside neutral picks",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "cards/turn"
+    },
+    {
+      "baseline": 0.2682292,
+      "benefitDirection": "lower",
+      "candidate": 0.234375,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": -0.033854,
+      "family": "gameplay",
+      "interval95": [
+        -0.0651042,
+        -0.0039062
+      ],
+      "label": "Outside Vet endings",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of games"
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "neutral",
+      "candidate": 0.0,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.0,
+      "family": "gameplay",
+      "interval95": [
+        0.0,
+        0.0
+      ],
+      "label": "Outside early passes",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of turns"
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "neutral",
+      "candidate": 0.3977219,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.397722,
+      "family": "gameplay",
+      "interval95": [
+        0.3816894,
+        0.4132697
+      ],
+      "label": "Outside use of extra words",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of turns"
+    },
+    {
+      "baseline": 0.48828119999999997,
+      "benefitDirection": "higher",
+      "candidate": 0.5117188,
+      "definition": "Both colors on each seed. The candidate won 786 of 1536 games. The difference in opposing win shares is twice the candidate share minus one.",
+      "delta": 0.023438,
+      "family": "gameplay",
+      "interval95": [
+        -0.011719,
+        0.057292
+      ],
+      "label": "Outside win share on the first set",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 0.48502599999999996,
+      "benefitDirection": "higher",
+      "candidate": 0.514974,
+      "definition": "Both colors on each seed. The candidate won 791 of 1536 games. The difference in opposing win shares is twice the candidate share minus one.",
+      "delta": 0.029948,
+      "family": "gameplay",
+      "interval95": [
+        -0.011719,
+        0.071615
+      ],
+      "label": "Outside win share on the fresh repeat",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 1.0508242,
+      "benefitDirection": "higher",
+      "candidate": 1.1160494,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.065225,
+      "family": "gameplay",
+      "interval95": [
+        0.0443125,
+        0.0855919
+      ],
+      "label": "BGE-M3 friendly cards",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "cards/turn"
+    },
+    {
+      "baseline": 11.375,
+      "benefitDirection": "neutral",
+      "candidate": 11.0742188,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": -0.300781,
+      "family": "gameplay",
+      "interval95": [
+        -0.6679688,
+        0.0859375
+      ],
+      "label": "BGE-M3 game length",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "turns/game"
+    },
+    {
+      "baseline": 0.4481456,
+      "benefitDirection": "neutral",
+      "candidate": 0.4970018,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.048856,
+      "family": "gameplay",
+      "interval95": [
+        0.0289711,
+        0.0686656
+      ],
+      "label": "BGE-M3 multi-card clues",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of turns"
+    },
+    {
+      "baseline": 0.1304945,
+      "benefitDirection": "lower",
+      "candidate": 0.1280423,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": -0.002452,
+      "family": "gameplay",
+      "interval95": [
+        -0.0139019,
+        0.0089416
+      ],
+      "label": "BGE-M3 opponent picks",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "cards/turn"
+    },
+    {
+      "baseline": 0.1730769,
+      "benefitDirection": "lower",
+      "candidate": 0.1689594,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": -0.004117,
+      "family": "gameplay",
+      "interval95": [
+        -0.0163624,
+        0.0080249
+      ],
+      "label": "BGE-M3 neutral picks",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "cards/turn"
+    },
+    {
+      "baseline": 0.1953125,
+      "benefitDirection": "lower",
+      "candidate": 0.1523438,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": -0.042969,
+      "family": "gameplay",
+      "interval95": [
+        -0.09375,
+        0.0078125
+      ],
+      "label": "BGE-M3 Vet endings",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of games"
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "neutral",
+      "candidate": 0.0,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.0,
+      "family": "gameplay",
+      "interval95": [
+        0.0,
+        0.0
+      ],
+      "label": "BGE-M3 early passes",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of turns"
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "neutral",
+      "candidate": 0.3964727,
+      "definition": "Both teams use the specified strategy. Only the built-in guesser may pass early. BGE-M3 also contributes to the outside group.",
+      "delta": 0.396473,
+      "family": "gameplay",
+      "interval95": [
+        0.3767652,
+        0.4157733
+      ],
+      "label": "BGE-M3 use of extra words",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction of turns"
+    },
+    {
+      "baseline": 0.5097655999999999,
+      "benefitDirection": "higher",
+      "candidate": 0.4902344,
+      "definition": "Both colors on each seed. The candidate won 251 of 512 games. The difference in opposing win shares is twice the candidate share minus one.",
+      "delta": -0.019531,
+      "family": "gameplay",
+      "interval95": [
+        -0.089844,
+        0.046875
+      ],
+      "label": "BGE-M3 win share on the first set",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 0.46679689999999996,
+      "benefitDirection": "higher",
+      "candidate": 0.5332031,
+      "definition": "Both colors on each seed. The candidate won 273 of 512 games. The difference in opposing win shares is twice the candidate share minus one.",
+      "delta": 0.066406,
+      "family": "gameplay",
+      "interval95": [
+        0.0,
+        0.132812
+      ],
+      "label": "BGE-M3 win share on the fresh repeat",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 256,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 1.5791667,
+      "benefitDirection": "higher",
+      "candidate": 1.5666667,
+      "definition": "Astra and Sol on 240 separate boards. The repeat tests revised versus the current 10k and retains the old 30k as a check.",
+      "delta": -0.0125,
+      "family": "task_quality",
+      "interval95": [
+        -0.08125,
+        0.0541667
+      ],
+      "label": "Fresh blind openings",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 240,
+      "status": "measured",
+      "unit": "cards/opening"
+    },
+    {
+      "baseline": 0.0,
+      "benefitDirection": "lower",
+      "candidate": 0.0,
+      "definition": "Fraction of invalid answers from the two readers on ordinary openings. All assigned cases stay in the denominator.",
+      "delta": 0.0,
+      "family": "reliability",
+      "label": "Invalid public readings",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 128,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 1.0,
+      "benefitDirection": "higher",
+      "candidate": 1.0,
+      "definition": "Fraction of boards with any two-card clue using the entire available vocabulary.",
+      "delta": 0.0,
+      "family": "reliability",
+      "label": "Availability of a clue for two cards",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 512,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 68.86268749999999,
+      "benefitDirection": "lower",
+      "candidate": 223.02593799999886,
+      "definition": "Preloaded index and board vectors. Two passes in reversed order with rotating policies, four warm-ups per arm. Uncached dot products. Median and nearest-rank p95. Excludes parsing, network and model loading. Desktop Node only.",
+      "delta": 154.16325,
+      "family": "latency",
+      "label": "Median warm search with board dot products",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 32,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": 74.85741700000108,
+      "benefitDirection": "lower",
+      "candidate": 234.93179099999907,
+      "definition": "Preloaded index and board vectors. Two passes in reversed order with rotating policies, four warm-ups per arm. Uncached dot products. Median and nearest-rank p95. Excludes parsing, network and model loading. Desktop Node only.",
+      "delta": 160.074374,
+      "family": "latency",
+      "label": "95th percentile warm search with board dot products",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 32,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": 1,
+      "benefitDirection": "higher",
+      "candidate": 1,
+      "definition": "The same starting board appears in two opposite timing passes. Compare clue, number and target IDs.",
+      "delta": 0,
+      "family": "generation_stability",
+      "label": "Repeated search agreement with board dot products",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 32,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 7.2734789999999805,
+      "benefitDirection": "lower",
+      "candidate": 18.861875000000026,
+      "definition": "Warm simulation with precomputed score tables. A separate Node process per strategy, four warm-ups and two passes in opposite order. Excludes product dot products, network and model or table loading. Desktop Node only.",
+      "delta": 11.588396,
+      "family": "latency",
+      "label": "Median warm search with precomputed tables",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 32,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": 8.457125000000019,
+      "benefitDirection": "lower",
+      "candidate": 23.241167000000132,
+      "definition": "Warm simulation with precomputed score tables. A separate Node process per strategy, four warm-ups and two passes in opposite order. Excludes product dot products, network and model or table loading. Desktop Node only.",
+      "delta": 14.784042,
+      "family": "latency",
+      "label": "95th percentile warm search with precomputed tables",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 32,
+      "status": "measured",
+      "unit": "ms"
+    },
+    {
+      "baseline": 1,
+      "benefitDirection": "higher",
+      "candidate": 1,
+      "definition": "The same starting board appears in two opposite timing passes. Compare clue, number and target IDs.",
+      "delta": 0,
+      "family": "generation_stability",
+      "label": "Repeated search agreement with precomputed tables",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "sampleSize": 32,
+      "status": "measured",
+      "unit": "fraction"
+    },
+    {
+      "baseline": 0,
+      "benefitDirection": "lower",
+      "candidate": 0,
+      "definition": "No metered calls. Previous embedding costs are excluded. Subscription calls consume allowance.",
+      "delta": 0,
+      "family": "cost",
+      "label": "New metered API spend",
+      "measuredAtLevel": 2,
+      "requiredFromLevel": 2,
+      "status": "measured",
+      "unit": "USD"
+    },
+    {
+      "baseline": null,
+      "benefitDirection": "higher",
+      "candidate": null,
+      "definition": "No new players evaluated generated clues or played the compared versions.",
+      "delta": null,
+      "family": "human_alignment",
+      "label": "New player trials",
+      "measuredAtLevel": null,
+      "requiredFromLevel": 4,
+      "status": "unavailable",
+      "unit": null
+    }
+  ],
+  "recommendations": [],
+  "run": {
+    "evidenceLevel": 2,
+    "id": "2026-12-21-treats-it-semantic30-control",
+    "measuredAt": "2026-12-21",
+    "recommendation": "Keep experimental. Use the paired outcomes for the intended partner. No new human trials or mobile timings support a default change.",
+    "status": "complete",
+    "summary": "Correct cards per ordinary opening changed by +0.074 with Astra and Sol. The candidate won 56.8% with the built-in guesser and 51.5% with the outside group on fresh boards. On 240 more blind boards, the opening difference was -0.013.",
+    "title": "Revised 30k versus Current 10k"
+  },
+  "schemaVersion": 1
+}

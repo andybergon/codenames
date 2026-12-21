@@ -1,0 +1,153 @@
+{
+  "selection": "3db3020c39567cb97c8dd9c3ead18a57a1ada8e322c1907b076d189379001ede",
+  "script": "4406d5be7b9536cc180b5cb8fd6f518d50daeb264f70b713407da701f3c8df4e",
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "procedure": "Warm simulation with precomputed score tables. A separate Node process per strategy, four warm-ups and two passes in opposite order. Excludes product dot products, network and model or table loading.",
+  "results": {
+    "control": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "d0f88396b0c2777ce03c7b1dbd7e0a96ea0f0e376f7770a199bb00eb0ce6ec45",
+      "medianMs": 7.2734789999999805,
+      "p95Ms": 8.457125000000019
+    },
+    "wide": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "d35821cc037f79e67099b6df2e57ac190b0282cc280010bb36448d68a594f40d",
+      "medianMs": 18.983312499999954,
+      "p95Ms": 23.529291999999998
+    },
+    "human": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "f8a721610d569a1f8022cfe667d71859694d374e142616f3e9f65fbd68ae5f28",
+      "medianMs": 7.306708000000043,
+      "p95Ms": 9.263874999999985
+    },
+    "four": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "98a2cdefadaa2212bbb91afc73065b48800009e74899643dd3cfd44531fb5a85",
+      "medianMs": 9.268270500000028,
+      "p95Ms": 10.716791
+    },
+    "wideHuman": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "d35821cc037f79e67099b6df2e57ac190b0282cc280010bb36448d68a594f40d",
+      "medianMs": 19.680187499999988,
+      "p95Ms": 24.39462500000002
+    },
+    "fourHuman": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "02325aef5cadbb39ca2f20ec3c114e640fc060b746ade8f904bddc6b29758697",
+      "medianMs": 9.733812500000056,
+      "p95Ms": 11.348000000000013
+    },
+    "fourWide": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "e5321bbd02a07cd78b464ed77c19890d5dbbf2cc2ac60e95d65976226eb9b02f",
+      "medianMs": 16.772459000000026,
+      "p95Ms": 19.85374999999999
+    },
+    "all": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "998a6d5a44f001988bbef0743ef10488e095e581d86c770424c38e150ba7e14c",
+      "medianMs": 17.672833500000024,
+      "p95Ms": 21.252875000000017
+    },
+    "guidedOld": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "4418ae240dd9dbfdcec7e1757c1d26d70c9f1e0f607e180ed9df869b7cbf16c6",
+      "medianMs": 16.86214599999994,
+      "p95Ms": 17.865041999999903
+    },
+    "guidedNew": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "7e315865152f393d8dda0f61e724e5c28d63ba5c02f8146288bf7e93275c5a88",
+      "medianMs": 16.758354000000168,
+      "p95Ms": 18.293542000000343
+    },
+    "revised": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "38b54c96571aa90cf528dc2856e1f63c0b77afcaeb37dfaf46255e4f149970f3",
+      "medianMs": 18.861875000000026,
+      "p95Ms": 23.241167000000132
+    },
+    "guidedOldHuman": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "83dbb3e61de34e45dc12978e006a914f051bc59667954b458ea606732dadd230",
+      "medianMs": 17.307458499999996,
+      "p95Ms": 19.169208000000026
+    },
+    "guidedNewHuman": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "9fc4bb307daf47de9590e79e28a619983da27f954b6b9ae9eba8a804853adab1",
+      "medianMs": 17.028125000000045,
+      "p95Ms": 18.500500000000102
+    },
+    "revisedHuman": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "95c6de6ab62a9648c8d7d138c54f365b705ca252b3547b210bab218159772d60",
+      "medianMs": 19.21856250000002,
+      "p95Ms": 21.846667000000025
+    },
+    "uniform": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "d0d4cab8e38311c2021f0fd72522099de0c5b8c40d6e0965c2542d595afb114f",
+      "medianMs": 18.53152099999997,
+      "p95Ms": 22.664166000000023
+    },
+    "ratings": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "ea30540e48942af64e463ac5f46a894dc6a71b7eb819aae877250ad991bee8d6",
+      "medianMs": 20.21687449999996,
+      "p95Ms": 27.491332999999997
+    },
+    "gloss": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "6fba9c5cca0f88f13f0906c29cccc8411399b41647385d7e0d7c83e4630d54df",
+      "medianMs": 20.05072949999999,
+      "p95Ms": 25.356957999999963
+    },
+    "veto": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "choices": "694253f17a23ffc2657a26be7f8a3bb0eb6621a5708fc4865c98879b0339bd1f",
+      "medianMs": 18.71183300000007,
+      "p95Ms": 23.458374999999933
+    }
+  }
+}
