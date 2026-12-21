@@ -1,0 +1,12 @@
+{
+  "rationale": "After observing lower offer coverage on the initial fixed-pair check, test one response to missing clues. This is a new diagnostic with known readers and fresh boards.",
+  "boards": [
+    56001,
+    57024
+  ],
+  "reference": "On each board, the current 10k strategy chooses two cards. Both extensions keep those cards as the only friendly cards. All 25 words remain visible. Each proposed clue must come from the extra 20,000 words.",
+  "strategy": "Use the revised clue whenever available. Use the previous clue only when the revised strategy has no pair. A board with no 10k pair cannot supply a fixed target and is counted separately.",
+  "primary": "Exact two-target recovery on all assigned pairs with the three outside readers, including missing offers as failures. Compare fallback with previous 30k by board. Use a paired 95% interval.",
+  "checks": "Count complete offers, Vet hits before stopping, and the number of rescued pairs. Show every reader, including the built-in guesser forced to take the declared two picks until a mistake. There are no additional model requests.",
+  "limit": "This diagnostic constrains the pair. It does not estimate wins in normal play."
+}

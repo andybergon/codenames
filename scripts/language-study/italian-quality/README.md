@@ -105,3 +105,16 @@ python3 "$q/fixed_pairs.py" dev
 python3 "$q/fixed_pairs.py" test
 python3 "$q/exposure.py"
 ```
+
+## 5. Check the development alternatives and a fallback
+
+[Additional games](supplement.py) use the same runner, color pairing and board ranges as the main study. The [coverage sensitivity plan](../../../docs/evaluations/language-study/italian-quality/sensitivity-plan.json) pins the remaining scoring tables. The [meanings-only plan](../../../docs/evaluations/language-study/italian-quality/gloss-plan.json) specifies three more duels on each of the two board sets. Previously scored baselines do not count as additional games. Neither experiment requests more model answers.
+
+The [fixed-pair fallback](fallback.py) addresses a gap observed in the initial fixed-pair check. When the revised strategy finds no clue, try the old scores for the same two targets. The runner first reproduces the initial 512 board comparison. It then uses [1,024 separate boards](../../../docs/evaluations/language-study/italian-quality/fallback-plan.json) to test this one rule. It checks every word set against all previous seed numbers. Missing offers score zero. This targeted search differs from normal games, where the bot can choose any pair.
+
+```sh
+python3 "$q/supplement.py" plan
+python3 "$q/supplement.py" run --workers 2
+python3 "$q/supplement.py" summarize
+python3 "$q/fallback.py" fresh
+```

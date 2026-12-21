@@ -1,0 +1,191 @@
+{
+  "selection": "3db3020c39567cb97c8dd9c3ead18a57a1ada8e322c1907b076d189379001ede",
+  "scripts": {
+    "fixed-pairs.mjs": "89a9430d2a81f00734748417f7a26aa6100393e8c9065dbbda5aa230f8c31097",
+    "fixed_pairs.py": "6e300d430ba92b0ce80f7217be84fe3411607edbc0c6fa0a66ea7757e295a668"
+  },
+  "design": "Same 25 words and two intended cards chosen by the current 10k strategy. Other friendly cards count as neutral during clue search. Both 30k strategies must use the extra words. Count missing offers as failures on all assigned pairs. Overlap subsets describe selection.",
+  "boards": 512,
+  "assigned": 512,
+  "wideOffers": 453,
+  "revisedOffers": 345,
+  "sameClue": 128,
+  "bothOffered": 341,
+  "panels": {
+    "outside": {
+      "assigned": {
+        "pairs": 512,
+        "wide": 0.3333333333333333,
+        "revised": 0.31315104166666663,
+        "difference": {
+          "estimate": -0.020182291666666664,
+          "low": -0.044921875,
+          "high": 0.004557291666666668,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 341,
+        "wide": 0.4340175953079179,
+        "revised": 0.46529814271749753,
+        "difference": {
+          "estimate": 0.03128054740957967,
+          "low": 2.580401170515693e-18,
+          "high": 0.06256109481915934,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 213,
+        "wide": 0.430359937402191,
+        "revised": 0.48043818466353677,
+        "difference": {
+          "estimate": 0.05007824726134585,
+          "low": 0.0015258215962444675,
+          "high": 0.10015649452269171,
+          "confidence": 0.95
+        }
+      }
+    },
+    "itbert": {
+      "assigned": {
+        "pairs": 512,
+        "wide": 0.26171875,
+        "revised": 0.306640625,
+        "difference": {
+          "estimate": 0.044921875,
+          "low": 0.009765625,
+          "high": 0.080078125,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 341,
+        "wide": 0.36363636363636365,
+        "revised": 0.4574780058651026,
+        "difference": {
+          "estimate": 0.093841642228739,
+          "low": 0.0439882697947214,
+          "high": 0.14369501466275658,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 213,
+        "wide": 0.3286384976525822,
+        "revised": 0.4788732394366197,
+        "difference": {
+          "estimate": 0.15023474178403756,
+          "low": 0.07042253521126761,
+          "high": 0.2300469483568075,
+          "confidence": 0.95
+        }
+      }
+    },
+    "use": {
+      "assigned": {
+        "pairs": 512,
+        "wide": 0.328125,
+        "revised": 0.3203125,
+        "difference": {
+          "estimate": -0.0078125,
+          "low": -0.046875,
+          "high": 0.03125,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 341,
+        "wide": 0.44574780058651026,
+        "revised": 0.47214076246334313,
+        "difference": {
+          "estimate": 0.026392961876832845,
+          "low": -0.026392961876832845,
+          "high": 0.07917888563049853,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 213,
+        "wide": 0.460093896713615,
+        "revised": 0.5023474178403756,
+        "difference": {
+          "estimate": 0.04225352112676056,
+          "low": -0.04225352112676056,
+          "high": 0.1267605633802817,
+          "confidence": 0.95
+        }
+      }
+    },
+    "m3": {
+      "assigned": {
+        "pairs": 512,
+        "wide": 0.41015625,
+        "revised": 0.3125,
+        "difference": {
+          "estimate": -0.09765625,
+          "low": -0.138671875,
+          "high": -0.0546875,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 341,
+        "wide": 0.49266862170087977,
+        "revised": 0.4662756598240469,
+        "difference": {
+          "estimate": -0.026392961876832845,
+          "low": -0.07917888563049853,
+          "high": 0.026392961876832845,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 213,
+        "wide": 0.5023474178403756,
+        "revised": 0.460093896713615,
+        "difference": {
+          "estimate": -0.04225352112676056,
+          "low": -0.12676056338028172,
+          "high": 0.04225352112676056,
+          "confidence": 0.95
+        }
+      }
+    },
+    "same": {
+      "assigned": {
+        "pairs": 512,
+        "wide": 0.8828125,
+        "revised": 0.671875,
+        "difference": {
+          "estimate": -0.2109375,
+          "low": -0.248046875,
+          "high": -0.173828125,
+          "confidence": 0.95
+        }
+      },
+      "bothOffered": {
+        "pairs": 341,
+        "wide": 0.9970674486803519,
+        "revised": 0.9970674486803519,
+        "difference": {
+          "estimate": 0.0,
+          "low": -0.008797653958944282,
+          "high": 0.008797653958944282,
+          "confidence": 0.95
+        }
+      },
+      "differentClues": {
+        "pairs": 213,
+        "wide": 0.9953051643192489,
+        "revised": 0.9953051643192489,
+        "difference": {
+          "estimate": 0.0,
+          "low": -0.014084507042253521,
+          "high": 0.014084507042253521,
+          "confidence": 0.95
+        }
+      }
+    }
+  }
+}

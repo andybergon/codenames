@@ -1,0 +1,792 @@
+{
+  "selection": "3db3020c39567cb97c8dd9c3ead18a57a1ada8e322c1907b076d189379001ede",
+  "statistics": {
+    "padovaDirect": {
+      "pairs": 307,
+      "groups": 38,
+      "random": {
+        "5": 0.006252677590161426,
+        "16": 0.020008568288516562
+      },
+      "search": "cards",
+      "results": {
+        "wide": {
+          "5": {
+            "recall": 0.08714655227813123,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.20517399267399264,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "revised": {
+          "5": {
+            "recall": 0.16956011824432876,
+            "difference": {
+              "estimate": 0.08241356596619755,
+              "low": 0.045779532967032965,
+              "high": 0.12176398528372209,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.24971176484334384,
+            "difference": {
+              "estimate": 0.04453777216935111,
+              "low": 0.01855538467380573,
+              "high": 0.07589832316806001,
+              "confidence": 0.95
+            }
+          }
+        },
+        "uniform": {
+          "5": {
+            "recall": 0.1380799755799756,
+            "difference": {
+              "estimate": 0.05093342330184437,
+              "low": 0.021177101407364573,
+              "high": 0.08391346957136427,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.22703955401323825,
+            "difference": {
+              "estimate": 0.021865561339245547,
+              "low": 0.0043859649122807015,
+              "high": 0.04615705931495405,
+              "confidence": 0.95
+            }
+          }
+        },
+        "ratings": {
+          "5": {
+            "recall": 0.16108058608058606,
+            "difference": {
+              "estimate": 0.07393403380245486,
+              "low": 0.0398483187134503,
+              "high": 0.11122648367714152,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.22123337189126663,
+            "difference": {
+              "estimate": 0.016059379217273954,
+              "low": 0.0,
+              "high": 0.03913630229419704,
+              "confidence": 0.95
+            }
+          }
+        },
+        "gloss": {
+          "5": {
+            "recall": 0.16378606773343612,
+            "difference": {
+              "estimate": 0.07663951545530492,
+              "low": 0.04470549370220424,
+              "high": 0.11123662521688837,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.24643434051328794,
+            "difference": {
+              "estimate": 0.0412603478392952,
+              "low": 0.017847649426596793,
+              "high": 0.06973950026581603,
+              "confidence": 0.95
+            }
+          }
+        },
+        "veto": {
+          "5": {
+            "recall": 0.14946902512691987,
+            "difference": {
+              "estimate": 0.06232247284878865,
+              "low": 0.030607247284878868,
+              "high": 0.09676378446115286,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.2100716534927061,
+            "difference": {
+              "estimate": 0.00489766081871345,
+              "low": -0.006944444444444444,
+              "high": 0.018932748538011697,
+              "confidence": 0.95
+            }
+          }
+        }
+      }
+    },
+    "padovaBack": {
+      "pairs": 920,
+      "groups": 129,
+      "random": {
+        "20": 0.0010002527010613616,
+        "100": 0.0050012635053068065
+      },
+      "search": "clues",
+      "results": {
+        "wide": {
+          "20": {
+            "recall": 0.05569938244356849,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "100": {
+            "recall": 0.14110717017693764,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "revised": {
+          "20": {
+            "recall": 0.12797642249469493,
+            "difference": {
+              "estimate": 0.07227704005112642,
+              "low": 0.05163803251012553,
+              "high": 0.0938385779041925,
+              "confidence": 0.95
+            }
+          },
+          "100": {
+            "recall": 0.2242237628865536,
+            "difference": {
+              "estimate": 0.08311659270961597,
+              "low": 0.06143416123067285,
+              "high": 0.10568001254774509,
+              "confidence": 0.95
+            }
+          }
+        },
+        "uniform": {
+          "20": {
+            "recall": 0.07622143575631947,
+            "difference": {
+              "estimate": 0.020522053312750987,
+              "low": -0.002820811294648481,
+              "high": 0.039971998608626505,
+              "confidence": 0.95
+            }
+          },
+          "100": {
+            "recall": 0.17251668085001418,
+            "difference": {
+              "estimate": 0.03140951067307657,
+              "low": 0.016663407651779743,
+              "high": 0.047233120023817694,
+              "confidence": 0.95
+            }
+          }
+        },
+        "ratings": {
+          "20": {
+            "recall": 0.10953919483473747,
+            "difference": {
+              "estimate": 0.05383981239116898,
+              "low": 0.0359836602575217,
+              "high": 0.07278689441480136,
+              "confidence": 0.95
+            }
+          },
+          "100": {
+            "recall": 0.1761010137509295,
+            "difference": {
+              "estimate": 0.03499384357399189,
+              "low": 0.019615087125721343,
+              "high": 0.05137192538997249,
+              "confidence": 0.95
+            }
+          }
+        },
+        "gloss": {
+          "20": {
+            "recall": 0.1129200687340222,
+            "difference": {
+              "estimate": 0.05722068629045373,
+              "low": 0.038069705918543126,
+              "high": 0.07730308773913425,
+              "confidence": 0.95
+            }
+          },
+          "100": {
+            "recall": 0.2108165736072713,
+            "difference": {
+              "estimate": 0.06970940343033366,
+              "low": 0.049587167515946586,
+              "high": 0.09070411151079755,
+              "confidence": 0.95
+            }
+          }
+        },
+        "veto": {
+          "20": {
+            "recall": 0.1133977062271636,
+            "difference": {
+              "estimate": 0.05769832378359511,
+              "low": 0.03827511456387425,
+              "high": 0.07821160034338327,
+              "confidence": 0.95
+            }
+          },
+          "100": {
+            "recall": 0.17501729536613259,
+            "difference": {
+              "estimate": 0.03391012518919496,
+              "low": 0.0192167681048495,
+              "high": 0.04994884852442991,
+              "confidence": 0.95
+            }
+          }
+        }
+      }
+    },
+    "puzzleTrainHints": {
+      "pairs": 9,
+      "groups": 9,
+      "random": {
+        "5": 0.006251738283966069,
+        "16": 0.02000556250869142
+      },
+      "search": "cards",
+      "results": {
+        "wide": {
+          "5": {
+            "recall": 0.2222222222222222,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.2222222222222222,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "revised": {
+          "5": {
+            "recall": 0.2222222222222222,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.2222222222222222,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "uniform": {
+          "5": {
+            "recall": 0.2222222222222222,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.2222222222222222,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "ratings": {
+          "5": {
+            "recall": 0.2222222222222222,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.2222222222222222,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "gloss": {
+          "5": {
+            "recall": 0.2222222222222222,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.2222222222222222,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "veto": {
+          "5": {
+            "recall": 0.2222222222222222,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.2222222222222222,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        }
+      }
+    },
+    "puzzleTrainAnswers": {
+      "pairs": 4,
+      "groups": 3,
+      "random": {
+        "5": 0.006257828812749437,
+        "16": 0.0200250522007982
+      },
+      "search": "cards",
+      "results": {
+        "wide": {
+          "5": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "revised": {
+          "5": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "uniform": {
+          "5": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "ratings": {
+          "5": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "gloss": {
+          "5": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "veto": {
+          "5": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        }
+      }
+    },
+    "puzzleTestHints": {
+      "pairs": 93,
+      "groups": 86,
+      "random": {
+        "5": 0.006252729157498045,
+        "16": 0.02000873330399375
+      },
+      "search": "cards",
+      "results": {
+        "wide": {
+          "5": {
+            "recall": 0.05813953488372093,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.06976744186046512,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "revised": {
+          "5": {
+            "recall": 0.05813953488372093,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.06976744186046512,
+            "difference": {
+              "estimate": 0.0,
+              "low": -0.03488372093023256,
+              "high": 0.03488372093023256,
+              "confidence": 0.95
+            }
+          }
+        },
+        "uniform": {
+          "5": {
+            "recall": 0.046511627906976744,
+            "difference": {
+              "estimate": -0.011627906976744186,
+              "low": -0.03488372093023256,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.05813953488372093,
+            "difference": {
+              "estimate": -0.011627906976744186,
+              "low": -0.03488372093023256,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "ratings": {
+          "5": {
+            "recall": 0.05813953488372093,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.05813953488372093,
+            "difference": {
+              "estimate": -0.011627906976744186,
+              "low": -0.03488372093023256,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "gloss": {
+          "5": {
+            "recall": 0.046511627906976744,
+            "difference": {
+              "estimate": -0.011627906976744186,
+              "low": -0.03488372093023256,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.06976744186046512,
+            "difference": {
+              "estimate": 0.0,
+              "low": -0.03488372093023256,
+              "high": 0.03488372093023256,
+              "confidence": 0.95
+            }
+          }
+        },
+        "veto": {
+          "5": {
+            "recall": 0.05813953488372093,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.06976744186046512,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        }
+      }
+    },
+    "puzzleTestAnswers": {
+      "pairs": 73,
+      "groups": 39,
+      "random": {
+        "5": 0.006251403998587978,
+        "16": 0.020004492795481534
+      },
+      "search": "cards",
+      "results": {
+        "wide": {
+          "5": {
+            "recall": 0.0,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.0405982905982906,
+            "difference": {
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "confidence": 0.95
+            }
+          }
+        },
+        "revised": {
+          "5": {
+            "recall": 0.057692307692307696,
+            "difference": {
+              "estimate": 0.057692307692307696,
+              "low": 0.0,
+              "high": 0.13461538461538464,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.1111111111111111,
+            "difference": {
+              "estimate": 0.07051282051282051,
+              "low": 0.00641025641025641,
+              "high": 0.15384615384615385,
+              "confidence": 0.95
+            }
+          }
+        },
+        "uniform": {
+          "5": {
+            "recall": 0.03205128205128205,
+            "difference": {
+              "estimate": 0.03205128205128205,
+              "low": 0.0,
+              "high": 0.08974358974358974,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.08547008547008546,
+            "difference": {
+              "estimate": 0.04487179487179487,
+              "low": 0.0,
+              "high": 0.10897435897435898,
+              "confidence": 0.95
+            }
+          }
+        },
+        "ratings": {
+          "5": {
+            "recall": 0.059829059829059825,
+            "difference": {
+              "estimate": 0.059829059829059825,
+              "low": 0.0021367521367521365,
+              "high": 0.13675213675213677,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.07905982905982906,
+            "difference": {
+              "estimate": 0.038461538461538464,
+              "low": 0.0,
+              "high": 0.10256410256410256,
+              "confidence": 0.95
+            }
+          }
+        },
+        "gloss": {
+          "5": {
+            "recall": 0.03205128205128205,
+            "difference": {
+              "estimate": 0.03205128205128205,
+              "low": 0.0,
+              "high": 0.08974358974358974,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.10897435897435898,
+            "difference": {
+              "estimate": 0.06837606837606837,
+              "low": -0.008547008547008546,
+              "high": 0.1623931623931624,
+              "confidence": 0.95
+            }
+          }
+        },
+        "veto": {
+          "5": {
+            "recall": 0.028846153846153848,
+            "difference": {
+              "estimate": 0.028846153846153848,
+              "low": 0.0,
+              "high": 0.08333333333333334,
+              "confidence": 0.95
+            }
+          },
+          "16": {
+            "recall": 0.06623931623931623,
+            "difference": {
+              "estimate": 0.02564102564102564,
+              "low": 0.0,
+              "high": 0.07692307692307693,
+              "confidence": 0.95
+            }
+          }
+        }
+      }
+    }
+  },
+  "note": "Equal weight per source cue. Legal exact-vocabulary links only. Average over slot ties. Intervals resample cues. Padova direct uses the extra word as a cue, Padova back the card. Puzzle hints and answers name the role of the extra word. No Padova bonus applied to any score."
+}

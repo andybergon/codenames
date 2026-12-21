@@ -1,0 +1,52 @@
+{
+  "selection": "3db3020c39567cb97c8dd9c3ead18a57a1ada8e322c1907b076d189379001ede",
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "procedure": "Preloaded index and board vectors. Two passes in reversed order with rotating policies, four warm-ups per arm. Uncached dot products. Median and nearest-rank p95. Excludes parsing, network and model loading.",
+  "results": {
+    "control": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "medianMs": 68.86268749999999,
+      "p95Ms": 74.85741700000108,
+      "choices": "d0f88396b0c2777ce03c7b1dbd7e0a96ea0f0e376f7770a199bb00eb0ce6ec45"
+    },
+    "wide": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "medianMs": 207.23802100000103,
+      "p95Ms": 214.81212500000038,
+      "choices": "d35821cc037f79e67099b6df2e57ac190b0282cc280010bb36448d68a594f40d"
+    },
+    "revised": {
+      "boards": 32,
+      "trials": 64,
+      "agreement": 1,
+      "medianMs": 223.02593799999886,
+      "p95Ms": 234.93179099999907,
+      "choices": "38b54c96571aa90cf528dc2856e1f63c0b77afcaeb37dfaf46255e4f149970f3"
+    }
+  },
+  "storage": {
+    "shard": {
+      "bytes": 10619420,
+      "gzip": 6261904,
+      "sha256": "2a07dc6ebd90abf752fc163068a378df59fdc5f3ede85aee69ad37814a48e49c"
+    },
+    "prior": {
+      "bytes": 640000,
+      "gzip": 613280,
+      "sha256": "c9677ac6efa73cfc38e7c84f7d2387767129a384f5fd73546bcf60de4b98a0b3"
+    },
+    "revised": {
+      "bytes": 640000,
+      "gzip": 570144,
+      "sha256": "024feec7650c8b3a3bbf78b843f98ae3f982a79c810f84610775d13a08bfd2ad"
+    },
+    "oldExtraGzip": 6875184,
+    "revisedExtraGzip": 7445328,
+    "note": "Both packed extensions keep all old hazard values. The revised adapter retains the old table for warnings."
+  }
+}
