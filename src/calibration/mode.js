@@ -1,7 +1,6 @@
 import {
   calibrationProgress,
   clearCalibrationAnswer,
-  createCalibrationState,
   loadCalibrationState,
   mergeCalibrationRound,
   mergeCalibrationState,
@@ -15,6 +14,9 @@ import {
   createCalibrationRemoteSync,
   reconcileCalibrationAnswers,
 } from "./sync.js";
+import { translate } from "../locales.js";
+import { LANGUAGE } from "../word-data.js";
+import { italianTrial } from "./italian-trial.js";
 
 const DEFAULT_MANIFEST_URL = "/data/calibration/manifest.json";
 
@@ -24,8 +26,24 @@ export function createCalibrationMode(options = {}) {
     return { setActive() {} };
   }
 
-  let state = loadCalibrationState();
-  let activeRoundId = state.rounds[0]?.round.roundId ?? null;
+  const trial = italianTrial(window.location.search);
+  const language = trial ? LANGUAGE.ITALIAN : LANGUAGE.ENGLISH;
+  const text = (key, values) => translate(language, key, values);
+  const storage = trial?.storage;
+  let state = loadCalibrationState(storage);
+  let savedLocally = true;
+
+  function persist() {
+    savedLocally = saveCalibrationState(state, storage);
+  }
+
+  function renderStatus() {
+    elements.status.textContent = trial && !savedLocally
+      ? text("calibrationStorageWarning")
+      : statusMessage;
+  }
+
+  let activeRoundId = trial?.id ?? state.rounds[0]?.round.roundId ?? null;
   let taskIndex = 0;
   let selectedGuesses = [];
   let active = false;
@@ -33,7 +51,8 @@ export function createCalibrationMode(options = {}) {
   let statusMessage = "";
   let emptyBaselineIsPass = false;
 
-  root.replaceChildren(buildShell());
+  if (trial) root.lang = language;
+  root.replaceChildren(buildShell(text));
   const elements = {
     roundSelect: root.querySelector("#calibration-round"),
     progress: root.querySelector("#calibration-progress"),
@@ -56,10 +75,26 @@ export function createCalibrationMode(options = {}) {
     syncKey: root.querySelector("#calibration-sync-key"),
     syncConnect: root.querySelector("#calibration-sync-connect"),
   };
-  const remoteSync = createCalibrationRemoteSync({
+  const remoteSync = trial ? null : createCalibrationRemoteSync({
     onStatus: renderSyncStatus,
     onConflict: handleRemoteConflict,
   });
+  if (trial) {
+    elements.syncStatus.closest(".calibration-sync").remove();
+    elements.roundSelect.closest("label").remove();
+    elements.judgment.closest(".calibration-optional").remove();
+    const position = document.createElement("span");
+    position.className = "trial-position";
+    elements.progress.before(position);
+    elements.position = position;
+    elements.clue.setAttribute("aria-live", "polite");
+    const navigation = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = text("calibrationJump");
+    elements.taskNav.replaceWith(navigation);
+    navigation.append(summary, elements.taskNav);
+    elements.navigation = navigation;
+  }
 
   elements.roundSelect.addEventListener("change", () => {
     activeRoundId = elements.roundSelect.value;
@@ -95,6 +130,7 @@ export function createCalibrationMode(options = {}) {
   });
 
   return {
+    language,
     async setActive(nextActive) {
       active = nextActive;
       root.hidden = !active;
@@ -103,7 +139,7 @@ export function createCalibrationMode(options = {}) {
         initialized = true;
         await loadBuiltInRounds(options.manifestUrl ?? DEFAULT_MANIFEST_URL);
         render();
-        void loadRemoteAnswers({ reposition: true }).then(render);
+        if (remoteSync) void loadRemoteAnswers({ reposition: true }).then(render);
         return;
       }
       render();
@@ -112,27 +148,65 @@ export function createCalibrationMode(options = {}) {
 
   async function loadBuiltInRounds(manifestUrl) {
     try {
-      const response = await fetch(manifestUrl);
-      if (!response.ok) {
-        throw new Error(`Calibration manifest returned ${response.status}.`);
+      if (trial) {
+        state = mergeCalibrationRound(state, await trial.load());
+      } else {
+        await loadManifest(manifestUrl);
       }
-      const manifest = await response.json();
-      for (const roundUrl of manifest.rounds ?? []) {
-        const roundResponse = await fetch(new URL(roundUrl, response.url));
-        if (!roundResponse.ok) {
-          throw new Error(`Calibration round returned ${roundResponse.status}.`);
-        }
-        state = mergeCalibrationRound(state, await roundResponse.json());
-      }
-      saveCalibrationState(state);
+      persist();
       activeRoundId ??= state.rounds[0]?.round.roundId ?? null;
-      taskIndex = firstUnansweredIndex(activeRound());
-      loadCurrentAnswer();
     } catch (error) {
-      statusMessage =
-        state.rounds.length > 0
+      statusMessage = trial
+        ? (activeRound() ? text("calibrationRestore") : text("calibrationUnavailable"))
+        : state.rounds.length > 0
           ? "Built-in rounds could not be refreshed. Saved rounds remain available."
           : error.message;
+    }
+    taskIndex = firstUnansweredIndex(activeRound());
+    loadCurrentAnswer();
+  }
+
+  async function loadManifest(url) {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Calibration manifest returned ${response.status}.`);
+    }
+    const manifest = await response.json();
+    for (const roundUrl of manifest.rounds ?? []) {
+      const roundResponse = await fetch(new URL(roundUrl, response.url));
+      if (!roundResponse.ok) {
+        throw new Error(`Calibration round returned ${roundResponse.status}.`);
+      }
+      state = mergeCalibrationRound(state, await roundResponse.json());
+    }
+  }
+
+  function showProgress(storedRound) {
+    const { answered, taskCount, complete } = calibrationProgress(storedRound);
+    const count = `${answered}/${taskCount}`;
+    elements.progress.textContent = storedRound
+      ? text("calibrationProgress", { count, complete })
+      : text("calibrationNoRound");
+    if (trial) {
+      elements.position.textContent = storedRound
+        ? `${storedRound.round.title} · ${taskIndex + 1}`
+        : "";
+      elements.exportButton.disabled = !answered;
+      elements.importButton.disabled = !storedRound;
+    }
+  }
+
+  function taskLabel(number, answered) {
+    return text("calibrationTask", { number, answered });
+  }
+
+  function showNextClue() {
+    render();
+    if (trial) {
+      elements.navigation.open = false;
+      elements.position.parentElement.scrollIntoView({ block: "start" });
+      elements.clue.tabIndex = -1;
+      elements.clue.focus({ preventScroll: true });
     }
   }
 
@@ -140,30 +214,23 @@ export function createCalibrationMode(options = {}) {
     renderRoundOptions();
     const storedRound = activeRound();
     const task = currentTask();
-    const progress = calibrationProgress(storedRound);
-    elements.progress.textContent = storedRound
-      ? `${progress.answered}/${progress.taskCount} answered`
-      : "No calibration round";
+    showProgress(storedRound);
     elements.taskNav.replaceChildren(
       ...(storedRound?.round.tasks ?? []).map(({ taskId }, index) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "calibration-task-dot";
+        if (trial) button.textContent = String(index + 1);
         button.dataset.state = storedRound.answers[taskId]
           ? "answered"
           : "unanswered";
-        button.setAttribute(
-          "aria-label",
-          `Open calibration task ${index + 1}, ${
-            storedRound.answers[taskId] ? "answered" : "unanswered"
-          }`,
-        );
+        button.setAttribute("aria-label", taskLabel(index + 1, storedRound.answers[taskId]));
         button.setAttribute("aria-current", String(index === taskIndex));
         button.addEventListener("click", () => {
           taskIndex = index;
           statusMessage = "";
           loadCurrentAnswer();
-          render();
+          showNextClue();
         });
         return button;
       }),
@@ -175,11 +242,11 @@ export function createCalibrationMode(options = {}) {
     elements.saveNext.disabled = !task || hasDraftContent();
     elements.saveNext.textContent =
       taskIndex === storedRound?.round.tasks.length - 1
-        ? "Record pass"
-        : "Record pass and next";
+        ? text("calibrationPass")
+        : text("calibrationPassNext");
     elements.clear.disabled = !task || !storedRound.answers[task.taskId];
-    elements.exportButton.disabled = state.rounds.length === 0;
-    elements.status.textContent = statusMessage;
+    if (!trial) elements.exportButton.disabled = state.rounds.length === 0;
+    renderStatus();
   }
 
   function renderRoundOptions() {
@@ -202,7 +269,7 @@ export function createCalibrationMode(options = {}) {
   function renderTask(task, focusLayoutId = null) {
     elements.board.replaceChildren();
     if (!task) {
-      elements.clue.textContent = "Import or generate a calibration round";
+      elements.clue.textContent = text("calibrationNoClue");
       elements.number.textContent = "";
       elements.guessOrder.textContent = "";
       elements.judgment.value = "";
@@ -223,7 +290,7 @@ export function createCalibrationMode(options = {}) {
         button.setAttribute(
           "aria-label",
           guessPosition >= 0
-            ? `${entry.word}, guess ${guessPosition + 1}`
+            ? `${entry.word}, ${text("calibrationGuess")} ${guessPosition + 1}`
             : entry.word,
         );
         const label = document.createElement("span");
@@ -254,7 +321,7 @@ export function createCalibrationMode(options = {}) {
         ? selectedGuesses
             .map((layoutId, index) => `${index + 1}. ${words.get(layoutId)}`)
             .join("  ")
-        : "No guesses selected. Use Record pass only if you would not guess.";
+        : text("calibrationNoGuesses", { passed: emptyBaselineIsPass });
   }
 
   function toggleGuess(layoutId) {
@@ -263,17 +330,17 @@ export function createCalibrationMode(options = {}) {
       selectedGuesses.splice(existingIndex, 1);
     } else {
       const task = currentTask();
-      if (selectedGuesses.length >= task.number + 1) {
-        statusMessage = `This clue allows at most ${task.number + 1} guesses.`;
+      if (selectedGuesses.length >= (trial ? task.number : task.number + 1)) {
+        statusMessage = text("calibrationLimit", { count: task.number + 1 });
         renderTask(task, layoutId);
-        elements.status.textContent = statusMessage;
+        renderStatus();
         return;
       }
       selectedGuesses.push(layoutId);
     }
     persistCurrentDraft();
     renderTask(currentTask(), layoutId);
-    elements.status.textContent = statusMessage;
+    renderStatus();
   }
 
   function persistCurrentDraft() {
@@ -291,22 +358,22 @@ export function createCalibrationMode(options = {}) {
             note: "",
           },
         );
-        saveCalibrationState(state);
-        remoteSync.save(
+        persist();
+        remoteSync?.save(
           activeRoundId,
           task.taskId,
           activeRound().answers[task.taskId],
         );
-        statusMessage = "Explicit pass preserved.";
+        statusMessage = text("calibrationPassKept");
         renderPersistenceState();
         return true;
       }
       if (activeRound()?.answers[task.taskId]) {
         state = clearCalibrationAnswer(state, activeRoundId, task.taskId);
         const deletedAt = activeRound().deletions[task.taskId];
-        saveCalibrationState(state);
-        remoteSync.clear(activeRoundId, task.taskId, deletedAt);
-        statusMessage = "Empty answer removed.";
+        persist();
+        remoteSync?.clear(activeRoundId, task.taskId, deletedAt);
+        statusMessage = text("calibrationEmpty");
       } else {
         statusMessage = "";
       }
@@ -323,13 +390,13 @@ export function createCalibrationMode(options = {}) {
         note: elements.note.value,
       },
     );
-    saveCalibrationState(state);
-    remoteSync.save(
+    persist();
+    remoteSync?.save(
       activeRoundId,
       task.taskId,
       activeRound().answers[task.taskId],
     );
-    statusMessage = "Saved automatically in this browser.";
+    statusMessage = text("calibrationSaved");
     renderPersistenceState();
     return true;
   }
@@ -347,8 +414,8 @@ export function createCalibrationMode(options = {}) {
         note: "",
       },
     );
-    saveCalibrationState(state);
-    remoteSync.save(
+    persist();
+    remoteSync?.save(
       activeRoundId,
       task.taskId,
       activeRound().answers[task.taskId],
@@ -357,11 +424,11 @@ export function createCalibrationMode(options = {}) {
     if (taskIndex < activeRound().round.tasks.length - 1) {
       taskIndex += 1;
       loadCurrentAnswer();
-      statusMessage = "Pass recorded for the previous task.";
+      statusMessage = text("calibrationPassed");
     } else {
-      statusMessage = "Pass saved locally.";
+      statusMessage = text("calibrationPassSaved");
     }
-    render();
+    showNextClue();
   }
 
   function hasDraftContent() {
@@ -375,27 +442,19 @@ export function createCalibrationMode(options = {}) {
   function renderPersistenceState() {
     const storedRound = activeRound();
     const task = currentTask();
-    const progress = calibrationProgress(storedRound);
-    elements.progress.textContent = storedRound
-      ? `${progress.answered}/${progress.taskCount} answered`
-      : "No calibration round";
+    showProgress(storedRound);
     const currentDot = elements.taskNav.children[taskIndex];
     if (currentDot) {
       const answered = Boolean(storedRound?.answers[task?.taskId]);
       currentDot.dataset.state = answered
         ? "answered"
         : "unanswered";
-      currentDot.setAttribute(
-        "aria-label",
-        `Open calibration task ${taskIndex + 1}, ${
-          answered ? "answered" : "unanswered"
-        }`,
-      );
+      currentDot.setAttribute("aria-label", taskLabel(taskIndex + 1, answered));
     }
     updateActiveRoundOption();
     elements.clear.disabled = !task || !storedRound?.answers[task.taskId];
     elements.saveNext.disabled = !task || hasDraftContent();
-    elements.status.textContent = statusMessage;
+    renderStatus();
   }
 
   function clearCurrentAnswer() {
@@ -403,10 +462,10 @@ export function createCalibrationMode(options = {}) {
     if (!task) return;
     state = clearCalibrationAnswer(state, activeRoundId, task.taskId);
     const deletedAt = activeRound().deletions[task.taskId];
-    saveCalibrationState(state);
-    remoteSync.clear(activeRoundId, task.taskId, deletedAt);
+    persist();
+    remoteSync?.clear(activeRoundId, task.taskId, deletedAt);
     emptyBaselineIsPass = false;
-    statusMessage = "Saved answer cleared.";
+    statusMessage = text("calibrationCleared");
     loadCurrentAnswer();
     render();
   }
@@ -416,7 +475,7 @@ export function createCalibrationMode(options = {}) {
     taskIndex = Math.max(0, Math.min(tasks.length - 1, taskIndex + offset));
     statusMessage = "";
     loadCurrentAnswer();
-    render();
+    showNextClue();
   }
 
   function loadCurrentAnswer() {
@@ -438,7 +497,11 @@ export function createCalibrationMode(options = {}) {
     try {
       const value = JSON.parse(await file.text());
       const importedRound = normalizeCalibrationRound(value);
-      if (importedRound) {
+      if (trial) {
+        const imported = normalizeCalibrationState(value);
+        trial.validateImport(value, imported, activeRound()?.round);
+        state = mergeCalibrationState(state, imported);
+      } else if (importedRound) {
         state = mergeCalibrationRound(state, importedRound);
         activeRoundId = importedRound.roundId;
       } else {
@@ -449,13 +512,13 @@ export function createCalibrationMode(options = {}) {
         state = mergeCalibrationState(state, imported);
         activeRoundId = imported.rounds[0].round.roundId;
       }
-      saveCalibrationState(state);
-      queueAllLocalAnswers();
+      persist();
+      if (remoteSync) queueAllLocalAnswers();
       taskIndex = firstUnansweredIndex(activeRound());
       loadCurrentAnswer();
-      statusMessage = "Calibration data imported.";
+      statusMessage = text("calibrationImported");
     } catch (error) {
-      statusMessage = `Import failed: ${error.message}`;
+      statusMessage = text("calibrationImportFailed", { message: error.message });
     }
     render();
   }
@@ -465,7 +528,7 @@ export function createCalibrationMode(options = {}) {
     if (!remoteAnswers) return;
     const reconciled = reconcileCalibrationAnswers(state, remoteAnswers);
     state = reconciled.state;
-    saveCalibrationState(state);
+    persist();
     for (const upload of reconciled.uploads) {
       if (upload.method === "DELETE") {
         remoteSync.clear(upload.roundId, upload.taskId, upload.updatedAt);
@@ -494,6 +557,7 @@ export function createCalibrationMode(options = {}) {
   }
 
   async function connectDatabase() {
+    if (!remoteSync) return;
     const key = elements.syncKey.value;
     if (!key) return;
     elements.syncConnect.disabled = true;
@@ -507,7 +571,7 @@ export function createCalibrationMode(options = {}) {
 
   function handleRemoteConflict(record) {
     if (!record || !applyRemoteCalibrationRecord(state, record)) return;
-    saveCalibrationState(state);
+    persist();
     if (
       record.roundId === activeRoundId &&
       record.taskId === currentTask()?.taskId
@@ -541,13 +605,13 @@ export function createCalibrationMode(options = {}) {
     });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = `codenames-calibration-${new Date()
+    link.download = `${trial?.id ?? "codenames-calibration"}-${new Date()
       .toISOString()
       .slice(0, 10)}.json`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 0);
-    statusMessage = "Calibration data exported.";
-    elements.status.textContent = statusMessage;
+    statusMessage = text("calibrationExported");
+    renderStatus();
   }
 
   function activeRound() {
@@ -578,15 +642,15 @@ function firstUnansweredIndex(storedRound) {
   return index === -1 ? 0 : index;
 }
 
-function buildShell() {
+function buildShell(text) {
   const fragment = document.createDocumentFragment();
   const heading = document.createElement("div");
   heading.className = "calibration-heading";
   heading.innerHTML = `
     <div>
-      <p class="eyebrow">Hidden benchmark tool</p>
-      <h2>Human calibration</h2>
-      <p>Guess naturally from each blinded clue. Answers save automatically, with browser storage as the local fallback; export JSON for backup and analysis.</p>
+      <p class="eyebrow">${text("calibrationEyebrow")}</p>
+      <h2>${text("calibrationTitle")}</h2>
+      <p>${text("calibrationHelp")}</p>
     </div>
     <div class="calibration-file-actions">
       <div class="calibration-sync">
@@ -594,8 +658,8 @@ function buildShell() {
         <input id="calibration-sync-key" type="password" autocomplete="current-password" placeholder="One-time sync key" aria-label="Calibration database sync key" hidden />
         <button id="calibration-sync-connect" class="button secondary" type="button" hidden>Connect</button>
       </div>
-      <button id="calibration-import" class="button secondary" type="button">Import round</button>
-      <button id="calibration-export" class="button secondary" type="button">Export answers</button>
+      <button id="calibration-import" class="button secondary" type="button">${text("calibrationImport")}</button>
+      <button id="calibration-export" class="button secondary" type="button">${text("calibrationExport")}</button>
       <input id="calibration-import-input" type="file" accept="application/json,.json" hidden />
     </div>`;
 
@@ -605,23 +669,23 @@ function buildShell() {
     <label>Round
       <select id="calibration-round"></select>
     </label>
-    <strong id="calibration-progress" class="calibration-progress">No calibration round</strong>`;
+    <strong id="calibration-progress" class="calibration-progress">${text("calibrationNoRound")}</strong>`;
 
   const task = document.createElement("article");
   task.className = "calibration-task";
   task.innerHTML = `
     <div class="calibration-task-heading">
       <div>
-        <span class="calibration-task-label">Clue</span>
-        <strong id="calibration-clue">Loading calibration</strong>
+        <span class="calibration-task-label">${text("clue")}</span>
+        <strong id="calibration-clue">${text("calibrationLoading")}</strong>
       </div>
       <div class="calibration-number">
-        <span>Number</span>
+        <span>${text("number")}</span>
         <strong id="calibration-number"></strong>
       </div>
     </div>
-    <p class="calibration-instruction">Select the words you would guess, in order. Choices, rating, and notes save automatically. Record a pass only when you would make no guess.</p>
-    <div id="calibration-board" class="calibration-board" role="group" aria-label="Calibration board"></div>
+    <p class="calibration-instruction">${text("calibrationInstructions")}</p>
+    <div id="calibration-board" class="calibration-board" role="group" aria-label="${text("calibrationBoard")}"></div>
     <p id="calibration-guess-order" class="calibration-guess-order" aria-live="polite"></p>
     <div class="calibration-optional">
       <label>Would you give this clue?
@@ -637,17 +701,17 @@ function buildShell() {
       </label>
     </div>
     <div class="calibration-actions">
-      <button id="calibration-previous" class="button secondary" type="button">Previous</button>
-      <button id="calibration-clear" class="button secondary" type="button">Clear answer</button>
-      <button id="calibration-save-next" class="button secondary" type="button">Record pass and next</button>
-      <button id="calibration-next" class="button primary" type="button">Next</button>
+      <button id="calibration-previous" class="button secondary" type="button">${text("calibrationPrevious")}</button>
+      <button id="calibration-clear" class="button secondary" type="button">${text("calibrationClear")}</button>
+      <button id="calibration-save-next" class="button secondary" type="button">${text("calibrationPassNext")}</button>
+      <button id="calibration-next" class="button primary" type="button">${text("calibrationNext")}</button>
     </div>
     <p id="calibration-status" class="calibration-status" aria-live="polite"></p>`;
 
   const navigation = document.createElement("nav");
   navigation.id = "calibration-task-nav";
   navigation.className = "calibration-task-nav";
-  navigation.setAttribute("aria-label", "Calibration tasks");
+  navigation.setAttribute("aria-label", text("calibrationTasks"));
 
   fragment.append(heading, controls, task, navigation);
   return fragment;

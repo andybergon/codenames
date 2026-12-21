@@ -848,7 +848,8 @@ function renderAppMode() {
   const isBenchmark = appMode === "benchmarks";
   const isHiddenMode = isCalibration || isAnalytics || isBenchmark;
   localDevelopmentNavigation?.setMode(appMode);
-  applyStaticLocale(isHiddenMode ? LANGUAGE.ENGLISH : appLanguage);
+  const toolLanguage = isCalibration ? calibrationMode.language : LANGUAGE.ENGLISH;
+  applyStaticLocale(isHiddenMode ? toolLanguage : appLanguage);
   renderBoardLanguageControl();
   const isTrainerLoading = isTrain && !trainerInitialized;
   elements.trainModeLoading.hidden = !isTrainerLoading;

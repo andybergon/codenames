@@ -95,3 +95,11 @@ The [English MiniLM stress test](../../../scripts/generated/italian-play-minilm-
 The browser loaded the same SHA-256 digest as the frozen table. With cached E5 files, Chromium chose **OMBRELLO** for **PIOGGIA** with **SPIAGGIA** visible, retrieved hints only on request, played a 10k bot opening and calculated Train rankings. These checks cover 390, 1,440, 360 and 1,280 pixel widths respectively. They do not measure first-time mobile network performance.
 
 The resumed second-round runner initially looked for the board number before the vocabulary size and repeated 96 saved local simulations. The corrected lookup validates the original names and uses exclusive creation for new batches. No hosted request was repeated. The original comparison used 540 subscription requests. This final test added 62, for 602 total and zero metered API charges.
+
+### 1c.7. Blind player test
+
+The [calibration tool](../../../scripts/language-study/README.md#1b-blind-italian-player-test) has two optional Italian forms. They are ready to use. **No human trial responses are included in these results.** The app stores answers locally, separately from ordinary calibration. Ordinary games never fetch a trial.
+
+Use one form per player. Each person sees only one clue for each of 100 new boards. Both forms put the same words in the same positions. Where form A uses the original E5 clue, form B uses the new clue and vice versa. Every block of ten has five of each. The clue number is the one the bot chose, including any singles. The form allows fewer guesses or an explicit pass.
+
+For scoring, compare only openings answered on both forms. Count friendly picks before the first error. Record the type of the first miss separately. Measure recall of intended targets over all submitted picks up to the clue number. An explicit pass scores zero and an unanswered item is excluded. Report paired board counts and the distribution of versions by form, since incomplete answers can disturb the balance. A pair of participants can flag problems but cannot establish a general human win rate.

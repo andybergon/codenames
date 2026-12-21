@@ -57,6 +57,28 @@ The [timing runner](italian-performance.mjs) accepts `--meaning` to alternate E5
 
 The [3k app check](app-size.mjs) runs all three versions on the standard 100 boards, using dynamic passing. It validates existing manifests and result files and skips completed comparisons. Use cached board vectors and the original selection files. The 10k comparison uses the original E5 controls in `.cache/treats-language/it/base-{same,minilm-l6}.json`, the round-two reports from `868d2ef` and the two standard benchmarks after installing the accepted table. Run [app-results.py](app-results.py) to verify the selectors, assets, seeds and sizes before generating [app-comparison.json](../../docs/evaluations/language-study/app-comparison.json). Only the self-play reports preserve the individual game rows. The compact MiniLM reports support descriptive comparisons.
 
+#### 1b. Blind Italian player test
+
+The optional hidden links are `?mode=calibrate&round=italian-a-v1` and `?mode=calibrate&round=italian-b-v1`. Open a different form for each participant. Use one per person. The two forms compare the original 10k E5 clue giver with the confirmed 10k meaning filter on seeds 28001 through 28100. These boards are separate from model selection, game confirmation and the blind model panel. Both versions use the same shuffled cards and natural clue numbers. Consecutive groups of ten tasks have five of each version per form.
+
+The [generator](italian-rounds.mjs) gives every card a new public ID based on its displayed position. Roles, model names, seeds and intended cards belong only in the matching answer key under `scripts/generated/calibration-answer-keys/`. Each form loads a single static file. Browser storage uses the standard format under a separate versioned key for each form. There is no remote calibration client on these links. Exporting downloads only that form. Imports must match its original definition. Keep all real response files private.
+
+Run these checks without a model or private inputs.
+
+```sh
+node scripts/language-study/italian-rounds.mjs
+node --test scripts/language-study/italian-rounds.test.mjs
+npx playwright test tests/italian-trial.spec.js
+```
+
+Rebuilding with `--build` also requires the cached opening rows from `italian-openings.mjs` with arguments `e5 28001 100 10000` and `semrich 28001 100 10000`. The generator verifies the original input digests. It never replaces existing rounds. Any change to the tasks or answer keys requires new versioned IDs.
+
+With one consented export of each form, use the [paired scorer](score-italian-rounds.mjs) in A, B order. It reads local files and prints only counts and aggregate rates. It stops counting correct picks at the first miss and also reports recall over the participant's entire requested list. A pass contributes zero. The ordinary `calibration:evaluate` tool can still score each file separately with the matching answer key.
+
+```sh
+node scripts/language-study/score-italian-rounds.mjs /path/to/answers-a.json /path/to/answers-b.json
+```
+
 ### 2. English
 
 [The sampler](english.py) prepares family-separated public boards from the private fixtures. [The transport](play_cli.py) fingerprints the selector, CLI version, exact instruction, schema, input, effort and repeat index. Paid keys are absent. A cached answer must match the request and checksum. Live submission requires explicit research-mode invocation. The original 180-call cap per selector includes the probe, English tests and Italian screening. Never replay these calls to rebuild a report.

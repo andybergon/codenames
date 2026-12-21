@@ -3473,6 +3473,118 @@ h3 {
   outline-offset: 2px;
 }
 
+/* The opt-in Italian trial can have long words and 100 tasks. */
+.calibration-mode[lang="it"] .calibration-controls {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 6px;
+  scroll-margin-top: 8px;
+}
+
+.trial-position {
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.calibration-mode[lang="it"] .calibration-task-heading {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel-fill);
+  padding: 6px 0;
+}
+
+.calibration-mode[lang="it"] #calibration-clue {
+  line-height: 1.28;
+  margin-top: 3px;
+}
+
+.calibration-mode[lang="it"] #calibration-clue,
+.calibration-mode[lang="it"] .calibration-word span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.calibration-mode[lang="it"] .calibration-word {
+  padding: 10px 4px;
+  line-height: 1.15;
+  scroll-margin-top: 100px;
+}
+
+.calibration-mode[lang="it"] .calibration-word b {
+  width: 15px;
+  height: 15px;
+  top: 2px;
+  right: 2px;
+  font-size: 0.6rem;
+}
+
+.calibration-mode[lang="it"] summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.calibration-mode[lang="it"] .calibration-task-nav {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  padding: 5px;
+}
+
+.calibration-mode[lang="it"] .calibration-task-dot {
+  height: 38px;
+  width: 100%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  border-radius: 6px;
+}
+
+.calibration-mode[lang="it"] .calibration-task-dot[data-state="answered"] {
+  background: var(--blue-soft);
+  color: var(--blue-text);
+  border-color: var(--blue);
+}
+
+@media (max-width: 700px) {
+  .calibration-mode[lang="it"] {
+    gap: 8px;
+  }
+
+  .calibration-mode[lang="it"] :is(.calibration-task, .calibration-heading, .calibration-controls) {
+    padding: 10px;
+  }
+
+  .calibration-mode[lang="it"] .calibration-board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin: 8px 0;
+  }
+
+  .calibration-mode[lang="it"] .calibration-task-nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .calibration-mode[lang="it"] .calibration-word {
+    min-height: 50px;
+    font-size: clamp(0.65rem, 2.85vw, 0.76rem);
+  }
+
+  .calibration-mode[lang="it"] .calibration-number {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-width: max-content;
+    padding: 5px 8px;
+  }
+}
+
 .train-mode-loading {
   display: grid;
   gap: 18px;

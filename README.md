@@ -118,6 +118,8 @@ The benchmark also reports a 0-100 Fun Index that balances ambitious multi-card 
 
 Embedding selection uses frozen board splits, model-specific similarity calibration, paired bootstrap intervals, cross-model transfer gates, and a one-time blinded human round. Open `?mode=calibrate` directly to complete or correct the calibration, export answers, or import another versioned round. Choices, ratings, and notes save automatically in browser storage and sync to Postgres when configured; recording a pass remains an explicit action. The tool is intentionally absent from normal Play and Train navigation, and its public round data excludes the separate model answer key.
 
+For the [blind Italian test](docs/evaluations/language-study/meaning.md#1c7-blind-player-test), open `?mode=calibrate&round=italian-a-v1` or `?mode=calibrate&round=italian-b-v1`. Each player uses one form. Each series has 100 openings, with equal numbers of original and updated clues in every ten. These two forms save separately in the browser and never sync responses to the database. You can export, correct or resume your answers.
+
 ## Board word sets
 
 **Core** contains the historical 400-word English pool, including the multi-word entries `ICE CREAM`, `LOCH NESS`, `NEW YORK`, and `SCUBA DIVER`. It is based on a [public transcription](https://gist.github.com/siemanko/6cc17ee2a253089969b1b904660b4097) with obvious spelling errors normalized. The internal value remains `official` for saved-link compatibility.
