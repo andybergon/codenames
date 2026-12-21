@@ -1,0 +1,17 @@
+{
+  "status": "Additional diagnostic chosen from the 160 development openings before any confirmation boards. This does not change the selection rule or either primary outcome.",
+  "reason": "The comparison without direct ratings had the strongest development recovery of pairs using the extra vocabulary. Check whether it also improves full games.",
+  "challenger": "gloss",
+  "opponents": [
+    "control",
+    "wide",
+    "revised"
+  ],
+  "phases": [
+    "duels",
+    "replication"
+  ],
+  "design": "Use the same held-out seeds and readers as the primary duels. Both teams have the same guesser. Swap colors per board. Compare each strategy with and without the advantage of moving first. Report all opponents and both rounds, including regressions.",
+  "outcome": "Win share for gloss. Resample whole boards including all associated guesses and both colors for descriptive 95% intervals. Separate the built-in guesser from the three outside readers. Show Vet losses separately.",
+  "scope": "Use only the already frozen clue policies. No scoring changes or additional subscription requests."
+}

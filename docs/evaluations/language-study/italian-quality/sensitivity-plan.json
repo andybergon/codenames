@@ -1,0 +1,32 @@
+{
+  "reason": "Bilingual had the highest blind development recovery among finalists but missed the minimum number of valid two-card offers. Report every alternative to show the impact of the coverage requirement.",
+  "timing": "After the 40 development boards and before running any confirmation outcomes. No change to the original choice or the two primary tests.",
+  "selection": "3db3020c39567cb97c8dd9c3ead18a57a1ada8e322c1907b076d189379001ede",
+  "scoreFiles": {
+    "bilingual": {
+      "support.f32": "216b5ec760d6297e36dcb009099fe2ce0a23e0162d2e77f925e1fddeb2884c32",
+      "warning.f32": "ba0b5a1ed287b0e4efbf50b7319c40ef9c4cf168b358c4568088a5eb8e7149aa",
+      "owner.u16": "8953964529bcadb24420ed903ac3e637c18cd1d0a204f7b2c6e67d52a2f3805d",
+      "ready.json": "0c76a8f45e3ead0d1910670857c5079acfaa52efeff3a851507fa341ab0013a5"
+    },
+    "consensus": {
+      "support.f32": "a64c051e383e194939e9619c37320ccaba5013771a230285db457e41dfe23ae6",
+      "warning.f32": "2fc5ef700f84d66a95edb15c3f798c1367d7461d9e9184051fe78d881c2651aa",
+      "owner.u16": "9a73113bc7e8914831e71c37e916e86df45f66222809544f0295694758cd67f3",
+      "ready.json": "66febd194bf1f403804c7c9c14ebf764a063928d00cf1306cf1c4058173350f7"
+    },
+    "grounded": {
+      "support.f32": "7c891c827d30134e876b4db0a006a7f9a3fea9bdab175334cefd949af087ada8",
+      "warning.f32": "169c86044f75a8bba3a4487aebd2fa2ea994722b2e4ca482a48e147a8075c34b",
+      "owner.u16": "e86708416c322a9ec7f10cbf79c8521bdce1236cf71e3e36276aac9820b87a98",
+      "ready.json": "3436f94fe56ffe14cd774bd75c7aa14306a38bd430d1326449b8234fa18a1384"
+    },
+    "precise": {
+      "support.f32": "fcb66df8a888bf8910de6db33e03c6a4932ec9aedde8b90b7f7799060c206d01",
+      "warning.f32": "96b06604a05fb305a86e3dcaad09bf4f038bab70f526d08f6ffd5dfc377ad660",
+      "owner.u16": "35c0b410fcafaab0733a7a7f1662ae6da2de05a3a0ab87194f7b783d3f70e71d",
+      "ready.json": "57b0bf551d76028f0cd2bd43c8524ac44ac821a81ca4acdc3ebb5f64dc8f252b"
+    }
+  },
+  "design": "Use the ordinary 30k policy, the same 512 held-out openings and the same 256 complete-game boards with every frozen reader. Compare the chosen rule and the four alternatives. Count missing pairs as zero. Summarize all results irrespective of rank. No additional subscription calls."
+}

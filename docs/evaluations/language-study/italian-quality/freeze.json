@@ -1,0 +1,397 @@
+{
+  "rules": "7f9fc2ddee67b2de2b4b516c10841f67ffed751f6fd5733a705895b094fb6a89",
+  "method": "0d8c91bd7f7287fe5ea5ae00102f1daa0b1c5652f64799ac125eff629a57386b",
+  "splits": {
+    "fingerprint": "f09c0c54fe6367e0abfe6ebdf9feee96650402ba5c35835fbe19fd3b487f688e",
+    "phases": {
+      "developmentOpenings": {
+        "n": 160,
+        "words": "0b99c48a68a6dc189d048caf5f139c460103dead102ca0743a252824ffb7b8e2"
+      },
+      "developmentGames": {
+        "n": 48,
+        "words": "79ce581c2733f34db2ba52af6b9b2edddca3ff48d6e35a59d6cfe29601c6316b"
+      },
+      "developmentBlind": {
+        "n": 40,
+        "words": "2c86c426bf0c941c17c7ee10f0c6f8ca834ab5afc07e5dffdbe9f68b849a6f06"
+      },
+      "times": {
+        "n": 32,
+        "words": "3e72d790e3a61c1d92f9786711836e20a577ee5c80c9cb6653e3169afe8d2ea5"
+      },
+      "openings": {
+        "n": 512,
+        "words": "cc486d275e1e1e23698e2a2e4726e9712f5440b2a660dd34a81d2b5a0b7f0ef1"
+      },
+      "games": {
+        "n": 256,
+        "words": "fdcdeca2bd937153900d33f0191075c53d08403c7a447dd762c041181bac3675"
+      },
+      "duels": {
+        "n": 256,
+        "words": "ae9881591a6eec773a4990dfca7b84610d3c3e1b19cb16bc565ebe21be1e13ca"
+      },
+      "blind": {
+        "n": 128,
+        "words": "0cdd710338e567eb938bc24fc143469de607b873db4c5c799ce6b0d03f121561"
+      },
+      "replication": {
+        "n": 256,
+        "words": "0e85732fb7d670030d483e1e1dfcf74d3ec140ff1fbf35a6daa858aab843637f"
+      }
+    },
+    "historicalChecked": 50001,
+    "unique": 1688,
+    "overlaps": 0
+  },
+  "prior": "10e9f1fbb5d26c4b785996b601d947df52652a15da93196f2681cf0203f6e345",
+  "development": "8fa751fa5b13cfda02c9e0a39923324905ed5c40a631b6854335bd68e9cafee8",
+  "scripts": {
+    "quality_common.py": "801c5b9279d21866327c6e49a8d98e3b1794e889e1c0ca4ee069bb2165ea5569",
+    "uniform.py": "0e146db20724ab7a3b8570b1e740b222894c83ecbee137cd218e71fe2a07e563",
+    "lexicon.py": "246eac8345ce51b840556ab8662bada715b6b49cf618adf552172cdcbf6c24f8",
+    "lexical_cli.py": "17780effd19ff9896192b10dac67deebc23c4d46f05f519f724aca0717ae8c61",
+    "encode.mjs": "1b8af77d90c8a332d6f75bf2be082f871b4edb2833dc80aa81a19643416d17d3",
+    "evidence.py": "98d6143f22e54f55fb3afabb522baea114895d1e2e3e7bd0af57d380b0c0fb7b",
+    "scoring.py": "41e7ab4dd7000d2a9633633ec5dcc2831d9ca6b71803e75d58578a6823b089f3",
+    "pack.py": "d44cc819e0bc2cf0784aca7051a45de89353926c233b41fb730222a07319cc77",
+    "sparse.mjs": "43a84e76736afafda03e52f5f6867cafaa2086b7f52ac8e78e249a3b611a86f2",
+    "prepare.mjs": "dab366a1d2126ceb2043f60379496819d760edbb012dcada8dfd3ba0aa0449d7",
+    "binding.mjs": "73fc579e127b1b3d21047473bab51066188738f8c7b291b8187db5763a7ae9d0",
+    "tables.mjs": "3a30506cfaa2138ed718a0556523b86070b4df25ae29ce957daa5e57ad71b014",
+    "simulate.mjs": "597ed7938f043db4cfd1df66a51f44875008efffffa4e75d9b2250beaa090433",
+    "run.mjs": "d041b220290ab738015bd39e05e7e9bd868d85280422862f183c8e111f9ecf92",
+    "jobs.py": "10df43cd3351639dffa3e31ff9c331cee16679681b0f255c540b18a147c2baa3",
+    "jury.py": "da97d17b5528cd8a8676f747f69c1f8ea404cc8db83aa39a7d5931813b6023dc",
+    "statistics_it.py": "85134dc69b49f6e6ca4810788d1baa4615dd7248d6d1f43fe717d37dbc703460",
+    "selection.py": "8f38580c999328613ac85da67e1940178d11e3c5c8b8143b5b7771e63a8317f3",
+    "validation.py": "6edf9f0f3a40e9e16aababc1cc45d2720e4051bb1de05b7c37aa0d58a58c2a82",
+    "summarize.py": "f141f27f2a07d023393648f9bfca6eabb7eb1434a43802d478c0c90958de5c6f",
+    "parity.mjs": "d1ba1cbea18988cc3ecd17729ffec367587561e79f75eb9a9408a92a25cacba8",
+    "counterbalance.py": "0fd87ac874f81fcd974fe84db1cb19e2e6dd61d53d456d2b414957c209597edf",
+    "timing.mjs": "6bbeed7a6fd461755133c1e8a96db1e637a03f22c2f302864b7cbadab6607f00",
+    "splits.mjs": "da5bc5c3810b87e9391f00a83ed7226acbdda2689b9f1326735752740906863a",
+    "verify.py": "2d3e9fb870fddedbd2500790ac0f695fa6820bbed4f488eb9c293571dad7f761"
+  },
+  "tables": {
+    "gloss/owner.u16": "221f125dbc227c8302f2e5a2a307e2a3ea5beb4456104391cf8b34046a2390cd",
+    "gloss/spec.json": "0e548889638ae76ef12149770f4c4afd51ac1645a3bbd4fc90715a8c82f76b47",
+    "gloss/ready.json": "7ea5953fbaf1895a48ab8349a60ac7998dedbf93c1579769d9c62f681bcdb473",
+    "gloss/support.f32": "ae5d0516b10d520d76236e7902ef44e9d2f77837ee8379e9ad186a726227f3d3",
+    "gloss/warning.f32": "70c72cfd98316b939f343ed46522b9980ca301592dbed7ed6ba5fb6b66bed5b1",
+    "pace/owner.u16": "024feec7650c8b3a3bbf78b843f98ae3f982a79c810f84610775d13a08bfd2ad",
+    "pace/spec.json": "967c70dd3adb785518f9cbff9f008f42db1b595e08cda82ca1ccb4d8cf354369",
+    "pace/ready.json": "731da8f436c9460944e61d1605afc97f8a7507e437fdf178893f1e6ae9f8c323",
+    "pace/support.f32": "a168b2a3486ac66ae3aa7b696f1e3899159d86e5739e968cc6442ed87cd761f7",
+    "pace/warning.f32": "b27c0eeb8e97203170f3dac3081bba828594a06e38b6dbc5aadc1a486863fd14",
+    "ratings/owner.u16": "0ead50d4113a0822103c54b99ade32f13c70564d2d429ad93cb3a1cb64c20263",
+    "ratings/spec.json": "926c55dad98de6a2e75bfa30a7d17379eaf384803ec25248b2921f6411297f80",
+    "ratings/ready.json": "819de4f959c07637dcc438ab29277309631afa174fc2535512e9ac30e4ebcfab",
+    "ratings/support.f32": "7d1aa0a7a6eea93bda88b6ad51769f7ebfd6b4b0e4163d2fe7b0ef63cadad860",
+    "ratings/warning.f32": "df42e5070b7b7e0b93fff1a6860b690dce26150dd563d56abefccb02fc1f12fa",
+    "uniform/owner.u16": "44db2aee8f05130e555721291b70ca2257c70611e018a80fee5ec940aa75d8aa",
+    "uniform/spec.json": "e7e2f5448cd9bef15a46c78dc6c923d4b6b1f1e2827a045f1118ba35b172b623",
+    "uniform/ready.json": "2cb62684f4662fea1fb008ec2dd8083381e0139d426e95ff84efa5149228a6f8",
+    "uniform/support.f32": "5716b580156104fc17dc36b7cd742d8a9dc96625b490410318db3c53bc39682d",
+    "uniform/warning.f32": "567dd5eaabc9ce8e438cd4e2052d94f6e9a8e5832e5360a113a9a3e65a70b7f5",
+    "veto/owner.u16": "489a0a17364e9bd1d69a8a9ceed2167e124d3dbff9268bd070e85325498600d3",
+    "veto/spec.json": "eee4bdab1abe459518e11e40932f58ce144c0fb5d2a9ef1ee6615a525e3a8b9a",
+    "veto/ready.json": "2a9995403ae7b47e96dca643a0f77cb6fb9aa86dff1d740fd7b8f721788ae305",
+    "veto/support.f32": "0532ad6ff9dea249e5629bc98186a6ce5290bbde61713b84ab4564418ddaa785",
+    "veto/warning.f32": "59dd6bb1e4efba7306d550a7795ba5813a3218fa083144c05a4cfd7d1d18990a"
+  },
+  "bank": "pace",
+  "policies": {
+    "control": {
+      "bank": "original",
+      "policy": {
+        "depth": 10000
+      }
+    },
+    "wide": {
+      "bank": "original",
+      "policy": {
+        "depth": 30000
+      }
+    },
+    "human": {
+      "bank": "original",
+      "policy": {
+        "depth": 10000,
+        "signal": {
+          "source": "native",
+          "weight": 0.16
+        },
+        "operative": {
+          "source": "native",
+          "weight": 0.12
+        }
+      }
+    },
+    "four": {
+      "bank": "original",
+      "policy": {
+        "depth": 10000,
+        "four": true,
+        "scale": 1.13,
+        "policy": {
+          "pairBonus": 0.7,
+          "familiar": 0.4
+        }
+      }
+    },
+    "wideHuman": {
+      "bank": "original",
+      "policy": {
+        "depth": 30000,
+        "signal": {
+          "source": "native",
+          "weight": 0.16
+        },
+        "operative": {
+          "source": "native",
+          "weight": 0.12
+        }
+      }
+    },
+    "fourHuman": {
+      "bank": "original",
+      "policy": {
+        "depth": 10000,
+        "four": true,
+        "scale": 1.13,
+        "policy": {
+          "pairBonus": 0.7,
+          "familiar": 0.4
+        },
+        "signal": {
+          "source": "native",
+          "weight": 0.16
+        },
+        "operative": {
+          "source": "native",
+          "weight": 0.12
+        }
+      }
+    },
+    "fourWide": {
+      "bank": "original",
+      "policy": {
+        "depth": 30000,
+        "four": true,
+        "scale": 1.13,
+        "policy": {
+          "pairBonus": 0.7,
+          "familiar": 0.4
+        }
+      }
+    },
+    "all": {
+      "bank": "original",
+      "policy": {
+        "depth": 30000,
+        "four": true,
+        "scale": 1.13,
+        "policy": {
+          "pairBonus": 0.7,
+          "familiar": 0.4
+        },
+        "signal": {
+          "source": "native",
+          "weight": 0.16
+        },
+        "operative": {
+          "source": "native",
+          "weight": 0.12
+        }
+      }
+    },
+    "guidedOld": {
+      "bank": "original",
+      "policy": {
+        "depth": 30000,
+        "four": true,
+        "scale": 1.13,
+        "policy": {
+          "pairBonus": 0.7,
+          "familiar": 0.4
+        },
+        "meaning": 0.4,
+        "check": 0.5
+      }
+    },
+    "guidedNew": {
+      "bank": "pace",
+      "policy": {
+        "depth": 30000,
+        "four": true,
+        "scale": 1.13,
+        "policy": {
+          "pairBonus": 0.7,
+          "familiar": 0.4
+        },
+        "meaning": 0.4,
+        "check": 0.5
+      }
+    },
+    "revised": {
+      "bank": "pace",
+      "policy": {
+        "depth": 30000
+      }
+    },
+    "guidedOldHuman": {
+      "bank": "original",
+      "policy": {
+        "depth": 30000,
+        "four": true,
+        "scale": 1.13,
+        "policy": {
+          "pairBonus": 0.7,
+          "familiar": 0.4
+        },
+        "signal": {
+          "source": "native",
+          "weight": 0.16
+        },
+        "operative": {
+          "source": "native",
+          "weight": 0.12
+        },
+        "meaning": 0.4,
+        "check": 0.5
+      }
+    },
+    "guidedNewHuman": {
+      "bank": "pace",
+      "policy": {
+        "depth": 30000,
+        "four": true,
+        "scale": 1.13,
+        "policy": {
+          "pairBonus": 0.7,
+          "familiar": 0.4
+        },
+        "signal": {
+          "source": "native",
+          "weight": 0.16
+        },
+        "operative": {
+          "source": "native",
+          "weight": 0.12
+        },
+        "meaning": 0.4,
+        "check": 0.5
+      }
+    },
+    "revisedHuman": {
+      "bank": "pace",
+      "policy": {
+        "depth": 30000,
+        "signal": {
+          "source": "native",
+          "weight": 0.16
+        },
+        "operative": {
+          "source": "native",
+          "weight": 0.12
+        }
+      }
+    },
+    "uniform": {
+      "bank": "uniform",
+      "policy": {
+        "depth": 30000
+      }
+    },
+    "ratings": {
+      "bank": "ratings",
+      "policy": {
+        "depth": 30000
+      }
+    },
+    "gloss": {
+      "bank": "gloss",
+      "policy": {
+        "depth": 30000
+      }
+    },
+    "veto": {
+      "bank": "veto",
+      "policy": {
+        "depth": 30000
+      }
+    }
+  },
+  "duels": [
+    [
+      "wide",
+      "control"
+    ],
+    [
+      "revised",
+      "control"
+    ],
+    [
+      "revised",
+      "wide"
+    ],
+    [
+      "revisedHuman",
+      "wideHuman"
+    ],
+    [
+      "revisedHuman",
+      "revised"
+    ],
+    [
+      "fourWide",
+      "control"
+    ],
+    [
+      "fourWide",
+      "wide"
+    ],
+    [
+      "all",
+      "control"
+    ],
+    [
+      "guidedNew",
+      "guidedOld"
+    ],
+    [
+      "guidedNew",
+      "fourWide"
+    ],
+    [
+      "guidedNew",
+      "revised"
+    ],
+    [
+      "guidedNewHuman",
+      "guidedOldHuman"
+    ],
+    [
+      "guidedNewHuman",
+      "guidedNew"
+    ]
+  ],
+  "replication": [
+    [
+      "revised",
+      "wide"
+    ],
+    [
+      "revised",
+      "control"
+    ],
+    [
+      "guidedNew",
+      "guidedOld"
+    ]
+  ],
+  "negativeControl": "Unmodified Four never consumes the clue tables.",
+  "heldOut": "M3 withheld from all selection outcomes. Astra and Sol used on disjoint development boards."
+}
