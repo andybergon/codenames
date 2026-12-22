@@ -1,0 +1,304 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "313801be8b359351a349ec94704c05e69c013c7e",
+  "first": 118001,
+  "count": 8,
+  "warmups": 2,
+  "weights": {
+    "minilm-l3": "b190f50dd46296b9895ae8f274c3455762d08610f8788f4a9bd15019f4f7160c",
+    "minilm-l6": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    "bge-small": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4"
+  },
+  "results": [
+    {
+      "model": "minilm-l3",
+      "size": 3000,
+      "matches": 16,
+      "released": {
+        "samples": 8,
+        "median": 33.22,
+        "p95": 46.719,
+        "mean": 34.761
+      },
+      "cached": {
+        "samples": 8,
+        "median": 5.114,
+        "p95": 8.226,
+        "mean": 5.311
+      },
+      "repeat": {
+        "samples": 8,
+        "median": 2.896,
+        "p95": 3.895,
+        "mean": 2.879
+      },
+      "rankings": "7a314a2968e8169f53c3d47d2ba78855b05930bb8eb58028d096f12c3dc75fdf"
+    },
+    {
+      "model": "minilm-l3",
+      "size": 10000,
+      "matches": 16,
+      "released": {
+        "samples": 8,
+        "median": 94.129,
+        "p95": 99.843,
+        "mean": 94.358
+      },
+      "cached": {
+        "samples": 8,
+        "median": 13.198,
+        "p95": 14.464,
+        "mean": 13.38
+      },
+      "repeat": {
+        "samples": 8,
+        "median": 6.38,
+        "p95": 7.691,
+        "mean": 6.464
+      },
+      "rankings": "1daa43bda0ce03d9c0bbdaa6adeb08189e8e7311525d8e1e26b3d8a35ec70a57"
+    },
+    {
+      "model": "minilm-l3",
+      "size": 30000,
+      "matches": 16,
+      "released": {
+        "samples": 8,
+        "median": 271.42,
+        "p95": 277.188,
+        "mean": 268.847
+      },
+      "cached": {
+        "samples": 8,
+        "median": 37.571,
+        "p95": 67.176,
+        "mean": 41.016
+      },
+      "repeat": {
+        "samples": 8,
+        "median": 17.294,
+        "p95": 20.139,
+        "mean": 17.337
+      },
+      "rankings": "e80efa58b0cb8222b01f4df2fa4ada2be35edd1db738a9264b8b5fb4e0d311d8"
+    },
+    {
+      "model": "minilm-l3",
+      "size": 100000,
+      "matches": 16,
+      "released": {
+        "samples": 8,
+        "median": 941.996,
+        "p95": 984.941,
+        "mean": 939.223
+      },
+      "cached": {
+        "samples": 8,
+        "median": 123.915,
+        "p95": 148.329,
+        "mean": 124.779
+      },
+      "repeat": {
+        "samples": 8,
+        "median": 54.084,
+        "p95": 71.272,
+        "mean": 56.079
+      },
+      "rankings": "50d7c31f698c153666b33998074fc677dff80e3f22295a60792eb78545003303"
+    },
+    {
+      "model": "minilm-l6",
+      "size": 3000,
+      "matches": 16,
+      "released": {
+        "samples": 8,
+        "median": 32.163,
+        "p95": 35.756,
+        "mean": 31.919
+      },
+      "cached": {
+        "samples": 8,
+        "median": 3.788,
+        "p95": 8.189,
+        "mean": 4.543
+      },
+      "repeat": {
+        "samples": 8,
+        "median": 1.748,
+        "p95": 6.782,
+        "mean": 2.536
+      },
+      "rankings": "0855cb68c46391c026b134898e29b06b66e5b777718179330dd4cb754767156d"
+    },
+    {
+      "model": "minilm-l6",
+      "size": 10000,
+      "matches": 16,
+      "released": {
+        "samples": 8,
+        "median": 90.173,
+        "p95": 93.465,
+        "mean": 89.539
+      },
+      "cached": {
+        "samples": 8,
+        "median": 11.276,
+        "p95": 12.365,
+        "mean": 11.174
+      },
+      "repeat": {
+        "samples": 8,
+        "median": 4.643,
+        "p95": 5.374,
+        "mean": 4.539
+      },
+      "rankings": "87a1644ec7b4f98c878e94a09be5941bd32e2e1c1c7735cf0af08431f1db1de7"
+    },
+    {
+      "model": "minilm-l6",
+      "size": 30000,
+      "matches": 16,
+      "released": {
+        "samples": 8,
+        "median": 246.476,
+        "p95": 255.979,
+        "mean": 247.515
+      },
+      "cached": {
+        "samples": 8,
+        "median": 30.688,
+        "p95": 47.048,
+        "mean": 32.576
+      },
+      "repeat": {
+        "samples": 8,
+        "median": 10.776,
+        "p95": 13.731,
+        "mean": 11.348
+      },
+      "rankings": "f23abc3b8315ddc092f3fa610b84cc3ce2ed14687e12dca9a516483d17f28faf"
+    },
+    {
+      "model": "minilm-l6",
+      "size": 100000,
+      "matches": 16,
+      "released": {
+        "samples": 8,
+        "median": 888.206,
+        "p95": 2270.149,
+        "mean": 1161.972
+      },
+      "cached": {
+        "samples": 8,
+        "median": 110.411,
+        "p95": 278.456,
+        "mean": 130.509
+      },
+      "repeat": {
+        "samples": 8,
+        "median": 40.46,
+        "p95": 153.443,
+        "mean": 54.505
+      },
+      "rankings": "2036cb005ed5a0addcbc998a734f44095d78f4b6e5a5f99cf355abb2fb861a27"
+    },
+    {
+      "model": "bge-small",
+      "size": 3000,
+      "matches": 16,
+      "released": {
+        "samples": 8,
+        "median": 42.793,
+        "p95": 50.392,
+        "mean": 43.516
+      },
+      "cached": {
+        "samples": 8,
+        "median": 7.049,
+        "p95": 14.84,
+        "mean": 8.617
+      },
+      "repeat": {
+        "samples": 8,
+        "median": 3.768,
+        "p95": 11.833,
+        "mean": 4.945
+      },
+      "rankings": "e3a02a17b671517205982a433aef4b35b77eec98543a75837304d42105973253"
+    },
+    {
+      "model": "bge-small",
+      "size": 10000,
+      "matches": 16,
+      "released": {
+        "samples": 8,
+        "median": 114.888,
+        "p95": 126.232,
+        "mean": 114.925
+      },
+      "cached": {
+        "samples": 8,
+        "median": 15.023,
+        "p95": 18.442,
+        "mean": 15.327
+      },
+      "repeat": {
+        "samples": 8,
+        "median": 7.126,
+        "p95": 10.111,
+        "mean": 7.431
+      },
+      "rankings": "dfd2068a395f2ccdf4fcd33aca8ca676e34960a748a2a09bb2d54c62795468ac"
+    },
+    {
+      "model": "bge-small",
+      "size": 30000,
+      "matches": 16,
+      "released": {
+        "samples": 8,
+        "median": 271.426,
+        "p95": 318.042,
+        "mean": 283.787
+      },
+      "cached": {
+        "samples": 8,
+        "median": 37.899,
+        "p95": 41.803,
+        "mean": 38.731
+      },
+      "repeat": {
+        "samples": 8,
+        "median": 15.665,
+        "p95": 19.245,
+        "mean": 15.953
+      },
+      "rankings": "09aa20bc2c5fc400144ae59c571ac4b99c1a868778831f5660c8d0844cbc3b8e"
+    },
+    {
+      "model": "bge-small",
+      "size": 100000,
+      "matches": 16,
+      "released": {
+        "samples": 8,
+        "median": 960.113,
+        "p95": 1076.206,
+        "mean": 943.299
+      },
+      "cached": {
+        "samples": 8,
+        "median": 123.654,
+        "p95": 133.011,
+        "mean": 122.62
+      },
+      "repeat": {
+        "samples": 8,
+        "median": 48.088,
+        "p95": 63.054,
+        "mean": 50.019
+      },
+      "rankings": "7b545b0aa13cde86edb38bfee2d2084b1c6392db294a76beaf0a33f11c54b8be"
+    }
+  ]
+}

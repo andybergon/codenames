@@ -1,10 +1,10 @@
-// The Owner and the public-only guesser use the same frozen implementations
-// as the English Core study. The private tables never enter the Vite graph.
+// The Owner specializes the frozen English Core policy. The public-only
+// guesser is unchanged. The private tables never enter the Vite graph.
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createDecisionReader } from "../scripts/association-study/decision-reader.mjs";
-import { loadSearch } from "../scripts/association-study/listener-search.mjs";
+import { loadFourSearch } from "./four-search.js";
 import { scoreMissedTargetPreference } from "../src/play/bots.js";
 import { PLAY_MISSED_TARGET_TIMING } from "../src/play/settings.js";
 import { OFFICIAL_WORDS } from "../src/word-data.js";
@@ -109,7 +109,7 @@ async function verified(path, hash) {
 export async function loadPartnerEngine(root) {
   const dir = resolve(root, ".cache/strategy-study");
   const path = resolve(dir, "mobile/norms");
-  await verified(resolve(dir, "owner/manifest.json"), ownerHash);
+  const owner = JSON.parse(await verified(resolve(dir, "owner/manifest.json"), ownerHash));
   const header = JSON.parse(await verified(resolve(path, "decision.json"), decisionHash));
   const lookup = JSON.parse(await verified(resolve(path, "lookup.json"), header.lookup));
   const data = await verified(resolve(path, "decision.bin"), header.hash);
@@ -123,7 +123,7 @@ export async function loadPartnerEngine(root) {
   const row = (i) => data.subarray(i * 400, (i + 1) * 400);
   const suggest = createDecisionReader(lookup, row, header.thresholds);
   const cueIds = new Map(lookup.clues.map((name, i) => [name, i]));
-  const search = await loadSearch(root, "four-legal", lookup.clues);
+  const search = await loadFourSearch(resolve(dir, "owner"), owner, lookup.clues, verified);
 
   function interpret(words, { clue, number, remaining }) {
     const id = cueIds.get(clue.trim().replace(/\s+/gu, " ").toLowerCase());
@@ -147,7 +147,7 @@ export async function loadPartnerEngine(root) {
     run(body) {
       if (!validPartnerRequest(body)) throw Error("Invalid partner request");
       if (body.action === "four") {
-        return chooseFour(search.analyze(body.cards, body.excluded).suggestions, body);
+        return chooseFour(search(body.cards, body.excluded), body);
       }
       return body.turns.map((turn) => interpret(body.words, turn));
     },

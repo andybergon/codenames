@@ -6,6 +6,8 @@ Guests play locally. **Sign in with Google** on the Play screen unlocks **Settin
 
 The standard Node function receives the key for clue selection. It searches the 30,000-clue BGE-small index for the active team when a bot gives a clue or a human opens **Hints**. Older clients that omit the team still receive both rankings. Guess requests contain public words and clues grouped by author. The function uses BGE-small for bot clues and looks up human clues in a separate 768-dimensional bank. The pack includes the 800 English board words plus the extra sample word, MARS. It includes no Python runtime, neural network weights, user history or secret. Each warm instance keeps the parsed data in memory.
 
+Each scoring instance can reuse [English word scores](clue-engine.md#english-board-cache) across requests. The standard function keeps up to 100 public BGE-small word columns (12 MB at 30k). The separate partner function keeps means and disagreement for up to 64 Core words (30.72 MB). Both limits describe the numeric arrays alone. Neither cache stores roles, clue history, user identifiers or decisions. Eviction or instance teardown causes recomputation. Authentication, per-user admission and provider controls still run as before.
+
 Only uncached human clues and one fixed public control word go to the configured provider. The control must match its centered reference at cosine similarity of at least 0.99. The handler rejects incompatible vectors, unknown bot clues, mismatched hosts and failed requests. It never switches providers. The app asks for fresh consent when reopening a game. Shared links identify the host type but carry no authorization or provider endpoints.
 
 ### Google sign-in

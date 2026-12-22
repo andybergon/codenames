@@ -1,7 +1,8 @@
 import { cpus, freemem, platform, release, totalmem } from "node:os";
 import { readFile, writeFile } from "node:fs/promises";
 import { performance } from "node:perf_hooks";
-import { hydrateClueShards } from "../src/clue-index.js";
+import { hydrateClueShards, prepareEnglishIndex } from "../src/clue-index.js";
+import { createScoreCache } from "../src/english-board.js";
 import { analyzeEmbeddedBoardPair, calculateBoardMetrics } from "../src/model.js";
 import { CANDIDATE_OPTIONS, PICKER_MODEL_OPTIONS } from "../src/model-lab.js";
 import { DEFAULT_BOARD } from "../src/word-data.js";
@@ -21,10 +22,12 @@ for (const model of PICKER_MODEL_OPTIONS) {
   const boardVectors = deterministicBoardVectors(DEFAULT_BOARD.length, manifest.dimensions);
 
   for (const { count } of CANDIDATE_OPTIONS) {
-    const clueIndex = hydrateClueShards(manifest, shards, count);
+    const clueIndex = await prepareEnglishIndex(hydrateClueShards(manifest, shards, count));
+    if (!clueIndex.englishChecks) throw Error("Missing English checks for " + model.id + "/" + count);
     const run = () => {
+      const scoreCache = createScoreCache();
       const { blue, red } = analyzeEmbeddedBoardPair(DEFAULT_BOARD, boardVectors, clueIndex, {
-        blue: { limit: 6 }, red: { limit: 6 },
+        blue: { limit: 6, scoreCache }, red: { limit: 6, scoreCache },
       });
       calculateBoardMetrics(blue, red);
       return blue.summary.candidateTotal;
@@ -77,7 +80,7 @@ const report = {
     iterations: ITERATIONS,
     statistic: "median",
     operation:
-      "Score the fixed sample board for both Blue and Red, then calculate board metrics. Index/model loading and board embedding are excluded.",
+      "Score both sides of the sample board with a fresh shared board cache, then calculate board metrics. Index/model loading and board embedding are excluded.",
     vectors:
       "Deterministic normalized synthetic board vectors keep the scoring work identical across runs while matching each model dimension.",
   },

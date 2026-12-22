@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English scoring with the 30k vocabulary</title>
+  <style>
+    :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; background: Canvas; color: CanvasText; }
+    body { margin: 0; padding: 24px; }
+    main { max-width: 1200px; margin: 0 auto; }
+    h1 { margin: 0 0 16px; font-size: clamp(1.5rem, 3vw, 2.25rem); }
+    h2 { margin-top: 28px; font-size: 1.2rem; }
+    p { max-width: 78ch; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, CanvasText 18%, transparent); text-align: left; vertical-align: top; }
+    thead th { font-weight: 650; white-space: nowrap; }
+    tbody th { font-weight: 550; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { overflow-wrap: anywhere; }
+    pre { overflow-x: auto; padding: 12px; background: color-mix(in srgb, CanvasText 7%, Canvas); border-radius: 8px; }
+    .decision { border-left: 4px solid LinkText; padding-left: 14px; margin: 16px 0 20px; }
+    .level-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+    .level-button { border: 1px solid color-mix(in srgb, CanvasText 28%, transparent); border-radius: 999px; background: Canvas; color: CanvasText; padding: 7px 11px; font: inherit; cursor: pointer; }
+    .level-button[aria-pressed="true"] { border-color: Highlight; background: Highlight; color: HighlightText; }
+    .level-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .level-preview p { margin: 0; }
+    .level-preview span { display: block; margin-top: 3px; }
+    .level-plan-row.is-selected { background: color-mix(in srgb, Highlight 12%, transparent); }
+    .plan-warning { display: block; margin-top: 4px; color: light-dark(#8a5200, #ffd18a); font-weight: 650; }
+    .level-placeholder { color: color-mix(in srgb, CanvasText 56%, transparent); white-space: nowrap; }
+    .metric-label { display: inline-flex; align-items: center; gap: 6px; }
+    .metric-info { width: 1.3rem; height: 1.3rem; border: 1px solid color-mix(in srgb, CanvasText 35%, transparent); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 0.78rem; line-height: 1; cursor: help; padding: 0; }
+    .metric-info:hover, .metric-info:focus-visible, .metric-info[aria-expanded="true"] { background: Highlight; color: HighlightText; border-color: Highlight; }
+    .metric-tooltip { position: fixed; z-index: 1000; max-width: min(320px, calc(100vw - 16px)); padding: 9px 11px; border-radius: 7px; background: CanvasText; color: Canvas; box-shadow: 0 6px 24px color-mix(in srgb, CanvasText 24%, transparent); font-size: 0.86rem; line-height: 1.4; }
+    .delta-benefit { background: light-dark(#e7f6eb, #12371f); color: light-dark(#125c2a, #a8e6b8); }
+    .delta-harm { background: light-dark(#fdebea, #451b1b); color: light-dark(#9f2424, #ffb4b0); }
+    .delta-value, .delta-meaning { display: block; white-space: nowrap; }
+    .delta-meaning { margin-top: 2px; font-size: 0.72rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.03em; }
+    .status { white-space: nowrap; }
+    details { border-top: 1px solid color-mix(in srgb, CanvasText 18%, transparent); padding-top: 12px; margin-top: 18px; }
+    summary { cursor: pointer; font-weight: 650; }
+    @media (max-width: 600px) { body { padding: 14px; } th, td { padding: 8px; } .level-preview { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main id="benchmark-report">
+  <h1>English scoring with the 30k vocabulary</h1>
+  <div class="table-wrap">
+    <table aria-label="Benchmark decision summary">
+      <thead><tr><th>🧾 Run</th><th>🧪 Level</th><th>🔬 Factor</th><th>🚦 Status</th><th>💵 Estimate</th><th>💳 Actual</th></tr></thead>
+      <tbody><tr><td>2026-12-22-treats-english-precompute</td><td>2 · Screen</td><td>Clue scoring implementation</td><td>complete</td><td>$0</td><td>$0</td></tr></tbody>
+    </table>
+  </div>
+  <div class="decision"><p>All 1896 decisions matched over 192 simulations. Local median time scoring clues per game fell from 1521.248 to 57.204 ms. The first hint appeared 160 ms sooner in Chromium and 98 ms sooner in WebKit.</p><p><strong>Recommendation:</strong> Retain live BGE encoding and cache exact scores. Measure hosted and phone latency separately.</p></div>
+
+
+  <h2>🧪 Evidence level plan</h2>
+  <div class="level-switcher" role="group" aria-label="Preview evidence level"><button type="button" class="level-button" data-level="1" aria-pressed="false">1 · Contract</button><button type="button" class="level-button" data-level="2" aria-pressed="true">2 · Screen</button><button type="button" class="level-button" data-level="3" aria-pressed="false">3 · Deep</button><button type="button" class="level-button" data-level="4" aria-pressed="false">4 · Promotion</button></div>
+  <div class="level-preview" aria-live="polite">
+    <p><strong id="level-view-title">2 · Screen</strong><span id="level-view-state">Exact · complete</span></p>
+    <p><strong>Confidence</strong><span id="level-view-confidence">Directional, high variance</span></p>
+    <p><strong>Scope</strong><span id="level-view-scope">Smallest complete balanced fixture prefix with one repeat</span></p>
+  </div>
+  <div class="table-wrap">
+    <table aria-label="Four-level benchmark run plan">
+      <thead><tr><th>🧪 Level</th><th>🏃 Run plan</th><th>🧮 Estimate</th><th>🎯 Confidence</th><th>💵 Workloads</th><th>💳 Stage</th><th>∑ Worst case</th><th>🛑 Stop</th><th>⬆️ Escalate</th><th>🚦 Action</th></tr></thead>
+      <tbody><tr data-plan-level="1" class="level-plan-row"><th>1 · Contract</th><td>Verify the public word checks, SIMD and scalar scores, exclusions and fallback paths., 0 provider calls</td><td>Exact</td><td>Plausibility only</td><td>Local CPU and browser $0</td><td>$0</td><td>$0</td><td>Any score, legality or profile mismatch</td><td>Parity holds</td><td>✅ Complete</td></tr><tr data-plan-level="2" class="level-plan-row is-selected"><th>2 · Screen</th><td>Match all decisions over 64 local, 64 server BGE and 64 server Four/BGE games, plus 24 first hint lists in each browser. Time server code locally. Separate scoring, startup and click latency., 0 provider calls</td><td>Exact</td><td>Directional, high variance</td><td>Local CPU and browser $0</td><td>$0</td><td>$0</td><td>Any mismatch or no improvement in first request</td><td>A decision about physical phone latency requires measurement on devices</td><td>✅ Complete</td></tr><tr data-plan-level="3" class="level-plan-row"><th>3 · Deep</th><td>Test a physical phone on cold and warm starts with fresh boards.</td><td>Unavailable</td><td>Comparative within the frozen domain</td><td>Incremental deep evidence Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>A required interval or gate fails, or instability persists</td><td>Evidence supports a high-consequence promotion check</td><td>🟠 Blocked: pricing</td></tr><tr data-plan-level="4" class="level-plan-row"><th>4 · Promotion</th><td>Blind human play only for a policy that intentionally changes decisions.</td><td>Unavailable</td><td>High within the frozen domain, not universal</td><td>Incremental promotion evidence Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>The promotion decision is resolved or any hard gate fails</td><td>No automatic escalation</td><td>⚪ Planning only</td></tr></tbody>
+    </table>
+  </div>
+  <h2>💱 Pricing verification</h2>
+  <p>Pricing unavailable. Monetary estimates cannot support a paid request.</p>
+  <h2>📊 Evidence ledger</h2>
+  <p>Every delta is Cached English scorer minus Released English scorer. Green marks an explicitly beneficial direction, red marks harm, and uncolored deltas are neutral or unavailable. Evidence families remain separate.</p>
+  <div class="table-wrap">
+    <table aria-label="Benchmark evidence ledger">
+      <thead><tr><th>📚 Family</th><th>📏 Metric</th><th>📌 Baseline</th><th>🧪 Candidate</th><th>Δ Paired</th><th>📐 Uncertainty</th><th>🚦 Status</th></tr></thead>
+      <tbody><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">Local BGE per game<button type="button" class="metric-info" aria-label="Explain Local BGE per game" aria-expanded="false" data-definition="Median total time for both clue givers on the same host, excluding transport and guessing.">i</button></span></th><td class="level-value"><span class="measured-value">1521.2 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">57.2 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-1464.0 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-1544.0, -1395.8]; n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">Server BGE per game<button type="button" class="metric-info" aria-label="Explain Server BGE per game" aria-expanded="false" data-definition="Median total time for both clue givers on the same host, excluding transport and guessing.">i</button></span></th><td class="level-value"><span class="measured-value">1607.6 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">59.48 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-1548.1 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-1625.5, -1482.5]; n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">Server Four and BGE per game<button type="button" class="metric-info" aria-label="Explain Server Four and BGE per game" aria-expanded="false" data-definition="Median total time for both clue givers on the same host, excluding transport and guessing.">i</button></span></th><td class="level-value"><span class="measured-value">902.1 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">51.1 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-851.0 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-905.5, -799.9]; n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">Four per turn<button type="button" class="metric-info" aria-label="Explain Four per turn" aria-expanded="false" data-definition="Median time choosing an English Core clue for a simulated human seat.">i</button></span></th><td class="level-value"><span class="measured-value">10.51 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.71 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-8.8 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=315</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">Chromium first hints<button type="button" class="metric-info" aria-label="Explain Chromium first hints" aria-expanded="false" data-definition="Click to first displayed suggestions in Chromium with cached BGE.">i</button></span></th><td class="level-value"><span class="measured-value">762.6 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">602.5 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-160.1 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-170.8, -151.8]; n=24</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">WebKit first hints<button type="button" class="metric-info" aria-label="Explain WebKit first hints" aria-expanded="false" data-definition="Click to first displayed suggestions in WebKit with cached BGE.">i</button></span></th><td class="level-value"><span class="measured-value">834.0 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">736.0 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-98 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-109.5, -89.5]; n=24</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">First search<button type="button" class="metric-info" aria-label="Explain First search" aria-expanded="false" data-definition="Local BGE scoring with centered inputs available.">i</button></span></th><td class="level-value"><span class="measured-value">232.8 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">32.15 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-200.6 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">First side change<button type="button" class="metric-info" aria-label="Explain First side change" aria-expanded="false" data-definition="Local BGE scoring with centered inputs available.">i</button></span></th><td class="level-value"><span class="measured-value">199.4 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">6.52 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-192.9 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">Later search<button type="button" class="metric-info" aria-label="Explain Later search" aria-expanded="false" data-definition="Local BGE scoring with centered inputs available.">i</button></span></th><td class="level-value"><span class="measured-value">143.2 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">2.13 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-141.1 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=477</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">BGE first server request<button type="button" class="metric-info" aria-label="Explain BGE first server request" aria-expanded="false" data-definition="New process, from local file read through first score.">i</button></span></th><td class="level-value"><span class="measured-value">300.6 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">124.9 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-175.7 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-191.2, -168.7]; n=8</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">Four first server request<button type="button" class="metric-info" aria-label="Explain Four first server request" aria-expanded="false" data-definition="New process, from local file read through first score.">i</button></span></th><td class="level-value"><span class="measured-value">445.0 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">203.0 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-242.0 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-260.7, -224.6]; n=8</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">BGE with interleaved games<button type="button" class="metric-info" aria-label="Explain BGE with interleaved games" aria-expanded="false" data-definition="Median return turn after seven other boards.">i</button></span></th><td class="level-value"><span class="measured-value">190.9 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">25.08 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-165.8 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">Four with interleaved games<button type="button" class="metric-info" aria-label="Explain Four with interleaved games" aria-expanded="false" data-definition="Median return turn after seven other boards.">i</button></span></th><td class="level-value"><span class="measured-value">15.39 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">2.97 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-12.42 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Completed replays<button type="button" class="metric-info" aria-label="Explain Completed replays" aria-expanded="false" data-definition="Paired simulations without forced guesses.">i</button></span></th><td class="level-value"><span class="measured-value">192.0 games</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">192.0 games</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 games</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=192</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🛡️ Reliability</th><th><span class="metric-label">Changes to released choices<button type="button" class="metric-info" aria-label="Explain Changes to released choices" aria-expanded="false" data-definition="Analysis and selection compared on each turn.">i</button></span></th><td class="level-value"><span class="measured-value">0 changes</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0 changes</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 changes</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=1896</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎲 Generation stability</th><th><span class="metric-label">Rendered hint agreement<button type="button" class="metric-info" aria-label="Explain Rendered hint agreement" aria-expanded="false" data-definition="All shown clue and count lists compared to the released UI.">i</button></span></th><td class="level-value"><span class="measured-value">100.0%</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">100.0%</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0%</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=48</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Score agreement<button type="button" class="metric-info" aria-label="Explain Score agreement" aria-expanded="false" data-definition="Every Float32 value from the fixed 801-word server pack.">i</button></span></th><td class="level-value"><span class="measured-value">100.0%</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">100.0%</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0%</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=24030000</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>💵 Cost</th><th><span class="metric-label">Compiled word checks<button type="button" class="metric-info" aria-label="Explain Compiled word checks" aria-expanded="false" data-definition="Gzipped JS loaded alongside the English clue shards.">i</button></span></th><td class="level-value"><span class="measured-value">0 bytes</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">18550.0 bytes</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">18550.0 bytes</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>💵 Cost</th><th><span class="metric-label">Metered requests<button type="button" class="metric-info" aria-label="Explain Metered requests" aria-expanded="false" data-definition="No external model calls. Existing research data and device power excluded.">i</button></span></th><td class="level-value"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="4" data-measured-level="0" hidden><th>👥 Human alignment</th><th><span class="metric-label">Human play<button type="button" class="metric-info" aria-label="Explain Human play" aria-expanded="false" data-definition="Simulated turns cannot establish player preference.">i</button></span></th><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden><span class="status">unavailable</span></span><span class="level-placeholder">Not collected</span></td></tr><tr id="level-empty" hidden><th colspan="7">No task outcome rows are required at this level.</th></tr></tbody>
+    </table>
+  </div>
+  <div id="metric-tooltip" class="metric-tooltip" role="tooltip" hidden></div>
+  <details>
+    <summary>🔐 Configurations and fingerprints</summary>
+    <div class="table-wrap"><table><thead><tr><th>🔐 Identity</th><th>📌 SHA-256</th></tr></thead><tbody>
+      <tr><th>📌 Baseline configuration</th><td><code>1aafea16a0b669a467e01352ce2e4bf0ceee90f67ebaf05b6d495472b55e540b</code></td></tr>
+      <tr><th>🧪 Candidate configuration</th><td><code>8eed4e3f26cd80936ead7dae43842127f48040f78836c3aa52be107ce6e9d302</code></td></tr>
+      <tr><th>🧰 Test configuration</th><td><code>cbfe0d9a7524cefa9ca5ed07aeb4a60c71c48b79d2fba8a27ac3b36760bf4a87</code></td></tr>
+      <tr><th>🔗 Comparison control</th><td><code>3057d5ee2ebf206a41d2f780e4a2b4e17d62aa44e1a8c2cde4d07761eabc4c9c</code></td></tr>
+      <tr><th>💳 Budget approval scope</th><td><code>461c6b76378961939afeb619783e9f6875d6f5c28748f7440d0b74074e1b36e3</code></td></tr>
+    </tbody></table></div>
+    <h2>📌 Baseline configuration</h2><pre><code>{
+  &quot;model&quot;: {
+    &quot;dimensions&quot;: 384,
+    &quot;dtype&quot;: &quot;q8&quot;,
+    &quot;id&quot;: &quot;Xenova/bge-small-en-v1.5&quot;,
+    &quot;partner&quot;: [
+      &quot;BGE-small&quot;,
+      &quot;Gemini Embedding 2&quot;,
+      &quot;MiniLM-L12&quot;,
+      &quot;EmbeddingGemma 2&quot;
+    ],
+    &quot;sha256&quot;: &quot;6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4&quot;
+  },
+  &quot;scorer&quot;: &quot;Released English scorer&quot;
+}</code></pre>
+    <h2>🧪 Candidate configuration</h2><pre><code>{
+  &quot;model&quot;: {
+    &quot;dimensions&quot;: 384,
+    &quot;dtype&quot;: &quot;q8&quot;,
+    &quot;id&quot;: &quot;Xenova/bge-small-en-v1.5&quot;,
+    &quot;partner&quot;: [
+      &quot;BGE-small&quot;,
+      &quot;Gemini Embedding 2&quot;,
+      &quot;MiniLM-L12&quot;,
+      &quot;EmbeddingGemma 2&quot;
+    ],
+    &quot;sha256&quot;: &quot;6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4&quot;
+  },
+  &quot;scorer&quot;: &quot;Cached English scorer&quot;
+}</code></pre>
+    <h2>🧰 Test configuration</h2><pre><code>{
+  &quot;context&quot;: {
+    &quot;cardsPerBoard&quot;: 25,
+    &quot;clues&quot;: 30000,
+    &quot;decks&quot;: [
+      &quot;English Core&quot;,
+      &quot;English Extended&quot;
+    ],
+    &quot;fourManifest&quot;: &quot;6b1eadfd693dea37870c7e57fa65eb064da32c3e17aa580378db66f04dcfd2f9&quot;,
+    &quot;games&quot;: {
+      &quot;cloud&quot;: {
+        &quot;choices&quot;: &quot;beaf5022a0395f1da17bb7c34262fb11b0cb24dc4226f1061fef8824c63b13a3&quot;,
+        &quot;count&quot;: 64,
+        &quot;first&quot;: 112001,
+        &quot;warmups&quot;: 2
+      },
+      &quot;local&quot;: {
+        &quot;choices&quot;: &quot;83c2767d397d8dbc02762c0c6996469762bff412dc38da53426cd55bdef6ecb4&quot;,
+        &quot;count&quot;: 64,
+        &quot;first&quot;: 111001,
+        &quot;warmups&quot;: 2
+      },
+      &quot;mixed&quot;: {
+        &quot;choices&quot;: &quot;f5c0806043562b39b5ee9cf6bb962a7d0b1eea4334b20fc8300f7b7679f67229&quot;,
+        &quot;count&quot;: 64,
+        &quot;first&quot;: 113001,
+        &quot;warmups&quot;: 2
+      }
+    },
+    &quot;hints&quot;: {
+      &quot;chromium&quot;: &quot;149.0.7827.55&quot;,
+      &quot;count&quot;: 24,
+      &quot;first&quot;: 114001,
+      &quot;modelCache&quot;: &quot;Seeded with local weights and verified by SHA-256&quot;,
+      &quot;viewport&quot;: [
+        390,
+        844
+      ],
+      &quot;warmups&quot;: 2,
+      &quot;webkit&quot;: &quot;26.5&quot;
+    },
+    &quot;host&quot;: [
+      &quot;Apple M5 Pro&quot;,
+      &quot;darwin&quot;,
+      &quot;v26.15.1&quot;
+    ],
+    &quot;modelTraffic&quot;: &quot;Local files only. No Google sessions, quota charges, external model requests or explanations.&quot;,
+    &quot;order&quot;: &quot;Alternate scorer order by turn within deck and seat. Rotate click order by board.&quot;,
+    &quot;quantization&quot;: {
+      &quot;scale&quot;: 127,
+      &quot;type&quot;: &quot;symmetric-int8&quot;
+    },
+    &quot;release&quot;: &quot;313801be8b359351a349ec94704c05e69c013c7e&quot;,
+    &quot;roles&quot;: [
+      &quot;BGE clue giver&quot;,
+      &quot;Four clue giver&quot;,
+      &quot;public BGE simulated guesser&quot;
+    ],
+    &quot;serverPack&quot;: &quot;ee354765e505398111956ffaca88cf99157f46af0c5bef7a1864db06bb63063b&quot;,
+    &quot;settings&quot;: {
+      &quot;bonusGuesses&quot;: &quot;pass&quot;,
+      &quot;candidateCount&quot;: 30000,
+      &quot;cluePolicy&quot;: &quot;hybrid&quot;,
+      &quot;clueRepeatPolicy&quot;: &quot;never&quot;,
+      &quot;missedTargetTiming&quot;: &quot;late&quot;,
+      &quot;modelId&quot;: &quot;bge-small&quot;,
+      &quot;multiTolerance&quot;: 10,
+      &quot;operativeAggression&quot;: &quot;dynamic&quot;,
+      &quot;operativeConcepts&quot;: &quot;guarded&quot;,
+      &quot;operativeNoise&quot;: &quot;none&quot;
+    },
+    &quot;tokenLimits&quot;: null
+  },
+  &quot;domain&quot;: &quot;Treats&quot;,
+  &quot;fixtures&quot;: {
+    &quot;docs/evaluations/english-precompute/browser.json&quot;: &quot;35e1eafac3a0290638e4f7ca9de20f5deb87ba8a6313b614937854aa422b479e&quot;,
+    &quot;docs/evaluations/english-precompute/cloud.json&quot;: &quot;d097b10011cff9f6adb15ab9ed4dc5dcf080425d623533d4fc244f5e3b6a06d0&quot;,
+    &quot;docs/evaluations/english-precompute/cold.json&quot;: &quot;bfbfc0fba63afa56b5c5d8ba127e681eea8888db6f93da3f6b6710e1ad76a887&quot;,
+    &quot;docs/evaluations/english-precompute/frozen.json&quot;: &quot;48eafbc86bf944d5f39e57ad622a1621e9e297623ca27d6e9782ad644d253626&quot;,
+    &quot;docs/evaluations/english-precompute/geometry.json&quot;: &quot;0d8bc3fd6a69bebbf13430d8c7b041203cd358de4c41d36b00c8bb2ce2abd63c&quot;,
+    &quot;docs/evaluations/english-precompute/hints-webkit.json&quot;: &quot;eec5250da5f8f676895e8a9de54c9daa6553c8f9cb8dc96f1b6c86a6a8645806&quot;,
+    &quot;docs/evaluations/english-precompute/hints.json&quot;: &quot;160a01e47b77d3957d74a190880b37f7c64c3da8d587beac96cbc600624a6500&quot;,
+    &quot;docs/evaluations/english-precompute/interleave.json&quot;: &quot;f7d929be201b74d385ac0a0ab3da145202147dcc7cff2b9d0e2032fb281d9c27&quot;,
+    &quot;docs/evaluations/english-precompute/lexicon.json&quot;: &quot;df31bcc5c683a600c6133ee7a979d225a93900236ca43726f1964d528a8cd43b&quot;,
+    &quot;docs/evaluations/english-precompute/local.json&quot;: &quot;39ca4d823f8b0b85b7ba5872281b56e96f6910a913ceb5c4131402f283ac9782&quot;,
+    &quot;docs/evaluations/english-precompute/mixed.json&quot;: &quot;7bcd8986bfdbbd3bcc10bb9ea30a8bb1cda4616afa123f6320c6047ef65829fa&quot;,
+    &quot;docs/evaluations/english-precompute/partners.json&quot;: &quot;6b6a3e1b99c5d88feaecf9d1edf436d9f4e6c68bb43dea77ba3e42c9f0313bc1&quot;,
+    &quot;docs/evaluations/english-precompute/picker.json&quot;: &quot;0ad4f8bb08761018eb3381f2d779e0f063ee20b2d342137f71f05653550b59d6&quot;,
+    &quot;public/data/model-lab/bge-small/manifest.json&quot;: &quot;df9997658cb028aac476db5291b03d2fb88a7923304036c651da7206968da8fb&quot;,
+    &quot;public/data/model-lab/minilm-l3/manifest.json&quot;: &quot;eff5fa35de0050ddc26c820c7ffd3a89b6be9b3dcdbce715cfa12b3bd272626a&quot;,
+    &quot;public/data/model-lab/minilm-l6/manifest.json&quot;: &quot;f647de4eff2b36e82cca94ee234a47ddc4520379b202d7ab1925875375eea5d7&quot;,
+    &quot;scripts/association-study/listener-search.mjs&quot;: &quot;bb06162a2dbf56a3268650360ee981a2a3e84fa8954a60bc7290833a1822b4d4&quot;,
+    &quot;scripts/english-cache-smoke.mjs&quot;: &quot;12f391d8658528b8ef640ffdd52907e8e5eada229098a65f36c642d430b0e6b0&quot;,
+    &quot;scripts/english-precompute/browser.mjs&quot;: &quot;9747823ba2708fa07e78f86c3220a801dabbe72bb9538864e870e70d0bedcd85&quot;,
+    &quot;scripts/english-precompute/cold.mjs&quot;: &quot;e8edcf219a3e68485a6b4e27a59763d9c0b2e05a6e5c41e7db3656507e515f78&quot;,
+    &quot;scripts/english-precompute/fixture.mjs&quot;: &quot;c59b5f300983d97e070cb204147de2671932fdb0fda1ac17f6b5c4a045c9bd81&quot;,
+    &quot;scripts/english-precompute/frozen.mjs&quot;: &quot;653e598ed43afac8310923665ba2f9f55e77445ee1da18e3194fb48a3bd56e70&quot;,
+    &quot;scripts/english-precompute/games.mjs&quot;: &quot;f9a838f4820355907685b469f0a8f767593f5e02e4bcd6987af1e740d1019ed0&quot;,
+    &quot;scripts/english-precompute/geometry.mjs&quot;: &quot;e19c7214cb2152d482fd5702ae44960a2aa7192e0501267dcf23a4a18308b563&quot;,
+    &quot;scripts/english-precompute/hints.mjs&quot;: &quot;8542ce871ae5d2de54ec22e0a9f809da7b855970dfaaf210a75334fa51b848d2&quot;,
+    &quot;scripts/english-precompute/interleave.mjs&quot;: &quot;1b0ae69dcbcf272132239235420336f6ffaaee6764b5c7f50e8c053967b4fda7&quot;,
+    &quot;scripts/english-precompute/lexicon.mjs&quot;: &quot;b9f4de4ce864e95df846ed7505e9b9009634f8ef951eab086204eb6caadb5c79&quot;,
+    &quot;scripts/english-precompute/partners.mjs&quot;: &quot;12c4df932fbcc5748c4b954921cf066728680756efa7d9cfd78a33d0bb1b55a3&quot;,
+    &quot;scripts/english-precompute/picker.mjs&quot;: &quot;7d84eb7583716bafb89b496102e16bc2307a072aa673625b59566a33ca07d8d5&quot;,
+    &quot;scripts/english-precompute/report.py&quot;: &quot;2d666d4d73388c3634c520942b1f84594679f7988462841e62e33b57d4759d0e&quot;,
+    &quot;scripts/language-study/precompute/stats.mjs&quot;: &quot;9ddf5d4cff744f1c9806f644df83a850bd22026951f7e7e1a5967eddbe2b3859&quot;,
+    &quot;server/cloud-inference.js&quot;: &quot;61637069c27af39efb3040abc01f1dc1054354d3dc737c829573b2643893d01b&quot;,
+    &quot;server/four-search.js&quot;: &quot;1aa6dc83917be879611185ce286227082d850c1fe82f42db1aba44a9d67e125c&quot;,
+    &quot;server/partner-engine.js&quot;: &quot;fbd3d95bad59edf6582526536c718d79daf27f7eb6cd9e8a8ca1b00d11634023&quot;,
+    &quot;server/play-analysis.js&quot;: &quot;94f46f7b08834714af3a48fd26eb884cadf95ae8b54112a7103fe8860cbcc516&quot;,
+    &quot;server/play-inference.js&quot;: &quot;be344a0609f723a966045407bfd4552a96239643d50d35ccbea4414d338d977f&quot;,
+    &quot;server/play-pack.js&quot;: &quot;01d8fbb474bc3dae14f01b222e490eb0053d20ed651a86e6570f8d34f18163a4&quot;,
+    &quot;src/app.js&quot;: &quot;07e3122d6e03bf1333db52cdad1e375cf4c4dc0b36d7b6ba145b678ab88645a2&quot;,
+    &quot;src/board-share.js&quot;: &quot;c5760a235e45c17296f801e8b15d2562ed64ef1b87d18d63f8bcd7e1f6f9aaf7&quot;,
+    &quot;src/candidate-dots.js&quot;: &quot;c50f9855b5ba15fdc539be02646f6813037fe761a6b4a920e602f28707c27000&quot;,
+    &quot;src/clue-index.js&quot;: &quot;27d829d3da2c1ca51f5cce708907bf1fca609efe860a7dfec056572e4b553151&quot;,
+    &quot;src/embeddings.js&quot;: &quot;9a1ed10d867ccde86802fb645b2ef9667c422536b82fc6f3871b84a4cde5058f&quot;,
+    &quot;src/english-board.js&quot;: &quot;5f8820d2659f25f6cbd05b342b076c32c3ef4f3f8e94cd552a9a60ee4419a470&quot;,
+    &quot;src/gameplay.js&quot;: &quot;50d579cd2d9196722e0d86621025946b28439ce86a8811599010ea72ee2fb8f1&quot;,
+    &quot;src/generated/english-checks.js&quot;: &quot;7ec6761ea0d003a95fa6cbed00572c7ec1949c6c0ede863659b553d1463041e2&quot;,
+    &quot;src/generated/english-word-relations.js&quot;: &quot;7d6aa1d39e35657dbde7496e850484d7ac7d6af08d6f847dd30c1cbcc5fb5949&quot;,
+    &quot;src/generated/italian-dots.js&quot;: &quot;dd6f74654c9d0184c71f24aef46789dda4e50a012f719fabcf69ae1efdf6006f&quot;,
+    &quot;src/model-lab.js&quot;: &quot;1367a4342b0e5f5f676d3a9af8b3655e6191bb56f88e4e4513591815b12ac45e&quot;,
+    &quot;src/model.js&quot;: &quot;f6a8462902eff40fea4097536f3dfde87950bced173d44e59df269d73715e928&quot;,
+    &quot;src/play/bots.js&quot;: &quot;7fa986458e82aa7127066a013075d199f44d64b518f4b94db8eb73fa5cfaa251&quot;,
+    &quot;src/play/concept-ranking.js&quot;: &quot;8876c230ae1e46dd3e7120fce4668b7a3ec05e6a4819e11380e7a78df54fc10f&quot;,
+    &quot;src/play/game-state.js&quot;: &quot;c65ffa69648aeb6e95948323f7f381268a1c11f696e57661920d42f87be4995a&quot;,
+    &quot;src/play/mode.js&quot;: &quot;a0e4a91850dcb8db90e6bd6c2e999d6f5e29edd0b3b81ae7ab4202601252409f&quot;,
+    &quot;src/play/settings.js&quot;: &quot;807b9b7d90b478e86bdf04526aece7f3ec5ef531d7b84c8d005830bbd5410011&quot;,
+    &quot;src/word-data.js&quot;: &quot;154154502bbbc69414a9f99f77e0bc403a514399aca027084c532ab33fd70133&quot;
+  },
+  &quot;outcomeContract&quot;: &quot;Match all decisions over 64 local, 64 server BGE and 64 server Four/BGE games, plus 24 first hint lists in each browser. Time server code locally. Separate scoring, startup and click latency.&quot;,
+  &quot;requiredContextDimensions&quot;: [
+    &quot;roles&quot;,
+    &quot;host&quot;,
+    &quot;release&quot;,
+    &quot;decks&quot;,
+    &quot;clues&quot;,
+    &quot;cardsPerBoard&quot;,
+    &quot;settings&quot;,
+    &quot;serverPack&quot;,
+    &quot;fourManifest&quot;,
+    &quot;quantization&quot;,
+    &quot;tokenLimits&quot;,
+    &quot;games&quot;,
+    &quot;hints&quot;,
+    &quot;order&quot;,
+    &quot;modelTraffic&quot;
+  ],
+  &quot;scoring&quot;: {
+    &quot;agreement&quot;: &quot;Abort on any mismatch in rankings, choice or UI hints.&quot;,
+    &quot;combineSources&quot;: false,
+    &quot;method&quot;: &quot;Median milliseconds. 10,000 paired board resamples for games and first hint latency.&quot;
+  }
+}</code></pre>
+  </details>
+  <details>
+    <summary>📦 Artifacts</summary>
+    <div class="table-wrap"><table><thead><tr><th>📦 Kind</th><th>🔗 Path</th><th>🔐 SHA-256</th></tr></thead><tbody><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/local.json</code></td><td><code>39ca4d823f8b0b85b7ba5872281b56e96f6910a913ceb5c4131402f283ac9782</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/cloud.json</code></td><td><code>d097b10011cff9f6adb15ab9ed4dc5dcf080425d623533d4fc244f5e3b6a06d0</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/mixed.json</code></td><td><code>7bcd8986bfdbbd3bcc10bb9ea30a8bb1cda4616afa123f6320c6047ef65829fa</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/hints.json</code></td><td><code>160a01e47b77d3957d74a190880b37f7c64c3da8d587beac96cbc600624a6500</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/hints-webkit.json</code></td><td><code>eec5250da5f8f676895e8a9de54c9daa6553c8f9cb8dc96f1b6c86a6a8645806</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/browser.json</code></td><td><code>35e1eafac3a0290638e4f7ca9de20f5deb87ba8a6313b614937854aa422b479e</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/picker.json</code></td><td><code>0ad4f8bb08761018eb3381f2d779e0f063ee20b2d342137f71f05653550b59d6</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/geometry.json</code></td><td><code>0d8bc3fd6a69bebbf13430d8c7b041203cd358de4c41d36b00c8bb2ce2abd63c</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/lexicon.json</code></td><td><code>df31bcc5c683a600c6133ee7a979d225a93900236ca43726f1964d528a8cd43b</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/cold.json</code></td><td><code>bfbfc0fba63afa56b5c5d8ba127e681eea8888db6f93da3f6b6710e1ad76a887</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/partners.json</code></td><td><code>6b6a3e1b99c5d88feaecf9d1edf436d9f4e6c68bb43dea77ba3e42c9f0313bc1</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/frozen.json</code></td><td><code>48eafbc86bf944d5f39e57ad622a1621e9e297623ca27d6e9782ad644d253626</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/english-precompute/interleave.json</code></td><td><code>f7d929be201b74d385ac0a0ab3da145202147dcc7cff2b9d0e2032fb281d9c27</code></td></tr><tr><th>source or asset</th><td><code>public/data/model-lab/minilm-l3/manifest.json</code></td><td><code>eff5fa35de0050ddc26c820c7ffd3a89b6be9b3dcdbce715cfa12b3bd272626a</code></td></tr><tr><th>source or asset</th><td><code>public/data/model-lab/minilm-l6/manifest.json</code></td><td><code>f647de4eff2b36e82cca94ee234a47ddc4520379b202d7ab1925875375eea5d7</code></td></tr><tr><th>source or asset</th><td><code>public/data/model-lab/bge-small/manifest.json</code></td><td><code>df9997658cb028aac476db5291b03d2fb88a7923304036c651da7206968da8fb</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-precompute/browser.mjs</code></td><td><code>9747823ba2708fa07e78f86c3220a801dabbe72bb9538864e870e70d0bedcd85</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-precompute/cold.mjs</code></td><td><code>e8edcf219a3e68485a6b4e27a59763d9c0b2e05a6e5c41e7db3656507e515f78</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-precompute/fixture.mjs</code></td><td><code>c59b5f300983d97e070cb204147de2671932fdb0fda1ac17f6b5c4a045c9bd81</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-precompute/frozen.mjs</code></td><td><code>653e598ed43afac8310923665ba2f9f55e77445ee1da18e3194fb48a3bd56e70</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-precompute/games.mjs</code></td><td><code>f9a838f4820355907685b469f0a8f767593f5e02e4bcd6987af1e740d1019ed0</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-precompute/geometry.mjs</code></td><td><code>e19c7214cb2152d482fd5702ae44960a2aa7192e0501267dcf23a4a18308b563</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-precompute/hints.mjs</code></td><td><code>8542ce871ae5d2de54ec22e0a9f809da7b855970dfaaf210a75334fa51b848d2</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-precompute/interleave.mjs</code></td><td><code>1b0ae69dcbcf272132239235420336f6ffaaee6764b5c7f50e8c053967b4fda7</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-precompute/lexicon.mjs</code></td><td><code>b9f4de4ce864e95df846ed7505e9b9009634f8ef951eab086204eb6caadb5c79</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-precompute/partners.mjs</code></td><td><code>12c4df932fbcc5748c4b954921cf066728680756efa7d9cfd78a33d0bb1b55a3</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-precompute/picker.mjs</code></td><td><code>7d84eb7583716bafb89b496102e16bc2307a072aa673625b59566a33ca07d8d5</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-precompute/report.py</code></td><td><code>2d666d4d73388c3634c520942b1f84594679f7988462841e62e33b57d4759d0e</code></td></tr><tr><th>source or asset</th><td><code>scripts/english-cache-smoke.mjs</code></td><td><code>12f391d8658528b8ef640ffdd52907e8e5eada229098a65f36c642d430b0e6b0</code></td></tr><tr><th>source or asset</th><td><code>scripts/association-study/listener-search.mjs</code></td><td><code>bb06162a2dbf56a3268650360ee981a2a3e84fa8954a60bc7290833a1822b4d4</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/stats.mjs</code></td><td><code>9ddf5d4cff744f1c9806f644df83a850bd22026951f7e7e1a5967eddbe2b3859</code></td></tr><tr><th>source or asset</th><td><code>src/app.js</code></td><td><code>07e3122d6e03bf1333db52cdad1e375cf4c4dc0b36d7b6ba145b678ab88645a2</code></td></tr><tr><th>source or asset</th><td><code>src/clue-index.js</code></td><td><code>27d829d3da2c1ca51f5cce708907bf1fca609efe860a7dfec056572e4b553151</code></td></tr><tr><th>source or asset</th><td><code>src/candidate-dots.js</code></td><td><code>c50f9855b5ba15fdc539be02646f6813037fe761a6b4a920e602f28707c27000</code></td></tr><tr><th>source or asset</th><td><code>src/english-board.js</code></td><td><code>5f8820d2659f25f6cbd05b342b076c32c3ef4f3f8e94cd552a9a60ee4419a470</code></td></tr><tr><th>source or asset</th><td><code>src/generated/italian-dots.js</code></td><td><code>dd6f74654c9d0184c71f24aef46789dda4e50a012f719fabcf69ae1efdf6006f</code></td></tr><tr><th>source or asset</th><td><code>src/generated/english-checks.js</code></td><td><code>7ec6761ea0d003a95fa6cbed00572c7ec1949c6c0ede863659b553d1463041e2</code></td></tr><tr><th>source or asset</th><td><code>src/generated/english-word-relations.js</code></td><td><code>7d6aa1d39e35657dbde7496e850484d7ac7d6af08d6f847dd30c1cbcc5fb5949</code></td></tr><tr><th>source or asset</th><td><code>src/model.js</code></td><td><code>f6a8462902eff40fea4097536f3dfde87950bced173d44e59df269d73715e928</code></td></tr><tr><th>source or asset</th><td><code>src/model-lab.js</code></td><td><code>1367a4342b0e5f5f676d3a9af8b3655e6191bb56f88e4e4513591815b12ac45e</code></td></tr><tr><th>source or asset</th><td><code>src/word-data.js</code></td><td><code>154154502bbbc69414a9f99f77e0bc403a514399aca027084c532ab33fd70133</code></td></tr><tr><th>source or asset</th><td><code>src/board-share.js</code></td><td><code>c5760a235e45c17296f801e8b15d2562ed64ef1b87d18d63f8bcd7e1f6f9aaf7</code></td></tr><tr><th>source or asset</th><td><code>src/gameplay.js</code></td><td><code>50d579cd2d9196722e0d86621025946b28439ce86a8811599010ea72ee2fb8f1</code></td></tr><tr><th>source or asset</th><td><code>src/embeddings.js</code></td><td><code>9a1ed10d867ccde86802fb645b2ef9667c422536b82fc6f3871b84a4cde5058f</code></td></tr><tr><th>source or asset</th><td><code>src/play/game-state.js</code></td><td><code>c65ffa69648aeb6e95948323f7f381268a1c11f696e57661920d42f87be4995a</code></td></tr><tr><th>source or asset</th><td><code>src/play/mode.js</code></td><td><code>a0e4a91850dcb8db90e6bd6c2e999d6f5e29edd0b3b81ae7ab4202601252409f</code></td></tr><tr><th>source or asset</th><td><code>src/play/bots.js</code></td><td><code>7fa986458e82aa7127066a013075d199f44d64b518f4b94db8eb73fa5cfaa251</code></td></tr><tr><th>source or asset</th><td><code>src/play/concept-ranking.js</code></td><td><code>8876c230ae1e46dd3e7120fce4668b7a3ec05e6a4819e11380e7a78df54fc10f</code></td></tr><tr><th>source or asset</th><td><code>src/play/settings.js</code></td><td><code>807b9b7d90b478e86bdf04526aece7f3ec5ef531d7b84c8d005830bbd5410011</code></td></tr><tr><th>source or asset</th><td><code>server/four-search.js</code></td><td><code>1aa6dc83917be879611185ce286227082d850c1fe82f42db1aba44a9d67e125c</code></td></tr><tr><th>source or asset</th><td><code>server/play-analysis.js</code></td><td><code>94f46f7b08834714af3a48fd26eb884cadf95ae8b54112a7103fe8860cbcc516</code></td></tr><tr><th>source or asset</th><td><code>server/play-inference.js</code></td><td><code>be344a0609f723a966045407bfd4552a96239643d50d35ccbea4414d338d977f</code></td></tr><tr><th>source or asset</th><td><code>server/play-pack.js</code></td><td><code>01d8fbb474bc3dae14f01b222e490eb0053d20ed651a86e6570f8d34f18163a4</code></td></tr><tr><th>source or asset</th><td><code>server/cloud-inference.js</code></td><td><code>61637069c27af39efb3040abc01f1dc1054354d3dc737c829573b2643893d01b</code></td></tr><tr><th>source or asset</th><td><code>server/partner-engine.js</code></td><td><code>fbd3d95bad59edf6582526536c718d79daf27f7eb6cd9e8a8ca1b00d11634023</code></td></tr></tbody></table></div>
+  </details>
+  <details>
+    <summary>🛠️ Harness and flow recommendations</summary>
+    <p>No benchmark-harness changes were recommended from this evidence.</p>
+  </details>
+</main>
+<script>
+(() => {
+  const root = document.getElementById("benchmark-report");
+  const tooltip = document.getElementById("metric-tooltip");
+  const infoButtons = [...root.querySelectorAll(".metric-info")];
+  const levelButtons = [...root.querySelectorAll(".level-button")];
+  const evidenceRows = [...root.querySelectorAll("tr[data-required-level]")];
+  const planRows = [...root.querySelectorAll("tr[data-plan-level]")];
+  const emptyRow = document.getElementById("level-empty");
+  const levelData = {"1": {"confidence": "Plausibility only", "scope": "Static checks, local fixtures, cached artifacts, and estimate-only work", "cost": "Exact estimate with $0 provider spend", "stop": "Invalid contract, implausible mechanism, or excessive estimate", "escalate": "The harness is valid and the candidate could matter", "label": "Contract", "estimateKind": "exact", "actionability": "complete"}, "2": {"confidence": "Directional, high variance", "scope": "Smallest complete balanced fixture prefix with one repeat", "cost": "Exact conservative screen estimate under a new cap", "stop": "Neutral primary signal, reliability regression, or incomplete pairs", "escalate": "A useful positive signal could change a decision", "label": "Screen", "estimateKind": "exact", "actionability": "complete"}, "3": {"confidence": "Comparative within the frozen domain", "scope": "Screen survivors only, incremental clustered fixtures, fresh rerun, and latency sample", "cost": "Recalculated survivor-only estimate, usually Batch plus a small synchronous sample", "stop": "A required interval or gate fails, or instability persists", "escalate": "Evidence supports a high-consequence promotion check", "label": "Deep", "estimateKind": "unavailable", "actionability": "blocked: pricing"}, "4": {"confidence": "High within the frozen domain, not universal", "scope": "Deep survivors only, incremental held-out evidence, production path, and blinded humans", "cost": "Recalculated survivor-only held-out, rerun, review, and latency estimate", "stop": "The promotion decision is resolved or any hard gate fails", "escalate": "No automatic escalation", "label": "Promotion", "estimateKind": "unavailable", "actionability": "planning only"}};
+  let active = null;
+  let pinned = null;
+
+  function hide() {
+    if (active) {
+      active.setAttribute("aria-expanded", "false");
+      active.removeAttribute("aria-describedby");
+    }
+    active = null;
+    tooltip.hidden = true;
+  }
+
+  function clear() {
+    pinned = null;
+    hide();
+  }
+
+  function show(button) {
+    if (active && active !== button) hide();
+    active = button;
+    tooltip.textContent = button.dataset.definition;
+    tooltip.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    button.setAttribute("aria-describedby", "metric-tooltip");
+    const buttonRect = button.getBoundingClientRect();
+    const tooltipRect = tooltip.getBoundingClientRect();
+    const gap = 8;
+    let left = buttonRect.right + gap;
+    if (left + tooltipRect.width > window.innerWidth - gap) {
+      left = buttonRect.left - tooltipRect.width - gap;
+    }
+    left = Math.max(gap, Math.min(left, window.innerWidth - tooltipRect.width - gap));
+    const top = Math.max(gap, Math.min(buttonRect.top, window.innerHeight - tooltipRect.height - gap));
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  }
+
+  for (const button of infoButtons) {
+    button.addEventListener("pointerenter", () => show(button));
+    button.addEventListener("pointerleave", () => {
+      if (pinned !== button && document.activeElement !== button) hide();
+    });
+    button.addEventListener("focus", () => show(button));
+    button.addEventListener("blur", () => { if (pinned !== button) hide(); });
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (pinned === button) clear();
+      else { pinned = button; show(button); }
+    });
+  }
+
+  function selectLevel(level) {
+    const data = levelData[String(level)];
+    for (const button of levelButtons) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.level) === level));
+    }
+    for (const row of planRows) {
+      row.classList.toggle("is-selected", Number(row.dataset.planLevel) === level);
+    }
+    document.getElementById("level-view-title").textContent = `${level} · ${data.label}`;
+    document.getElementById("level-view-state").textContent = `${data.estimateKind[0].toUpperCase() + data.estimateKind.slice(1)} · ${data.actionability}`;
+    document.getElementById("level-view-confidence").textContent = data.confidence;
+    document.getElementById("level-view-scope").textContent = data.scope;
+    let visibleRows = 0;
+    for (const row of evidenceRows) {
+      const visible = Number(row.dataset.requiredLevel) <= level;
+      row.hidden = !visible;
+      if (!visible) continue;
+      visibleRows += 1;
+      const available = Number(row.dataset.measuredLevel) > 0 && Number(row.dataset.measuredLevel) <= level;
+      for (const cell of row.querySelectorAll(".level-value")) {
+        cell.querySelector(".measured-value").hidden = !available;
+        cell.querySelector(".level-placeholder").hidden = available;
+        if (cell.classList.contains("delta")) {
+          cell.classList.remove("delta-benefit", "delta-harm");
+          const outcome = cell.dataset.deltaOutcome;
+          cell.classList.add(available && outcome !== "neutral" ? `delta-${outcome}` : "delta-neutral");
+        }
+      }
+    }
+    emptyRow.hidden = visibleRows !== 0;
+  }
+
+  for (const button of levelButtons) {
+    button.addEventListener("click", () => selectLevel(Number(button.dataset.level)));
+  }
+  const requestedLevel = Number(new URLSearchParams(window.location.search).get("level"));
+  selectLevel(levelData[String(requestedLevel)] ? requestedLevel : 2);
+  document.addEventListener("click", clear);
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") clear(); });
+  window.addEventListener("resize", clear);
+  window.addEventListener("scroll", clear, true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "words": 803,
+  "counts": {
+    "3000": 620,
+    "10000": 1491,
+    "30000": 2888,
+    "100000": 4973
+  },
+  "hashes": {
+    "3000": "320daccb3bb2a4f52a4e6a95efc12bd4efd5bed5bc9745ce7ffbe3501e686e19",
+    "10000": "d354aef79f878fc56df567cd5d188d09c78e082e950d20203337b79dc1b777e1",
+    "30000": "90e2b1dcc3a9d9ef0495e8bfaae3f5c18cf7c3288f3afad4073491aa28c80474",
+    "100000": "44eaa81454c837e2aca6bdaa5d5afb385489dfc27a37182187e07abf3b794477"
+  },
+  "bytes": 41249,
+  "gzipBytes": 18880
+}

@@ -1,0 +1,13 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "313801be8b359351a349ec94704c05e69c013c7e",
+  "packHash": "ee354765e505398111956ffaca88cf99157f46af0c5bef7a1864db06bb63063b",
+  "words": 801,
+  "clues": 30000,
+  "scores": 24030000,
+  "simdMatches": 24030000,
+  "scalarMatches": 24030000,
+  "scoresHash": "4251913b9da931b115dcff333c5d2124e512fa37a07765a2c6b845aff5fac418"
+}

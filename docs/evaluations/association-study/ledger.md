@@ -74,3 +74,6 @@
 <!-- llm-benchmark:2026-12-22-treats-italian-precompute:start -->
 | 2026-12-22 | 2026-12-22-treats-italian-precompute | 2 · Screen | Clue scoring implementation | complete | $0 | $0 | `5364538b4414` | [JSON](../italian-precompute/report.json) · [Markdown](../italian-precompute/report.md) · [HTML](../italian-precompute/report.html) |
 <!-- llm-benchmark:2026-12-22-treats-italian-precompute:end -->
+<!-- llm-benchmark:2026-12-22-treats-english-precompute:start -->
+| 2026-12-22 | 2026-12-22-treats-english-precompute | 2 · Screen | Clue scoring implementation | complete | $0 | $0 | `3057d5ee2ebf` | [JSON](../english-precompute/report.json) · [Markdown](../english-precompute/report.md) · [HTML](../english-precompute/report.html) |
+<!-- llm-benchmark:2026-12-22-treats-english-precompute:end -->

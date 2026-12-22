@@ -23,6 +23,8 @@ A local-first word-association trainer and one-human game. Cat Owners give clues
 - 🎨 **Appearance** · system, light, and dark modes
 - 🔒 **[Privacy](public/privacy.html)** · Sign-in lasts seven days on this browser. Saves stay on the device. Server inference needs the key for clues and only public information for guesses. Play links and [analytics snapshots](docs/play-analytics.md) contain the key and history, including when you play as a guest.
 
+English Play searches **30,000 clues** by default. Local Play and Train reuse [exact word scores](docs/evaluations/english-precompute/README.md) as cards turn over. The server also reuses BGE-small scores and speeds up Four’s risk checks. A human clue giver still needs to open **Hints** to request suggestions.
+
 Italian Train and Play search **30,000 clues** by default. Your team, requested hints and Train use additional meaning checks for the last 20,000 words. The opposing bot pair uses the original scores. Both teams use the same guesser. All of this runs in the browser. The full index is 20.0 MB before compression, plus the cached 118.3 MB E5 model. The first clue search [caches the board scores](docs/evaluations/italian-precompute/README.md) for reuse after reveals and side changes. Typing a clue skips the Owner download.
 
 Training progress is session-local. Play progress, including language, is saved after every event and can be resumed or discarded from setup. During an active game, history can move backward and forward. Board-only links open Train without Play history. Play links reopen the current phase, revealed cards, and complete history so far. Completed games are also kept in a bounded local archive.

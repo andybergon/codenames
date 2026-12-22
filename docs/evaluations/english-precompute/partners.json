@@ -1,0 +1,30 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "313801be8b359351a349ec94704c05e69c013c7e",
+  "manifest": "6b1eadfd693dea37870c7e57fa65eb064da32c3e17aa580378db66f04dcfd2f9",
+  "first": 116001,
+  "count": 64,
+  "cases": [
+    "opening",
+    "other side",
+    "partial",
+    "one left",
+    "reordered",
+    "undo"
+  ],
+  "rankings": 384,
+  "suggestions": 42114,
+  "length": {
+    "samples": 384,
+    "median": 115,
+    "p95": 165,
+    "mean": 109.672
+  },
+  "repeated": 64,
+  "rescued": 0,
+  "forcedRescues": 8,
+  "mismatches": 0,
+  "choices": "47cbf6da94e039b85759aa2217f892deb2b2f4415bef130c9fa186fec22aa335"
+}

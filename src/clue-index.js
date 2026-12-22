@@ -1,4 +1,5 @@
 import { createSingleFlightRetryLoader } from "./load-retry.js";
+import { withEnglishChecks } from "./english-board.js";
 import {
   decodeItalianAssociations,
   decodeItalianChecks,
@@ -18,6 +19,8 @@ export async function loadShardedClueIndex(
   const manifest = await fetchJson(manifestUrl, { ...options, label: "clue manifest" });
   const selectedShards = manifest.shards.filter((shard) => shard.start < candidateCount);
   const extended = manifest.language === "it" && candidateCount > 10_000;
+  const english = manifest.vocabulary?.language === "en" && !manifest.language &&
+    globalThis.crypto?.subtle ? import("./generated/english-checks.js").catch(() => null) : null;
   const optional = extended && candidateCount === 30_000 && globalThis.crypto?.subtle &&
     manifest.associations?.sha256 === ITALIAN_CHECKS.base
     ? loadItalianChecks(manifest, manifestUrl) : null;
@@ -30,12 +33,29 @@ export async function loadShardedClueIndex(
     )),
   ]);
   const hydrated = hydrateClueShards(index, shardResponses, candidateCount);
+  if (english) {
+    return Promise.race([prepareEnglishIndex(hydrated, english),
+      new Promise(resolve => setTimeout(resolve, 16, hydrated))]);
+  }
   // Give the optional file at most one more frame after the required data.
   // A slow origin must never stall offline scoring or trigger a retry notice.
   const checks = optional
     ? await Promise.race([optional, new Promise(resolve => setTimeout(resolve, 16, null))])
     : null;
   return owners ? withItalianOwners(hydrated, owners, checks) : hydrated;
+}
+
+export async function prepareEnglishIndex(index, table = import("./generated/english-checks.js")) {
+  try {
+    const checks = await table;
+    if (!checks?.vocabularyHashes[index.clues.length]) return index;
+    const bytes = new TextEncoder().encode(JSON.stringify(index.clues));
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    return withEnglishChecks(index, checks, Array.from(digest, b => b.toString(16).padStart(2, "0")).join(""));
+  } catch {
+    // Keep the original scorer available offline and outside secure contexts.
+    return index;
+  }
 }
 
 // Optional acceleration. An old offline installation, a different vocabulary

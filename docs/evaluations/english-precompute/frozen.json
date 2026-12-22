@@ -1,0 +1,30 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "313801be8b359351a349ec94704c05e69c013c7e",
+  "modelHash": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4",
+  "first": 115001,
+  "count": 64,
+  "cards": 800,
+  "vectorPairs": 1600,
+  "different": {
+    "vectors": 1600,
+    "clueOrNumber": 18,
+    "choices": 25,
+    "rankings": 64
+  },
+  "sameBatchReproduced": true,
+  "cosines": {
+    "samples": 1600,
+    "median": 0.992,
+    "p95": 0.994,
+    "mean": 0.992
+  },
+  "freshBatchMs": {
+    "samples": 64,
+    "median": 7.274,
+    "p95": 8.987,
+    "mean": 7.321
+  }
+}

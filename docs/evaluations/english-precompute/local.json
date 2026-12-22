@@ -1,0 +1,150 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "313801be8b359351a349ec94704c05e69c013c7e",
+  "mode": "local",
+  "first": 111001,
+  "count": 64,
+  "warmups": 2,
+  "settings": {
+    "modelId": "bge-small",
+    "candidateCount": 30000,
+    "cluePolicy": "hybrid",
+    "clueRepeatPolicy": "never",
+    "multiTolerance": 10,
+    "missedTargetTiming": "late",
+    "operativeAggression": "dynamic",
+    "operativeConcepts": "guarded",
+    "operativeNoise": "none",
+    "bonusGuesses": "pass"
+  },
+  "model": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4",
+  "turns": {
+    "samples": 64,
+    "median": 9,
+    "p95": 12,
+    "mean": 9.453
+  },
+  "decisions": 605,
+  "humanSideTurns": 306,
+  "forced": 0,
+  "bridges": 267,
+  "mismatches": 0,
+  "choices": "83c2767d397d8dbc02762c0c6996469762bff412dc38da53426cd55bdef6ecb4",
+  "paired": {
+    "draws": 10000,
+    "boards": 64,
+    "ratio95": [
+      25.219,
+      28.135
+    ],
+    "deltaMs95": [
+      -1543.995,
+      -1395.828
+    ],
+    "faster": 64
+  },
+  "results": {
+    "released": {
+      "perGame": {
+        "samples": 64,
+        "median": 1521.248,
+        "p95": 1836.482,
+        "mean": 1533.981
+      },
+      "all": {
+        "samples": 605,
+        "median": 159.149,
+        "p95": 233.836,
+        "mean": 162.272
+      },
+      "opening": {
+        "samples": 64,
+        "median": 232.792,
+        "p95": 247.466,
+        "mean": 234.274
+      },
+      "bge": {
+        "samples": 605,
+        "median": 159.149,
+        "p95": 233.836,
+        "mean": 162.272
+      },
+      "official": {
+        "samples": 291,
+        "median": 160.585,
+        "p95": 233.952,
+        "mean": 163.267
+      },
+      "otherSide": {
+        "samples": 64,
+        "median": 199.408,
+        "p95": 212.042,
+        "mean": 199.533
+      },
+      "later": {
+        "samples": 477,
+        "median": 143.219,
+        "p95": 194.653,
+        "mean": 147.612
+      },
+      "extended": {
+        "samples": 314,
+        "median": 155.521,
+        "p95": 233.836,
+        "mean": 161.351
+      }
+    },
+    "cached": {
+      "perGame": {
+        "samples": 64,
+        "median": 57.204,
+        "p95": 65.92,
+        "mean": 57.905
+      },
+      "all": {
+        "samples": 605,
+        "median": 2.776,
+        "p95": 32.566,
+        "mean": 6.125
+      },
+      "opening": {
+        "samples": 64,
+        "median": 32.15,
+        "p95": 36.873,
+        "mean": 32.025
+      },
+      "bge": {
+        "samples": 605,
+        "median": 2.776,
+        "p95": 32.566,
+        "mean": 6.125
+      },
+      "official": {
+        "samples": 291,
+        "median": 2.851,
+        "p95": 32.278,
+        "mean": 6.273
+      },
+      "otherSide": {
+        "samples": 64,
+        "median": 6.521,
+        "p95": 10.338,
+        "mean": 6.98
+      },
+      "later": {
+        "samples": 477,
+        "median": 2.131,
+        "p95": 5.48,
+        "mean": 2.536
+      },
+      "extended": {
+        "samples": 314,
+        "median": 2.688,
+        "p95": 32.597,
+        "mean": 5.989
+      }
+    }
+  }
+}

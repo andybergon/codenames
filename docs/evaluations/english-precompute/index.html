@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English clue speed · Treats</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --fg:var(--foreground,light-dark(#142536,#eaf2fa));
+ --sub:color-mix(in srgb,var(--fg) 76%,transparent);
+ --line:var(--border,light-dark(#dce2e7,#394958));
+ --old:color-mix(in srgb,var(--fg) 46%,transparent);
+ --now:var(--chart-2,light-dark(#008675,#53c8af));
+ --em:color-mix(in srgb,var(--now) 68%,var(--fg));
+ --radius-small:min(var(--radius,8px),9px);
+ color:var(--fg);font:14px/1.4 var(--font-sans,system-ui,sans-serif);
+ font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:950px;margin:auto}
+h1,h2,p{margin:0}
+h1{font-size:17px;font-weight:650;letter-spacing:-.02em}
+h2{font-size:15px;font-weight:650}
+p,small,summary,.legend,.note{font-size:12px;color:var(--sub)}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent}
+button{border:none;font-size:13px;font-weight:550;padding:7px 10px;min-height:36px;border-radius:var(--radius-small)}
+button[aria-pressed=true]{color:var(--fg);background:color-mix(in srgb,var(--fg) 9%,transparent)}
+button[aria-pressed=false]{color:var(--sub)}
+button:hover{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+:focus-visible{outline:2px solid var(--ring,var(--em));outline-offset:1px}
+select{max-width:100%;border:1px solid var(--line);border-radius:var(--radius-small);font-size:13px;padding:7px 8px;min-height:36px}
+option{background:var(--background,Canvas);color:var(--fg)}
+.flex,.nav,.legend,.legend span,.model{display:flex;align-items:center;gap:7px}
+.flex,.nav{justify-content:space-between;flex-wrap:wrap}
+.nav{margin:12px 0 9px}
+.tabs{display:flex;align-items:center;gap:2px}
+.legend{gap:12px;flex-wrap:wrap}
+.legend i{height:8px;width:13px;border-radius:2px;display:inline-block}
+.old{background:var(--old)}
+.now{background:var(--now)}
+section{margin:17px 0}
+section .flex{margin-bottom:5px}
+.head,.row{display:grid;grid-template-columns: minmax(148px,1.34fr) minmax(134px,2fr) 68px 65px 62px;gap:12px;align-items:center;text-align:right}
+.head{font-size:11.5px;color:var(--sub);padding:3px 0 6px}
+.row{border-top:1px solid var(--line);padding:9px 0;min-height:44px;font-size:13px}
+.head span:first-child,.label{text-align:left}
+.label{font-weight:550;display:flex;align-items:baseline;gap:7px;line-height:1.28}
+.id{font-size:11px;font-weight:500;min-width:16px;color:var(--sub)}
+.row strong{color:var(--em);font-size:14px}
+.plot{display:flex;flex-direction:column;justify-content:center;gap:3px;height:24px;
+ background:repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 25%);border-right:1px solid var(--line)}
+.bar{height:7px;border-radius:0 2px 2px 0}
+.axis{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:11px;text-align:center}
+.axis span:last-child{text-align:right}
+.scale{color:var(--sub)}
+.callout{font-size:13px;line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
+details{margin-top:8px}
+summary{cursor:pointer;min-height:36px;line-height:36px}
+details p{margin-bottom:6px;max-width:88ch}
+.chart{margin-top:12px}
+svg{display:block;width:100%;height:220px}
+svg text{font:11px var(--font-sans,system-ui,sans-serif);fill:var(--sub)}
+.model{justify-content:space-between;flex-wrap:wrap;margin:15px 0 0}
+[hidden]{display:none!important}
+@media(min-width:1000px){main{margin:24px auto}}
+@media(max-width:610px){
+ .head,.row{gap:8px;grid-template-columns:minmax(0,1fr) 57px 53px 53px}
+ .head .axis{display:none}
+ .plot{grid-row:2;grid-column:1/-1;height:14px;gap:2px}
+ .bar{height:6px}.row{padding:9px 0;row-gap:7px}
+ .head{padding:2px 0 4px}.row,.row strong{font-size:12.5px}
+ .nav{gap:5px}button{padding:7px;min-height:42px}
+ .legend{gap:8px}.id{min-width:13px}.label{gap:4px}select{font-size:12px;min-height:40px}
+ .flex{gap:4px}.scale{display:none}
+}
+@media(max-width:460px){
+ .nav .tabs{flex:1;min-width:100%;justify-content:space-between}
+ .nav{align-items:center}
+ .nav select{padding:6px 3px}
+}
+@media(max-width:395px){
+ .row,.head{gap:6px;grid-template-columns:minmax(0,1fr) 47px 45px 54px}
+ .row,.row strong{font-size:12px}.label{flex-wrap:nowrap;gap:7px}.id{min-width:16px}
+ button{padding:6px 4px;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="flex">
+<h1>English clue speed</h1>
+<p>Apple M5 Pro · Local tests · 2026-12-22</p>
+</header>
+<nav class="nav" aria-label="Timing views">
+<div class="tabs">
+<button type="button" aria-pressed="true" data-view="games">Play</button>
+<button type="button" aria-pressed="false" data-view="browser">Browser</button>
+<button type="button" aria-pressed="false" data-view="server">Server</button>
+<button type="button" aria-pressed="false" data-view="sizes">Vocabulary</button>
+</div>
+<select id="stat" aria-label="Timing statistic"><option value="median">Median</option><option value="p95">95th percentile</option></select>
+</nav>
+<div class="legend"><span><i class="old"></i>Before</span><span><i class="now"></i>Exact cache</span><span>Milliseconds · shorter is faster</span></div>
+<div class="model" hidden><label for="encoder">Train model</label>
+<select id="encoder"><option value="bge-small">BGE-small</option><option value="minilm-l6">MiniLM-L6</option><option value="minilm-l3">MiniLM-L3</option></select></div>
+<div id="plots" aria-live="polite"></div>
+<details>
+<summary>What the timings include</summary>
+<div id="method"></div>
+</details>
+</main>
+<script type="application/json" id="results">{"local":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"313801be8b359351a349ec94704c05e69c013c7e","mode":"local","first":111001,"count":64,"warmups":2,"settings":{"modelId":"bge-small","candidateCount":30000,"cluePolicy":"hybrid","clueRepeatPolicy":"never","multiTolerance":10,"missedTargetTiming":"late","operativeAggression":"dynamic","operativeConcepts":"guarded","operativeNoise":"none","bonusGuesses":"pass"},"model":"6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4","turns":{"samples":64,"median":9,"p95":12,"mean":9.453},"decisions":605,"humanSideTurns":306,"forced":0,"bridges":267,"mismatches":0,"choices":"83c2767d397d8dbc02762c0c6996469762bff412dc38da53426cd55bdef6ecb4","paired":{"draws":10000,"boards":64,"ratio95":[25.219,28.135],"deltaMs95":[-1543.995,-1395.828],"faster":64},"results":{"released":{"perGame":{"samples":64,"median":1521.248,"p95":1836.482,"mean":1533.981},"all":{"samples":605,"median":159.149,"p95":233.836,"mean":162.272},"opening":{"samples":64,"median":232.792,"p95":247.466,"mean":234.274},"bge":{"samples":605,"median":159.149,"p95":233.836,"mean":162.272},"official":{"samples":291,"median":160.585,"p95":233.952,"mean":163.267},"otherSide":{"samples":64,"median":199.408,"p95":212.042,"mean":199.533},"later":{"samples":477,"median":143.219,"p95":194.653,"mean":147.612},"extended":{"samples":314,"median":155.521,"p95":233.836,"mean":161.351}},"cached":{"perGame":{"samples":64,"median":57.204,"p95":65.92,"mean":57.905},"all":{"samples":605,"median":2.776,"p95":32.566,"mean":6.125},"opening":{"samples":64,"median":32.15,"p95":36.873,"mean":32.025},"bge":{"samples":605,"median":2.776,"p95":32.566,"mean":6.125},"official":{"samples":291,"median":2.851,"p95":32.278,"mean":6.273},"otherSide":{"samples":64,"median":6.521,"p95":10.338,"mean":6.98},"later":{"samples":477,"median":2.131,"p95":5.48,"mean":2.536},"extended":{"samples":314,"median":2.688,"p95":32.597,"mean":5.989}}}},"cloud":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"313801be8b359351a349ec94704c05e69c013c7e","mode":"cloud","first":112001,"count":64,"warmups":2,"settings":{"modelId":"bge-small","candidateCount":30000,"cluePolicy":"hybrid","clueRepeatPolicy":"never","multiTolerance":10,"missedTargetTiming":"late","operativeAggression":"dynamic","operativeConcepts":"guarded","operativeNoise":"none","bonusGuesses":"pass"},"model":"ee354765e505398111956ffaca88cf99157f46af0c5bef7a1864db06bb63063b","turns":{"samples":64,"median":10,"p95":12,"mean":9.875},"decisions":632,"humanSideTurns":315,"forced":0,"bridges":0,"mismatches":0,"choices":"beaf5022a0395f1da17bb7c34262fb11b0cb24dc4226f1061fef8824c63b13a3","paired":{"draws":10000,"boards":64,"ratio95":[25.872,28.087],"deltaMs95":[-1625.474,-1482.514],"faster":64},"results":{"released":{"perGame":{"samples":64,"median":1607.583,"p95":1987.428,"mean":1610.401},"all":{"samples":632,"median":159.555,"p95":237.492,"mean":163.079},"opening":{"samples":64,"median":235.753,"p95":264.317,"mean":237.575},"bge":{"samples":632,"median":159.555,"p95":237.492,"mean":163.079},"official":{"samples":314,"median":160.728,"p95":239.503,"mean":163.979},"otherSide":{"samples":64,"median":197.577,"p95":237.827,"mean":203.367},"later":{"samples":504,"median":144.718,"p95":196.324,"mean":148.503},"extended":{"samples":318,"median":158.323,"p95":235.198,"mean":162.19}},"cached":{"perGame":{"samples":64,"median":59.484,"p95":76.821,"mean":61.184},"all":{"samples":632,"median":3.028,"p95":29.671,"mean":6.196},"opening":{"samples":64,"median":29.63,"p95":37.499,"mean":30.768},"bge":{"samples":632,"median":3.028,"p95":29.671,"mean":6.196},"official":{"samples":314,"median":3.043,"p95":30.658,"mean":6.279},"otherSide":{"samples":64,"median":7.1,"p95":12.72,"mean":7.78},"later":{"samples":504,"median":2.428,"p95":5.949,"mean":2.874},"extended":{"samples":318,"median":3.017,"p95":29.378,"mean":6.114}}}},"mixed":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"313801be8b359351a349ec94704c05e69c013c7e","mode":"mixed","first":113001,"count":64,"warmups":2,"settings":{"modelId":"bge-small","candidateCount":30000,"cluePolicy":"hybrid","clueRepeatPolicy":"never","multiTolerance":10,"missedTargetTiming":"late","operativeAggression":"dynamic","operativeConcepts":"guarded","operativeNoise":"none","bonusGuesses":"pass"},"model":"ee354765e505398111956ffaca88cf99157f46af0c5bef7a1864db06bb63063b","turns":{"samples":64,"median":10,"p95":13,"mean":10.297},"decisions":659,"humanSideTurns":315,"forced":0,"bridges":0,"mismatches":0,"choices":"f5c0806043562b39b5ee9cf6bb962a7d0b1eea4334b20fc8300f7b7679f67229","paired":{"draws":10000,"boards":64,"ratio95":[16.844,18.669],"deltaMs95":[-905.507,-799.892],"faster":64},"results":{"released":{"perGame":{"samples":64,"median":902.147,"p95":1111.667,"mean":894.746},"all":{"samples":659,"median":107.31,"p95":206.667,"mean":86.895},"opening":{"samples":64,"median":120.199,"p95":240.31,"mean":124.555},"four":{"samples":315,"median":10.509,"p95":18.828,"mean":11.332},"official":{"samples":659,"median":107.31,"p95":206.667,"mean":86.895},"otherSide":{"samples":64,"median":102.148,"p95":202.312,"mean":104.983},"bge":{"samples":344,"median":154.336,"p95":228.068,"mean":156.088},"later":{"samples":531,"median":107.31,"p95":184.335,"mean":80.176}},"cached":{"perGame":{"samples":64,"median":51.097,"p95":65.372,"mean":52.27},"all":{"samples":659,"median":1.975,"p95":27.83,"mean":5.076},"opening":{"samples":64,"median":20.677,"p95":34.429,"mean":17.118},"four":{"samples":315,"median":1.707,"p95":4.015,"mean":2.287},"official":{"samples":659,"median":1.975,"p95":27.83,"mean":5.076},"otherSide":{"samples":64,"median":19.722,"p95":32.642,"mean":16.374},"bge":{"samples":344,"median":2.75,"p95":30.181,"mean":7.63},"later":{"samples":531,"median":1.706,"p95":5.002,"mean":2.263}}}},"hints":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"313801be8b359351a349ec94704c05e69c013c7e","engine":"chromium","version":"149.0.7827.55","first":114001,"count":24,"warmups":2,"modelHash":"6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4","apiRequests":0,"sizes":{"released":{"main":{"bytes":1202722,"gzip":332278,"sha256":"0630bf57ca4195cf1176b1139e9f52c00bcb93367389e4baa52ed59702d8e3d0"}},"cached":{"checks":{"bytes":38711,"gzip":18550,"sha256":"891be6151f8c5f18f0ee57fdd2fb75a0dd7e578524cc74445276b9e5a7ff0ef5"},"main":{"bytes":1205280,"gzip":333065,"sha256":"1cd9e1eca4a7491ac4c92f3cbb8912f29bf5c7d51389c7c4a28232f0d731002c"}}},"matches":24,"choices":"1957ef23d4df123ef1651119648e3e421603a4ebf51245fa7a290993d214a6e2","paired":{"draws":10000,"boards":24,"ratio95":[1.25,1.284],"deltaMs95":[-170.85,-151.85],"faster":24},"released":{"samples":24,"median":762.6,"p95":811.2,"mean":768.683},"cached":{"samples":24,"median":602.55,"p95":646.4,"mean":605.462}},"hints-webkit":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"313801be8b359351a349ec94704c05e69c013c7e","engine":"webkit","version":"26.5","first":114001,"count":24,"warmups":2,"modelHash":"6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4","apiRequests":0,"sizes":{"released":{"main":{"bytes":1202722,"gzip":332278,"sha256":"0630bf57ca4195cf1176b1139e9f52c00bcb93367389e4baa52ed59702d8e3d0"}},"cached":{"checks":{"bytes":38711,"gzip":18550,"sha256":"891be6151f8c5f18f0ee57fdd2fb75a0dd7e578524cc74445276b9e5a7ff0ef5"},"main":{"bytes":1205280,"gzip":333065,"sha256":"1cd9e1eca4a7491ac4c92f3cbb8912f29bf5c7d51389c7c4a28232f0d731002c"}}},"matches":24,"choices":"1957ef23d4df123ef1651119648e3e421603a4ebf51245fa7a290993d214a6e2","paired":{"draws":10000,"boards":24,"ratio95":[1.121,1.149],"deltaMs95":[-109.5,-89.5],"faster":24},"released":{"samples":24,"median":834,"p95":874,"mean":836.042},"cached":{"samples":24,"median":736,"p95":765,"mean":735.042}},"browser":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"313801be8b359351a349ec94704c05e69c013c7e","first":119001,"count":24,"warmups":2,"modelHash":"6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4","inputs":"a3b1bebe0bb6f175a672def80b5c367a017860002660415da65ec29e9c78ba2e","runs":{"chromium":{"version":"149.0.7827.55","simd":true,"matches":48,"fallbacks":4,"results":{"open":{"released":{"samples":24,"median":229.25,"p95":239.9,"mean":230.621},"cached":{"samples":24,"median":28.85,"p95":32.7,"mean":29.304},"paired":{"draws":10000,"boards":24,"ratio95":[7.736,8.167],"deltaMs95":[-203.9,-198.85],"faster":24}},"next":{"released":{"samples":24,"median":196.45,"p95":206.4,"mean":196.783},"cached":{"samples":24,"median":5.85,"p95":8.6,"mean":6.021},"paired":{"draws":10000,"boards":24,"ratio95":[29.096,39.786],"deltaMs95":[-191.8,-189.3],"faster":24}}}},"webkit":{"version":"26.5","simd":true,"matches":48,"fallbacks":4,"results":{"open":{"released":{"samples":24,"median":126,"p95":129,"mean":124.875},"cached":{"samples":24,"median":51,"p95":79,"mean":57.625},"paired":{"draws":10000,"boards":24,"ratio95":[1.946,2.681],"deltaMs95":[-79,-61.5],"faster":24}},"next":{"released":{"samples":24,"median":105.5,"p95":111,"mean":105.625},"cached":{"samples":24,"median":26,"p95":40,"mean":27.958},"paired":{"draws":10000,"boards":24,"ratio95":[3.176,4.841],"deltaMs95":[-84,-74],"faster":24}}}}}},"picker":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"313801be8b359351a349ec94704c05e69c013c7e","first":118001,"count":8,"warmups":2,"weights":{"minilm-l3":"b190f50dd46296b9895ae8f274c3455762d08610f8788f4a9bd15019f4f7160c","minilm-l6":"afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1","bge-small":"6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4"},"results":[{"model":"minilm-l3","size":3000,"matches":16,"released":{"samples":8,"median":33.22,"p95":46.719,"mean":34.761},"cached":{"samples":8,"median":5.114,"p95":8.226,"mean":5.311},"repeat":{"samples":8,"median":2.896,"p95":3.895,"mean":2.879},"rankings":"7a314a2968e8169f53c3d47d2ba78855b05930bb8eb58028d096f12c3dc75fdf"},{"model":"minilm-l3","size":10000,"matches":16,"released":{"samples":8,"median":94.129,"p95":99.843,"mean":94.358},"cached":{"samples":8,"median":13.198,"p95":14.464,"mean":13.38},"repeat":{"samples":8,"median":6.38,"p95":7.691,"mean":6.464},"rankings":"1daa43bda0ce03d9c0bbdaa6adeb08189e8e7311525d8e1e26b3d8a35ec70a57"},{"model":"minilm-l3","size":30000,"matches":16,"released":{"samples":8,"median":271.42,"p95":277.188,"mean":268.847},"cached":{"samples":8,"median":37.571,"p95":67.176,"mean":41.016},"repeat":{"samples":8,"median":17.294,"p95":20.139,"mean":17.337},"rankings":"e80efa58b0cb8222b01f4df2fa4ada2be35edd1db738a9264b8b5fb4e0d311d8"},{"model":"minilm-l3","size":100000,"matches":16,"released":{"samples":8,"median":941.996,"p95":984.941,"mean":939.223},"cached":{"samples":8,"median":123.915,"p95":148.329,"mean":124.779},"repeat":{"samples":8,"median":54.084,"p95":71.272,"mean":56.079},"rankings":"50d7c31f698c153666b33998074fc677dff80e3f22295a60792eb78545003303"},{"model":"minilm-l6","size":3000,"matches":16,"released":{"samples":8,"median":32.163,"p95":35.756,"mean":31.919},"cached":{"samples":8,"median":3.788,"p95":8.189,"mean":4.543},"repeat":{"samples":8,"median":1.748,"p95":6.782,"mean":2.536},"rankings":"0855cb68c46391c026b134898e29b06b66e5b777718179330dd4cb754767156d"},{"model":"minilm-l6","size":10000,"matches":16,"released":{"samples":8,"median":90.173,"p95":93.465,"mean":89.539},"cached":{"samples":8,"median":11.276,"p95":12.365,"mean":11.174},"repeat":{"samples":8,"median":4.643,"p95":5.374,"mean":4.539},"rankings":"87a1644ec7b4f98c878e94a09be5941bd32e2e1c1c7735cf0af08431f1db1de7"},{"model":"minilm-l6","size":30000,"matches":16,"released":{"samples":8,"median":246.476,"p95":255.979,"mean":247.515},"cached":{"samples":8,"median":30.688,"p95":47.048,"mean":32.576},"repeat":{"samples":8,"median":10.776,"p95":13.731,"mean":11.348},"rankings":"f23abc3b8315ddc092f3fa610b84cc3ce2ed14687e12dca9a516483d17f28faf"},{"model":"minilm-l6","size":100000,"matches":16,"released":{"samples":8,"median":888.206,"p95":2270.149,"mean":1161.972},"cached":{"samples":8,"median":110.411,"p95":278.456,"mean":130.509},"repeat":{"samples":8,"median":40.46,"p95":153.443,"mean":54.505},"rankings":"2036cb005ed5a0addcbc998a734f44095d78f4b6e5a5f99cf355abb2fb861a27"},{"model":"bge-small","size":3000,"matches":16,"released":{"samples":8,"median":42.793,"p95":50.392,"mean":43.516},"cached":{"samples":8,"median":7.049,"p95":14.84,"mean":8.617},"repeat":{"samples":8,"median":3.768,"p95":11.833,"mean":4.945},"rankings":"e3a02a17b671517205982a433aef4b35b77eec98543a75837304d42105973253"},{"model":"bge-small","size":10000,"matches":16,"released":{"samples":8,"median":114.888,"p95":126.232,"mean":114.925},"cached":{"samples":8,"median":15.023,"p95":18.442,"mean":15.327},"repeat":{"samples":8,"median":7.126,"p95":10.111,"mean":7.431},"rankings":"dfd2068a395f2ccdf4fcd33aca8ca676e34960a748a2a09bb2d54c62795468ac"},{"model":"bge-small","size":30000,"matches":16,"released":{"samples":8,"median":271.426,"p95":318.042,"mean":283.787},"cached":{"samples":8,"median":37.899,"p95":41.803,"mean":38.731},"repeat":{"samples":8,"median":15.665,"p95":19.245,"mean":15.953},"rankings":"09aa20bc2c5fc400144ae59c571ac4b99c1a868778831f5660c8d0844cbc3b8e"},{"model":"bge-small","size":100000,"matches":16,"released":{"samples":8,"median":960.113,"p95":1076.206,"mean":943.299},"cached":{"samples":8,"median":123.654,"p95":133.011,"mean":122.62},"repeat":{"samples":8,"median":48.088,"p95":63.054,"mean":50.019},"rankings":"7b545b0aa13cde86edb38bfee2d2084b1c6392db294a76beaf0a33f11c54b8be"}]},"geometry":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"313801be8b359351a349ec94704c05e69c013c7e","packHash":"ee354765e505398111956ffaca88cf99157f46af0c5bef7a1864db06bb63063b","words":801,"clues":30000,"scores":24030000,"simdMatches":24030000,"scalarMatches":24030000,"scoresHash":"4251913b9da931b115dcff333c5d2124e512fa37a07765a2c6b845aff5fac418"},"lexicon":{"words":803,"counts":{"3000":620,"10000":1491,"30000":2888,"100000":4973},"hashes":{"3000":"320daccb3bb2a4f52a4e6a95efc12bd4efd5bed5bc9745ce7ffbe3501e686e19","10000":"d354aef79f878fc56df567cd5d188d09c78e082e950d20203337b79dc1b777e1","30000":"90e2b1dcc3a9d9ef0495e8bfaae3f5c18cf7c3288f3afad4073491aa28c80474","100000":"44eaa81454c837e2aca6bdaa5d5afb385489dfc27a37182187e07abf3b794477"},"bytes":41249,"gzipBytes":18880},"cold":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"313801be8b359351a349ec94704c05e69c013c7e","first":117001,"count":8,"results":{"bge":{"choices":"fd7441c085e12acb5526b78504d5399e9a979b87aa897fd42ec7749190375439","mismatches":0,"released":{"load":{"samples":8,"median":78.359,"p95":91.399,"mean":79.463},"firstSearch":{"samples":8,"median":225.69,"p95":251.436,"mean":223.811},"total":{"samples":8,"median":300.6,"p95":334.459,"mean":303.275},"repeat":{"samples":8,"median":242.004,"p95":258.626,"mean":238.143}},"cached":{"load":{"samples":8,"median":77.404,"p95":82.011,"mean":77.8},"firstSearch":{"samples":8,"median":47.439,"p95":58.048,"mean":47.31},"total":{"samples":8,"median":124.878,"p95":140.059,"mean":125.109},"repeat":{"samples":8,"median":15.136,"p95":32.858,"mean":16.706}},"paired":{"draws":10000,"boards":8,"ratio95":[2.371,2.538],"deltaMs95":[-191.186,-168.727],"faster":8}},"four":{"choices":"e76b923e6f75b3fbd15c9571af198cd0e03556bf5f1fd9f537fb901a9efb6575","mismatches":0,"released":{"load":{"samples":8,"median":402.007,"p95":421.491,"mean":398.386},"firstSearch":{"samples":8,"median":40.461,"p95":47.309,"mean":39.776},"total":{"samples":8,"median":445.029,"p95":460.458,"mean":438.162},"repeat":{"samples":8,"median":26.113,"p95":31.237,"mean":26.87}},"cached":{"load":{"samples":8,"median":189.636,"p95":194.147,"mean":185.672},"firstSearch":{"samples":8,"median":11.567,"p95":15.329,"mean":11.67},"total":{"samples":8,"median":203.029,"p95":205.787,"mean":197.342},"repeat":{"samples":8,"median":3.908,"p95":4.365,"mean":3.829}},"paired":{"draws":10000,"boards":8,"ratio95":[2.135,2.381],"deltaMs95":[-260.718,-224.631],"faster":8}}}},"partners":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"313801be8b359351a349ec94704c05e69c013c7e","manifest":"6b1eadfd693dea37870c7e57fa65eb064da32c3e17aa580378db66f04dcfd2f9","first":116001,"count":64,"cases":["opening","other side","partial","one left","reordered","undo"],"rankings":384,"suggestions":42114,"length":{"samples":384,"median":115,"p95":165,"mean":109.672},"repeated":64,"rescued":0,"forcedRescues":8,"mismatches":0,"choices":"47cbf6da94e039b85759aa2217f892deb2b2f4415bef130c9fa186fec22aa335"},"frozen":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"313801be8b359351a349ec94704c05e69c013c7e","modelHash":"6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4","first":115001,"count":64,"cards":800,"vectorPairs":1600,"different":{"vectors":1600,"clueOrNumber":18,"choices":25,"rankings":64},"sameBatchReproduced":true,"cosines":{"samples":1600,"median":0.992,"p95":0.994,"mean":0.992},"freshBatchMs":{"samples":64,"median":7.274,"p95":8.987,"mean":7.321}},"interleave":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"313801be8b359351a349ec94704c05e69c013c7e","first":120001,"count":64,"warmups":8,"windowSize":8,"results":{"bge":{"matches":64,"hash":"8f6408c749e29d1f9c0bbec770262f078ce2535e17375820797063b874d5300b","released":{"samples":64,"median":190.915,"p95":199.662,"mean":190.673},"solo":{"samples":64,"median":5.888,"p95":8.943,"mean":6.194},"interleaved":{"samples":64,"median":25.076,"p95":27.41,"mean":25.221}},"four":{"matches":64,"hash":"fc572a23fb66e2de5629699b7260b8adc570584484675477ca44cb3e482c5e16","released":{"samples":64,"median":15.388,"p95":19.118,"mean":15.919},"solo":{"samples":64,"median":1.974,"p95":2.65,"mean":2.014},"interleaved":{"samples":64,"median":2.971,"p95":3.264,"mean":3.019}}}}}</script>
+<script>
+const data=JSON.parse(document.getElementById("results").textContent);
+const plots=document.getElementById("plots"),method=document.getElementById("method");
+const encoder=document.getElementById("encoder"),stat=document.getElementById("stat");
+let view="games";
+const number=x=>x.toLocaleString("en-US",{maximumFractionDigits:x<10?2:x<100?1:0});
+const ratio=(a,b)=>(a/b).toFixed(1)+"×";
+const pair=(id,label,r,k)=>[id,label,...["released","cached"].map(arm=>k?r[arm][k][stat.value]:r[arm][stat.value])];
+const scaleFor=x=>{
+ const unit=10**Math.floor(Math.log10(x));
+ return Math.ceil(x/unit*2)*unit/2;
+};
+function group(title,caption,rows){
+ const max=scaleFor(Math.max(...rows.flatMap(row=>row.slice(2))));
+ const axis=[0,.5,1].map(f=>"<span>"+number(f*max)+"</span>").join("");
+ const header='<div class="head"><span>Test</span><span class="axis">'+axis+
+   '</span><span>Before</span><span>After</span><span>Speedup</span></div>';
+ const html=rows.map(([id,label,a,b])=>'<div class="row"><div class="label"><span class="id">'+id+
+   '</span>'+label+'</div><div class="plot" aria-hidden="true"><div class="bar old" style="width:'+100*a/max+
+   '%"></div><div class="bar now" style="width:'+100*b/max+'%"></div></div><span>'+number(a)+
+   '</span><b>'+number(b)+'</b><strong>'+ratio(a,b)+'</strong></div>').join("");
+ return '<section><div class="flex"><h2>'+title+'</h2><small>'+caption+'</small></div>'+header+html+'</section>';
+}
+function lineChart(rows) {
+ const w=Math.max(266,plots.clientWidth),top=10,left=40,h=170;
+ const max=scaleFor(Math.max(...rows.flatMap(row=>row.slice(2))));
+ const x=i=>left+i*(w-left-30)/3,y=v=>top+h-v*h/max;
+ let svg='<svg role="img" aria-label="Time in milliseconds to score both sides at each vocabulary size" viewBox="0 0 '+w+' 220">';
+ for(let j=0;j<=4;j++){
+   const v=max*j/4,pos=y(v);
+   svg+='<path stroke="var(--line)" d="M'+left+' '+pos+'H'+(w-10)+'"/>'+
+     '<text x="'+(left-6)+'" y="'+(pos+4)+'" text-anchor="end">'+number(v)+'</text>';
+ }
+ rows.forEach((r,i)=>{
+   svg+='<text x="'+x(i)+'" y="201" text-anchor="middle">'+r[1]+'</text>';
+ });
+ for(const [j,color] of [[2,"var(--old)"],[3,"var(--now)"]]){
+   const pts=rows.map((r,i)=>x(i)+","+y(r[j])).join(" ");
+   svg+='<polyline stroke="'+color+'" stroke-width="2.5" points="'+pts+'" fill="none"/>';
+   rows.forEach((r,i)=>{
+     svg+='<circle r="4" cx="'+x(i)+'" cy="'+y(r[j])+'" fill="'+color+'"><title>'+
+       r[1]+' clues · '+(j===2?"Before":"After")+' · '+number(r[j])+' ms</title></circle>';
+   });
+ }
+ return svg+"</svg>";
+}
+function draw(){
+ const {local,cloud,mixed,cold,browser,picker,hints,interleave}=data;
+ const n=local.decisions+cloud.decisions+mixed.decisions;
+ const l=local.results,s=cold.results;
+ const charts=[],notes=[];
+ let takeaway="";
+ document.querySelectorAll("button[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(view===b.dataset.view)));
+ document.querySelector(".model").hidden=view!=="sizes";
+ if(view==="games"){
+   charts.push(group("1 · Clue scoring per game","30k clues · 64 games per row",[
+     pair("1a","Local BGE",l,"perGame"),
+     pair("1b","Server BGE",cloud.results,"perGame"),
+     pair("1c","Four + BGE",mixed.results,"perGame")]));
+   charts.push(group("2 · One clue at a time","Scoring only · models ready",[
+     pair("2a","BGE opening",l,"opening"),
+     pair("2b","BGE side change",l,"otherSide"),
+     pair("2c","Later BGE turn",l,"later"),
+     pair("2d","Four for a human",mixed.results,"four")]));
+   charts.push(group("3 · First request","Includes local loading",[
+     pair("a1","Chromium hints",hints),
+     pair("a2","WebKit hints",data["hints-webkit"]),
+     pair("3b","Server BGE",s.bge,"total"),
+     pair("3c","Server Four",s.four,"total")]));
+   takeaway="<b>"+number(n)+" of "+number(n)+" decisions matched.</b> Both teams played simulated games. Server code ran on this Mac, with no Vercel or network wait.";
+   notes.push("1 · Each game sums clue selection for both teams. Local and server BGE use Core and Extended. Four gives clues to a simulated human seat on Core and the opposing bots use BGE. Guessing, thinking time and animation delays are excluded.");
+   notes.push("2 · A fresh local BGE board needs a score for each card. Later clues reuse those scores. Four reads four private embedding tables. Server cache hits depend on requests reaching the same process.");
+   notes.push("3 · Hints use a new page with cached BGE weights. Server timings start at the local file read and end at the first response in a fresh Node process. Eight trials per engine give limited information about tail latency.");
+ }else if(view==="browser"){
+   const c=browser.runs.chromium.results,w=browser.runs.webkit.results;
+   charts.push(group("3a · First hint on a new page","24 paired clicks per browser",[
+     pair("a1","Chromium hints",hints),pair("a2","WebKit hints",data["hints-webkit"])]));
+   charts.push(group("3d · Browser scoring","24 boards · 30k clues",[
+     pair("d1","Chromium open",c.open), pair("d2","Chromium next",c.next),
+     pair("d3","WebKit open",w.open), pair("d4","WebKit next",w.next)]));
+   takeaway="<b>All 48 hint lists and 96 browser rankings matched.</b> This tests desktop engines on a Mac. Phone hardware and a first model download would change the wait.";
+   notes.push("3a · The clock starts on the Hints click and ends when suggestions appear in the page. A new page initializes BGE from cached weights. Model assets and shards come from local files. There is no chargeable API call.");
+   notes.push("3d · Each engine starts with the same centered inputs and a fresh board cache. Next switches sides, reveals up to two cards and excludes a previous clue. SIMD and both fallback paths are checked.");
+ }else if(view==="server"){
+   const r=interleave.results;
+   const compare=(id,label,model,field)=>pair(id,label,{released:r[model].released,cached:r[model][field]});
+   charts.push(group("3 · First server request","8 fresh Node processes per row and version",[
+     pair("3b","Server BGE",s.bge,"total"),pair("3c","Server Four",s.four,"total")]));
+   charts.push(group("3e · BGE on return","64 boards · 23 active cards",[
+     compare("e1","One game","bge","solo"),compare("e2","Eight games","bge","interleaved")]));
+   charts.push(group("3f · Four on return","64 boards · 23 active cards",[
+     compare("f1","One game","four","solo"),compare("f2","Eight games","four","interleaved")]));
+   takeaway="<b>All 128 return positions matched.</b> Seven intervening boards evict some cached scores. Recomputing them still beats the previous search. These are local timings of server code.";
+   notes.push("3 · Read and verify the existing packs in a fresh process, then run one opening search. This excludes starting Node, Vercel scheduling, authentication, rate limiting and network time.");
+   notes.push("3e and 3f · Reveal a friendly and neutral card. Compare an immediate second request with a return after seven other boards. All requests run sequentially in a warm process. The previous implementation gets the same 23-card position.");
+   notes.push("The BGE cache reserves 12 MB for 100 columns. Four keeps up to 30.72 MB of means and disagreement for 64 public words. A new process starts empty.");
+ }else{
+   const rows=picker.results.filter(c=>c.model===encoder.value).map((r,i)=>pair("4"+"abcd"[i],r.size/1000+"k",r));
+   charts.push('<div class="chart flex"><h2>4 · Scoring both sides</h2><small>ms by vocabulary size</small></div>'+lineChart(rows));
+   charts.push(group("4 · Train","8 boards per size",rows));
+   takeaway="<b>All 12 model and vocabulary settings matched.</b> Each point scores both sides of a new board. Select a model to compare how the cost grows from 3k to 100k clues.";
+   notes.push("4 · Four Core and four Extended boards use the actual centered local vectors. Model startup, vector encoding and reading the vocabulary are excluded. Both sides share a fresh score cache inside a single analysis.");
+   notes.push("The horizontal axis shows discrete vocabulary choices. The existing model picker uses a separate synthetic benchmark.");
+ }
+ plots.innerHTML=charts.join("")+'<div class="callout">'+takeaway+'</div>';
+ notes.push("Speedup divides the previous time by the cached time before rounding. Each section uses its own linear time scale. With fewer than 20 samples the 95th percentile is the maximum.");
+ method.innerHTML=notes.map(n=>"<p>"+n+"</p>").join("");
+}
+document.querySelectorAll("button[data-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;draw()}));
+stat.addEventListener("change",draw);
+encoder.addEventListener("change",draw);
+window.addEventListener("resize",()=>{if(view==="sizes")draw()});
+draw();
+</script>
+</body>
+</html>

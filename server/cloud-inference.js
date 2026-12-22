@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { analyzePlayClues } from "./play-analysis.js";
+import { createPlayScorer } from "./play-analysis.js";
 import { createResourceAdmission } from "./resource-admission.js";
 import { inferenceHandler } from "./inference-http.js";
 import { cloudModel, embedMisses } from "./cloud-provider.js";
@@ -7,10 +7,11 @@ import { center, dot, readPack } from "./play-pack.js";
 
 export function createCloudEngine(pack, embed) {
   const { index, bge, human, clues, mean } = pack;
+  const analyze = createPlayScorer(index);
   return {
     async run(body) {
       if (body.action === "analyze") {
-        return analyzePlayClues(body, body.cards.map(c => bge.card(c.word)), index);
+        return analyze(body, body.cards.map(c => bge.card(c.word)));
       }
       const bot = body.action === "bot-guess";
       const bank = bot ? bge : human;

@@ -1,0 +1,56 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "313801be8b359351a349ec94704c05e69c013c7e",
+  "first": 120001,
+  "count": 64,
+  "warmups": 8,
+  "windowSize": 8,
+  "results": {
+    "bge": {
+      "matches": 64,
+      "hash": "8f6408c749e29d1f9c0bbec770262f078ce2535e17375820797063b874d5300b",
+      "released": {
+        "samples": 64,
+        "median": 190.915,
+        "p95": 199.662,
+        "mean": 190.673
+      },
+      "solo": {
+        "samples": 64,
+        "median": 5.888,
+        "p95": 8.943,
+        "mean": 6.194
+      },
+      "interleaved": {
+        "samples": 64,
+        "median": 25.076,
+        "p95": 27.41,
+        "mean": 25.221
+      }
+    },
+    "four": {
+      "matches": 64,
+      "hash": "fc572a23fb66e2de5629699b7260b8adc570584484675477ca44cb3e482c5e16",
+      "released": {
+        "samples": 64,
+        "median": 15.388,
+        "p95": 19.118,
+        "mean": 15.919
+      },
+      "solo": {
+        "samples": 64,
+        "median": 1.974,
+        "p95": 2.65,
+        "mean": 2.014
+      },
+      "interleaved": {
+        "samples": 64,
+        "median": 2.971,
+        "p95": 3.264,
+        "mean": 3.019
+      }
+    }
+  }
+}

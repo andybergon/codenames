@@ -4,7 +4,7 @@ import { createInterface } from "node:readline";
 import { env } from "@huggingface/transformers";
 import { hydrateClueShards } from "../src/clue-index.js";
 import { centerEmbeddings, embedTerms } from "../src/embeddings.js";
-import { analyzePlayClues } from "./play-analysis.js";
+import { createPlayScorer } from "./play-analysis.js";
 import { PARTNER_VERSION, SERVER_MODEL_ID } from "../src/play/inference-models.js";
 export { inferenceHandler, validInferenceRequest } from "./inference-http.js";
 
@@ -54,6 +54,7 @@ export async function createInference() {
   const shards = await Promise.all(manifest.shards.filter(({ start }) => start < 30_000)
     .map(({ file }) => load(file)));
   const index = hydrateClueShards(manifest, shards, 30_000);
+  const analyze = createPlayScorer(index);
   const embed = (terms) => embedTerms(terms, { model: manifest.model });
   await embed(["moon"]);
   const vocabulary = new Set(index.clues.map((clue) => clue.toLowerCase()));
@@ -83,7 +84,7 @@ export async function createInference() {
       const vectors = centerEmbeddings(
         await embed(body.cards.map(({ word }) => word)), index.centering.mean,
       );
-      return analyzePlayClues(body, vectors, index);
+      return analyze(body, vectors);
     },
   };
 }

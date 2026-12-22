@@ -1,0 +1,137 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "313801be8b359351a349ec94704c05e69c013c7e",
+  "first": 119001,
+  "count": 24,
+  "warmups": 2,
+  "modelHash": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4",
+  "inputs": "a3b1bebe0bb6f175a672def80b5c367a017860002660415da65ec29e9c78ba2e",
+  "runs": {
+    "chromium": {
+      "version": "149.0.7827.55",
+      "simd": true,
+      "matches": 48,
+      "fallbacks": 4,
+      "results": {
+        "open": {
+          "released": {
+            "samples": 24,
+            "median": 229.25,
+            "p95": 239.9,
+            "mean": 230.621
+          },
+          "cached": {
+            "samples": 24,
+            "median": 28.85,
+            "p95": 32.7,
+            "mean": 29.304
+          },
+          "paired": {
+            "draws": 10000,
+            "boards": 24,
+            "ratio95": [
+              7.736,
+              8.167
+            ],
+            "deltaMs95": [
+              -203.9,
+              -198.85
+            ],
+            "faster": 24
+          }
+        },
+        "next": {
+          "released": {
+            "samples": 24,
+            "median": 196.45,
+            "p95": 206.4,
+            "mean": 196.783
+          },
+          "cached": {
+            "samples": 24,
+            "median": 5.85,
+            "p95": 8.6,
+            "mean": 6.021
+          },
+          "paired": {
+            "draws": 10000,
+            "boards": 24,
+            "ratio95": [
+              29.096,
+              39.786
+            ],
+            "deltaMs95": [
+              -191.8,
+              -189.3
+            ],
+            "faster": 24
+          }
+        }
+      }
+    },
+    "webkit": {
+      "version": "26.5",
+      "simd": true,
+      "matches": 48,
+      "fallbacks": 4,
+      "results": {
+        "open": {
+          "released": {
+            "samples": 24,
+            "median": 126,
+            "p95": 129,
+            "mean": 124.875
+          },
+          "cached": {
+            "samples": 24,
+            "median": 51,
+            "p95": 79,
+            "mean": 57.625
+          },
+          "paired": {
+            "draws": 10000,
+            "boards": 24,
+            "ratio95": [
+              1.946,
+              2.681
+            ],
+            "deltaMs95": [
+              -79,
+              -61.5
+            ],
+            "faster": 24
+          }
+        },
+        "next": {
+          "released": {
+            "samples": 24,
+            "median": 105.5,
+            "p95": 111,
+            "mean": 105.625
+          },
+          "cached": {
+            "samples": 24,
+            "median": 26,
+            "p95": 40,
+            "mean": 27.958
+          },
+          "paired": {
+            "draws": 10000,
+            "boards": 24,
+            "ratio95": [
+              3.176,
+              4.841
+            ],
+            "deltaMs95": [
+              -84,
+              -74
+            ],
+            "faster": 24
+          }
+        }
+      }
+    }
+  }
+}

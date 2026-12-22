@@ -1,0 +1,61 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "313801be8b359351a349ec94704c05e69c013c7e",
+  "engine": "chromium",
+  "version": "149.0.7827.55",
+  "first": 114001,
+  "count": 24,
+  "warmups": 2,
+  "modelHash": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4",
+  "apiRequests": 0,
+  "sizes": {
+    "released": {
+      "main": {
+        "bytes": 1202722,
+        "gzip": 332278,
+        "sha256": "0630bf57ca4195cf1176b1139e9f52c00bcb93367389e4baa52ed59702d8e3d0"
+      }
+    },
+    "cached": {
+      "checks": {
+        "bytes": 38711,
+        "gzip": 18550,
+        "sha256": "891be6151f8c5f18f0ee57fdd2fb75a0dd7e578524cc74445276b9e5a7ff0ef5"
+      },
+      "main": {
+        "bytes": 1205280,
+        "gzip": 333065,
+        "sha256": "1cd9e1eca4a7491ac4c92f3cbb8912f29bf5c7d51389c7c4a28232f0d731002c"
+      }
+    }
+  },
+  "matches": 24,
+  "choices": "1957ef23d4df123ef1651119648e3e421603a4ebf51245fa7a290993d214a6e2",
+  "paired": {
+    "draws": 10000,
+    "boards": 24,
+    "ratio95": [
+      1.25,
+      1.284
+    ],
+    "deltaMs95": [
+      -170.85,
+      -151.85
+    ],
+    "faster": 24
+  },
+  "released": {
+    "samples": 24,
+    "median": 762.6,
+    "p95": 811.2,
+    "mean": 768.683
+  },
+  "cached": {
+    "samples": 24,
+    "median": 602.55,
+    "p95": 646.4,
+    "mean": 605.462
+  }
+}
