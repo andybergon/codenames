@@ -6,6 +6,8 @@ import { createHash } from "node:crypto";
 import { chromium } from "playwright";
 import { BOARD_ORDER, createGeneratedBoardState } from "../../src/board-share.js";
 import { ITALIAN_MODEL_OPTION } from "../../src/model-lab.js";
+import { ITALIAN_CHECKS } from "../../src/italian-associations.js";
+import { ITALIAN_DOTS } from "../../src/generated/italian-dots.js";
 import { createPlayGame } from "../../src/play/game-state.js";
 import { encodePlayGame } from "../../src/play/game-share.js";
 
@@ -62,13 +64,8 @@ function fixedGame(mode) {
   }));
 }
 
-const browser=await chromium.launch({headless:true});
-const sessionKey="codenames-play-session-v1";
-async function exercise(mode,width,height) {
-  const page=await browser.newPage({viewport:{width,height},locale:"it-IT",serviceWorkers:"block"});
+async function localOnly(page, requests, errors) {
   page.setDefaultTimeout(45000);
-  const requests=[], errors=[];
-  let observed;
   page.on("pageerror",error=>errors.push(error.message));
   page.on("crash",()=>errors.push("Chromium page crashed"));
   page.on("console",message=>{
@@ -103,6 +100,38 @@ async function exercise(mode,width,height) {
     if(path.endsWith(".wasm") || path.endsWith(".onnx")) errors.push("Unknown inference asset "+path);
     return route.abort("blockedbyclient");
   });
+}
+
+const browser=await chromium.launch({headless:true});
+const sessionKey="codenames-play-session-v1";
+async function exercise(mode,width,height) {
+  const page=await browser.newPage({viewport:{width,height},locale:"it-IT",serviceWorkers:"block"});
+  const requests=[], errors=[];
+  let observed;
+  await localOnly(page, requests, errors);
+  // Merely downloading checks cannot prove the accelerated scorer ran.
+  // Count successful construction of this exact module, leaving the actual
+  // browser constructor, model, scoring and responses intact.
+  await page.addInitScript(encoded => {
+    const bytes=Uint8Array.from(atob(encoded), c=>c.charCodeAt(0));
+    const modules = new WeakSet();
+    window.italianInstances=0;
+    WebAssembly.Module=new Proxy(WebAssembly.Module,{
+      construct(target,args) {
+        const module=Reflect.construct(target,args);
+        const data=args[0];
+        if(data.length===bytes.length && bytes.every((v,i)=>v===data[i])) modules.add(module);
+        return module;
+      },
+    });
+    WebAssembly.Instance=new Proxy(WebAssembly.Instance,{
+      construct(target,args) {
+        const instance=Reflect.construct(target,args);
+        if(modules.has(args[0])) window.italianInstances++;
+        return instance;
+      },
+    });
+  }, ITALIAN_DOTS);
   const click=selector=>page.locator(selector).click();
   const screenshot=async suffix=>page.screenshot({path:resolve(output,mode+"-"+suffix+".png"),fullPage:true});
   try {
@@ -112,6 +141,14 @@ async function exercise(mode,width,height) {
       await click('[data-language-value="it"]');
       await page.locator(".suggestion-table .explain-recommendation-button").first().waitFor();
       observed=await page.locator("#analysis-status").innerText();
+      const suggestions=page.locator(".suggestion-table tbody");
+      const before=await suggestions.allTextContents();
+      assert.ok(before.length > 0);
+      await page.locator('#board-grid .word-card[data-team="friendly"] .complete-card').first().click();
+      await page.locator(".suggestion-table .explain-recommendation-button").first().waitFor();
+      await click("#board-grid .restore-card");
+      await page.locator(".suggestion-table .explain-recommendation-button").first().waitFor();
+      assert.deepEqual(await suggestions.allTextContents(),before);
       assert.equal(requests.filter(name=>name.startsWith("clues-")).length,3);
     } else {
       const code=fixedGame(mode);
@@ -152,6 +189,8 @@ async function exercise(mode,width,height) {
     assert.equal(await page.locator("html").getAttribute("lang"),"it");
     assert.equal(requests.filter(n=>n===manifest.associations.file).length,1);
     assert.equal(requests.filter(n=>n===manifest.owners.file).length,["typed","legacy"].includes(mode)?0:1);
+    assert.equal(requests.filter(n=>n===ITALIAN_CHECKS.file).length,["typed","legacy"].includes(mode)?0:1);
+    assert.equal(await page.evaluate(()=>window.italianInstances),["typed","legacy"].includes(mode)?0:1);
     assert.ok(requests.includes("tokenizer.json"));
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
     assert.ok(overflow<=1,"page overflow "+overflow);
@@ -170,6 +209,10 @@ async function exercise(mode,width,height) {
   } finally { if(browser.isConnected()) await page.context().close(); }
 }
 try {
+  if (process.argv[3] === "timing") {
+    const { measure } = await import("./precompute/hints.mjs");
+    await measure({ browser, origin, localOnly, seedModelCache });
+  }
   for(const [name,w,h] of [["typed",390,844],["hints",1440,900],["legacy",768,1024],
     ["owner",360,800],["pair",390,844],["train",1280,900]]) {
     if (!process.argv[3] || name===process.argv[3]) await exercise(name,w,h);

@@ -15,6 +15,7 @@
     "generate:extended": "node scripts/generate-extended-words.mjs",
     "generate:concepts": "node scripts/generate-concept-data.mjs",
     "generate:italian": "node scripts/generate-italian-data.mjs",
+    "verify:italian-checks": "node scripts/language-study/precompute/lexicon.mjs",
     "evaluate:embeddings": "node scripts/evaluate-embedding-models.mjs",
     "evaluate:concept-ranking": "node scripts/evaluate-concept-ranking.mjs",
     "evaluate:owner-concepts": "node scripts/evaluate-owner-concept-ranking.mjs",

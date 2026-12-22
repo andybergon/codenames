@@ -71,3 +71,6 @@
 <!-- llm-benchmark:2026-12-21-treats-it-meaning:start -->
 | 2026-12-21 | 2026-12-21-treats-it-meaning | 2 · Screen | Play decision engine | complete | $0 | $0 | `8a45b5fe8364` | [JSON](../language-study/it-meaning-report.json) · [Markdown](../language-study/it-meaning-report.md) · [HTML](../language-study/it-meaning-report.html) |
 <!-- llm-benchmark:2026-12-21-treats-it-meaning:end -->
+<!-- llm-benchmark:2026-12-22-treats-italian-precompute:start -->
+| 2026-12-22 | 2026-12-22-treats-italian-precompute | 2 · Screen | Clue scoring implementation | complete | $0 | $0 | `5364538b4414` | [JSON](../italian-precompute/report.json) · [Markdown](../italian-precompute/report.md) · [HTML](../italian-precompute/report.html) |
+<!-- llm-benchmark:2026-12-22-treats-italian-precompute:end -->

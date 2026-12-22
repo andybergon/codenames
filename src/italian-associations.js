@@ -1,5 +1,9 @@
 import { ITALIAN_EXTENDED_WORDS } from "./word-data.js";
 
+// Keep the decoded sparse links private. A 30k Owner can use these to skip
+// binary searches for the many card/clue pairs with no stored association.
+const associationTables = new WeakMap();
+
 async function verifyBytes(bytes, metadata) {
   if (bytes.byteLength !== metadata.bytes) throw new Error("Truncated Italian associations");
   if (globalThis.crypto?.subtle) {
@@ -51,7 +55,41 @@ export function readItalianAssociations({ version, terms, owner, ...guesser }) {
     : null;
   const { width, scale, blend, tail } = owner;
   const ownerWeights = { width, scale, blend, tail, warnDirect, warnAssociation };
-  return { ...entries, clueScore, warning, extraVet, ownerWeights };
+  const result = { ...entries, clueScore, warning, extraVet, ownerWeights };
+  associationTables.set(result, { table, ownerTable, tail: guesser.scale * guesser.tail });
+  return result;
+}
+
+export const ITALIAN_CHECKS = {
+  file: "checks-30k-v1.bin", bytes: 138764,
+  sha256: "c1e7963a51f154178259626b321c0cac561d540e1b524faf951dd44f8d964396",
+  base: "cbac2269cde6ee57ea5dab4955d37d5bee70804f1b5617c724f0d434220b0e3d",
+};
+
+// Two sorted lists per card, with lengths and clue indices as little-endian uint16.
+export async function decodeItalianChecks(bytes, manifest) {
+  if (manifest.associations?.sha256 !== ITALIAN_CHECKS.base) throw Error("Italian vocabulary mismatch");
+  await verifyBytes(bytes, ITALIAN_CHECKS);
+  const view = ArrayBuffer.isView(bytes)
+    ? new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    : new DataView(bytes);
+  let offset = 0;
+  function read() {
+    const value = view.getUint16(offset, true);
+    offset += 2;
+    return value;
+  }
+  function list() {
+    const result = new Uint16Array(read());
+    for (let i = 0; i < result.length; i++) {
+      result[i] = read();
+      if (result[i] >= 30_000 || (i && result[i] <= result[i - 1])) throw Error("Invalid Italian check");
+    }
+    return result;
+  }
+  const cards = ITALIAN_EXTENDED_WORDS.map(() => ({ blocked: list(), spelling: list() }));
+  if (offset !== bytes.byteLength) throw Error("Incomplete Italian checks");
+  return cards;
 }
 
 // Each extra clue has two consecutive rows, previous then revised. Loading
@@ -76,7 +114,7 @@ export async function decodeItalianOwners(bytes, manifest) {
     offset => view.getUint16(offset, true));
 }
 
-export function withItalianOwners(index, table) {
+export function withItalianOwners(index, table, checks) {
   const base = index.italianLinks;
   // The benchmark can request any prefix inside the final shard.
   if (index.clues.length <= 10_000 || index.clues.length > 30_000 ||
@@ -101,9 +139,14 @@ export function withItalianOwners(index, table) {
       },
     };
   }
+  const human = profile(true);
+  const bot = profile(false);
+  const sparse = associationTables.get(base);
+  const accelerated = checks && sparse && index.clues.length === 30_000;
   return {
-    ...index, italianLinks: profile(true), italianBotLinks: profile(false),
-    loadedBytes: index.loadedBytes + index.owners.bytes,
+    ...index, italianLinks: human, italianBotLinks: bot,
+    ...(accelerated && { italianBoard: { checks, human, bot, ...sparse, extra: table } }),
+    loadedBytes: index.loadedBytes + index.owners.bytes + (accelerated ? ITALIAN_CHECKS.bytes : 0),
   };
 }
 

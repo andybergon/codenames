@@ -27,6 +27,7 @@ import {
 } from "./board-share.js";
 import { APP_NAME, cardCopyKey } from "./brand.js";
 import { loadShardedClueIndex } from "./clue-index.js";
+import { createItalianBoardCache } from "./italian-board.js";
 import { centerEmbeddings, embedTerms } from "./embeddings.js";
 import {
   CANDIDATE_OPTIONS,
@@ -225,6 +226,7 @@ let analyzeTimer = 0;
 let analysisRun = 0;
 let hasAnalysis = false;
 const clueIndexPromises = new Map();
+let italianCache = null;
 let selectedModelId = modelConfigurationForLanguage(boardLanguage).modelId;
 let selectedCandidateCount =
   modelConfigurationForLanguage(boardLanguage).candidateCount;
@@ -798,6 +800,7 @@ function setAppMode(nextMode, fromHistory = false) {
     return;
   }
   const leavingGuide = appMode === "guide";
+  if (appMode === "train") italianCache = null;
   appMode = nextMode;
   if (!fromHistory) {
     if (appMode === "guide") {
@@ -1510,10 +1513,12 @@ async function runAnalysis() {
 
     const scoreStartedAt = performance.now();
     const centeredBoardVectors = centerEmbeddings(boardVectors, clueIndex.centering.mean);
+    if (clueIndex.italianBoard) italianCache ??= createItalianBoardCache();
+    else italianCache = null;
     const { blue: blueResult, red: redResult } = analyzeEmbeddedBoardPair(
       boardSnapshot, centeredBoardVectors, clueIndex, {
-        blue: { limit: RESULTS_PER_SIZE, language: boardLanguage },
-        red: { limit: RESULTS_PER_SIZE, language: boardLanguage },
+        blue: { limit: RESULTS_PER_SIZE, language: boardLanguage, italianCache },
+        red: { limit: RESULTS_PER_SIZE, language: boardLanguage, italianCache },
       },
     );
     const boardMetrics = calculateBoardMetrics(blueResult, redResult);
@@ -2121,6 +2126,7 @@ function createScoreCell(label, value, className) {
 }
 
 function loadBoardState(state) {
+  italianCache = null;
   board = cloneBoard(state.cards);
   randomLayoutOrder = [...state.randomLayoutOrder];
   boardOrder = state.order;

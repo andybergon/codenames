@@ -1,0 +1,86 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "86fb433b34d57ec177ddecd0d61c4b5f7484bbdd",
+  "first": 50501,
+  "n": 32,
+  "warmups": 4,
+  "results": {
+    "revised": {
+      "hash": "38b54c96571aa90cf528dc2856e1f63c0b77afcaeb37dfaf46255e4f149970f3",
+      "released": {
+        "samples": 32,
+        "median": 224.435,
+        "p95": 296.099,
+        "mean": 230.032
+      },
+      "current": {
+        "samples": 32,
+        "median": 31.854,
+        "p95": 36.432,
+        "mean": 32.458
+      },
+      "preloadedDeck": {
+        "samples": 32,
+        "median": 7.102,
+        "p95": 11.765,
+        "mean": 7.59
+      },
+      "repeated": {
+        "samples": 32,
+        "median": 3.64,
+        "p95": 6.717,
+        "mean": 4.234
+      }
+    },
+    "wide": {
+      "hash": "d35821cc037f79e67099b6df2e57ac190b0282cc280010bb36448d68a594f40d",
+      "released": {
+        "samples": 32,
+        "median": 216.563,
+        "p95": 229.931,
+        "mean": 215.818
+      },
+      "current": {
+        "samples": 32,
+        "median": 31.395,
+        "p95": 35.162,
+        "mean": 31.759
+      },
+      "preloadedDeck": {
+        "samples": 32,
+        "median": 6.949,
+        "p95": 10.555,
+        "mean": 7.147
+      },
+      "repeated": {
+        "samples": 32,
+        "median": 3.828,
+        "p95": 6.575,
+        "mean": 4.053
+      }
+    }
+  },
+  "matrix": {
+    "buildMs": 9014.36,
+    "fullBytes": 196194780,
+    "fullGzip": 180966130,
+    "cardRows": {
+      "samples": 32,
+      "median": 6130655,
+      "p95": 6148730,
+      "mean": 6129895.625
+    },
+    "cardGzip": {
+      "samples": 32,
+      "median": 5654856,
+      "p95": 5665003,
+      "mean": 5654550.844
+    },
+    "cellsPerProfile": 24000000,
+    "verifiedValues": 96000000,
+    "changes": 419478,
+    "vectorBytes": 1228800
+  }
+}

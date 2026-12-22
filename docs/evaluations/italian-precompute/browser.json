@@ -1,0 +1,169 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "86fb433b34d57ec177ddecd0d61c4b5f7484bbdd",
+  "first": 50501,
+  "count": 32,
+  "warmups": 3,
+  "runs": {
+    "chromium": {
+      "version": "149.0.7827.55",
+      "simd": true,
+      "matches": 128,
+      "results": {
+        "fastOpen": {
+          "samples": 64,
+          "median": 30.8,
+          "p95": 33.9,
+          "mean": 31.197
+        },
+        "fastOpenHuman": {
+          "samples": 32,
+          "median": 30.6,
+          "p95": 33.9,
+          "mean": 30.791
+        },
+        "releaseOpen": {
+          "samples": 64,
+          "median": 211.05,
+          "p95": 219.7,
+          "mean": 211.364
+        },
+        "releaseOpenHuman": {
+          "samples": 32,
+          "median": 216.1,
+          "p95": 223.8,
+          "mean": 216.081
+        },
+        "releaseSwitch": {
+          "samples": 64,
+          "median": 190.8,
+          "p95": 199.3,
+          "mean": 193.656
+        },
+        "releaseSwitchPair": {
+          "samples": 32,
+          "median": 185.45,
+          "p95": 192.4,
+          "mean": 185.978
+        },
+        "fastSwitch": {
+          "samples": 64,
+          "median": 2.7,
+          "p95": 5.5,
+          "mean": 3.025
+        },
+        "fastSwitchPair": {
+          "samples": 32,
+          "median": 2.8,
+          "p95": 5.6,
+          "mean": 3.197
+        },
+        "releaseOpenPair": {
+          "samples": 32,
+          "median": 207.05,
+          "p95": 211.3,
+          "mean": 206.647
+        },
+        "fastOpenPair": {
+          "samples": 32,
+          "median": 31,
+          "p95": 36.3,
+          "mean": 31.603
+        },
+        "fastSwitchHuman": {
+          "samples": 32,
+          "median": 2.6,
+          "p95": 4.4,
+          "mean": 2.853
+        },
+        "releaseSwitchHuman": {
+          "samples": 32,
+          "median": 194.35,
+          "p95": 199.5,
+          "mean": 201.334
+        }
+      }
+    },
+    "webkit": {
+      "version": "26.5",
+      "simd": true,
+      "matches": 128,
+      "results": {
+        "fastOpen": {
+          "samples": 64,
+          "median": 38,
+          "p95": 40,
+          "mean": 38.375
+        },
+        "fastOpenHuman": {
+          "samples": 32,
+          "median": 37,
+          "p95": 40,
+          "mean": 37.906
+        },
+        "releaseOpen": {
+          "samples": 64,
+          "median": 2857,
+          "p95": 2899,
+          "mean": 2859.297
+        },
+        "releaseOpenHuman": {
+          "samples": 32,
+          "median": 2865,
+          "p95": 2901,
+          "mean": 2864.406
+        },
+        "releaseSwitch": {
+          "samples": 64,
+          "median": 2554,
+          "p95": 2595,
+          "mean": 2556.078
+        },
+        "releaseSwitchPair": {
+          "samples": 32,
+          "median": 2554,
+          "p95": 2602,
+          "mean": 2557.344
+        },
+        "fastSwitch": {
+          "samples": 64,
+          "median": 11,
+          "p95": 13,
+          "mean": 11.438
+        },
+        "fastSwitchPair": {
+          "samples": 32,
+          "median": 12,
+          "p95": 13,
+          "mean": 11.75
+        },
+        "releaseOpenPair": {
+          "samples": 32,
+          "median": 2852,
+          "p95": 2899,
+          "mean": 2854.188
+        },
+        "fastOpenPair": {
+          "samples": 32,
+          "median": 39,
+          "p95": 41,
+          "mean": 38.844
+        },
+        "fastSwitchHuman": {
+          "samples": 32,
+          "median": 11,
+          "p95": 13,
+          "mean": 11.125
+        },
+        "releaseSwitchHuman": {
+          "samples": 32,
+          "median": 2554.5,
+          "p95": 2587,
+          "mean": 2554.813
+        }
+      }
+    }
+  }
+}

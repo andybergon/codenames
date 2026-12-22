@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treats · What precomputation buys</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --fg:var(--foreground,light-dark(#14202e,#ecf0f3));
+ --sub:color-mix(in srgb,var(--muted-foreground,light-dark(#566171,#b0bac4)) 74%,var(--fg));
+ --line:var(--border,light-dark(#dce2e5,#414750));
+ --old:color-mix(in srgb,var(--fg) 45%,transparent);
+ --exact:var(--chart-2,light-dark(#00796c,#43d4bd));
+ --lab:var(--chart-4,light-dark(#9e6597,#e3a9d8));
+ --eng:var(--chart-1,light-dark(#3d63b6,#9fbaff));
+ --rad:var(--radius,8px);
+ font:14px/1.45 var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
+ color:var(--fg);font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:880px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:18px;line-height:1.26;letter-spacing:-.03em;font-weight:650}
+h3{font-size:14px;font-weight:620;letter-spacing:-.01em}
+section+section,footer{margin-top:19px;border-top:1px solid var(--line);padding-top:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.id{font:550 12px var(--font-mono,monospace);color:var(--sub);margin-right:8px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;padding:2px;border:1px solid var(--line);border-radius:var(--rad)}
+button{appearance:none;cursor:pointer;font:550 12px var(--font-sans,system-ui);min-height:27px;color:var(--sub);border:0;background:transparent;padding:4px 11px;border-radius:calc(var(--rad) - 2px)}
+button[aria-pressed=true]{background:color-mix(in srgb,var(--fg) 10%,transparent);font-weight:680;color:var(--fg)}
+button:hover,summary:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ring,var(--eng));outline-offset:3px}
+p,small,summary,.legend,footer,.small{font-size:12px;color:var(--sub)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:17px 0}
+.kpi+.kpi{padding-left:19px;border-left:1px solid var(--line)}
+.value{font-size:clamp(20px,4.2vw,29px);font-weight:640;letter-spacing:-.045em;line-height:1.3}
+.value span{font-size:.77em;color:var(--sub);font-weight:450;letter-spacing:-.026em}
+.value i{font-size:.68em;margin:0 6px;font-style:normal;color:var(--sub)}
+strong{font-weight:640;color:var(--fg)}
+.legend{display:flex;gap:12px;flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;width:10px;height:7px;background:var(--tone);border-radius:2px;vertical-align:1px;margin-right:5px}
+.note{margin-top:7px}
+.bar{--tone:var(--old);display:block;height:8px;border-radius:2px;background:var(--tone);width:max(var(--size),1px)}
+.track{position:relative;display:grid;align-content:center;gap:3px;height:25px}
+.pair .bar{height:5px}
+.columns{display:grid;grid-template-columns:minmax(110px,1.15fr) minmax(100px,2.4fr) minmax(77px,.7fr) minmax(77px,.7fr) 59px;column-gap:11px;align-items:center;margin-top:8px}
+.single{grid-template-columns: minmax(158px,1.3fr) minmax(85px,2fr) minmax(82px,.65fr) minmax(76px,.75fr)}
+.eng{grid-template-columns: minmax(166px,1.25fr) minmax(85px,2fr) minmax(82px,.66fr)}
+.columns>div{display:contents}
+.label,.num{font-size:13px;line-height:1.2;padding:6px 0}
+.num, .end{text-align:right;white-space:nowrap}
+.columns .header>*{font-size:11px;color:var(--sub);font-weight:500;line-height:18px}
+.header small{white-space:nowrap}
+.axis{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.axis:before{content:"";order:1;flex:1;height:1px;background:var(--line)}
+.axis span{order:2}
+.pair .num:last-child,.winner .num,.winner .label{font-weight:650}
+summary{cursor:pointer;font-weight:580;margin-top:11px}
+details p{margin-top:7px}
+.below{margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0 5px}
+th,td{text-align:right;padding:6px 4px;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:580;color:var(--sub)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.scroll{overflow-x:auto}
+#context{min-height:18px}
+footer{padding-top:9px;margin-top:14px}
+@media(max-width:580px){
+ .kpis{gap:9px;margin:14px 0}
+ .kpi+.kpi{padding-left:10px}
+ .kpi .value{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:3px}
+ .value i{margin:0 2px}
+ h1,h2{font-size:17px}
+ .columns{grid-template-columns:minmax(71px,1.2fr) minmax(40px,1.2fr) 58px 55px 43px;column-gap:5px}
+ .single{grid-template-columns:minmax(90px,1.1fr) minmax(35px,1fr) 55px 62px}
+ .eng{grid-template-columns:minmax(116px,1fr) minmax(50px,1.06fr) 62px}
+ .axis:before{display:none}
+ .axis{font-size:10px!important;gap:2px}
+ .num,.label{font-size:12px}
+ .columns .header .legend{font-size:11px}
+ .legend,.small,summary,p,small,footer{font-size:11.5px}
+ button{padding:5px 9px;min-height:30px}
+ .kpi h3{font-size:12.5px}
+ .header .end{font-size:10px}
+ .id{margin-right:5px}
+ .tabs{gap:0}
+}
+@media(max-width:360px){
+ .columns{grid-template-columns:minmax(60px,1fr) minmax(26px,.8fr) 53px 53px 40px;column-gap:4px}
+ .single{grid-template-columns:minmax(77px,1.3fr) minmax(26px,.75fr) 56px 55px}
+ .eng{grid-template-columns:minmax(105px,1fr) minmax(33px,1fr) 56px}
+ .axis{visibility:hidden}
+ .value span{font-size:15px}
+}
+@media(max-width:295px){.kpis{display:block}.kpi+.kpi{border:0;padding:0;margin-top:9px}.columns{overflow:auto}}
+@media print{.tabs{display:none}section{break-inside:avoid}.bar{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<section>
+ <div class="row">
+  <h1><span class="id">01</span>Italian · 30,000 clues</h1>
+  <div class="tabs" role="group" aria-label="Timing statistic" id="stat">
+   <button type="button" value="median" aria-pressed="true">Median</button>
+   <button type="button" value="p95" aria-pressed="false" title="95% of observations finished within this time">P95</button>
+  </div>
+ </div>
+ <div class="kpis" id="numbers" aria-live="polite"></div>
+ <div class="row">
+  <h3>Time spent choosing clues</h3>
+  <div class="tabs" role="group" aria-label="Scoring environment" id="platform">
+   <button type="button" value="games" aria-pressed="true">Games</button>
+   <button type="button" value="chromium" aria-pressed="false">Chromium</button>
+   <button type="button" value="webkit" aria-pressed="false">WebKit</button>
+  </div>
+ </div>
+ <div class="columns" id="scoring" aria-live="polite"></div>
+ <p class="note" id="context"></p>
+ <details>
+  <summary>How the exact cache works</summary>
+  <p>Prepare spelling checks once for the 800 Italian cards. On the first requested search, score the cards in play against every clue. Keep about 6 MB of scores in memory. A side change swaps just the values that differ, then checks the remaining cards, exclusions and hazards again.</p>
+  <p id="parity"></p>
+ </details>
+</section>
+<section>
+ <div class="row">
+  <h2><span class="id">01a</span>Can we skip E5 at startup?</h2>
+  <div class="legend"><span style="--tone:var(--exact)">Same hints</span><span style="--tone:var(--lab)">Experimental</span></div>
+ </div>
+ <div class="columns single" id="hints"></div>
+ <p class="note">Click to visible hints in Chromium, 16 new pages per option with the model already on disk. The last column counts changes to the first hint.</p>
+ <details id="tradeoffs">
+  <summary>What changed over 1,024 boards?</summary>
+  <div class="scroll"><table id="safety"></table></div>
+  <p>For each opening, we checked if the clue or its number changed. The 32-batch average embeds each card with 32 different groups of words offline, then stores a single 8-bit vector for that card.</p>
+  <p>The Vet column comes from a separate 512-board simulation with seats reversed, 1,024 games per option. The two lighter 8-bit versions also used stored vectors for guessing in this simulation.</p>
+  <p>Simulated partners replaced people. All 95% intervals for the change in Vet losses include zero. Similar results here cannot establish the same safety for human players.</p>
+ </details>
+</section>
+<section>
+ <h2><span class="id">02</span>English · BGE is one of Four</h2>
+ <p class="note">Four looks up scores for BGE-small, Gemini Embedding 2, MiniLM-L12 and EmbeddingGemma 2. Compare the last two rows to isolate the extra three models.</p>
+ <div class="columns eng" id="english"></div>
+ <p class="note" id="takeaway"></p>
+ <details>
+  <summary>What was precomputed?</summary>
+  <p>Standard BGE computes up to 750,000 dot products per opening. The second row uses stored BGE scores and the same search. The final two rows use a narrower search for one to four targets, keeping at most 64 candidate clues per count for a detailed risk check.</p>
+  <p id="tables"></p>
+ </details>
+</section>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="results">{"games":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"86fb433b34d57ec177ddecd0d61c4b5f7484bbdd","first":91001,"count":64,"warmup":2,"turns":{"samples":64,"median":9,"p95":11,"mean":9.328},"decisions":597,"rankingMismatches":0,"forced":0,"fallback":0,"hash":"3ab1869a285a5cc894af75871e00ad15b0af7eafffe2b996823d44b8f173c363","perGame":{"draws":10000,"boards":64,"ratio95":[31.351,33.695],"deltaMs95":[-1510.598,-1408.653],"faster":64},"differentCardVectors":1600,"cardInstances":1600,"differentCanonicalPicks":94,"results":{"released":{"perGame":{"samples":64,"median":1514.144,"p95":1771.495,"mean":1510.081},"opening":{"samples":64,"median":229.39,"p95":246.136,"mean":230.153},"all":{"samples":597,"median":158.541,"p95":230.418,"mean":161.885},"human":{"samples":287,"median":163.65,"p95":231.866,"mean":166.915},"openinghuman":{"samples":32,"median":231.459,"p95":246.136,"mean":233.143},"otherSide":{"samples":64,"median":201.991,"p95":215.265,"mean":203.044},"pair":{"samples":310,"median":151.074,"p95":223.847,"mean":157.228},"repeatpair":{"samples":278,"median":142.427,"p95":202.129,"mean":149.178},"later":{"samples":469,"median":142.92,"p95":197.002,"mean":146.952},"repeathuman":{"samples":255,"median":150.835,"p95":209.083,"mean":158.604},"openingpair":{"samples":32,"median":223.568,"p95":252.748,"mean":227.163}},"cached":{"perGame":{"samples":64,"median":46.214,"p95":56.61,"mean":47.706},"opening":{"samples":64,"median":31.89,"p95":41.355,"mean":33.172},"all":{"samples":597,"median":1.641,"p95":32.121,"mean":5.114},"human":{"samples":287,"median":1.635,"p95":32.026,"mean":5.189},"openinghuman":{"samples":32,"median":31.89,"p95":36.572,"mean":32.301},"otherSide":{"samples":64,"median":3.025,"p95":4.904,"mean":3.265},"pair":{"samples":310,"median":1.643,"p95":32.24,"mean":5.045},"repeatpair":{"samples":278,"median":1.46,"p95":3.645,"mean":1.707},"later":{"samples":469,"median":1.316,"p95":3.228,"mean":1.538},"repeathuman":{"samples":255,"median":1.469,"p95":3.836,"mean":1.786},"openingpair":{"samples":32,"median":32.011,"p95":43.494,"mean":34.043}}}},"hints":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"86fb433b34d57ec177ddecd0d61c4b5f7484bbdd","version":"149.0.7827.55","first":92001,"count":16,"warmups":2,"apiRequests":0,"mainJs":{"released":{"bytes":1195725,"gzip":329373,"sha256":"9db3d88a2af60935cb120ab5d487e750f94a95efe7e42be1ab54a9b95dba32df"},"cached":{"bytes":1202722,"gzip":332278,"sha256":"0630bf57ca4195cf1176b1139e9f52c00bcb93367389e4baa52ed59702d8e3d0"},"deck":{"bytes":1202704,"gzip":332239,"sha256":"6d934cd27552cc7b21bef1cdb495e5155735e10fd90c7bdb55129c12c5215537"},"packed":{"bytes":1202634,"gzip":332205,"sha256":"f38cf12a663b69141411f23ee9532365c6e736914104e125be67c494a6efdef6"},"average":{"bytes":1202701,"gzip":332238,"sha256":"5be9473cf4a04483fd4b9151419045466798679a92570e3b265de2313f49d34e"}},"matches":16,"paired":{"draws":10000,"boards":16,"ratio95":[1.186,1.233],"deltaMs95":[-230.9,-185.45],"faster":16},"changed":{"deck":6,"packed":4,"average":2},"deckBytes":1228800,"deckGzip":1138372,"released":{"samples":16,"median":1208.35,"p95":1294.6,"mean":1211.375},"cached":{"samples":16,"median":995.85,"p95":1046,"mean":994.95},"deck":{"samples":16,"median":364.45,"p95":438.4,"mean":369.256},"packed":{"samples":16,"median":356.8,"p95":412.1,"mean":360.6},"average":{"samples":16,"median":358.55,"p95":400.7,"mean":365.719}},"browser":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"86fb433b34d57ec177ddecd0d61c4b5f7484bbdd","first":50501,"count":32,"warmups":3,"runs":{"chromium":{"version":"149.0.7827.55","simd":true,"matches":128,"results":{"fastOpen":{"samples":64,"median":30.8,"p95":33.9,"mean":31.197},"fastOpenHuman":{"samples":32,"median":30.6,"p95":33.9,"mean":30.791},"releaseOpen":{"samples":64,"median":211.05,"p95":219.7,"mean":211.364},"releaseOpenHuman":{"samples":32,"median":216.1,"p95":223.8,"mean":216.081},"releaseSwitch":{"samples":64,"median":190.8,"p95":199.3,"mean":193.656},"releaseSwitchPair":{"samples":32,"median":185.45,"p95":192.4,"mean":185.978},"fastSwitch":{"samples":64,"median":2.7,"p95":5.5,"mean":3.025},"fastSwitchPair":{"samples":32,"median":2.8,"p95":5.6,"mean":3.197},"releaseOpenPair":{"samples":32,"median":207.05,"p95":211.3,"mean":206.647},"fastOpenPair":{"samples":32,"median":31,"p95":36.3,"mean":31.603},"fastSwitchHuman":{"samples":32,"median":2.6,"p95":4.4,"mean":2.853},"releaseSwitchHuman":{"samples":32,"median":194.35,"p95":199.5,"mean":201.334}}},"webkit":{"version":"26.5","simd":true,"matches":128,"results":{"fastOpen":{"samples":64,"median":38,"p95":40,"mean":38.375},"fastOpenHuman":{"samples":32,"median":37,"p95":40,"mean":37.906},"releaseOpen":{"samples":64,"median":2857,"p95":2899,"mean":2859.297},"releaseOpenHuman":{"samples":32,"median":2865,"p95":2901,"mean":2864.406},"releaseSwitch":{"samples":64,"median":2554,"p95":2595,"mean":2556.078},"releaseSwitchPair":{"samples":32,"median":2554,"p95":2602,"mean":2557.344},"fastSwitch":{"samples":64,"median":11,"p95":13,"mean":11.438},"fastSwitchPair":{"samples":32,"median":12,"p95":13,"mean":11.75},"releaseOpenPair":{"samples":32,"median":2852,"p95":2899,"mean":2854.188},"fastOpenPair":{"samples":32,"median":39,"p95":41,"mean":38.844},"fastSwitchHuman":{"samples":32,"median":11,"p95":13,"mean":11.125},"releaseSwitchHuman":{"samples":32,"median":2554.5,"p95":2587,"mean":2554.813}}}}},"en":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"86fb433b34d57ec177ddecd0d61c4b5f7484bbdd","first":21001,"count":64,"rounds":2,"warmup":5,"buildFixedMs":15622.813,"loadPartnerEngineMs":384.822,"modelOrder":["bge","gemini","mini","gemma"],"modelTableBytes":48000000,"differentClueOrNumber":62,"results":{"standard":{"samples":128,"median":198.594,"p95":220.698,"mean":200.743,"hash":"6732faaf1a90bb4ecfc7d907891948b6a0e8711a55f67bcae4172b738fa9fc6a"},"fixed":{"samples":128,"median":39.253,"p95":48.103,"mean":39.917,"hash":"6732faaf1a90bb4ecfc7d907891948b6a0e8711a55f67bcae4172b738fa9fc6a"},"single":{"samples":128,"median":12.188,"p95":13.41,"mean":12.233,"hash":"4c205531b477dc7a50d1014d897591e1a00e5d139142008f8ae6768fbf5e189a"},"four":{"samples":128,"median":20.004,"p95":21.3,"mean":19.999,"hash":"9b95dcc964af09b4e09658a3ae96d66b53946749e7ecffbc07d5ed8a86a877c8"}}},"fixed":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","release":"86fb433b34d57ec177ddecd0d61c4b5f7484bbdd","first":50501,"n":32,"warmups":4,"results":{"revised":{"hash":"38b54c96571aa90cf528dc2856e1f63c0b77afcaeb37dfaf46255e4f149970f3","released":{"samples":32,"median":224.435,"p95":296.099,"mean":230.032},"current":{"samples":32,"median":31.854,"p95":36.432,"mean":32.458},"preloadedDeck":{"samples":32,"median":7.102,"p95":11.765,"mean":7.59},"repeated":{"samples":32,"median":3.64,"p95":6.717,"mean":4.234}},"wide":{"hash":"d35821cc037f79e67099b6df2e57ac190b0282cc280010bb36448d68a594f40d","released":{"samples":32,"median":216.563,"p95":229.931,"mean":215.818},"current":{"samples":32,"median":31.395,"p95":35.162,"mean":31.759},"preloadedDeck":{"samples":32,"median":6.949,"p95":10.555,"mean":7.147},"repeated":{"samples":32,"median":3.828,"p95":6.575,"mean":4.053}}},"matrix":{"buildMs":9014.36,"fullBytes":196194780,"fullGzip":180966130,"cardRows":{"samples":32,"median":6130655,"p95":6148730,"mean":6129895.625},"cardGzip":{"samples":32,"median":5654856,"p95":5665003,"mean":5654550.844},"cellsPerProfile":24000000,"verifiedValues":96000000,"changes":419478,"vectorBytes":1228800}},"lexicon":{"base":"cbac2269cde6ee57ea5dab4955d37d5bee70804f1b5617c724f0d434220b0e3d","sha256":"c1e7963a51f154178259626b321c0cac561d540e1b524faf951dd44f8d964396","bytes":138764,"gzipBytes":106838,"vetoes":8545,"penalties":59237,"buildMs":17782.185},"batch":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","modelHash":"f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193","first":93001,"count":64,"matches":800,"cards":800,"different":{"human":12,"pair":11,"vectors":1600,"humanClue":12,"pairClue":11},"exactRepeat":true,"similarities":{"samples":1600,"median":0.983,"p95":0.988,"mean":0.982},"encodeMs":{"samples":64,"median":12.044,"p95":14.661,"mean":12.331}},"alternatives":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","first":95001,"count":1024,"draws":10000,"banks":{"itbert":"ff8e605de3b758d647feeda1ac6163c56c17080dcda0b9273456872f90ab2781","use":"eb1eae81983f40ec1eb3147bce9d0ec83637e80662f0016555579fc1d9b4f516","m3":"330a70d7ede7d2021600969a330298b1ac86ba471944dbcd76dfdae7400691aa"},"average":{"repeats":32,"batch":25,"bytes":307200,"gzip":284951,"hash":"fbc8534b5657b2bb0f22fdfc2057e84ef333a01650d849e84aa4bb2aacda5d5d"},"hash":"69e4652d9c2348fa1f2af4ac3522aa650c9c69ecebd1471600c4bcfba6d7ea68","results":{"human":{"live":{"changes":0,"anyChange":0,"multi":1019,"panel":{"hits":1.51855,"enemy":0.22298,"neutral":0.21908,"assassin":0.01986},"e5":{"hits":2.16797,"enemy":0,"neutral":0.00098,"assassin":0}},"deck":{"changes":129,"anyChange":129,"multi":1020,"panel":{"hits":1.51367,"enemy":0.2168,"neutral":0.22526,"assassin":0.02116,"hitDelta95":[-0.00488,-0.01855,0.00944]},"e5":{"hits":2.17188,"enemy":0,"neutral":0.00098,"assassin":0,"hitDelta95":[0.00391,-0.00586,0.01367]}},"packed":{"changes":131,"anyChange":131,"multi":1019,"panel":{"hits":1.52214,"enemy":0.21842,"neutral":0.22135,"assassin":0.01953,"hitDelta95":[0.00358,-0.0127,0.02051]},"e5":{"hits":2.1709,"enemy":0,"neutral":0.00098,"assassin":0,"hitDelta95":[0.00293,-0.00684,0.0127]}},"average":{"changes":91,"anyChange":91,"multi":1020,"panel":{"hits":1.52279,"enemy":0.21777,"neutral":0.2181,"assassin":0.01986,"hitDelta95":[0.00423,-0.00618,0.01497]},"e5":{"hits":2.16699,"enemy":0,"neutral":0.00098,"assassin":0,"hitDelta95":[-0.00098,-0.00879,0.00684]}}},"pair":{"live":{"changes":0,"anyChange":0,"multi":1024,"panel":{"hits":1.51465,"enemy":0.28516,"neutral":0.24642,"assassin":0.02116},"e5":{"hits":2.44238,"enemy":0,"neutral":0.00195,"assassin":0}},"deck":{"changes":170,"anyChange":170,"multi":1024,"panel":{"hits":1.51074,"enemy":0.28027,"neutral":0.25391,"assassin":0.02572,"hitDelta95":[-0.00391,-0.02148,0.01432]},"e5":{"hits":2.4502,"enemy":0,"neutral":0.00195,"assassin":0,"hitDelta95":[0.00781,-0.00488,0.02148]}},"packed":{"changes":172,"anyChange":172,"multi":1024,"panel":{"hits":1.49967,"enemy":0.27832,"neutral":0.25977,"assassin":0.02409,"hitDelta95":[-0.01497,-0.03385,0.00358]},"e5":{"hits":2.44727,"enemy":0,"neutral":0.00195,"assassin":0,"hitDelta95":[0.00488,-0.00684,0.01758]}},"average":{"changes":123,"anyChange":123,"multi":1024,"panel":{"hits":1.50911,"enemy":0.27799,"neutral":0.25293,"assassin":0.02148,"hitDelta95":[-0.00553,-0.01888,0.00781]},"e5":{"hits":2.44727,"enemy":0,"neutral":0.00195,"assassin":0,"hitDelta95":[0.00488,-0.00586,0.01563]}}}}},"transfer":{"cpu":"Apple M5 Pro","node":"v26.15.1","platform":"darwin","first":97001,"count":512,"draws":10000,"banks":{"itbert":"ff8e605de3b758d647feeda1ac6163c56c17080dcda0b9273456872f90ab2781","use":"eb1eae81983f40ec1eb3147bce9d0ec83637e80662f0016555579fc1d9b4f516","m3":"330a70d7ede7d2021600969a330298b1ac86ba471944dbcd76dfdae7400691aa"},"average":{"repeats":32,"batch":25,"bytes":307200,"gzip":284951,"hash":"fbc8534b5657b2bb0f22fdfc2057e84ef333a01650d849e84aa4bb2aacda5d5d"},"hash":"d30566cfa4b0fd65e880d3819ba80e6ed47b2c56031ed987c9676dd894ab1ea9","results":{"live":{"games":1024,"humanWins":15,"meanTurns":8.63965,"forced":0,"human":{"hits":5150,"turns":4243,"hitsPerTurn":1.21376,"wrongOrNeutral":1453,"vetLosses":109},"pair":{"hits":7722,"turns":4604,"hitsPerTurn":1.67724,"wrongOrNeutral":8,"vetLosses":0}},"deck":{"games":1024,"humanWins":21,"meanTurns":8.62207,"forced":0,"winDelta95":[0.00586,-0.00098,0.0127],"human":{"hits":5149,"turns":4240,"hitsPerTurn":1.21439,"wrongOrNeutral":1445,"vetLosses":120,"vetDelta95":[0.01074,-0.00098,0.02246]},"pair":{"hits":7707,"turns":4589,"hitsPerTurn":1.67945,"wrongOrNeutral":7,"vetLosses":0,"vetDelta95":[0,0,0]}},"packed":{"games":1024,"humanWins":20,"meanTurns":8.62793,"forced":0,"winDelta95":[0.00488,-0.00098,0.01172],"human":{"hits":5151,"turns":4240,"hitsPerTurn":1.21486,"wrongOrNeutral":1427,"vetLosses":113,"vetDelta95":[0.00391,-0.00879,0.0166]},"pair":{"hits":7723,"turns":4595,"hitsPerTurn":1.68074,"wrongOrNeutral":8,"vetLosses":0,"vetDelta95":[0,0,0]}},"both":{"games":1024,"humanWins":19,"meanTurns":8.63867,"forced":0,"winDelta95":[0.00391,-0.00195,0.00977],"human":{"hits":5157,"turns":4244,"hitsPerTurn":1.21513,"wrongOrNeutral":1425,"vetLosses":111,"vetDelta95":[0.00195,-0.01074,0.01465]},"pair":{"hits":7730,"turns":4602,"hitsPerTurn":1.6797,"wrongOrNeutral":7,"vetLosses":0,"vetDelta95":[0,0,0]}},"average":{"games":1024,"humanWins":20,"meanTurns":8.60156,"forced":0,"winDelta95":[0.00488,-0.00098,0.01172],"human":{"hits":5141,"turns":4230,"hitsPerTurn":1.21537,"wrongOrNeutral":1435,"vetLosses":114,"vetDelta95":[0.00488,-0.00586,0.01563]},"pair":{"hits":7718,"turns":4578,"hitsPerTurn":1.68589,"wrongOrNeutral":8,"vetLosses":0,"vetDelta95":[0,0,0]}}}}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {games:g,hints:h,browser:b,en,alternatives:a,transfer:t,fixed:f,lexicon:l}=JSON.parse($("results").textContent);
+const names={live:"Live E5",released:"Released",cached:"Exact cache",deck:"Fixed deck",packed:"Existing index",average:"32-batch average"};
+let stat="median",view="games";
+const pct=f=>(f*100).toFixed(1)+"%";
+const fmt=(x,d=0)=>x.toFixed(d).replace(/(\.\d*?)0+$/,"$1").replace(/\.$/,"");
+const ms=x=>x>=1000?fmt(x/1000,2)+" s":fmt(x,x<10?2:x<100?1:0)+" ms";
+const ratio=(x,y)=>fmt(x/y,x/y>=10?0:1)+"×";
+const maxTick=t=>{const z=10**Math.floor(Math.log10(t));return Math.ceil(2*t/z)*z/2};
+const bar=(x,max,tone)=>'<span class="bar" aria-hidden="true" style="--size:'+100*x/max+'%;--tone:var(--'+tone+')"></span>';
+const colored=(label,tone)=>'<span style="--tone:var(--'+tone+')">'+label+'</span>';
+function header(title,max,numbers){
+ return '<div class="header"><small>'+title+'</small><small class="axis">0<span>'+ms(max)+'</span></small>'+
+   numbers.map(x=>'<small class="end">'+x+'</small>').join("")+'</div>';
+}
+function kpi(title,x,y,description){
+ return '<div class="kpi"><h3>'+title+'</h3><div class="value"><span>'+ms(x)+'</span><i>→</i>'+ms(y)+'</div><small>'+description+'</small></div>';
+}
+function single(id,keys,title,last){
+ const max=maxTick(Math.max(...keys.map(k=>k[1])));
+ $(id).innerHTML=header(title,max,last?["Time",last]:["Time"])+keys.map(([label,x,tone,more])=>
+   '<div class="'+(tone==="exact"||tone==="eng"?"winner":"")+'"><span class="label">'+label+'</span>'+
+   '<span class="track">'+bar(x,max,tone)+'</span><span class="num">'+ms(x)+'</span>'+
+   (last?'<span class="num">'+more+'</span>':"")+'</div>').join("");
+}
+function timing(){
+ const [old,now]=[g.results.released,g.results.cached];
+ const data=view==="games"?null:b.runs[view];
+ const query=data?.results;
+ const rows=data?[["Opening",query.releaseOpen[stat],query.fastOpen[stat]],["Switch",query.releaseSwitch[stat],query.fastSwitch[stat]]]:
+  [["Opening","opening"],["Switch","otherSide"],["Later turns","later"]].map(([label,key])=>[label,old[key][stat],now[key][stat]]);
+ const max=maxTick(Math.max(...rows.flatMap(r=>r.slice(1))));
+ $("scoring").innerHTML=header("Stage",max,['<span class="legend" style="justify-content:flex-end">'+colored("Old","old")+'</span>',
+   '<span class="legend" style="justify-content:flex-end">'+colored("New","exact")+'</span>',"Gain"])+
+ rows.map(([label,x,y])=>'<div class="pair"><span class="label">'+label+'</span><span class="track">'+bar(x,max,"old")+bar(y,max,"exact")+
+   '</span><span class="num">'+ms(x)+'</span><span class="num">'+ms(y)+'</span><span class="num">'+ratio(x,y)+'</span></div>').join("");
+ $("context").textContent=data?"32 fixed boards, both profiles, two cards revealed at the switch. "+data.matches+" matched rankings in "+
+   (view==="webkit"?"desktop WebKit ":"Chromium ")+data.version+".":"64 games in Node. All "+g.decisions+" clue decisions and rankings matched. The first team switch reuses the opening scores.";
+}
+function draw(){
+ const [x,y]=[g.results.released.perGame[stat],g.results.cached.perGame[stat]];
+ const [u,v]=[h.released[stat],h.cached[stat]];
+ $("numbers").innerHTML=kpi("First hint · Chromium",u,v,"<strong>"+pct(1-v/u)+" less wait</strong> · cached model")+
+   kpi("Clue scoring · per game",x,y,"<strong>"+ratio(x,y)+" faster</strong> · both teams");
+ timing();
+ single("hints",["released","cached","deck","packed","average"].map((k,i)=>[names[k],h[k][stat],i===0?"old":i===1?"exact":"lab",
+    i===0?"Base":(h.changed[k]??0)+" / "+h.count]),"First hint","Changed");
+ const q=en.results;
+ single("english",[["BGE · standard",q.standard[stat],"old"],["BGE · stored scores",q.fixed[stat],"old"],
+  ["BGE · Four search",q.single[stat],"exact"],["Four · same search",q.four[stat],"eng"]],"English Core");
+ const [one,four]=[q.single[stat],q.four[stat]];
+ $("takeaway").innerHTML="With the same search, Four takes <strong>"+ms(four-one)+" longer</strong> ("+ratio(four,one)+" as much time). Its advantage over standard BGE comes from precomputation and the smaller search.";
+ $("foot").textContent=(stat==="median"?"Median":"95th percentile, the time within which 95% of observations finished")+
+   " · "+g.cpu+" · local tests. Timings exclude Vercel and internet delays. Only Explain uses generative AI.";
+}
+$("parity").textContent="The extra file is "+Math.round(l.gzipBytes/1000)+" KB compressed. The checks matched "+f.matrix.verifiedValues.toLocaleString("en-US")+
+ " individual scores on the reference deck. The 95% interval for the median game scoring speedup is "+g.perGame.ratio95.map(x=>x.toFixed(1)+"×").join(" to ")+".";
+$("tables").textContent="Four stores "+(en.modelTableBytes*4/1e6)+" MB for 400 Core cards and 30,000 clues on the server. These are warm computation times on "+en.count+
+ " local boards, two rounds each. The single-model and four-model versions chose different clues or numbers on "+en.differentClueOrNumber+" boards.";
+$("safety").innerHTML="<thead><tr><th>Vectors</th><th>Added¹</th><th>Human side</th><th>Bot pair</th><th>Vet losses</th></tr></thead><tbody>"+
+ ["live","deck","packed","average"].map((key,i)=>{
+  const changes=side=>pct(a.results[side][key].changes/a.count);
+  const study=t.results[key==="packed"?"both":key];
+  return "<tr><td>"+names[key]+"</td><td>"+["0",fmt(h.deckGzip/1e6,2)+" MB","0",Math.round(a.average.gzip/1000)+" KB"][i]+
+   "</td><td>"+changes("human")+"</td><td>"+changes("pair")+"</td><td>"+study.human.vetLosses+" / "+study.games+"</td></tr>";
+ }).join("")+"</tbody>";
+$("safety").insertAdjacentHTML("afterend","<p>¹ Extra compressed card data over the exact cache. A new clue outside the index can still require E5. The Vet column counts losses for the human side only.</p>");
+for(const id of ["stat","platform"]){
+ $(id).addEventListener("click",ev=>{
+  if(ev.target.tagName!=="BUTTON")return;
+  for(const button of $(id).children)button.setAttribute("aria-pressed",button===ev.target);
+  if(id==="stat"){stat=ev.target.value;draw()}else{view=ev.target.value;timing()}
+ });
+}
+document.addEventListener("keydown",ev=>{
+ if(ev.key!=="Escape")return;
+ const open=document.activeElement.closest("details[open]")??document.querySelector("details[open]");
+ if(open){open.open=false;open.querySelector("summary").focus()}
+});
+draw();
+</script>
+</body>
+</html>

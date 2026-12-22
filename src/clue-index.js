@@ -1,7 +1,9 @@
 import { createSingleFlightRetryLoader } from "./load-retry.js";
 import {
   decodeItalianAssociations,
+  decodeItalianChecks,
   decodeItalianOwners,
+  ITALIAN_CHECKS,
   italianOwnerMetadata,
   withItalianOwners,
 } from "./italian-associations.js";
@@ -16,6 +18,9 @@ export async function loadShardedClueIndex(
   const manifest = await fetchJson(manifestUrl, { ...options, label: "clue manifest" });
   const selectedShards = manifest.shards.filter((shard) => shard.start < candidateCount);
   const extended = manifest.language === "it" && candidateCount > 10_000;
+  const optional = extended && candidateCount === 30_000 && globalThis.crypto?.subtle &&
+    manifest.associations?.sha256 === ITALIAN_CHECKS.base
+    ? loadItalianChecks(manifest, manifestUrl) : null;
   const [index, owners, ...shardResponses] = await Promise.all([
     withAssociations(manifest, manifestUrl, options),
     extended ? loadItalianOwners(manifest, manifestUrl, options) : null,
@@ -25,7 +30,24 @@ export async function loadShardedClueIndex(
     )),
   ]);
   const hydrated = hydrateClueShards(index, shardResponses, candidateCount);
-  return owners ? withItalianOwners(hydrated, owners) : hydrated;
+  // Give the optional file at most one more frame after the required data.
+  // A slow origin must never stall offline scoring or trigger a retry notice.
+  const checks = optional
+    ? await Promise.race([optional, new Promise(resolve => setTimeout(resolve, 16, null))])
+    : null;
+  return owners ? withItalianOwners(hydrated, owners, checks) : hydrated;
+}
+
+// Optional acceleration. An old offline installation, a different vocabulary
+// or a failed integrity check must run the full lexical rules instead.
+async function loadItalianChecks(manifest, manifestUrl) {
+  const url = new URL(ITALIAN_CHECKS.file, new URL(manifestUrl, location.origin));
+  url.searchParams.set("v", ITALIAN_CHECKS.sha256);
+  return fetchJson(url.href, {
+    retry: { maxAttempts: 1 },
+    label: "Italian spelling checks",
+    decode: async response => decodeItalianChecks(await response.arrayBuffer(), manifest),
+  }).catch(() => null);
 }
 
 async function loadItalianOwners(manifest, manifestUrl, options) {
@@ -125,6 +147,11 @@ export function hydrateClueShards(manifest, shardResponses, candidateCount) {
 }
 
 function decodeBase64(encoded) {
+  // Avoid a temporary binary string and a JS loop over every component.
+  if (typeof Uint8Array.fromBase64 === "function") {
+    const bytes = Uint8Array.fromBase64(encoded);
+    return new Int8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  }
   const binary = globalThis.atob(encoded);
   const bytes = new Uint8Array(binary.length);
 

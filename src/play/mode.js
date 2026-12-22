@@ -21,6 +21,7 @@ import {
   loadShardedClueIndex,
 } from "../clue-index.js";
 import { italianOwnerIndex } from "../italian-associations.js";
+import { createItalianBoardCache } from "../italian-board.js";
 import { centerEmbeddings, embedTerms } from "../embeddings.js";
 import {
   loadDeveloperSettings,
@@ -656,6 +657,7 @@ export function createPlayMode(options = {}) {
     status: "idle",
   };
   const clueIndexPromises = new Map();
+  let italianCache = null;
 
   for (const button of elements.seatButtons) {
     button.addEventListener("click", () => {
@@ -1340,6 +1342,7 @@ export function createPlayMode(options = {}) {
   }
 
   function resetRuntimeState(message) {
+    italianCache = null;
     serverFailure = null;
     if (!canServeGame()) serverAllowed = false;
     syncSetupRuntime();
@@ -1370,6 +1373,7 @@ export function createPlayMode(options = {}) {
   }
 
   function showSetup() {
+    italianCache = null;
     serverAllowed = false;
     elements.serverAccess.hidden = true;
     syncSetupRuntime();
@@ -1687,8 +1691,10 @@ export function createPlayMode(options = {}) {
         italianLinks = index.italianLinks;
         if (withClues) {
           const ownerIndex = italianOwnerIndex(index, side === current.humanSeat.side);
+          // A game opened by URL or restored at startup bypasses resetRuntimeState.
+          if (ownerIndex.italianBoard) italianCache ??= createItalianBoardCache();
           result = analyzeEmbeddedBoard(boardForSide(cards, side), centered, ownerIndex, {
-            excludedClues, limit: RESULTS_PER_SIZE, language,
+            excludedClues, limit: RESULTS_PER_SIZE, language, italianCache,
           });
         }
       }

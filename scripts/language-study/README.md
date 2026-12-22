@@ -6,9 +6,12 @@ Run commands at the repository root with the usual Node dependencies and Python 
 
 ## Verify the public build
 
+The [Italian precomputation study](../../docs/evaluations/italian-precompute/README.md) includes the verification commands for the optional spelling table, full-game replay, browser timings and the English BGE versus Four comparison. All timing scripts live in [precompute](precompute/).
+
 ```sh
 python3 -m unittest discover -s scripts/language-study
 python3 scripts/language-study/chart.py --check
+npm run verify:italian-checks
 node scripts/italian-support-smoke.mjs
 npm test
 ```

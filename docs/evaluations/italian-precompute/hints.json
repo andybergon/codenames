@@ -1,0 +1,89 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "86fb433b34d57ec177ddecd0d61c4b5f7484bbdd",
+  "version": "149.0.7827.55",
+  "first": 92001,
+  "count": 16,
+  "warmups": 2,
+  "apiRequests": 0,
+  "mainJs": {
+    "released": {
+      "bytes": 1195725,
+      "gzip": 329373,
+      "sha256": "9db3d88a2af60935cb120ab5d487e750f94a95efe7e42be1ab54a9b95dba32df"
+    },
+    "cached": {
+      "bytes": 1202722,
+      "gzip": 332278,
+      "sha256": "0630bf57ca4195cf1176b1139e9f52c00bcb93367389e4baa52ed59702d8e3d0"
+    },
+    "deck": {
+      "bytes": 1202704,
+      "gzip": 332239,
+      "sha256": "6d934cd27552cc7b21bef1cdb495e5155735e10fd90c7bdb55129c12c5215537"
+    },
+    "packed": {
+      "bytes": 1202634,
+      "gzip": 332205,
+      "sha256": "f38cf12a663b69141411f23ee9532365c6e736914104e125be67c494a6efdef6"
+    },
+    "average": {
+      "bytes": 1202701,
+      "gzip": 332238,
+      "sha256": "5be9473cf4a04483fd4b9151419045466798679a92570e3b265de2313f49d34e"
+    }
+  },
+  "matches": 16,
+  "paired": {
+    "draws": 10000,
+    "boards": 16,
+    "ratio95": [
+      1.186,
+      1.233
+    ],
+    "deltaMs95": [
+      -230.9,
+      -185.45
+    ],
+    "faster": 16
+  },
+  "changed": {
+    "deck": 6,
+    "packed": 4,
+    "average": 2
+  },
+  "deckBytes": 1228800,
+  "deckGzip": 1138372,
+  "released": {
+    "samples": 16,
+    "median": 1208.35,
+    "p95": 1294.6,
+    "mean": 1211.375
+  },
+  "cached": {
+    "samples": 16,
+    "median": 995.85,
+    "p95": 1046,
+    "mean": 994.95
+  },
+  "deck": {
+    "samples": 16,
+    "median": 364.45,
+    "p95": 438.4,
+    "mean": 369.256
+  },
+  "packed": {
+    "samples": 16,
+    "median": 356.8,
+    "p95": 412.1,
+    "mean": 360.6
+  },
+  "average": {
+    "samples": 16,
+    "median": 358.55,
+    "p95": 400.7,
+    "mean": 365.719
+  }
+}

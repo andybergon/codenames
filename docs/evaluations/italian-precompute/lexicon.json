@@ -1,0 +1,9 @@
+{
+  "base": "cbac2269cde6ee57ea5dab4955d37d5bee70804f1b5617c724f0d434220b0e3d",
+  "sha256": "c1e7963a51f154178259626b321c0cac561d540e1b524faf951dd44f8d964396",
+  "bytes": 138764,
+  "gzipBytes": 106838,
+  "vetoes": 8545,
+  "penalties": 59237,
+  "buildMs": 17782.185
+}

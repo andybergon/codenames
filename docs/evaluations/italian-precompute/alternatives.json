@@ -1,0 +1,223 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "first": 95001,
+  "count": 1024,
+  "draws": 10000,
+  "banks": {
+    "itbert": "ff8e605de3b758d647feeda1ac6163c56c17080dcda0b9273456872f90ab2781",
+    "use": "eb1eae81983f40ec1eb3147bce9d0ec83637e80662f0016555579fc1d9b4f516",
+    "m3": "330a70d7ede7d2021600969a330298b1ac86ba471944dbcd76dfdae7400691aa"
+  },
+  "average": {
+    "repeats": 32,
+    "batch": 25,
+    "bytes": 307200,
+    "gzip": 284951,
+    "hash": "fbc8534b5657b2bb0f22fdfc2057e84ef333a01650d849e84aa4bb2aacda5d5d"
+  },
+  "hash": "69e4652d9c2348fa1f2af4ac3522aa650c9c69ecebd1471600c4bcfba6d7ea68",
+  "results": {
+    "human": {
+      "live": {
+        "changes": 0,
+        "anyChange": 0,
+        "multi": 1019,
+        "panel": {
+          "hits": 1.51855,
+          "enemy": 0.22298,
+          "neutral": 0.21908,
+          "assassin": 0.01986
+        },
+        "e5": {
+          "hits": 2.16797,
+          "enemy": 0,
+          "neutral": 0.00098,
+          "assassin": 0
+        }
+      },
+      "deck": {
+        "changes": 129,
+        "anyChange": 129,
+        "multi": 1020,
+        "panel": {
+          "hits": 1.51367,
+          "enemy": 0.2168,
+          "neutral": 0.22526,
+          "assassin": 0.02116,
+          "hitDelta95": [
+            -0.00488,
+            -0.01855,
+            0.00944
+          ]
+        },
+        "e5": {
+          "hits": 2.17188,
+          "enemy": 0,
+          "neutral": 0.00098,
+          "assassin": 0,
+          "hitDelta95": [
+            0.00391,
+            -0.00586,
+            0.01367
+          ]
+        }
+      },
+      "packed": {
+        "changes": 131,
+        "anyChange": 131,
+        "multi": 1019,
+        "panel": {
+          "hits": 1.52214,
+          "enemy": 0.21842,
+          "neutral": 0.22135,
+          "assassin": 0.01953,
+          "hitDelta95": [
+            0.00358,
+            -0.0127,
+            0.02051
+          ]
+        },
+        "e5": {
+          "hits": 2.1709,
+          "enemy": 0,
+          "neutral": 0.00098,
+          "assassin": 0,
+          "hitDelta95": [
+            0.00293,
+            -0.00684,
+            0.0127
+          ]
+        }
+      },
+      "average": {
+        "changes": 91,
+        "anyChange": 91,
+        "multi": 1020,
+        "panel": {
+          "hits": 1.52279,
+          "enemy": 0.21777,
+          "neutral": 0.2181,
+          "assassin": 0.01986,
+          "hitDelta95": [
+            0.00423,
+            -0.00618,
+            0.01497
+          ]
+        },
+        "e5": {
+          "hits": 2.16699,
+          "enemy": 0,
+          "neutral": 0.00098,
+          "assassin": 0,
+          "hitDelta95": [
+            -0.00098,
+            -0.00879,
+            0.00684
+          ]
+        }
+      }
+    },
+    "pair": {
+      "live": {
+        "changes": 0,
+        "anyChange": 0,
+        "multi": 1024,
+        "panel": {
+          "hits": 1.51465,
+          "enemy": 0.28516,
+          "neutral": 0.24642,
+          "assassin": 0.02116
+        },
+        "e5": {
+          "hits": 2.44238,
+          "enemy": 0,
+          "neutral": 0.00195,
+          "assassin": 0
+        }
+      },
+      "deck": {
+        "changes": 170,
+        "anyChange": 170,
+        "multi": 1024,
+        "panel": {
+          "hits": 1.51074,
+          "enemy": 0.28027,
+          "neutral": 0.25391,
+          "assassin": 0.02572,
+          "hitDelta95": [
+            -0.00391,
+            -0.02148,
+            0.01432
+          ]
+        },
+        "e5": {
+          "hits": 2.4502,
+          "enemy": 0,
+          "neutral": 0.00195,
+          "assassin": 0,
+          "hitDelta95": [
+            0.00781,
+            -0.00488,
+            0.02148
+          ]
+        }
+      },
+      "packed": {
+        "changes": 172,
+        "anyChange": 172,
+        "multi": 1024,
+        "panel": {
+          "hits": 1.49967,
+          "enemy": 0.27832,
+          "neutral": 0.25977,
+          "assassin": 0.02409,
+          "hitDelta95": [
+            -0.01497,
+            -0.03385,
+            0.00358
+          ]
+        },
+        "e5": {
+          "hits": 2.44727,
+          "enemy": 0,
+          "neutral": 0.00195,
+          "assassin": 0,
+          "hitDelta95": [
+            0.00488,
+            -0.00684,
+            0.01758
+          ]
+        }
+      },
+      "average": {
+        "changes": 123,
+        "anyChange": 123,
+        "multi": 1024,
+        "panel": {
+          "hits": 1.50911,
+          "enemy": 0.27799,
+          "neutral": 0.25293,
+          "assassin": 0.02148,
+          "hitDelta95": [
+            -0.00553,
+            -0.01888,
+            0.00781
+          ]
+        },
+        "e5": {
+          "hits": 2.44727,
+          "enemy": 0,
+          "neutral": 0.00195,
+          "assassin": 0,
+          "hitDelta95": [
+            0.00488,
+            -0.00586,
+            0.01563
+          ]
+        }
+      }
+    }
+  }
+}

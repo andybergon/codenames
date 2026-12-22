@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Italian 30k scoring with live E5</title>
+  <style>
+    :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; background: Canvas; color: CanvasText; }
+    body { margin: 0; padding: 24px; }
+    main { max-width: 1200px; margin: 0 auto; }
+    h1 { margin: 0 0 16px; font-size: clamp(1.5rem, 3vw, 2.25rem); }
+    h2 { margin-top: 28px; font-size: 1.2rem; }
+    p { max-width: 78ch; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, CanvasText 18%, transparent); text-align: left; vertical-align: top; }
+    thead th { font-weight: 650; white-space: nowrap; }
+    tbody th { font-weight: 550; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { overflow-wrap: anywhere; }
+    pre { overflow-x: auto; padding: 12px; background: color-mix(in srgb, CanvasText 7%, Canvas); border-radius: 8px; }
+    .decision { border-left: 4px solid LinkText; padding-left: 14px; margin: 16px 0 20px; }
+    .level-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+    .level-button { border: 1px solid color-mix(in srgb, CanvasText 28%, transparent); border-radius: 999px; background: Canvas; color: CanvasText; padding: 7px 11px; font: inherit; cursor: pointer; }
+    .level-button[aria-pressed="true"] { border-color: Highlight; background: Highlight; color: HighlightText; }
+    .level-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .level-preview p { margin: 0; }
+    .level-preview span { display: block; margin-top: 3px; }
+    .level-plan-row.is-selected { background: color-mix(in srgb, Highlight 12%, transparent); }
+    .plan-warning { display: block; margin-top: 4px; color: light-dark(#8a5200, #ffd18a); font-weight: 650; }
+    .level-placeholder { color: color-mix(in srgb, CanvasText 56%, transparent); white-space: nowrap; }
+    .metric-label { display: inline-flex; align-items: center; gap: 6px; }
+    .metric-info { width: 1.3rem; height: 1.3rem; border: 1px solid color-mix(in srgb, CanvasText 35%, transparent); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 0.78rem; line-height: 1; cursor: help; padding: 0; }
+    .metric-info:hover, .metric-info:focus-visible, .metric-info[aria-expanded="true"] { background: Highlight; color: HighlightText; border-color: Highlight; }
+    .metric-tooltip { position: fixed; z-index: 1000; max-width: min(320px, calc(100vw - 16px)); padding: 9px 11px; border-radius: 7px; background: CanvasText; color: Canvas; box-shadow: 0 6px 24px color-mix(in srgb, CanvasText 24%, transparent); font-size: 0.86rem; line-height: 1.4; }
+    .delta-benefit { background: light-dark(#e7f6eb, #12371f); color: light-dark(#125c2a, #a8e6b8); }
+    .delta-harm { background: light-dark(#fdebea, #451b1b); color: light-dark(#9f2424, #ffb4b0); }
+    .delta-value, .delta-meaning { display: block; white-space: nowrap; }
+    .delta-meaning { margin-top: 2px; font-size: 0.72rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.03em; }
+    .status { white-space: nowrap; }
+    details { border-top: 1px solid color-mix(in srgb, CanvasText 18%, transparent); padding-top: 12px; margin-top: 18px; }
+    summary { cursor: pointer; font-weight: 650; }
+    @media (max-width: 600px) { body { padding: 14px; } th, td { padding: 8px; } .level-preview { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main id="benchmark-report">
+  <h1>Italian 30k scoring with live E5</h1>
+  <div class="table-wrap">
+    <table aria-label="Benchmark decision summary">
+      <thead><tr><th>🧾 Run</th><th>🧪 Level</th><th>🔬 Factor</th><th>🚦 Status</th><th>💵 Estimate</th><th>💳 Actual</th></tr></thead>
+      <tbody><tr><td>2026-12-22-treats-italian-precompute</td><td>2 · Screen</td><td>Clue scoring implementation</td><td>complete</td><td>$0</td><td>$0</td></tr></tbody>
+    </table>
+  </div>
+  <div class="decision"><p>All 597 rankings and choices matched. Median total clue scoring per game fell from 1514.144 to 46.214 ms. Median first request fell from 1208.35 to 995.85 ms.</p><p><strong>Recommendation:</strong> Use the exact cache. Frozen vectors change choices and remain experimental.</p></div>
+
+
+  <h2>🧪 Evidence level plan</h2>
+  <div class="level-switcher" role="group" aria-label="Preview evidence level"><button type="button" class="level-button" data-level="1" aria-pressed="false">1 · Contract</button><button type="button" class="level-button" data-level="2" aria-pressed="true">2 · Screen</button><button type="button" class="level-button" data-level="3" aria-pressed="false">3 · Deep</button><button type="button" class="level-button" data-level="4" aria-pressed="false">4 · Promotion</button></div>
+  <div class="level-preview" aria-live="polite">
+    <p><strong id="level-view-title">2 · Screen</strong><span id="level-view-state">Exact · complete</span></p>
+    <p><strong>Confidence</strong><span id="level-view-confidence">Directional, high variance</span></p>
+    <p><strong>Scope</strong><span id="level-view-scope">Smallest complete balanced fixture prefix with one repeat</span></p>
+  </div>
+  <div class="table-wrap">
+    <table aria-label="Four-level benchmark run plan">
+      <thead><tr><th>🧪 Level</th><th>🏃 Run plan</th><th>🧮 Estimate</th><th>🎯 Confidence</th><th>💵 Workloads</th><th>💳 Stage</th><th>∑ Worst case</th><th>🛑 Stop</th><th>⬆️ Escalate</th><th>🚦 Action</th></tr></thead>
+      <tbody><tr data-plan-level="1" class="level-plan-row"><th>1 · Contract</th><td>Verify the public word checks, both profiles, exclusions and fallback paths., 0 provider calls</td><td>Exact</td><td>Plausibility only</td><td>Local CPU and browser $0</td><td>$0</td><td>$0</td><td>Any score, legality or profile mismatch</td><td>Parity holds</td><td>✅ Complete</td></tr><tr data-plan-level="2" class="level-plan-row is-selected"><th>2 · Screen</th><td>Match all Owner rankings and selections on 64 simulated games and all rendered hints on 16 boards. Measure elapsed scoring separately from click to rendered suggestions., 0 provider calls</td><td>Exact</td><td>Directional, high variance</td><td>Local CPU and browser $0</td><td>$0</td><td>$0</td><td>Any mismatch or no improvement in first request</td><td>A decision about physical phone latency requires measurement on devices</td><td>✅ Complete</td></tr><tr data-plan-level="3" class="level-plan-row"><th>3 · Deep</th><td>Test a physical phone on cold and warm starts with fresh boards.</td><td>Unavailable</td><td>Comparative within the frozen domain</td><td>Incremental deep evidence Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>A required interval or gate fails, or instability persists</td><td>Evidence supports a high-consequence promotion check</td><td>🟠 Blocked: pricing</td></tr><tr data-plan-level="4" class="level-plan-row"><th>4 · Promotion</th><td>Blind human play only for a policy that intentionally changes decisions.</td><td>Unavailable</td><td>High within the frozen domain, not universal</td><td>Incremental promotion evidence Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>The promotion decision is resolved or any hard gate fails</td><td>No automatic escalation</td><td>⚪ Planning only</td></tr></tbody>
+    </table>
+  </div>
+  <h2>💱 Pricing verification</h2>
+  <p>Pricing unavailable. Monetary estimates cannot support a paid request.</p>
+  <h2>📊 Evidence ledger</h2>
+  <p>Every delta is Cached E5 scorer minus Released E5 scorer. Green marks an explicitly beneficial direction, red marks harm, and uncolored deltas are neutral or unavailable. Evidence families remain separate.</p>
+  <div class="table-wrap">
+    <table aria-label="Benchmark evidence ledger">
+      <thead><tr><th>📚 Family</th><th>📏 Metric</th><th>📌 Baseline</th><th>🧪 Candidate</th><th>Δ Paired</th><th>📐 Uncertainty</th><th>🚦 Status</th></tr></thead>
+      <tbody><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">Scoring per game<button type="button" class="metric-info" aria-label="Explain Scoring per game" aria-expanded="false" data-definition="Median of total Owner search and selection across both teams.">i</button></span></th><td class="level-value"><span class="measured-value">1514.1 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">46.21 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-1467.9 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-1510.6, -1408.7]; n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">First requested hints<button type="button" class="metric-info" aria-label="Explain First requested hints" aria-expanded="false" data-definition="Median time from clicking Hints to visible suggestions. Cached E5, new page.">i</button></span></th><td class="level-value"><span class="measured-value">1208.3 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">995.9 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-212.5 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">95% CI [-230.9, -185.4]; n=16</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">First search<button type="button" class="metric-info" aria-label="Explain First search" aria-expanded="false" data-definition="Median Owner time, with live vectors already available.">i</button></span></th><td class="level-value"><span class="measured-value">229.4 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">31.89 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-197.5 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">First side change<button type="button" class="metric-info" aria-label="Explain First side change" aria-expanded="false" data-definition="Median Owner time, with live vectors already available.">i</button></span></th><td class="level-value"><span class="measured-value">202.0 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">3.02 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-199.0 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>⚡ Latency</th><th><span class="metric-label">Later search<button type="button" class="metric-info" aria-label="Explain Later search" aria-expanded="false" data-definition="Median Owner time, with live vectors already available.">i</button></span></th><td class="level-value"><span class="measured-value">142.9 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">1.32 ms</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-benefit" data-delta-outcome="benefit"><span class="measured-value"><span class="delta-value">-141.6 ms</span><span class="delta-meaning">▲ Benefit</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=469</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎮 Gameplay</th><th><span class="metric-label">Completed replays<button type="button" class="metric-info" aria-label="Explain Completed replays" aria-expanded="false" data-definition="Paired simulations progressed without forced guesses.">i</button></span></th><td class="level-value"><span class="measured-value">64 games</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">64 games</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 games</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=64</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🛡️ Reliability</th><th><span class="metric-label">Changes to released rankings<button type="button" class="metric-info" aria-label="Explain Changes to released rankings" aria-expanded="false" data-definition="Full analysis and selected clue compared on each turn.">i</button></span></th><td class="level-value"><span class="measured-value">0 changes</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">0 changes</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0 changes</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=597</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎲 Generation stability</th><th><span class="metric-label">Rendered hint agreement<button type="button" class="metric-info" aria-label="Explain Rendered hint agreement" aria-expanded="false" data-definition="All shown clue and count lists compared to the released UI.">i</button></span></th><td class="level-value"><span class="measured-value">100.0%</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">100.0%</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0%</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=16</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>🎯 Task quality</th><th><span class="metric-label">Score agreement<button type="button" class="metric-info" aria-label="Explain Score agreement" aria-expanded="false" data-definition="Bit-exact target and hazard scores for the fixed 800-card reference.">i</button></span></th><td class="level-value"><span class="measured-value">100.0%</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">100.0%</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">0%</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">n=96000000</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>💵 Cost</th><th><span class="metric-label">Additional word checks<button type="button" class="metric-info" aria-label="Explain Additional word checks" aria-expanded="false" data-definition="Public 30k table before compression, separate from the model.">i</button></span></th><td class="level-value"><span class="measured-value">0 bytes</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">138764.0 bytes</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-harm" data-delta-outcome="harm"><span class="measured-value"><span class="delta-value">138764.0 bytes</span><span class="delta-meaning">▼ Harm</span></span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="2" data-measured-level="2"><th>💵 Cost</th><th><span class="metric-label">Metered requests<button type="button" class="metric-info" aria-label="Explain Metered requests" aria-expanded="false" data-definition="No external model calls. Existing research data and device power excluded.">i</button></span></th><td class="level-value"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value">$0</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value">Unavailable</span><span class="level-placeholder" hidden>Not collected</span></td><td class="level-value"><span class="measured-value"><span class="status">measured</span></span><span class="level-placeholder" hidden>Not collected</span></td></tr><tr data-required-level="4" data-measured-level="0" hidden><th>👥 Human alignment</th><th><span class="metric-label">Human play<button type="button" class="metric-info" aria-label="Explain Human play" aria-expanded="false" data-definition="No new players. Simulators cannot establish player preference.">i</button></span></th><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value delta delta-neutral" data-delta-outcome="neutral"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden>Unavailable</span><span class="level-placeholder">Not collected</span></td><td class="level-value"><span class="measured-value" hidden><span class="status">unavailable</span></span><span class="level-placeholder">Not collected</span></td></tr><tr id="level-empty" hidden><th colspan="7">No task outcome rows are required at this level.</th></tr></tbody>
+    </table>
+  </div>
+  <div id="metric-tooltip" class="metric-tooltip" role="tooltip" hidden></div>
+  <details>
+    <summary>🔐 Configurations and fingerprints</summary>
+    <div class="table-wrap"><table><thead><tr><th>🔐 Identity</th><th>📌 SHA-256</th></tr></thead><tbody>
+      <tr><th>📌 Baseline configuration</th><td><code>a7bf1b3bca7a26e6fe503c707924e44d2e0edfeb1b863c9fc8bc040b8cd2d453</code></td></tr>
+      <tr><th>🧪 Candidate configuration</th><td><code>b3bd3da139429d22f3bd5eccd7c27cc8b7d13abbd9cd964e298d6adb92b6dcf5</code></td></tr>
+      <tr><th>🧰 Test configuration</th><td><code>ab1b4d2567cc5025e0e7c64b8de876ffcab44ef0144ebf40eedecdd977b07c7c</code></td></tr>
+      <tr><th>🔗 Comparison control</th><td><code>5364538b441493ca9a6823a92dde91ca17eb9d8be74934a299e51e09acb2f5f8</code></td></tr>
+      <tr><th>💳 Budget approval scope</th><td><code>1a35d5b27919185756786a1c71d87143ae65d57214b6e10fdd69eeb89f217174</code></td></tr>
+    </tbody></table></div>
+    <h2>📌 Baseline configuration</h2><pre><code>{
+  &quot;model&quot;: {
+    &quot;dimensions&quot;: 384,
+    &quot;dtype&quot;: &quot;q8&quot;,
+    &quot;id&quot;: &quot;Xenova/multilingual-e5-small&quot;,
+    &quot;prefix&quot;: &quot;query: &quot;,
+    &quot;revision&quot;: &quot;761b726dd34fb83930e26aab4e9ac3899aa1fa78&quot;,
+    &quot;sha256&quot;: &quot;f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193&quot;
+  },
+  &quot;scorer&quot;: &quot;Released E5 scorer&quot;
+}</code></pre>
+    <h2>🧪 Candidate configuration</h2><pre><code>{
+  &quot;model&quot;: {
+    &quot;dimensions&quot;: 384,
+    &quot;dtype&quot;: &quot;q8&quot;,
+    &quot;id&quot;: &quot;Xenova/multilingual-e5-small&quot;,
+    &quot;prefix&quot;: &quot;query: &quot;,
+    &quot;revision&quot;: &quot;761b726dd34fb83930e26aab4e9ac3899aa1fa78&quot;,
+    &quot;sha256&quot;: &quot;f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193&quot;
+  },
+  &quot;scorer&quot;: &quot;Cached E5 scorer&quot;
+}</code></pre>
+    <h2>🧰 Test configuration</h2><pre><code>{
+  &quot;context&quot;: {
+    &quot;associations&quot;: {
+      &quot;bytes&quot;: 2696205,
+      &quot;file&quot;: &quot;associations-v1.json&quot;,
+      &quot;sha256&quot;: &quot;cbac2269cde6ee57ea5dab4955d37d5bee70804f1b5617c724f0d434220b0e3d&quot;
+    },
+    &quot;cardsPerBoard&quot;: 25,
+    &quot;clues&quot;: 30000,
+    &quot;core&quot;: &quot;it:extended-v1&quot;,
+    &quot;games&quot;: {
+      &quot;count&quot;: 64,
+      &quot;first&quot;: 91001,
+      &quot;policy&quot;: &quot;Play defaults on both teams, alternate which side uses the revised profile&quot;,
+      &quot;warmups&quot;: 2
+    },
+    &quot;hints&quot;: {
+      &quot;chromium&quot;: &quot;149.0.7827.55&quot;,
+      &quot;count&quot;: 16,
+      &quot;first&quot;: 92001,
+      &quot;modelCache&quot;: &quot;Primed on loopback&quot;,
+      &quot;viewport&quot;: [
+        390,
+        844
+      ],
+      &quot;warmups&quot;: 2
+    },
+    &quot;host&quot;: [
+      &quot;Apple M5 Pro&quot;,
+      &quot;darwin&quot;,
+      &quot;v26.15.1&quot;
+    ],
+    &quot;modelTraffic&quot;: &quot;Local assets only. No registration, explanation or model API.&quot;,
+    &quot;order&quot;: &quot;Alternate scorer order by turn and board, rotate hint builds by board&quot;,
+    &quot;owners&quot;: {
+      &quot;base&quot;: &quot;cbac2269cde6ee57ea5dab4955d37d5bee70804f1b5617c724f0d434220b0e3d&quot;,
+      &quot;bytes&quot;: 1280000,
+      &quot;file&quot;: &quot;owners-30k-v1.bin&quot;,
+      &quot;sha256&quot;: &quot;6b225755ca492694de2881ac65b40b0220fbf7745ad2b02ec6d2a6992f53790b&quot;
+    },
+    &quot;quantization&quot;: {
+      &quot;scale&quot;: 127,
+      &quot;type&quot;: &quot;symmetric-int8&quot;
+    },
+    &quot;release&quot;: &quot;86fb433b34d57ec177ddecd0d61c4b5f7484bbdd&quot;,
+    &quot;roles&quot;: [
+      &quot;human-side Owner&quot;,
+      &quot;bot-pair Owner&quot;,
+      &quot;E5 guesser&quot;
+    ],
+    &quot;tokenLimits&quot;: null
+  },
+  &quot;domain&quot;: &quot;Treats&quot;,
+  &quot;fixtures&quot;: {
+    &quot;docs/evaluations/italian-precompute/alternatives.json&quot;: &quot;aeb4421dcc835b0f19a3afc5d5910b2d94df6a973e3df1e2dc4d8a89819f3bd8&quot;,
+    &quot;docs/evaluations/italian-precompute/batch.json&quot;: &quot;6b8653af1ad5ebc192da81ece8fbb6e20bd3ebbc2ae5ef6bf2692019b46f757d&quot;,
+    &quot;docs/evaluations/italian-precompute/browser.json&quot;: &quot;e08a0042ba2d7806d77b28e26dc24b1890b99b127e6005869f61288d963e2ee5&quot;,
+    &quot;docs/evaluations/italian-precompute/en.json&quot;: &quot;33dacb04b7b69f1a50184b8b0ee37290817c56fe1d7b9a81476ca2b688f3e677&quot;,
+    &quot;docs/evaluations/italian-precompute/fixed.json&quot;: &quot;f6a7e8cda8632ecb3cfd5a594effbc161a3a59c1a883f3ca2ae6d01700ac4811&quot;,
+    &quot;docs/evaluations/italian-precompute/games.json&quot;: &quot;96dabc350a0a5507f0d18ad6ca5661a815104d743b20cc537b11fe2f4ac145e7&quot;,
+    &quot;docs/evaluations/italian-precompute/hints.json&quot;: &quot;d79b2008598be338bb8aa2e28aae7ef1fc8a492d2df0ead7900de60068b580a2&quot;,
+    &quot;docs/evaluations/italian-precompute/lexicon.json&quot;: &quot;0b66156ed208e7495a6cdfb305dd84136851e79b184b4c635a674c5317f65941&quot;,
+    &quot;docs/evaluations/italian-precompute/transfer.json&quot;: &quot;3e743f43248037ba28dd1a749b7cdb158d6af4c19cd9e1c2611ec50909202aa5&quot;,
+    &quot;public/data/model-lab/it/multilingual-e5-small/checks-30k-v1.bin&quot;: &quot;c1e7963a51f154178259626b321c0cac561d540e1b524faf951dd44f8d964396&quot;,
+    &quot;public/data/model-lab/it/multilingual-e5-small/manifest.json&quot;: &quot;3d622c2f97db8a1c7ffe35a0ed5facf22558694c5f1f6956dee515cfe1bcbb5e&quot;,
+    &quot;scripts/language-study/italian-browser.mjs&quot;: &quot;9799f72d91c8ed0b9b6158629cde3059afa5dfa70b92aabc4ccc62c5820ae809&quot;,
+    &quot;scripts/language-study/italian-runtime.mjs&quot;: &quot;56cdc5b23dd4d7d7b171fb32e501dba2d6938d5ba38ae9af761d219869a4da5e&quot;,
+    &quot;scripts/language-study/precompute/alternatives.mjs&quot;: &quot;0bb65cc7efc31abf9b0b16840aa4e308a12ad52c386faef90da1415c4a752b27&quot;,
+    &quot;scripts/language-study/precompute/average.mjs&quot;: &quot;d184e292c858394d1c17be8d080cf0a9d0307099653a1c3dbb84740228e0053e&quot;,
+    &quot;scripts/language-study/precompute/batch.mjs&quot;: &quot;58b3578292cf4e1c705e8f0fc537a15f66b914fee6562a555bc98ee01e5b868a&quot;,
+    &quot;scripts/language-study/precompute/browser.mjs&quot;: &quot;b63f3bf92e0dd9df49bd3d82102cf0dec48871b1d4b9d26b5aea0baeb077f579&quot;,
+    &quot;scripts/language-study/precompute/build-dots.mjs&quot;: &quot;8c40f832115ef8087887512c65cc32c401ecf3384b38845f7c027330f74a2996&quot;,
+    &quot;scripts/language-study/precompute/english.mjs&quot;: &quot;c0dae48443736ecc50f02c93237004991728f9230870073b9496a99446b4e0a5&quot;,
+    &quot;scripts/language-study/precompute/fixed-board.mjs&quot;: &quot;6faad555a01409184d96e26b358b37f042fc9fb6d67e841c691b9fd9f7a37e68&quot;,
+    &quot;scripts/language-study/precompute/fixed.mjs&quot;: &quot;c8663cea07db0a32459c91b5e870b14cf35b28f17551f58eaaef13c36f58e755&quot;,
+    &quot;scripts/language-study/precompute/fixture.mjs&quot;: &quot;ee3c8384d2e00683de76d681c308627072aba469803388bcdd3f562f61668bb7&quot;,
+    &quot;scripts/language-study/precompute/frozen-vectors.mjs&quot;: &quot;d5e1fc770ca50548434b7128f4d49d3b0071cf8ba4833c71910f3b59f8ab2ee4&quot;,
+    &quot;scripts/language-study/precompute/games.mjs&quot;: &quot;4dd945ce5474f4c146d42977cf9c5321a4a4ebae8a1cff0a54e98fdc512f9edc&quot;,
+    &quot;scripts/language-study/precompute/hints.mjs&quot;: &quot;d740cceedf6677885ca31a2a738d51cd5d8f4ba5895ae0fef8b04e90b1567e91&quot;,
+    &quot;scripts/language-study/precompute/lexicon.mjs&quot;: &quot;47d2bcbe206127da6b9c009db2fc7e0c580a96ae7a2eb8a7539b627f77913fa4&quot;,
+    &quot;scripts/language-study/precompute/panel.mjs&quot;: &quot;f0d6a09dafd8175e9916ba929ae571618300edca4db8444dfc4d29a06f19c852&quot;,
+    &quot;scripts/language-study/precompute/release.mjs&quot;: &quot;bb95bc4c7b51d81b83e197135c59101a5bbd504a901ba1d1741864293190d57b&quot;,
+    &quot;scripts/language-study/precompute/simulate.mjs&quot;: &quot;eab208e6ed7c9565ebce1f2c5de08e792011d97c12784ef44e329255fdf30b74&quot;,
+    &quot;scripts/language-study/precompute/stats.mjs&quot;: &quot;9ddf5d4cff744f1c9806f644df83a850bd22026951f7e7e1a5967eddbe2b3859&quot;,
+    &quot;scripts/language-study/precompute/transfer.mjs&quot;: &quot;10a282cf354e93d647a07e13809e56b15f755376a8aba271010e394af26c733a&quot;,
+    &quot;scripts/language-study/precompute/verify-chart.mjs&quot;: &quot;4d4a28ead5c30edd30b75d649a3a1e5acd051ed9aaf0524fd6e397949868fcd7&quot;,
+    &quot;src/app.js&quot;: &quot;38ccd21417ed517cd300ad20bdc871d8dfb5c223f50b55287f8ab0e0cf864ea2&quot;,
+    &quot;src/clue-index.js&quot;: &quot;c3765aa3c89a95d6434fae990dec4fafef7ad7dabd3c6c16f0730f995fba27bf&quot;,
+    &quot;src/embeddings.js&quot;: &quot;9a1ed10d867ccde86802fb645b2ef9667c422536b82fc6f3871b84a4cde5058f&quot;,
+    &quot;src/generated/italian-dots.js&quot;: &quot;dd6f74654c9d0184c71f24aef46789dda4e50a012f719fabcf69ae1efdf6006f&quot;,
+    &quot;src/italian-associations.js&quot;: &quot;99f615bc09e18693b0447360a4645318104bf01c5c7aa6df4dde0a9599575eae&quot;,
+    &quot;src/italian-board.js&quot;: &quot;9b34cda6325bab9601f431b55e8d652b7c711e6a990b008de27f67ad00c94f5c&quot;,
+    &quot;src/model-lab.js&quot;: &quot;1367a4342b0e5f5f676d3a9af8b3655e6191bb56f88e4e4513591815b12ac45e&quot;,
+    &quot;src/model.js&quot;: &quot;708f3d1a768e464e5242c280bc4bfbdebd7c83b8d4a9afb44473217ae9b92625&quot;,
+    &quot;src/play/bots.js&quot;: &quot;7fa986458e82aa7127066a013075d199f44d64b518f4b94db8eb73fa5cfaa251&quot;,
+    &quot;src/play/concept-ranking.js&quot;: &quot;8876c230ae1e46dd3e7120fce4668b7a3ec05e6a4819e11380e7a78df54fc10f&quot;,
+    &quot;src/play/mode.js&quot;: &quot;38a690a96cfbd9dec458327c4dd80a3e82a43ddc9ac61c238046b86cc07eeef6&quot;
+  },
+  &quot;outcomeContract&quot;: &quot;Match all Owner rankings and selections on 64 simulated games and all rendered hints on 16 boards. Measure elapsed scoring separately from click to rendered suggestions.&quot;,
+  &quot;requiredContextDimensions&quot;: [
+    &quot;roles&quot;,
+    &quot;host&quot;,
+    &quot;release&quot;,
+    &quot;core&quot;,
+    &quot;clues&quot;,
+    &quot;cardsPerBoard&quot;,
+    &quot;owners&quot;,
+    &quot;associations&quot;,
+    &quot;quantization&quot;,
+    &quot;tokenLimits&quot;,
+    &quot;games&quot;,
+    &quot;hints&quot;,
+    &quot;order&quot;,
+    &quot;modelTraffic&quot;
+  ],
+  &quot;scoring&quot;: {
+    &quot;agreement&quot;: &quot;Abort on any mismatch in rankings, choice or UI hints.&quot;,
+    &quot;combineSources&quot;: false,
+    &quot;method&quot;: &quot;Median milliseconds. 10,000 paired board resamples for the two primary deltas.&quot;
+  }
+}</code></pre>
+  </details>
+  <details>
+    <summary>📦 Artifacts</summary>
+    <div class="table-wrap"><table><thead><tr><th>📦 Kind</th><th>🔗 Path</th><th>🔐 SHA-256</th></tr></thead><tbody><tr><th>aggregate</th><td><code>docs/evaluations/italian-precompute/games.json</code></td><td><code>96dabc350a0a5507f0d18ad6ca5661a815104d743b20cc537b11fe2f4ac145e7</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/italian-precompute/hints.json</code></td><td><code>d79b2008598be338bb8aa2e28aae7ef1fc8a492d2df0ead7900de60068b580a2</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/italian-precompute/browser.json</code></td><td><code>e08a0042ba2d7806d77b28e26dc24b1890b99b127e6005869f61288d963e2ee5</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/italian-precompute/en.json</code></td><td><code>33dacb04b7b69f1a50184b8b0ee37290817c56fe1d7b9a81476ca2b688f3e677</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/italian-precompute/fixed.json</code></td><td><code>f6a7e8cda8632ecb3cfd5a594effbc161a3a59c1a883f3ca2ae6d01700ac4811</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/italian-precompute/lexicon.json</code></td><td><code>0b66156ed208e7495a6cdfb305dd84136851e79b184b4c635a674c5317f65941</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/italian-precompute/batch.json</code></td><td><code>6b8653af1ad5ebc192da81ece8fbb6e20bd3ebbc2ae5ef6bf2692019b46f757d</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/italian-precompute/alternatives.json</code></td><td><code>aeb4421dcc835b0f19a3afc5d5910b2d94df6a973e3df1e2dc4d8a89819f3bd8</code></td></tr><tr><th>aggregate</th><td><code>docs/evaluations/italian-precompute/transfer.json</code></td><td><code>3e743f43248037ba28dd1a749b7cdb158d6af4c19cd9e1c2611ec50909202aa5</code></td></tr><tr><th>source or asset</th><td><code>public/data/model-lab/it/multilingual-e5-small/manifest.json</code></td><td><code>3d622c2f97db8a1c7ffe35a0ed5facf22558694c5f1f6956dee515cfe1bcbb5e</code></td></tr><tr><th>source or asset</th><td><code>public/data/model-lab/it/multilingual-e5-small/checks-30k-v1.bin</code></td><td><code>c1e7963a51f154178259626b321c0cac561d540e1b524faf951dd44f8d964396</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/italian-browser.mjs</code></td><td><code>9799f72d91c8ed0b9b6158629cde3059afa5dfa70b92aabc4ccc62c5820ae809</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/italian-runtime.mjs</code></td><td><code>56cdc5b23dd4d7d7b171fb32e501dba2d6938d5ba38ae9af761d219869a4da5e</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/alternatives.mjs</code></td><td><code>0bb65cc7efc31abf9b0b16840aa4e308a12ad52c386faef90da1415c4a752b27</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/average.mjs</code></td><td><code>d184e292c858394d1c17be8d080cf0a9d0307099653a1c3dbb84740228e0053e</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/batch.mjs</code></td><td><code>58b3578292cf4e1c705e8f0fc537a15f66b914fee6562a555bc98ee01e5b868a</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/browser.mjs</code></td><td><code>b63f3bf92e0dd9df49bd3d82102cf0dec48871b1d4b9d26b5aea0baeb077f579</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/build-dots.mjs</code></td><td><code>8c40f832115ef8087887512c65cc32c401ecf3384b38845f7c027330f74a2996</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/english.mjs</code></td><td><code>c0dae48443736ecc50f02c93237004991728f9230870073b9496a99446b4e0a5</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/fixed-board.mjs</code></td><td><code>6faad555a01409184d96e26b358b37f042fc9fb6d67e841c691b9fd9f7a37e68</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/fixed.mjs</code></td><td><code>c8663cea07db0a32459c91b5e870b14cf35b28f17551f58eaaef13c36f58e755</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/fixture.mjs</code></td><td><code>ee3c8384d2e00683de76d681c308627072aba469803388bcdd3f562f61668bb7</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/frozen-vectors.mjs</code></td><td><code>d5e1fc770ca50548434b7128f4d49d3b0071cf8ba4833c71910f3b59f8ab2ee4</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/games.mjs</code></td><td><code>4dd945ce5474f4c146d42977cf9c5321a4a4ebae8a1cff0a54e98fdc512f9edc</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/hints.mjs</code></td><td><code>d740cceedf6677885ca31a2a738d51cd5d8f4ba5895ae0fef8b04e90b1567e91</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/lexicon.mjs</code></td><td><code>47d2bcbe206127da6b9c009db2fc7e0c580a96ae7a2eb8a7539b627f77913fa4</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/panel.mjs</code></td><td><code>f0d6a09dafd8175e9916ba929ae571618300edca4db8444dfc4d29a06f19c852</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/release.mjs</code></td><td><code>bb95bc4c7b51d81b83e197135c59101a5bbd504a901ba1d1741864293190d57b</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/simulate.mjs</code></td><td><code>eab208e6ed7c9565ebce1f2c5de08e792011d97c12784ef44e329255fdf30b74</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/stats.mjs</code></td><td><code>9ddf5d4cff744f1c9806f644df83a850bd22026951f7e7e1a5967eddbe2b3859</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/transfer.mjs</code></td><td><code>10a282cf354e93d647a07e13809e56b15f755376a8aba271010e394af26c733a</code></td></tr><tr><th>source or asset</th><td><code>scripts/language-study/precompute/verify-chart.mjs</code></td><td><code>4d4a28ead5c30edd30b75d649a3a1e5acd051ed9aaf0524fd6e397949868fcd7</code></td></tr><tr><th>source or asset</th><td><code>src/app.js</code></td><td><code>38ccd21417ed517cd300ad20bdc871d8dfb5c223f50b55287f8ab0e0cf864ea2</code></td></tr><tr><th>source or asset</th><td><code>src/clue-index.js</code></td><td><code>c3765aa3c89a95d6434fae990dec4fafef7ad7dabd3c6c16f0730f995fba27bf</code></td></tr><tr><th>source or asset</th><td><code>src/italian-associations.js</code></td><td><code>99f615bc09e18693b0447360a4645318104bf01c5c7aa6df4dde0a9599575eae</code></td></tr><tr><th>source or asset</th><td><code>src/italian-board.js</code></td><td><code>9b34cda6325bab9601f431b55e8d652b7c711e6a990b008de27f67ad00c94f5c</code></td></tr><tr><th>source or asset</th><td><code>src/generated/italian-dots.js</code></td><td><code>dd6f74654c9d0184c71f24aef46789dda4e50a012f719fabcf69ae1efdf6006f</code></td></tr><tr><th>source or asset</th><td><code>src/model.js</code></td><td><code>708f3d1a768e464e5242c280bc4bfbdebd7c83b8d4a9afb44473217ae9b92625</code></td></tr><tr><th>source or asset</th><td><code>src/model-lab.js</code></td><td><code>1367a4342b0e5f5f676d3a9af8b3655e6191bb56f88e4e4513591815b12ac45e</code></td></tr><tr><th>source or asset</th><td><code>src/play/mode.js</code></td><td><code>38a690a96cfbd9dec458327c4dd80a3e82a43ddc9ac61c238046b86cc07eeef6</code></td></tr><tr><th>source or asset</th><td><code>src/play/bots.js</code></td><td><code>7fa986458e82aa7127066a013075d199f44d64b518f4b94db8eb73fa5cfaa251</code></td></tr><tr><th>source or asset</th><td><code>src/play/concept-ranking.js</code></td><td><code>8876c230ae1e46dd3e7120fce4668b7a3ec05e6a4819e11380e7a78df54fc10f</code></td></tr><tr><th>source or asset</th><td><code>src/embeddings.js</code></td><td><code>9a1ed10d867ccde86802fb645b2ef9667c422536b82fc6f3871b84a4cde5058f</code></td></tr></tbody></table></div>
+  </details>
+  <details>
+    <summary>🛠️ Harness and flow recommendations</summary>
+    <p>No benchmark-harness changes were recommended from this evidence.</p>
+  </details>
+</main>
+<script>
+(() => {
+  const root = document.getElementById("benchmark-report");
+  const tooltip = document.getElementById("metric-tooltip");
+  const infoButtons = [...root.querySelectorAll(".metric-info")];
+  const levelButtons = [...root.querySelectorAll(".level-button")];
+  const evidenceRows = [...root.querySelectorAll("tr[data-required-level]")];
+  const planRows = [...root.querySelectorAll("tr[data-plan-level]")];
+  const emptyRow = document.getElementById("level-empty");
+  const levelData = {"1": {"confidence": "Plausibility only", "scope": "Static checks, local fixtures, cached artifacts, and estimate-only work", "cost": "Exact estimate with $0 provider spend", "stop": "Invalid contract, implausible mechanism, or excessive estimate", "escalate": "The harness is valid and the candidate could matter", "label": "Contract", "estimateKind": "exact", "actionability": "complete"}, "2": {"confidence": "Directional, high variance", "scope": "Smallest complete balanced fixture prefix with one repeat", "cost": "Exact conservative screen estimate under a new cap", "stop": "Neutral primary signal, reliability regression, or incomplete pairs", "escalate": "A useful positive signal could change a decision", "label": "Screen", "estimateKind": "exact", "actionability": "complete"}, "3": {"confidence": "Comparative within the frozen domain", "scope": "Screen survivors only, incremental clustered fixtures, fresh rerun, and latency sample", "cost": "Recalculated survivor-only estimate, usually Batch plus a small synchronous sample", "stop": "A required interval or gate fails, or instability persists", "escalate": "Evidence supports a high-consequence promotion check", "label": "Deep", "estimateKind": "unavailable", "actionability": "blocked: pricing"}, "4": {"confidence": "High within the frozen domain, not universal", "scope": "Deep survivors only, incremental held-out evidence, production path, and blinded humans", "cost": "Recalculated survivor-only held-out, rerun, review, and latency estimate", "stop": "The promotion decision is resolved or any hard gate fails", "escalate": "No automatic escalation", "label": "Promotion", "estimateKind": "unavailable", "actionability": "planning only"}};
+  let active = null;
+  let pinned = null;
+
+  function hide() {
+    if (active) {
+      active.setAttribute("aria-expanded", "false");
+      active.removeAttribute("aria-describedby");
+    }
+    active = null;
+    tooltip.hidden = true;
+  }
+
+  function clear() {
+    pinned = null;
+    hide();
+  }
+
+  function show(button) {
+    if (active && active !== button) hide();
+    active = button;
+    tooltip.textContent = button.dataset.definition;
+    tooltip.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    button.setAttribute("aria-describedby", "metric-tooltip");
+    const buttonRect = button.getBoundingClientRect();
+    const tooltipRect = tooltip.getBoundingClientRect();
+    const gap = 8;
+    let left = buttonRect.right + gap;
+    if (left + tooltipRect.width > window.innerWidth - gap) {
+      left = buttonRect.left - tooltipRect.width - gap;
+    }
+    left = Math.max(gap, Math.min(left, window.innerWidth - tooltipRect.width - gap));
+    const top = Math.max(gap, Math.min(buttonRect.top, window.innerHeight - tooltipRect.height - gap));
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  }
+
+  for (const button of infoButtons) {
+    button.addEventListener("pointerenter", () => show(button));
+    button.addEventListener("pointerleave", () => {
+      if (pinned !== button && document.activeElement !== button) hide();
+    });
+    button.addEventListener("focus", () => show(button));
+    button.addEventListener("blur", () => { if (pinned !== button) hide(); });
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (pinned === button) clear();
+      else { pinned = button; show(button); }
+    });
+  }
+
+  function selectLevel(level) {
+    const data = levelData[String(level)];
+    for (const button of levelButtons) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.level) === level));
+    }
+    for (const row of planRows) {
+      row.classList.toggle("is-selected", Number(row.dataset.planLevel) === level);
+    }
+    document.getElementById("level-view-title").textContent = `${level} · ${data.label}`;
+    document.getElementById("level-view-state").textContent = `${data.estimateKind[0].toUpperCase() + data.estimateKind.slice(1)} · ${data.actionability}`;
+    document.getElementById("level-view-confidence").textContent = data.confidence;
+    document.getElementById("level-view-scope").textContent = data.scope;
+    let visibleRows = 0;
+    for (const row of evidenceRows) {
+      const visible = Number(row.dataset.requiredLevel) <= level;
+      row.hidden = !visible;
+      if (!visible) continue;
+      visibleRows += 1;
+      const available = Number(row.dataset.measuredLevel) > 0 && Number(row.dataset.measuredLevel) <= level;
+      for (const cell of row.querySelectorAll(".level-value")) {
+        cell.querySelector(".measured-value").hidden = !available;
+        cell.querySelector(".level-placeholder").hidden = available;
+        if (cell.classList.contains("delta")) {
+          cell.classList.remove("delta-benefit", "delta-harm");
+          const outcome = cell.dataset.deltaOutcome;
+          cell.classList.add(available && outcome !== "neutral" ? `delta-${outcome}` : "delta-neutral");
+        }
+      }
+    }
+    emptyRow.hidden = visibleRows !== 0;
+  }
+
+  for (const button of levelButtons) {
+    button.addEventListener("click", () => selectLevel(Number(button.dataset.level)));
+  }
+  const requestedLevel = Number(new URLSearchParams(window.location.search).get("level"));
+  selectLevel(levelData[String(requestedLevel)] ? requestedLevel : 2);
+  document.addEventListener("click", clear);
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") clear(); });
+  window.addEventListener("resize", clear);
+  window.addEventListener("scroll", clear, true);
+})();
+</script>
+</body>
+</html>

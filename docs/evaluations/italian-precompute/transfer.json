@@ -1,0 +1,183 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "first": 97001,
+  "count": 512,
+  "draws": 10000,
+  "banks": {
+    "itbert": "ff8e605de3b758d647feeda1ac6163c56c17080dcda0b9273456872f90ab2781",
+    "use": "eb1eae81983f40ec1eb3147bce9d0ec83637e80662f0016555579fc1d9b4f516",
+    "m3": "330a70d7ede7d2021600969a330298b1ac86ba471944dbcd76dfdae7400691aa"
+  },
+  "average": {
+    "repeats": 32,
+    "batch": 25,
+    "bytes": 307200,
+    "gzip": 284951,
+    "hash": "fbc8534b5657b2bb0f22fdfc2057e84ef333a01650d849e84aa4bb2aacda5d5d"
+  },
+  "hash": "d30566cfa4b0fd65e880d3819ba80e6ed47b2c56031ed987c9676dd894ab1ea9",
+  "results": {
+    "live": {
+      "games": 1024,
+      "humanWins": 15,
+      "meanTurns": 8.63965,
+      "forced": 0,
+      "human": {
+        "hits": 5150,
+        "turns": 4243,
+        "hitsPerTurn": 1.21376,
+        "wrongOrNeutral": 1453,
+        "vetLosses": 109
+      },
+      "pair": {
+        "hits": 7722,
+        "turns": 4604,
+        "hitsPerTurn": 1.67724,
+        "wrongOrNeutral": 8,
+        "vetLosses": 0
+      }
+    },
+    "deck": {
+      "games": 1024,
+      "humanWins": 21,
+      "meanTurns": 8.62207,
+      "forced": 0,
+      "winDelta95": [
+        0.00586,
+        -0.00098,
+        0.0127
+      ],
+      "human": {
+        "hits": 5149,
+        "turns": 4240,
+        "hitsPerTurn": 1.21439,
+        "wrongOrNeutral": 1445,
+        "vetLosses": 120,
+        "vetDelta95": [
+          0.01074,
+          -0.00098,
+          0.02246
+        ]
+      },
+      "pair": {
+        "hits": 7707,
+        "turns": 4589,
+        "hitsPerTurn": 1.67945,
+        "wrongOrNeutral": 7,
+        "vetLosses": 0,
+        "vetDelta95": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "packed": {
+      "games": 1024,
+      "humanWins": 20,
+      "meanTurns": 8.62793,
+      "forced": 0,
+      "winDelta95": [
+        0.00488,
+        -0.00098,
+        0.01172
+      ],
+      "human": {
+        "hits": 5151,
+        "turns": 4240,
+        "hitsPerTurn": 1.21486,
+        "wrongOrNeutral": 1427,
+        "vetLosses": 113,
+        "vetDelta95": [
+          0.00391,
+          -0.00879,
+          0.0166
+        ]
+      },
+      "pair": {
+        "hits": 7723,
+        "turns": 4595,
+        "hitsPerTurn": 1.68074,
+        "wrongOrNeutral": 8,
+        "vetLosses": 0,
+        "vetDelta95": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "both": {
+      "games": 1024,
+      "humanWins": 19,
+      "meanTurns": 8.63867,
+      "forced": 0,
+      "winDelta95": [
+        0.00391,
+        -0.00195,
+        0.00977
+      ],
+      "human": {
+        "hits": 5157,
+        "turns": 4244,
+        "hitsPerTurn": 1.21513,
+        "wrongOrNeutral": 1425,
+        "vetLosses": 111,
+        "vetDelta95": [
+          0.00195,
+          -0.01074,
+          0.01465
+        ]
+      },
+      "pair": {
+        "hits": 7730,
+        "turns": 4602,
+        "hitsPerTurn": 1.6797,
+        "wrongOrNeutral": 7,
+        "vetLosses": 0,
+        "vetDelta95": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "average": {
+      "games": 1024,
+      "humanWins": 20,
+      "meanTurns": 8.60156,
+      "forced": 0,
+      "winDelta95": [
+        0.00488,
+        -0.00098,
+        0.01172
+      ],
+      "human": {
+        "hits": 5141,
+        "turns": 4230,
+        "hitsPerTurn": 1.21537,
+        "wrongOrNeutral": 1435,
+        "vetLosses": 114,
+        "vetDelta95": [
+          0.00488,
+          -0.00586,
+          0.01563
+        ]
+      },
+      "pair": {
+        "hits": 7718,
+        "turns": 4578,
+        "hitsPerTurn": 1.68589,
+        "wrongOrNeutral": 8,
+        "vetLosses": 0,
+        "vetDelta95": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

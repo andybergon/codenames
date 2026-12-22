@@ -4,8 +4,11 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   decodeItalianAssociations, decodeItalianOwners, italianOwnerIndex, readItalianAssociations,
+  decodeItalianChecks, ITALIAN_CHECKS,
 } from "../src/italian-associations.js";
 import { ITALIAN_CANDIDATE_OPTIONS } from "../src/model-lab.js";
+import { createItalianBoardCache } from "../src/italian-board.js";
+import { ITALIAN_DOTS } from "../src/generated/italian-dots.js";
 import { buildConceptualGuessCandidates } from "../src/play/concept-ranking.js";
 import { chooseBotClue } from "../src/play/bots.js";
 import { boardForSide, SIDE } from "../src/gameplay.js";
@@ -370,7 +373,7 @@ try {
   globalThis.location = { origin: "https://treats.invalid" };
   globalThis.fetch = async (url) => {
     const file = new URL(url, location.origin).pathname.slice(1);
-    assert.ok(["manifest.json", metadata.file, manifest.owners.file, ...manifest.shards.map(s => s.file)].includes(file));
+    assert.ok(["manifest.json", metadata.file, manifest.owners.file, ITALIAN_CHECKS.file, ...manifest.shards.map(s => s.file)].includes(file));
     hits.set(file, (hits.get(file) ?? 0) + 1);
     return new Response(await readFile(resolve(directory, file)));
   };
@@ -393,12 +396,28 @@ try {
     if (option.count <= 10_000) assert.equal(italianOwnerIndex(index, false), index);
   }
   assert.ok([...hits.values()].every(n => n === 1));
-  assert.equal(hits.size, 6);
+  assert.equal(hits.size, 7);
   const full = indices.at(-1);
+  const nativeDecoder = Object.getOwnPropertyDescriptor(Uint8Array, "fromBase64");
+  if (nativeDecoder?.configurable) {
+    try {
+      delete Uint8Array.fromBase64;
+      const scalar = await loadShardedClueIndex("/manifest.json", 30_000);
+      assert.deepEqual(scalar.vectors, full.vectors);
+    } finally { Object.defineProperty(Uint8Array, "fromBase64", nativeDecoder); }
+  }
+  assert.equal(full.italianBoard.checks.length, 800);
+  const checks = await readFile(resolve(directory, ITALIAN_CHECKS.file));
+  await assert.rejects(decodeItalianChecks(checks.subarray(2), manifest), /Truncated/);
+  const changed = Buffer.from(checks);
+  changed[30] ^= 1;
+  await assert.rejects(decodeItalianChecks(changed, manifest), /digest/);
+  await assert.rejects(decodeItalianChecks(checks, { associations: {} }), /mismatch/);
   const partial = await loadShardedClueIndex("/manifest.json", 20_000);
   assert.equal(partial.clues.length, 20_000);
   assert.ok(partial.italianBotLinks);
-  assert.equal(partial.loadedBytes, full.loadedBytes);
+  assert.equal(partial.italianBoard, undefined);
+  assert.equal(partial.loadedBytes, full.loadedBytes - ITALIAN_CHECKS.bytes);
   assert.throws(() => hydrateClueShards(guessOnly, [], 30_000), /do not cover/);
   const bots = italianOwnerIndex(full, false);
   const human = italianOwnerIndex(full, true);
@@ -468,6 +487,77 @@ try {
   assert.ok(pair.blue.suggestions.length && pair.red.suggestions.length);
   assert.deepEqual(pair.blue, analyzeEmbeddedBoard(board, zeroes, small, blue));
   assert.deepEqual(pair.red, analyzeEmbeddedBoard(boardForSide(board, SIDE.RED), zeroes, small, red));
+  assert.ok(WebAssembly.validate(Buffer.from(ITALIAN_DOTS, "base64")));
+  const italianCache = createItalianBoardCache();
+  const someVectors = board.map(card => {
+    const start = links.id(card.word) * full.dimensions;
+    return Float32Array.from(full.vectors.subarray(start, start + full.dimensions),
+      v => v / full.quantization.scale);
+  });
+  function compare(cards, vectors, index, options = blue) {
+    const reference = analyzeEmbeddedBoard(cards, vectors, index, options);
+    const result = analyzeEmbeddedBoard(cards, vectors, index, { ...options, italianCache });
+    assert.deepEqual(result, reference);
+    return result;
+  }
+  const open = compare(board, someVectors, human);
+  const opposite = boardForSide(board, SIDE.RED);
+  opposite[3].done = true;
+  opposite[8].done = true;
+  compare(opposite, someVectors, bots, {
+    ...red, excludedClues: ["  " + open.suggestions[0].clue.toUpperCase() + "! ", "unknown"],
+  });
+  compare([...opposite].reverse(), [...someVectors].reverse(), human);
+  assert.deepEqual(compare(board, someVectors.map(v => v.slice()), human), open);
+  compare(board, someVectors, bots, { ...red, similarityCalibration: { scale: .9, offset: .1 } });
+  compare(board, zeroes, bots);
+  compare(board, someVectors, human);
+  const custom = structuredClone(board);
+  custom[0].word = "PAROLAPERILTEST";
+  compare(custom, someVectors, bots);
+  custom[0].word = custom[1].word;
+  compare(custom, someVectors, human);
+  const fastPair = analyzeEmbeddedBoardPair(board, someVectors, human, {
+    blue: { ...blue, italianCache }, red: { ...red, italianCache },
+  });
+  assert.deepEqual(fastPair, analyzeEmbeddedBoardPair(board, someVectors, human, { blue, red }));
+  // Force a real last-card rescue, then restore a previously blocked clue.
+  const finish = [board[0], board.at(-1)].map((c, i) => ({...c, team: i ? "assassin" : "friendly"}));
+  const legalWeak = full.clues.find((term, i) =>
+    !isForbiddenClue(term, finish.map(c => c.word), blue) &&
+    human.italianLinks.clueScore(i, links.id(finish[0].word), 0) < .04);
+  const rescue = compare(finish, zeroes.slice(0, 2), human,
+    { ...blue, excludedClues: full.clues.filter(c => c !== legalWeak) });
+  assert.equal(rescue.botFallback?.clue, legalWeak);
+  assert.ok(legalWeak);
+  const normal = globalThis.WebAssembly;
+  try {
+    globalThis.WebAssembly = { Instance: class { constructor() { throw Error("Blocked"); } } };
+    compare(board, someVectors, bots);
+    globalThis.WebAssembly = undefined;
+    compare(board, zeroes, bots); // Fresh board, scalar fallback.
+  } finally { globalThis.WebAssembly = normal; }
+  const serve = globalThis.fetch;
+  globalThis.fetch = url => url.includes(ITALIAN_CHECKS.file)
+    ? new Response(changed) : serve(url);
+  const fallbackLoader = await import("../src/clue-index.js?failed-checks");
+  const fallbackIndex = await fallbackLoader.loadShardedClueIndex("/manifest.json", 30_000);
+  assert.equal(fallbackIndex.italianBoard, undefined);
+  assert.deepEqual(analyzeEmbeddedBoard(board, someVectors, fallbackIndex, { ...blue, italianCache }), open);
+  for (const reason of ["timeout", "503"]) {
+    let attempts = 0;
+    globalThis.fetch = url => {
+      if (!url.includes(ITALIAN_CHECKS.file)) return serve(url);
+      attempts++;
+      return reason === "503" ? new Response("", { status: 503 }) : new Promise(() => {});
+    };
+    const loader = await import("../src/clue-index.js?checks-" + reason);
+    const loaded = await loader.loadShardedClueIndex("/manifest.json", 30_000, {
+      onRetry() { assert.fail("Optional lookup cannot delay game startup with retries"); },
+    });
+    assert.equal(attempts, 1);
+    assert.equal(loaded.italianBoard, undefined);
+  }
   assert.throws(() => hydrateClueShards(guessOnly, [{clues:["wrong"], frequencies:[1]}], 1),
     /do not match/);
 } finally {

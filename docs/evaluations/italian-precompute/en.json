@@ -1,0 +1,50 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "86fb433b34d57ec177ddecd0d61c4b5f7484bbdd",
+  "first": 21001,
+  "count": 64,
+  "rounds": 2,
+  "warmup": 5,
+  "buildFixedMs": 15622.813,
+  "loadPartnerEngineMs": 384.822,
+  "modelOrder": [
+    "bge",
+    "gemini",
+    "mini",
+    "gemma"
+  ],
+  "modelTableBytes": 48000000,
+  "differentClueOrNumber": 62,
+  "results": {
+    "standard": {
+      "samples": 128,
+      "median": 198.594,
+      "p95": 220.698,
+      "mean": 200.743,
+      "hash": "6732faaf1a90bb4ecfc7d907891948b6a0e8711a55f67bcae4172b738fa9fc6a"
+    },
+    "fixed": {
+      "samples": 128,
+      "median": 39.253,
+      "p95": 48.103,
+      "mean": 39.917,
+      "hash": "6732faaf1a90bb4ecfc7d907891948b6a0e8711a55f67bcae4172b738fa9fc6a"
+    },
+    "single": {
+      "samples": 128,
+      "median": 12.188,
+      "p95": 13.41,
+      "mean": 12.233,
+      "hash": "4c205531b477dc7a50d1014d897591e1a00e5d139142008f8ae6768fbf5e189a"
+    },
+    "four": {
+      "samples": 128,
+      "median": 20.004,
+      "p95": 21.3,
+      "mean": 19.999,
+      "hash": "9b95dcc964af09b4e09658a3ae96d66b53946749e7ecffbc07d5ed8a86a877c8"
+    }
+  }
+}

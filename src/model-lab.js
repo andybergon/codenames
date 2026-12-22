@@ -91,7 +91,7 @@ export const ITALIAN_CANDIDATE_OPTIONS = Object.freeze(
   [
     { count: 3_000, indexBytes: 1_587_237 + ITALIAN_ASSOCIATION_BYTES },
     { count: 10_000, indexBytes: 5_299_485 + ITALIAN_ASSOCIATION_BYTES },
-    { count: 30_000, indexBytes: 15_918_905 + ITALIAN_ASSOCIATION_BYTES + 1_280_000 },
+    { count: 30_000, indexBytes: 15_918_905 + ITALIAN_ASSOCIATION_BYTES + 1_280_000 + 138_764 },
   ],
 );
 

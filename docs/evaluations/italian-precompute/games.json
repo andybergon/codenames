@@ -1,0 +1,174 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "release": "86fb433b34d57ec177ddecd0d61c4b5f7484bbdd",
+  "first": 91001,
+  "count": 64,
+  "warmup": 2,
+  "turns": {
+    "samples": 64,
+    "median": 9,
+    "p95": 11,
+    "mean": 9.328
+  },
+  "decisions": 597,
+  "rankingMismatches": 0,
+  "forced": 0,
+  "fallback": 0,
+  "hash": "3ab1869a285a5cc894af75871e00ad15b0af7eafffe2b996823d44b8f173c363",
+  "perGame": {
+    "draws": 10000,
+    "boards": 64,
+    "ratio95": [
+      31.351,
+      33.695
+    ],
+    "deltaMs95": [
+      -1510.598,
+      -1408.653
+    ],
+    "faster": 64
+  },
+  "differentCardVectors": 1600,
+  "cardInstances": 1600,
+  "differentCanonicalPicks": 94,
+  "results": {
+    "released": {
+      "perGame": {
+        "samples": 64,
+        "median": 1514.144,
+        "p95": 1771.495,
+        "mean": 1510.081
+      },
+      "opening": {
+        "samples": 64,
+        "median": 229.39,
+        "p95": 246.136,
+        "mean": 230.153
+      },
+      "all": {
+        "samples": 597,
+        "median": 158.541,
+        "p95": 230.418,
+        "mean": 161.885
+      },
+      "human": {
+        "samples": 287,
+        "median": 163.65,
+        "p95": 231.866,
+        "mean": 166.915
+      },
+      "openinghuman": {
+        "samples": 32,
+        "median": 231.459,
+        "p95": 246.136,
+        "mean": 233.143
+      },
+      "otherSide": {
+        "samples": 64,
+        "median": 201.991,
+        "p95": 215.265,
+        "mean": 203.044
+      },
+      "pair": {
+        "samples": 310,
+        "median": 151.074,
+        "p95": 223.847,
+        "mean": 157.228
+      },
+      "repeatpair": {
+        "samples": 278,
+        "median": 142.427,
+        "p95": 202.129,
+        "mean": 149.178
+      },
+      "later": {
+        "samples": 469,
+        "median": 142.92,
+        "p95": 197.002,
+        "mean": 146.952
+      },
+      "repeathuman": {
+        "samples": 255,
+        "median": 150.835,
+        "p95": 209.083,
+        "mean": 158.604
+      },
+      "openingpair": {
+        "samples": 32,
+        "median": 223.568,
+        "p95": 252.748,
+        "mean": 227.163
+      }
+    },
+    "cached": {
+      "perGame": {
+        "samples": 64,
+        "median": 46.214,
+        "p95": 56.61,
+        "mean": 47.706
+      },
+      "opening": {
+        "samples": 64,
+        "median": 31.89,
+        "p95": 41.355,
+        "mean": 33.172
+      },
+      "all": {
+        "samples": 597,
+        "median": 1.641,
+        "p95": 32.121,
+        "mean": 5.114
+      },
+      "human": {
+        "samples": 287,
+        "median": 1.635,
+        "p95": 32.026,
+        "mean": 5.189
+      },
+      "openinghuman": {
+        "samples": 32,
+        "median": 31.89,
+        "p95": 36.572,
+        "mean": 32.301
+      },
+      "otherSide": {
+        "samples": 64,
+        "median": 3.025,
+        "p95": 4.904,
+        "mean": 3.265
+      },
+      "pair": {
+        "samples": 310,
+        "median": 1.643,
+        "p95": 32.24,
+        "mean": 5.045
+      },
+      "repeatpair": {
+        "samples": 278,
+        "median": 1.46,
+        "p95": 3.645,
+        "mean": 1.707
+      },
+      "later": {
+        "samples": 469,
+        "median": 1.316,
+        "p95": 3.228,
+        "mean": 1.538
+      },
+      "repeathuman": {
+        "samples": 255,
+        "median": 1.469,
+        "p95": 3.836,
+        "mean": 1.786
+      },
+      "openingpair": {
+        "samples": 32,
+        "median": 32.011,
+        "p95": 43.494,
+        "mean": 34.043
+      }
+    }
+  }
+}

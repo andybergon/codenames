@@ -40,6 +40,8 @@ async function setupHost(page) {
   await page.route("**/*", async (route) => {
     const req = route.request(),
       url = new URL(req.url());
+    expect(url.pathname, "Hosted turns and hints must never request a paid explanation")
+      .not.toBe("/api/explain-recommendations");
     if (url.pathname === "/api/play-auth") {
       const action = url.searchParams.get("action");
       if (action === "login") {
@@ -415,6 +417,8 @@ test("local manual clues load only the manifest and the bot can guess without hi
   // extractor is synthetic, so no remote model or vocabulary is required.
   await page.route("**/*", route => {
     const url = new URL(route.request().url());
+    expect(url.pathname, "Local guessing must never request a paid explanation")
+      .not.toBe("/api/explain-recommendations");
     if (url.hostname !== "127.0.0.1") return route.abort();
     if (url.pathname.endsWith("/@huggingface_transformers.js")) {
       return route.fulfill({ contentType: "application/javascript", body: `
