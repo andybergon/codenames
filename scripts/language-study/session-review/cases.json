@@ -1,0 +1,884 @@
+[
+  {
+    "n": 21005,
+    "language": "en",
+    "cards": [
+      [
+        "TUBE",
+        "enemy"
+      ],
+      [
+        "FAN",
+        "friendly"
+      ],
+      [
+        "CENTER",
+        "friendly"
+      ],
+      [
+        "LIMOUSINE",
+        "enemy"
+      ],
+      [
+        "DAY",
+        "friendly"
+      ],
+      [
+        "SATURN",
+        "friendly"
+      ],
+      [
+        "FACE",
+        "enemy"
+      ],
+      [
+        "DISEASE",
+        "neutral"
+      ],
+      [
+        "CONTRACT",
+        "friendly"
+      ],
+      [
+        "UNICORN",
+        "neutral"
+      ],
+      [
+        "STRING",
+        "neutral"
+      ],
+      [
+        "COOK",
+        "enemy"
+      ],
+      [
+        "NINJA",
+        "assassin"
+      ],
+      [
+        "HAND",
+        "friendly"
+      ],
+      [
+        "AFRICA",
+        "neutral"
+      ],
+      [
+        "EUROPE",
+        "enemy"
+      ],
+      [
+        "MODEL",
+        "enemy"
+      ],
+      [
+        "CANADA",
+        "enemy"
+      ],
+      [
+        "MOUTH",
+        "friendly"
+      ],
+      [
+        "BELL",
+        "enemy"
+      ],
+      [
+        "PANTS",
+        "neutral"
+      ],
+      [
+        "ROBOT",
+        "neutral"
+      ],
+      [
+        "OPERA",
+        "friendly"
+      ],
+      [
+        "GRACE",
+        "friendly"
+      ],
+      [
+        "PIN",
+        "neutral"
+      ]
+    ],
+    "old": {
+      "clue": "HAYDN",
+      "n": 2,
+      "targets": [
+        "OPERA",
+        "SATURN"
+      ],
+      "reader": {
+        "picks": [
+          "OPERA",
+          "EUROPE"
+        ],
+        "attempts": 1
+      }
+    },
+    "after": {
+      "clue": "SIGNING",
+      "n": 2,
+      "targets": [
+        "CONTRACT",
+        "HAND"
+      ],
+      "reader": {
+        "picks": [
+          "CONTRACT",
+          "HAND"
+        ],
+        "attempts": 2
+      }
+    }
+  },
+  {
+    "n": 21041,
+    "language": "en",
+    "cards": [
+      [
+        "ALIEN",
+        "enemy"
+      ],
+      [
+        "TELESCOPE",
+        "neutral"
+      ],
+      [
+        "CALF",
+        "friendly"
+      ],
+      [
+        "STREAM",
+        "enemy"
+      ],
+      [
+        "MOSCOW",
+        "assassin"
+      ],
+      [
+        "KEY",
+        "friendly"
+      ],
+      [
+        "PHOENIX",
+        "enemy"
+      ],
+      [
+        "HOOD",
+        "neutral"
+      ],
+      [
+        "GAME",
+        "friendly"
+      ],
+      [
+        "CRANE",
+        "friendly"
+      ],
+      [
+        "UNDERTAKER",
+        "friendly"
+      ],
+      [
+        "GERMANY",
+        "neutral"
+      ],
+      [
+        "ROSE",
+        "neutral"
+      ],
+      [
+        "PIANO",
+        "friendly"
+      ],
+      [
+        "OLYMPUS",
+        "enemy"
+      ],
+      [
+        "SCALE",
+        "friendly"
+      ],
+      [
+        "SOCK",
+        "neutral"
+      ],
+      [
+        "FIELD",
+        "enemy"
+      ],
+      [
+        "CARD",
+        "enemy"
+      ],
+      [
+        "SUPERHERO",
+        "neutral"
+      ],
+      [
+        "LOCK",
+        "enemy"
+      ],
+      [
+        "WAR",
+        "neutral"
+      ],
+      [
+        "MEXICO",
+        "enemy"
+      ],
+      [
+        "TUBE",
+        "friendly"
+      ],
+      [
+        "WHIP",
+        "friendly"
+      ]
+    ],
+    "old": {
+      "clue": "HARMONICA",
+      "n": 3,
+      "targets": [
+        "PIANO",
+        "CRANE",
+        "WHIP"
+      ],
+      "reader": {
+        "picks": [
+          "PIANO",
+          "TUBE",
+          "KEY"
+        ],
+        "attempts": 1
+      }
+    },
+    "after": {
+      "clue": "KEYBOARDS",
+      "n": 2,
+      "targets": [
+        "PIANO",
+        "KEY"
+      ],
+      "reader": {
+        "picks": [
+          "PIANO",
+          "KEY"
+        ],
+        "attempts": 1
+      }
+    }
+  },
+  {
+    "n": 50501,
+    "language": "it",
+    "cards": [
+      [
+        "TERMOMETRO",
+        "enemy"
+      ],
+      [
+        "CAPPELLO",
+        "friendly"
+      ],
+      [
+        "MONGOLFIERA",
+        "friendly"
+      ],
+      [
+        "INTERNET",
+        "assassin"
+      ],
+      [
+        "GALLO",
+        "neutral"
+      ],
+      [
+        "GROTTA",
+        "enemy"
+      ],
+      [
+        "MARINAIO",
+        "friendly"
+      ],
+      [
+        "TARTARUGA",
+        "neutral"
+      ],
+      [
+        "CABINA",
+        "enemy"
+      ],
+      [
+        "PRINCIPE",
+        "neutral"
+      ],
+      [
+        "SABBIA",
+        "neutral"
+      ],
+      [
+        "LUCERTOLA",
+        "friendly"
+      ],
+      [
+        "PROFESSORE",
+        "enemy"
+      ],
+      [
+        "DOTTORE",
+        "friendly"
+      ],
+      [
+        "PIATTO",
+        "enemy"
+      ],
+      [
+        "TELEVISIONE",
+        "neutral"
+      ],
+      [
+        "GENETICA",
+        "neutral"
+      ],
+      [
+        "MARE",
+        "neutral"
+      ],
+      [
+        "MEDICO",
+        "enemy"
+      ],
+      [
+        "NEGOZIO",
+        "friendly"
+      ],
+      [
+        "PORTA",
+        "enemy"
+      ],
+      [
+        "PAVONE",
+        "friendly"
+      ],
+      [
+        "SILENZIO",
+        "friendly"
+      ],
+      [
+        "ALA",
+        "enemy"
+      ],
+      [
+        "SALSA",
+        "friendly"
+      ]
+    ],
+    "old": {
+      "clue": "SALITO",
+      "n": 2,
+      "targets": [
+        "SALSA",
+        "SILENZIO"
+      ]
+    },
+    "ten": {
+      "clue": "FARFALLA",
+      "n": 3,
+      "targets": [
+        "PAVONE",
+        "LUCERTOLA",
+        "MONGOLFIERA"
+      ]
+    },
+    "wide": {
+      "clue": "PAGLIACCIO",
+      "n": 3,
+      "targets": [
+        "LUCERTOLA",
+        "PAVONE",
+        "MONGOLFIERA"
+      ]
+    },
+    "after": {
+      "clue": "MERCANTILE",
+      "n": 2,
+      "targets": [
+        "NEGOZIO",
+        "MARINAIO"
+      ]
+    }
+  },
+  {
+    "n": 50510,
+    "language": "it",
+    "cards": [
+      [
+        "PANTERA",
+        "neutral"
+      ],
+      [
+        "BIGLIETTO",
+        "neutral"
+      ],
+      [
+        "MELODIA",
+        "friendly"
+      ],
+      [
+        "PAURA",
+        "neutral"
+      ],
+      [
+        "TEMPO",
+        "enemy"
+      ],
+      [
+        "TENDA",
+        "enemy"
+      ],
+      [
+        "CLINICA",
+        "enemy"
+      ],
+      [
+        "CARAMELLA",
+        "enemy"
+      ],
+      [
+        "INVENZIONE",
+        "neutral"
+      ],
+      [
+        "MATEMATICA",
+        "friendly"
+      ],
+      [
+        "PITTORE",
+        "enemy"
+      ],
+      [
+        "BICCHIERE",
+        "enemy"
+      ],
+      [
+        "SEGA",
+        "enemy"
+      ],
+      [
+        "RUGIADA",
+        "friendly"
+      ],
+      [
+        "PALUDE",
+        "friendly"
+      ],
+      [
+        "MONETA",
+        "neutral"
+      ],
+      [
+        "TELESCOPIO",
+        "assassin"
+      ],
+      [
+        "PETTINE",
+        "friendly"
+      ],
+      [
+        "URAGANO",
+        "neutral"
+      ],
+      [
+        "CANGURO",
+        "friendly"
+      ],
+      [
+        "BUSSOLA",
+        "enemy"
+      ],
+      [
+        "CHIAVE",
+        "friendly"
+      ],
+      [
+        "FONTANA",
+        "neutral"
+      ],
+      [
+        "ZOMBIE",
+        "friendly"
+      ],
+      [
+        "GELATINA",
+        "friendly"
+      ]
+    ],
+    "old": {
+      "clue": "DURO",
+      "n": 2,
+      "targets": [
+        "RUGIADA",
+        "CANGURO"
+      ]
+    },
+    "ten": {
+      "clue": "PIANO",
+      "n": 2,
+      "targets": [
+        "MELODIA",
+        "CHIAVE"
+      ]
+    },
+    "wide": {
+      "clue": "GELIDE",
+      "n": 3,
+      "targets": [
+        "GELATINA",
+        "RUGIADA",
+        "PALUDE"
+      ]
+    },
+    "after": {
+      "clue": "UMIDA",
+      "n": 2,
+      "targets": [
+        "RUGIADA",
+        "PALUDE"
+      ]
+    }
+  },
+  {
+    "n": 50512,
+    "language": "it",
+    "cards": [
+      [
+        "TETTO",
+        "friendly"
+      ],
+      [
+        "RICCIO",
+        "enemy"
+      ],
+      [
+        "GELATINA",
+        "enemy"
+      ],
+      [
+        "SCI",
+        "neutral"
+      ],
+      [
+        "ARCOBALENO",
+        "enemy"
+      ],
+      [
+        "BIGLIETTO",
+        "neutral"
+      ],
+      [
+        "APE",
+        "friendly"
+      ],
+      [
+        "MONETA",
+        "friendly"
+      ],
+      [
+        "COLLA",
+        "enemy"
+      ],
+      [
+        "TURISTA",
+        "neutral"
+      ],
+      [
+        "TERMOMETRO",
+        "neutral"
+      ],
+      [
+        "DOTTORE",
+        "friendly"
+      ],
+      [
+        "GRAVITÀ",
+        "friendly"
+      ],
+      [
+        "DADO",
+        "neutral"
+      ],
+      [
+        "CANOA",
+        "neutral"
+      ],
+      [
+        "GAMBA",
+        "friendly"
+      ],
+      [
+        "NEMICO",
+        "enemy"
+      ],
+      [
+        "DOLCE",
+        "assassin"
+      ],
+      [
+        "ZANZARA",
+        "friendly"
+      ],
+      [
+        "MUSICA",
+        "enemy"
+      ],
+      [
+        "MONUMENTO",
+        "enemy"
+      ],
+      [
+        "SEGA",
+        "friendly"
+      ],
+      [
+        "CUORE",
+        "neutral"
+      ],
+      [
+        "CASELLA",
+        "enemy"
+      ],
+      [
+        "UCCELLO",
+        "friendly"
+      ]
+    ],
+    "old": {
+      "clue": "META",
+      "n": 3,
+      "targets": [
+        "TETTO",
+        "MONETA",
+        "APE"
+      ]
+    },
+    "ten": {
+      "clue": "INSETTI",
+      "n": 2,
+      "targets": [
+        "ZANZARA",
+        "APE"
+      ]
+    },
+    "wide": {
+      "clue": "GRAPPE",
+      "n": 3,
+      "targets": [
+        "GAMBA",
+        "GRAVITÀ",
+        "APE"
+      ]
+    },
+    "after": {
+      "clue": "INSETTI",
+      "n": 2,
+      "targets": [
+        "ZANZARA",
+        "APE"
+      ]
+    }
+  },
+  {
+    "n": "apple",
+    "language": "en",
+    "words": [
+      "MAPLE",
+      "PIE",
+      "ORANGE",
+      "BERRY",
+      "KIWI",
+      "ROBOT",
+      "MOON",
+      "SHARK",
+      "KING",
+      "TIME",
+      "THUMB",
+      "CRICKET",
+      "SCIENTIST",
+      "WALL",
+      "WATER",
+      "LIMOUSINE",
+      "SCORPION",
+      "PIRATE",
+      "WASHINGTON",
+      "FAIR",
+      "ALPS",
+      "SMUGGLER",
+      "POINT",
+      "DRESS",
+      "BOTTLE"
+    ],
+    "old": [
+      "ORANGE",
+      "BERRY"
+    ],
+    "raw": [
+      "ORANGE",
+      "BERRY"
+    ],
+    "after": {
+      "picks": [
+        "PIE",
+        "ORANGE"
+      ],
+      "attempts": 1
+    }
+  },
+  {
+    "n": "pioggia",
+    "language": "it",
+    "cards": [
+      [
+        "OMBRELLO",
+        "friendly"
+      ],
+      [
+        "ZANZARA",
+        "friendly"
+      ],
+      [
+        "AMORE",
+        "friendly"
+      ],
+      [
+        "MUSEO",
+        "friendly"
+      ],
+      [
+        "ABISSO",
+        "friendly"
+      ],
+      [
+        "CHIODO",
+        "friendly"
+      ],
+      [
+        "DINOSAURO",
+        "friendly"
+      ],
+      [
+        "SCUDO",
+        "friendly"
+      ],
+      [
+        "PEDALE",
+        "friendly"
+      ],
+      [
+        "SPIAGGIA",
+        "enemy"
+      ],
+      [
+        "LENZUOLO",
+        "enemy"
+      ],
+      [
+        "ALBERGO",
+        "enemy"
+      ],
+      [
+        "NAVE",
+        "enemy"
+      ],
+      [
+        "SERPENTE",
+        "enemy"
+      ],
+      [
+        "BALLETTO",
+        "enemy"
+      ],
+      [
+        "CAMPIONE",
+        "enemy"
+      ],
+      [
+        "AUTOSTRADA",
+        "enemy"
+      ],
+      [
+        "REGINA",
+        "neutral"
+      ],
+      [
+        "GRANO",
+        "neutral"
+      ],
+      [
+        "CONFETTO",
+        "neutral"
+      ],
+      [
+        "SIRENA",
+        "neutral"
+      ],
+      [
+        "MELODIA",
+        "neutral"
+      ],
+      [
+        "SCATOLA",
+        "neutral"
+      ],
+      [
+        "ATTORE",
+        "neutral"
+      ],
+      [
+        "MESSAGGERO",
+        "assassin"
+      ]
+    ],
+    "words": [
+      "OMBRELLO",
+      "zanzara",
+      "amore",
+      "museo",
+      "abisso",
+      "chiodo",
+      "dinosauro",
+      "scudo",
+      "pedale",
+      "SPIAGGIA",
+      "lenzuolo",
+      "albergo",
+      "nave",
+      "serpente",
+      "balletto",
+      "campione",
+      "autostrada",
+      "regina",
+      "grano",
+      "confetto",
+      "sirena",
+      "melodia",
+      "scatola",
+      "attore",
+      "messaggero"
+    ],
+    "old": [
+      "SPIAGGIA",
+      "autostrada",
+      "grano"
+    ],
+    "after": [
+      "OMBRELLO",
+      "SPIAGGIA",
+      "autostrada"
+    ]
+  }
+]

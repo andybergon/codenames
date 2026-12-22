@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treats · English and Italian strategy review</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<main>
+<header>
+<div class="between"><div class="eyebrow">Treats <span> / </span> English + Italian</div><small>2026-12-22</small></div>
+<nav id="tabs" aria-label="Report views">
+<button data-nav="start">Results</button><button data-nav="partners">Matchups</button><button data-nav="explore">Charts</button><button data-nav="effects">Gains</button><button data-nav="cost"><span class="desktop">Runtime &amp; </span>Cost</button><button data-nav="boards">Boards</button>
+</nav>
+</header>
+<section id="start">
+<h1>Better clues without a live GPT call</h1>
+<p class="lead">In signed-in English Core games, <strong>Four</strong> gives you clues and <strong>Combined + SWOW</strong> reads yours. In Italian, both teams use the same 30,000 clues. Your teammate uses revised scores. A bot pair uses the previous scores.</p>
+<div class="duo">
+<article>
+<div class="kicker"><b>1</b> English · bot gives the clue</div>
+<h2>1.58 → 2.23 <small>friendly cards</small></h2>
+<p>From BGE to Four with the same simulated guesser. Four nearly tied Sol and took 22 ms versus 5.05 s.</p>
+<div class="thumbnail" id="teaser1"></div>
+<button class="link" data-chart="1a1">64 openings · see all partners ↗</button>
+</article>
+<article>
+<div class="kicker"><b>2</b> English · bot guesses</div>
+<h2>46.6% → 66.6% <small>recall</small></h2>
+<p>From BGE with bridges to Combined + SWOW on recorded human clues. Sol was close. Astra led on one test of triples.</p>
+<div class="thumbnail" id="teaser2"></div>
+<button class="link" data-chart="2a1">160 human clues · see all readers ↗</button>
+</article>
+</div>
+<div class="caption"><i></i><span>Times use a log scale. We timed warm scoring and table lookups locally, and whole commands for GPT. These tests use model guessers. No new people played these boards.</span></div>
+<div class="sectionLabel"><span>Italian · what changed</span><button class="link" data-nav="boards" data-case="50501">Replay a board ↗</button></div>
+<div class="story" id="itStory"></div>
+<p class="take">On ordinary openings, the revision lifted the previous 30k from 1.21 to 1.57 friendly cards, about level with the 10k. The clearest gain came when we required a clue from the extra 20k. In direct bot duels, the previous 30k still won 411 of 512 games.</p>
+<div class="sectionLabel"><span>What extra computation buys</span><button class="link" data-nav="partners">Matchups ↗</button></div>
+<div class="shortcut" id="storyLinks"></div>
+<div class="between more"><button class="link" data-nav="effects">Compare paired gains ↗</button><button class="link" data-nav="cost">What runs per turn? ↗</button></div>
+<details class="info"><summary>Strategy names</summary>
+<p><strong>BGE and E5</strong> convert words to vectors. The app compares their directions to find related words. BGE is the English baseline. E5 handles Italian. The English bridge rule adds related concepts for weak clues.</p>
+<p><strong>Four</strong> predicts how four different guessers could read a clue. It favors cards they agree on and checks the danger of a game-ending pick. <strong>Greedy</strong> takes the best immediate group for a fixed bot. <strong>Planner</strong> also checks which groups remain for later turns.</p>
+<p><strong>Local</strong> in the association study uses Gemma, word links, a small fitted correction and Qwen association scores made offline. <strong>Combined</strong> adds Gemini signals. <strong>SWOW</strong> adds word associations people gave in Small World of Words. The resulting scores fit in a lookup table. Guest play in the app uses local BGE in English.</p>
+<p><strong>Italian split scores</strong> evaluate helpful links and possible mistakes separately. The <strong>meaning filter</strong> checks the sense of the word. <strong>Padova</strong> adds a small Italian association survey. <strong>Revised 30k</strong> improves the last 20k scores with translations, links and ratings while keeping the same vocabulary and the earlier warnings.</p>
+<p><strong>Astra, Sol and Terra</strong> are GPT test models. Cultural Codes, Connector and Strategy are different sources of human play. A Strategy triple has three intended cards. Their scores depend on the source, clue difficulty and available cards.</p>
+</details>
+<details class="info"><summary>How to read the evidence</summary>
+<p>Each numbered chart compares methods on one task. The first digit groups the charts by role. A target is a card the clue giver intended. Recall averages the fraction of these cards found in the first N guesses. N uses the intended count when the original dataset omits the declared number.</p>
+<p>Friendly cards can include unintended picks. Hitting a neutral or enemy ends a turn. Hitting the Vet ends the game. A shorter game alone can be misleading. A model reading a bot clue is a proxy for a person.</p>
+<p>Full-board English results supersede the early restricted pool. It excluded untargeted friendly cards on 7,676 of 7,703 Cultural Codes turns. Development, cross-fitted, held, and repeated results overlap. Each view uses one benchmark or slice. Some of the same games appear in several views. The live-call comparison recombines measured results by clue size. These routes were not deployed.</p>
+</details>
+</section>
+<section id="partners" hidden>
+<h1>Which strategy works with which partner?</h1>
+<p class="lead">Compare down each column. Darker cells mark higher scores, or fewer errors when you choose a risk measure. Bold marks the extreme within the column. Close scores may be indistinguishable. Select any cell to see the full experiment.</p>
+<div class="filters"><label>Role and sample<select id="matrix"></select></label><label>Measure<select id="matrixY"></select></label></div>
+<p id="matrixKey"></p>
+<div class="tableWrap"><table id="match"></table></div>
+<p class="caption" id="matrixNote"></p>
+<p class="take" id="matrixTake"></p>
+</section>
+<section id="explore" hidden>
+<div class="between heading"><h1>Compare strategies</h1><button class="link" id="reset">Reset</button></div>
+<p class="lead" id="nPanel"></p>
+<div class="filters">
+<label>Role<select id="group"></select></label>
+<label>Find a method or test<input id="search" type="search" placeholder="Four, 30k, Astra, MPNet…" autocomplete="off"></label>
+</div>
+<label>Comparison <span id="matches"></span><select id="panel"></select></label>
+<div id="favorites" class="chips"></div>
+<div id="noresult" class="notice" hidden>No matches. Clear the search or choose a different role.</div>
+<div id="selection">
+<div class="between heading"><h2 id="figTitle"></h2><button class="link" id="save">CSV ↓</button></div>
+<p id="sample"></p>
+<div class="filters axes"><label>Y · outcome<select id="yaxis"></select></label><label>X · compare by<select id="xaxis"></select></label></div>
+<figure><div id="chart"></div><figcaption id="axisnote"></figcaption></figure>
+<div id="active" aria-live="polite"></div>
+<div id="rankHead" class="between"></div>
+<div id="rank" aria-label="Results and point selection"></div>
+<div id="reading"></div>
+<details class="info"><summary>Method, sample and source files</summary><div id="sources"></div></details>
+</div>
+</section>
+<section id="effects" hidden>
+<h1>How much changed on the same boards?</h1>
+<p class="lead">Each dot compares two methods. A gain to the right of zero favors the first. The line shows the uncertainty from repeating the comparison on different boards or clues. Select a row to inspect the matching experiment.</p>
+<label>Measure<select id="changeKind"></select></label>
+<div id="forest"></div>
+<div class="take" id="effectResult"></div>
+<details class="info"><summary>Intervals and controls</summary>
+<p>Packed means Combined + SWOW, including the proxy for model-generated clues. Each row has its own control. The original analysis paired outcomes on the same boards, clues or clue families. These intervals describe variation within that test. They do not predict how new people will play or correct for all the methods we tried.</p>
+<p>The two primary Italian comparisons against previous 30k use 97.5% intervals. Other rows use 95%. A line that touches zero leaves the direction uncertain. That does not prove a tie. The Strategy repeat uses new clues from the same source. The large English association study uses cross-fitted predictions on a reused dataset.</p>
+</details>
+</section>
+<section id="cost" hidden>
+<h1>What runs on each turn?</h1>
+<p class="lead">Regular play needs no generative call. A precomputed score still costs storage, loading and lookup. Local play uses the device’s CPU and memory.</p>
+<div class="chips" id="paths"></div>
+<div id="pipeline"></div>
+<div class="sectionLabel"><span>6 · Timing the work</span></div>
+<div id="speed"></div>
+<div id="costchart"></div>
+<details id="price" class="info"><summary>Estimate hosted costs for a game</summary>
+<p>Illustrative rates for Vercel Fluid compute, Pro, Washington DC (iad1). Replace the example usage with metered totals per game. CPU time and provisioned GB-seconds are independent inputs. Wall time alone cannot determine either.</p>
+<div class="fields">
+<label>Function invocations<input type="number" value="15" min="0" max="100000" id="calls"></label>
+<label>Active CPU seconds<input type="number" value="1.2" step=".1" min="0" max="100000" id="cpu"></label>
+<label>Provisioned GB-seconds<input type="number" value="3" step=".1" min="0" max="100000" id="mem"></label>
+<label>Cloudflare input tokens<input type="number" value="0" min="0" max="100000" id="tokens"></label>
+</div>
+<div id="costs" aria-live="polite"></div>
+<p>Illustration before credits. The starting values assume 15 requests, 1.2 CPU seconds and 3 GB-seconds. Actual requests depend on turns, attempts, reviews, retries and requested hints. Excludes bandwidth, database, subscriptions and optional explanations.</p>
+<p><a href="https://vercel.com/docs/functions/usage-and-pricing" target="_blank" rel="noopener noreferrer">Vercel rates</a> are $0.60 per million invocations, $0.128 per CPU-hour and $0.0106 per GB-hour. <a href="https://developers.cloudflare.com/workers-ai/platform/pricing/" target="_blank" rel="noopener noreferrer">Workers AI</a> lists $0.0017 per million input tokens for EmbeddingGemma 2. Rates checked 2026-12-22.</p>
+</details>
+<details class="info"><summary>Offline preparation and billing boundaries</summary>
+<p>The two Gemini embedding study runs at 768 and 3,072 dimensions cost about $0.0515 each, roughly $0.103 in total. These are historical preparation costs for those runs alone. The Astra, Sol and Terra screens used an existing subscription with no additional metered API charge.</p>
+<p>On Vercel, signed-in English scoring has an account allowance of 60 requests per minute, 600 per hour and 3,000 per UTC day. A failed table lookup followed by a fallback uses two requests. Reopening hints on the same turn reuses the result. A typed clue skips the clue search. Local play uses no hosted scoring allowance.</p>
+<p>Train’s optional Explain action can call OpenAI GPT-6 Luna in batches of up to five recommendations, separately from the scoring budget. There is no live Qwen3 8B call in the regular game. Provider fees, Vercel compute, admission, data storage and delivery are distinct.</p>
+</details>
+</section>
+<section id="boards" hidden>
+<h1>The same board, a different decision</h1>
+<p class="lead">Selected examples from generated boards and constructed tests. Use the buttons to switch versions. The key stays hidden from the guesser.</p>
+<label>Example<select id="example"></select></label>
+<div id="replay"></div>
+</section>
+<footer><span id="foot"></span><button class="link" data-nav="explore">Explore the data ↗</button></footer>
+</main>
+<script type="application/json" id="payload">/*SCORES*/</script>
+<script>/*LOGIC*/</script>
+</body></html>

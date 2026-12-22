@@ -1,0 +1,279 @@
+{
+  "n": 100,
+  "seed": 301222,
+  "iterations": 10000,
+  "estimates": {
+    "cards": [
+      0.346765,
+      0.383041,
+      0.41952
+    ],
+    "turns": [
+      -2.5,
+      -2.24,
+      -1.98
+    ],
+    "multi": [
+      0.297514,
+      0.328041,
+      0.359858
+    ]
+  },
+  "finish": [
+    88,
+    11,
+    1
+  ],
+  "boards": [
+    {
+      "n": 63,
+      "language": "it",
+      "cards": [
+        [
+          "VENTAGLIO",
+          "neutral"
+        ],
+        [
+          "SUPEREROE",
+          "neutral"
+        ],
+        [
+          "CASELLO",
+          "enemy"
+        ],
+        [
+          "EDICOLA",
+          "enemy"
+        ],
+        [
+          "FLAUTO",
+          "enemy"
+        ],
+        [
+          "TESTA",
+          "enemy"
+        ],
+        [
+          "ANTIPASTO",
+          "friendly"
+        ],
+        [
+          "PEPERONE",
+          "friendly"
+        ],
+        [
+          "AQUILONE",
+          "neutral"
+        ],
+        [
+          "RINOCERONTE",
+          "friendly"
+        ],
+        [
+          "GELATINA",
+          "neutral"
+        ],
+        [
+          "ORIZZONTE",
+          "friendly"
+        ],
+        [
+          "IENA",
+          "neutral"
+        ],
+        [
+          "GHIACCIO",
+          "neutral"
+        ],
+        [
+          "GIARDINIERE",
+          "enemy"
+        ],
+        [
+          "MACCHINA",
+          "friendly"
+        ],
+        [
+          "CAMPIONATO",
+          "friendly"
+        ],
+        [
+          "NEBBIA",
+          "friendly"
+        ],
+        [
+          "POMPIERE",
+          "assassin"
+        ],
+        [
+          "CAVIGLIA",
+          "neutral"
+        ],
+        [
+          "CUCINA",
+          "friendly"
+        ],
+        [
+          "RUGIADA",
+          "enemy"
+        ],
+        [
+          "EVOLUZIONE",
+          "enemy"
+        ],
+        [
+          "STORIA",
+          "friendly"
+        ],
+        [
+          "PECORA",
+          "enemy"
+        ]
+      ],
+      "old": {
+        "clue": "PIZZA",
+        "n": 2,
+        "targets": [
+          "PEPERONE",
+          "CUCINA"
+        ],
+        "turns": 13
+      },
+      "after": {
+        "clue": "RAVIOLI",
+        "n": 3,
+        "targets": [
+          "ANTIPASTO",
+          "PEPERONE",
+          "CUCINA"
+        ],
+        "turns": 9
+      }
+    },
+    {
+      "n": 84,
+      "language": "it",
+      "cards": [
+        [
+          "TRONCO",
+          "friendly"
+        ],
+        [
+          "BIDELLO",
+          "friendly"
+        ],
+        [
+          "SICCITÀ",
+          "enemy"
+        ],
+        [
+          "CAMMELLO",
+          "friendly"
+        ],
+        [
+          "POETA",
+          "neutral"
+        ],
+        [
+          "PULCE",
+          "enemy"
+        ],
+        [
+          "TARTARUGA",
+          "friendly"
+        ],
+        [
+          "DOCUMENTO",
+          "assassin"
+        ],
+        [
+          "ATOMO",
+          "friendly"
+        ],
+        [
+          "CASCATA",
+          "friendly"
+        ],
+        [
+          "GARA",
+          "neutral"
+        ],
+        [
+          "FRECCIA",
+          "enemy"
+        ],
+        [
+          "FIORE",
+          "neutral"
+        ],
+        [
+          "APP",
+          "enemy"
+        ],
+        [
+          "ASTRONAUTA",
+          "friendly"
+        ],
+        [
+          "BILIARDO",
+          "neutral"
+        ],
+        [
+          "RICETTA",
+          "neutral"
+        ],
+        [
+          "COLLINA",
+          "enemy"
+        ],
+        [
+          "EDICOLA",
+          "enemy"
+        ],
+        [
+          "ERRORE",
+          "friendly"
+        ],
+        [
+          "CONCERTO",
+          "enemy"
+        ],
+        [
+          "CINTURA",
+          "neutral"
+        ],
+        [
+          "PAVONE",
+          "neutral"
+        ],
+        [
+          "RETE",
+          "enemy"
+        ],
+        [
+          "GLOBO",
+          "friendly"
+        ]
+      ],
+      "old": {
+        "clue": "SATELLITE",
+        "n": 2,
+        "targets": [
+          "ASTRONAUTA",
+          "GLOBO"
+        ],
+        "turns": 12
+      },
+      "after": {
+        "clue": "TORTUOSA",
+        "n": 3,
+        "targets": [
+          "TRONCO",
+          "TARTARUGA",
+          "CASCATA"
+        ],
+        "turns": 8
+      }
+    }
+  ]
+}

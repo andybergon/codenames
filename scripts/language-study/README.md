@@ -100,6 +100,8 @@ The [extra English controls](english-followup.py) compare the same 56 cases agai
 
 ### 3. Reports
 
+The [English and Italian strategy review](../../docs/evaluations/session-review/README.md) compares clue givers, guessers and bot pairs across the studies. Its [offline chart builder](session-review/build.py) reads pinned aggregates. The [verification script](session-review/verify.mjs) checks the saved HTML in Chromium and WebKit without starting a server.
+
 [The study directory](../../docs/evaluations/language-study/) contains only protocols, hashes, aggregate scores and derived displays. `record.py` builds the benchmark ledger records for each selector and Italian comparison. `chart.py` embeds aggregate values in an offline HTML page. Use its `--check` option for validation without rewrites.
 
 The final Italian filter record uses `python3 scripts/language-study/record.py meaning`. It validates the selection and result hashes, then writes the three report formats and the ledger row. Generate the offline chart after the app comparison is present. It needs no model files or credentials.

@@ -1,0 +1,30 @@
+{
+  "node": "v26.15.1",
+  "cpu": "Apple M5 Pro",
+  "results": {
+    "small": {
+      "samples": 64,
+      "median": 21.646875500001443,
+      "p95": 26.178625000000466,
+      "hash": "03761d61fd91115588b33e57a3f754771bd3abf12ec2bc13ac468a4ede0fe8d8"
+    },
+    "control": {
+      "samples": 64,
+      "median": 69.81297949999953,
+      "p95": 78.8729170000006,
+      "hash": "d0f88396b0c2777ce03c7b1dbd7e0a96ea0f0e376f7770a199bb00eb0ce6ec45"
+    },
+    "wide": {
+      "samples": 64,
+      "median": 208.62068750000117,
+      "p95": 234.28037500000028,
+      "hash": "d35821cc037f79e67099b6df2e57ac190b0282cc280010bb36448d68a594f40d"
+    },
+    "revised": {
+      "samples": 64,
+      "median": 212.4865000000009,
+      "p95": 238.12937500000044,
+      "hash": "38b54c96571aa90cf528dc2856e1f63c0b77afcaeb37dfaf46255e4f149970f3"
+    }
+  }
+}

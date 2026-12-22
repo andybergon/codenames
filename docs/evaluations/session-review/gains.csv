@@ -1,0 +1,27 @@
+panel,section,label,sample,delta,lo,hi,level
+2a1,Target recall · percentage points,Packed vs BGE with bridges,EN · 160 human clues,0.2,0.138542,0.2625,95
+2a1,Target recall · percentage points,Packed vs Sol,EN · 160 human clues,0.003125,-0.052083,0.058333,95
+2a1,Target recall · percentage points,Packed vs Astra,EN · 160 human clues,0.016667,-0.036458,0.071875,95
+2a5,Target recall · percentage points,Astra vs packed · triples,EN · first 80 Strategy clues,0.075,0.033333,0.116667,95
+2b5,Target recall · percentage points,Astra vs packed · repeat,EN · 56 new Strategy clues,0.047619,-0.005952,0.10119,95
+4a1,Target recall · percentage points,E5 with links vs E5,IT · 128 authored clues,0.245931,0.196777,0.296712,95.0
+2d1,English associations · percentage points,Packed vs Gemini 2,"7,703 turns · clue families",0.04892,0.038846,0.059904,95.0
+2d1,English associations · percentage points,Add SWOW to Combined,"7,703 turns · clue families",0.004321,0.000709,0.007896,95.0
+2d1,English associations · percentage points,Add SWOW to Local,"7,703 turns · clue families",0.004271,0.000187,0.00827,95.0
+1a1,Friendly cards per opening,Four vs Sol,EN · 64 boards · packed proxy,0.015625,-0.203125,0.25,95
+1a1,Friendly cards per opening,Four vs Astra,EN · 64 boards · packed proxy,0.15625,-0.078125,0.390625,95
+1a1,Friendly cards per opening,Four vs Terra,EN · 64 boards · packed proxy,0.734375,0.5,0.984375,95
+3b1,Friendly cards per opening,Meaning filter vs E5,IT · 96 boards · Astra and Sol,1.098958,0.911458,1.276042,95.0
+3a1a,Friendly cards per opening,Revised vs 10k,IT · 240 boards · Astra and Sol,-0.0125,-0.08125,0.0541667,95.0
+3a1a,Friendly cards per opening,Revised vs previous 30k,IT · 240 boards · Astra and Sol,0.3604167,0.2375,0.48125,97.5
+3a2a,Italian exact pairs · percentage points,Revised vs previous · extra 20k,240 boards · bot selects targets,0.375,0.3020833,0.45,97.5
+3d1,Italian exact pairs · percentage points,Revised vs previous · fixed,223 pairs · Astra and Sol,0.044843,-0.0,0.0919283,95.0
+3d1,Italian exact pairs · percentage points,Allow fallback vs previous,223 pairs · Astra and Sol,0.0605381,0.0179372,0.103139,95.0
+3m5,Italian exact pairs · percentage points,Allow fallback vs previous,"1,024 pairs · other embeddings",0.0117187,-0.0019531,0.0250651,95.0
+1c1b,Correct cards per turn,Four vs BGE · matched,EN · 512 boards · Cohere,0.239693,0.22396,0.255577,95.0
+1d1,Correct cards per turn,Packed alone vs Four,EN · 256 boards · Cohere,-0.102358,-0.125479,-0.079739,95.0
+1d1,Correct cards per turn,Packed shortlist vs Four,EN · 256 boards · Cohere,-0.025501,-0.036275,-0.015188,95.0
+1d1,Correct cards per turn,Union shortlist vs Four,EN · 256 boards · Cohere,-0.000252,-0.002581,0.002236,95.0
+5f,Correct cards per turn,Planner vs BGE · 30k,EN · 512 boards · BGE,0.508974,0.488179,0.530118,95.0
+5f,Correct cards per turn,Planner · 100k vs 30k,EN · 512 boards · BGE,0.047728,0.036443,0.058953,95.0
+5e1,Correct cards per turn,Previous 30k vs 10k,IT · 100 boards · built-in,0.383041,0.346765,0.41952,95

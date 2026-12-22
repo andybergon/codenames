@@ -1,0 +1,38 @@
+[
+  {
+    "file": "associations-v1.json",
+    "encoding": "gzip",
+    "bytes": 1858721,
+    "raw": 2696205
+  },
+  {
+    "file": "clues-0-3000.json",
+    "encoding": "gzip",
+    "bytes": 944341,
+    "raw": 1587237
+  },
+  {
+    "file": "clues-10000-30000.json",
+    "encoding": "gzip",
+    "bytes": 6262348,
+    "raw": 10619420
+  },
+  {
+    "file": "clues-3000-10000.json",
+    "encoding": "gzip",
+    "bytes": 2194140,
+    "raw": 3712248
+  },
+  {
+    "file": "manifest.json",
+    "encoding": "gzip",
+    "bytes": 2918,
+    "raw": 8886
+  },
+  {
+    "file": "owners-30k-v1.bin",
+    "encoding": "gzip",
+    "bytes": 1177311,
+    "raw": 1280000
+  }
+]
