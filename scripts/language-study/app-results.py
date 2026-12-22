@@ -1,11 +1,11 @@
 """Normal-passing controls. Use the same board seeds with both vocabulary sizes."""
 import json
-from pathlib import Path
 import subprocess
 import numpy as np
 from meaning_study import ROOT, OUT, LOAD, SAVE, RESULT, PRIOR, LOCK, sha
 
 PREVIOUS = "868d2ef46498193d4c933bf21590bcaa0edb26ff"
+TEN_K = "2bf27f3606de3a5f3b7b694be0d8ac422bb8518a"
 TABLES = {"e5":None,PRIOR:LOAD(OUT/"owner-selection.json"),LOAD(LOCK)["name"]:LOAD(LOCK)}
 PARTNERS = {"same":"policy","minilm-l6":"minilm-transfer"}
 FIELDS = ("completedGames","stalledGames","clueCount","correctCardsPerTurn","meanTurnsPerGame",
@@ -20,10 +20,9 @@ def report(arm, depth, partner):
         data = (ROOT/f"base-{partner}.json").read_bytes()
     else:
         path = f"scripts/generated/italian-play-{PARTNERS[partner]}-benchmark.json"
-        if arm==PRIOR:
-            data = subprocess.check_output(["git","show",PREVIOUS+":"+path])
-        else:
-            data = Path(path).read_bytes()
+        # The current benchmark tracks 30k. Pin both historical 10k controls.
+        revision = PREVIOUS if arm==PRIOR else TEN_K
+        data = subprocess.check_output(["git","show",revision+":"+path])
     raw = json.loads(data)
     m = raw["methodology"]
     assert m["language"]=="it" and m["wordSet"]=="extended"

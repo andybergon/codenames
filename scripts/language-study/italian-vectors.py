@@ -25,7 +25,8 @@ MODELS = {
 
 def corpus():
     m = json.loads((INDEX / "manifest.json").read_text())
-    words = [w for s in m["shards"] for w in json.loads((INDEX / s["file"]).read_text())["clues"]]
+    words = [w for s in m["shards"] if s["end"] <= 10000
+             for w in json.loads((INDEX / s["file"]).read_text())["clues"]]
     assert len(set(words)) == len(words) == 10000
     return words
 

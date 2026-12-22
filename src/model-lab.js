@@ -3,6 +3,7 @@ import { LANGUAGE } from "./word-data.js";
 export const DEFAULT_MODEL_ID = "minilm-l6";
 export const DEFAULT_CANDIDATE_COUNT = 10_000;
 export const ITALIAN_MODEL_ID = "multilingual-e5-small";
+export const DEFAULT_ITALIAN_CANDIDATE_COUNT = 30_000;
 
 export const MODEL_OPTIONS = Object.freeze([
   {
@@ -90,6 +91,7 @@ export const ITALIAN_CANDIDATE_OPTIONS = Object.freeze(
   [
     { count: 3_000, indexBytes: 1_587_237 + ITALIAN_ASSOCIATION_BYTES },
     { count: 10_000, indexBytes: 5_299_485 + ITALIAN_ASSOCIATION_BYTES },
+    { count: 30_000, indexBytes: 15_918_905 + ITALIAN_ASSOCIATION_BYTES + 1_280_000 },
   ],
 );
 
@@ -104,7 +106,7 @@ export function modelConfigurationForLanguage(language) {
   if (language === LANGUAGE.ITALIAN) {
     return {
       modelId: ITALIAN_MODEL_ID,
-      candidateCount: DEFAULT_CANDIDATE_COUNT,
+      candidateCount: DEFAULT_ITALIAN_CANDIDATE_COUNT,
       candidateOptions: ITALIAN_CANDIDATE_OPTIONS,
     };
   }

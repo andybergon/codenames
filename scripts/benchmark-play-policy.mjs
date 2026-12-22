@@ -17,7 +17,10 @@ import {
 } from "@huggingface/transformers";
 import { BOARD_ORDER, createGeneratedBoardState } from "../src/board-share.js";
 import { hydrateClueShards } from "../src/clue-index.js";
-import { decodeItalianAssociations } from "../src/italian-associations.js";
+import {
+  decodeItalianAssociations, decodeItalianOwners, italianOwnerIndex,
+  italianOwnerMetadata, withItalianOwners,
+} from "../src/italian-associations.js";
 import { centerEmbeddings, embedTerms } from "../src/embeddings.js";
 import {
   SIDE,
@@ -184,8 +187,10 @@ const shardArtifacts = await Promise.all(
     readAsset(resolve(manifestDirectory, file), file),
   ),
 );
+const extendedOwners = options.language === LANGUAGE.ITALIAN && options.candidates > 10_000 &&
+  manifest.associations ? italianOwnerMetadata(manifest) : null;
 const auxiliaryArtifacts = await Promise.all(
-  [manifest.boardVectors?.file, manifest.associations?.file]
+  [manifest.boardVectors?.file, manifest.associations?.file, extendedOwners?.file]
     .filter(Boolean)
     .map((file) =>
       readAsset(resolve(manifestDirectory, file), file),
@@ -199,12 +204,22 @@ if (manifest.associations && (manifest.language !== "it" || !associationAsset ||
     associationAsset.sha256 !== manifest.associations.sha256)) {
   throw new Error("Mismatched Italian association table");
 }
-const clueIndex = hydrateClueShards(
+const baseIndex = hydrateClueShards(
   associationAsset
     ? { ...manifest, italianLinks: await decodeItalianAssociations(associationAsset.bytes, manifest.associations) }
     : manifest,
   shards, options.candidates,
 );
+// Both seats are simulated in this benchmark.
+const ownerTable = extendedOwners
+  ? await decodeItalianOwners(
+      auxiliaryArtifacts.find(({ file }) => file === extendedOwners.file).bytes,
+      manifest,
+    )
+  : null;
+const clueIndex = ownerTable
+  ? italianOwnerIndex(withItalianOwners(baseIndex, ownerTable), false)
+  : baseIndex;
 const listenerSearch = options.listenerSearch
   ? await (await import(options.listenerSearch.startsWith("plan-")
       ? "./association-study/partner-plan.mjs" : "./association-study/listener-search.mjs"))
@@ -523,6 +538,7 @@ const report = {
     indexDirectory: manifestDirectoryLabel,
     candidateCount: options.candidates,
     ...(manifest.associations && { associations: manifest.associations }),
+    ...(extendedOwners && { owners: extendedOwners, ownerProfile: "bot-pair" }),
     resultsPerTargetSize: listenerSearch?.identity.config.shortlist ?? RESULTS_PER_SIZE,
     ...(listenerSearch && { listenerSearch: listenerSearch.identity }),
     boardSeed:

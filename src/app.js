@@ -619,12 +619,13 @@ function renderModelLab() {
     option.hidden =
       italian !== (option.value === ITALIAN_MODEL_ID);
   }
+  const defaults = modelConfigurationForLanguage(boardLanguage);
   for (const option of elements.modelLabCandidates.options) {
-    const supported =
-      !italian ||
-      ITALIAN_CANDIDATE_OPTIONS.some(
-        ({ count }) => count === Number(option.value),
-      );
+    const count = Number(option.value);
+    const qualifier = count === defaults.candidateCount ? translate(boardLanguage, "defaultVocabulary")
+      : count === 100_000 ? " (experimental)" : "";
+    option.textContent = count.toLocaleString(boardLanguage) + qualifier;
+    const supported = defaults.candidateOptions.some(candidate => candidate.count === count);
     option.hidden = !supported;
     option.disabled = !supported;
   }

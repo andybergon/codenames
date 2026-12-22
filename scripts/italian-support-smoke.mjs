@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { decodeItalianAssociations, readItalianAssociations } from "../src/italian-associations.js";
+import {
+  decodeItalianAssociations, decodeItalianOwners, italianOwnerIndex, readItalianAssociations,
+} from "../src/italian-associations.js";
 import { ITALIAN_CANDIDATE_OPTIONS } from "../src/model-lab.js";
 import { buildConceptualGuessCandidates } from "../src/play/concept-ranking.js";
 import { chooseBotClue } from "../src/play/bots.js";
@@ -275,12 +277,21 @@ assert.deepEqual(
   [
     [0, 3_000],
     [3_000, 10_000],
+    [10_000, 30_000],
   ],
 );
 
 const directory = resolve(ROOT, "public/data/model-lab/it/multilingual-e5-small");
 const metadata = manifest.associations;
 const bytes = await readFile(resolve(directory, metadata.file));
+const owners = await readFile(resolve(directory, manifest.owners.file));
+await assert.rejects(decodeItalianOwners(owners.subarray(1), manifest), /Truncated/);
+await assert.rejects(decodeItalianOwners(owners, {
+  ...manifest, owners: { ...manifest.owners, base: "0".repeat(64) },
+}), /Unsupported/);
+const corrupt = Buffer.from(owners);
+corrupt[1] ^= 128;
+await assert.rejects(decodeItalianOwners(corrupt, manifest), /digest/);
 const links = await decodeItalianAssociations(bytes, metadata);
 assert.equal(links.size, 30_000);
 assert.equal(links.id("  CAFFE\u0300 "), links.id("caffè"));
@@ -359,7 +370,7 @@ try {
   globalThis.location = { origin: "https://treats.invalid" };
   globalThis.fetch = async (url) => {
     const file = new URL(url, location.origin).pathname.slice(1);
-    assert.ok(["manifest.json", metadata.file, ...manifest.shards.map(s => s.file)].includes(file));
+    assert.ok(["manifest.json", metadata.file, manifest.owners.file, ...manifest.shards.map(s => s.file)].includes(file));
     hits.set(file, (hits.get(file) ?? 0) + 1);
     return new Response(await readFile(resolve(directory, file)));
   };
@@ -367,15 +378,56 @@ try {
     await import("../src/clue-index.js?italian-test");
   const guessOnly = await loadClueIndexManifest("/manifest.json");
   assert.equal(hits.size, 2);
+  const legacy = await loadShardedClueIndex("/manifest.json", 10_000);
+  assert.equal(legacy.italianLinks, guessOnly.italianLinks);
+  assert.equal(hits.size, 4);
+  assert.equal(hits.has(manifest.owners.file), false);
+  assert.equal(hits.has(manifest.shards[2].file), false);
   const indices = await Promise.all(ITALIAN_CANDIDATE_OPTIONS.map(({count}) =>
     loadShardedClueIndex("/manifest.json", count)));
   for (const [i, index] of indices.entries()) {
     const option = ITALIAN_CANDIDATE_OPTIONS[i];
     assert.equal(index.clues.length, option.count);
     assert.equal(index.loadedBytes, option.indexBytes);
-    assert.equal(index.italianLinks, guessOnly.italianLinks);
+    assert.equal(index.italianLinks.score, guessOnly.italianLinks.score);
+    if (option.count <= 10_000) assert.equal(italianOwnerIndex(index, false), index);
   }
   assert.ok([...hits.values()].every(n => n === 1));
+  assert.equal(hits.size, 6);
+  const full = indices.at(-1);
+  const partial = await loadShardedClueIndex("/manifest.json", 20_000);
+  assert.equal(partial.clues.length, 20_000);
+  assert.ok(partial.italianBotLinks);
+  assert.equal(partial.loadedBytes, full.loadedBytes);
+  assert.throws(() => hydrateClueShards(guessOnly, [], 30_000), /do not cover/);
+  const bots = italianOwnerIndex(full, false);
+  const human = italianOwnerIndex(full, true);
+  assert.equal(human, full);
+  assert.equal(human.vectors, bots.vectors);
+  assert.equal(human.italianLinks.score, bots.italianLinks.score);
+  const citrus = links.id("agrumi"), orange = links.id("arancia"), garlic = links.id("aglio");
+  assert.equal(bots.italianLinks.clueScore(citrus, orange, 0), 1.28 * 0.39);
+  assert.equal(human.italianLinks.clueScore(citrus, orange, 0), 1.28 * 0.62);
+  assert.equal(bots.italianLinks.clueScore(citrus, garlic, 0), 1.28 * 0.46);
+  assert.ok(human.italianLinks.clueScore(citrus, garlic, 0) < 1.28 * 0.46);
+  for (const row of [0, 9_999, 10_000, citrus, 29_999]) {
+    for (let card = 0; card < 800; card++) {
+      const d = (card % 100 - 25) / 100;
+      const old = bots.italianLinks.clueScore(row, card, d);
+      const revised = human.italianLinks.clueScore(row, card, d);
+      const risk = bots.italianLinks.warning(row, card, d, old);
+      assert.equal(human.italianLinks.warning(row, card, d, revised), Math.max(risk, revised));
+      if (row < 10_000) {
+        assert.equal(old, links.clueScore(row, card, d));
+        assert.equal(revised, old);
+        assert.equal(risk, links.warning(row, card, d, old));
+      }
+    }
+  }
+  assert.deepEqual(await rank(visible, human.italianLinks, "agrumi"),
+    await rank(visible, bots.italianLinks, "agrumi"));
+  assert.equal(human.italianLinks.clueScore(citrus, undefined, 0.51), 0.51);
+  assert.equal(human.italianLinks.clueScore(undefined, orange, 0.51), 0.51);
   // The key changes across sides. Shared support and risk arrays must give
   // exactly the same decisions as two independent searches.
   const [small] = indices;

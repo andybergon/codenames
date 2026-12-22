@@ -733,7 +733,8 @@ test("global language switch creates a versioned Italian Train board and survive
     "multilingual-e5-small",
   );
   await expect(page.locator("#model-lab-model")).toBeDisabled();
-  await expect(page.locator("#model-lab-candidates")).toHaveValue("10000");
+  await expect(page.locator("#model-lab-candidates")).toHaveValue("30000");
+  await expect(page.locator("#model-lab-candidates option:checked")).toHaveText("30.000 (predefinito)");
   await expect(page.locator(".italian-model-summary")).toContainText(
     "insieme Esteso originale di 800 parole",
   );
@@ -5467,8 +5468,9 @@ test("Italian Play uses E5, persists its session, and shares the active game", a
     "multilingual-e5-small",
   );
   await expect(page.locator("#play-bot-model")).toBeDisabled();
-  await expect(page.locator("#play-bot-candidates")).toHaveValue("10000");
-  await expect(page.locator("#play-bot-candidates option")).toHaveCount(2);
+  await expect(page.locator("#play-bot-candidates")).toHaveValue("30000");
+  await expect(page.locator("#play-bot-candidates option")).toHaveCount(3);
+  await expect(italianPlayNote).toContainText("I due bot avversari usano i punteggi originali");
 
   await page.locator('[data-play-seat="blue:spymaster"]').click();
   await page.locator("#start-play-game").click();
@@ -5479,6 +5481,7 @@ test("Italian Play uses E5, persists its session, and shares the active game", a
   expect(saved.language).toBe("it");
   expect(saved.wordSet).toBe("extended");
   expect(saved.botSettings.modelId).toBe("multilingual-e5-small");
+  expect(saved.botSettings.candidateCount).toBe(30000);
   expect(saved.cards).toHaveLength(25);
   expect(new Set(saved.cards.map(({ word }) => word)).size).toBe(25);
   await expect(page.locator("#play-human-seat .play-seat-context")).toHaveText(

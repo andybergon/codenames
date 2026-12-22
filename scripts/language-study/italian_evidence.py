@@ -9,7 +9,7 @@ from scipy.stats import spearmanr
 ROOT = Path(".cache/treats-language/it")
 INDEX = Path("public/data/model-lab/it/multilingual-e5-small")
 manifest = json.loads((INDEX / "manifest.json").read_text())
-parts = [json.loads((INDEX / s["file"]).read_text()) for s in manifest["shards"]]
+parts = [json.loads((INDEX / s["file"]).read_text()) for s in manifest["shards"] if s["end"] <= 10000]
 terms = sum([p["clues"] for p in parts], [])
 cards = terms[:800]
 assert len(set(terms)) == len(terms) == 10000

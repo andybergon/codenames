@@ -13,7 +13,7 @@ node scripts/italian-support-smoke.mjs
 npm test
 ```
 
-With a built static preview running, `node scripts/language-study/italian-browser.mjs http://127.0.0.1:3535` checks the real local E5 pipeline in Chromium. It needs the pinned model and tokenizer in `.cache/huggingface` and uses the installed ONNX Runtime. It blocks other external traffic. It verifies a hand-constructed typed clue, on-demand hints, a bot-generated clue and Train. Screenshots go to the ignored `.cache/treats-language/browser` folder. This is a browser test, separate from the offline benchmark.
+With a built static preview running, `node scripts/language-study/italian-browser.mjs http://127.0.0.1:3535` checks the real local E5 pipeline in Chromium. It needs the pinned model and tokenizer in `.cache/huggingface` and uses the installed ONNX Runtime. It blocks other external traffic. It verifies a typed clue, on-demand hints, a smaller saved game, Train and the two 30k profiles on one fixed board. Switching the human between teams must change the opening from MERCANTILE 2 to PAGLIACCIO 3. Screenshots go to the ignored `.cache/treats-language/browser` folder.
 
 `npm run benchmark:play:italian` and `npm run benchmark:play:italian-transfer` refresh the standard 100-board reports. The latter uses an English MiniLM guesser with passing. The experimental transfer games below force picks until the declared number or first miss. Compare each condition only with the same condition.
 
@@ -55,7 +55,7 @@ The [blind follow-up](meaning_panel.py) runs only after the local tests pass. It
 
 The [timing runner](italian-performance.mjs) accepts `--meaning` to alternate E5, split scores and the meaning filter over 64 openings twice. The original measurements live in [meaning-performance.json](../../docs/evaluations/language-study/meaning-performance.json). Do not combine separate timing runs.
 
-The [3k app check](app-size.mjs) runs all three versions on the standard 100 boards, using dynamic passing. It validates existing manifests and result files and skips completed comparisons. Use cached board vectors and the original selection files. The 10k comparison uses the original E5 controls in `.cache/treats-language/it/base-{same,minilm-l6}.json`, the round-two reports from `868d2ef` and the two standard benchmarks after installing the accepted table. Run [app-results.py](app-results.py) to verify the selectors, assets, seeds and sizes before generating [app-comparison.json](../../docs/evaluations/language-study/app-comparison.json). Only the self-play reports preserve the individual game rows. The compact MiniLM reports support descriptive comparisons.
+The [3k app check](app-size.mjs) runs all three versions on the standard 100 boards, using dynamic passing. It validates existing manifests and result files and skips completed comparisons. Use cached board vectors and the original selection files. The 10k comparison uses the original E5 controls in `.cache/treats-language/it/base-{same,minilm-l6}.json`, the round-two reports from `868d2ef` and the two 10k benchmarks from `2bf27f3`. The current benchmarks use the 30k bot-pair profile. Run [app-results.py](app-results.py) to verify the selectors, assets, seeds and sizes before generating [app-comparison.json](../../docs/evaluations/language-study/app-comparison.json). Only the self-play reports preserve the individual game rows. The compact MiniLM reports support descriptive comparisons.
 
 #### 1b. Blind Italian player test
 

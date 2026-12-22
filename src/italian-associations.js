@@ -1,13 +1,16 @@
 import { ITALIAN_EXTENDED_WORDS } from "./word-data.js";
 
-// Decode once per version even when Train and Play request the same index.
-export async function decodeItalianAssociations(bytes, metadata, { guesserOnly = false } = {}) {
+async function verifyBytes(bytes, metadata) {
   if (bytes.byteLength !== metadata.bytes) throw new Error("Truncated Italian associations");
   if (globalThis.crypto?.subtle) {
     const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
     const hash = Array.from(digest, v => v.toString(16).padStart(2, "0")).join("");
     if (hash !== metadata.sha256) throw new Error("Italian association digest mismatch");
   }
+}
+
+export async function decodeItalianAssociations(bytes, metadata, { guesserOnly = false } = {}) {
+  await verifyBytes(bytes, metadata);
   const links = readItalianAssociations(JSON.parse(new TextDecoder().decode(bytes)));
   if (links.size !== 30_000 || (!guesserOnly && (!links.clueScore || !links.warning))) {
     throw new Error("Incomplete Italian association table");
@@ -46,7 +49,69 @@ export function readItalianAssociations({ version, terms, owner, ...guesser }) {
         return Math.max(support, direct * warnDirect, score(row, card, direct) * warnAssociation);
       }
     : null;
-  return { ...entries, clueScore, warning, extraVet };
+  const { width, scale, blend, tail } = owner;
+  const ownerWeights = { width, scale, blend, tail, warnDirect, warnAssociation };
+  return { ...entries, clueScore, warning, extraVet, ownerWeights };
+}
+
+// Each extra clue has two consecutive rows, previous then revised. Loading
+// the second profile never changes the guesser or the first 10k scores.
+export function italianOwnerMetadata(manifest) {
+  const { owners, associations } = manifest;
+  if (manifest.language !== "it" || owners?.file !== "owners-30k-v1.bin" ||
+      !associations || owners.base !== associations.sha256 || owners.bytes !== 1_280_000 ||
+      !/^[a-f0-9]{64}$/.test(owners.sha256)) {
+    throw new Error("Unsupported Italian Owner profiles");
+  }
+  return owners;
+}
+
+export async function decodeItalianOwners(bytes, manifest) {
+  const owners = italianOwnerMetadata(manifest);
+  await verifyBytes(bytes, owners);
+  const view = ArrayBuffer.isView(bytes)
+    ? new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    : new DataView(bytes);
+  return unpackTable(16, 40_000, ITALIAN_EXTENDED_WORDS.length, view.byteLength,
+    offset => view.getUint16(offset, true));
+}
+
+export function withItalianOwners(index, table) {
+  const base = index.italianLinks;
+  // The benchmark can request any prefix inside the final shard.
+  if (index.clues.length <= 10_000 || index.clues.length > 30_000 ||
+      base?.ownerWeights?.width !== table.width || !base.warning) {
+    throw new Error("Incomplete Italian 30k index");
+  }
+  const { warnDirect, warnAssociation } = base.ownerWeights;
+  const score = makeScore(base.ownerWeights, table, ITALIAN_EXTENDED_WORDS.length);
+  function profile(revised) {
+    return {
+      ...base,
+      clueScore(row, card, direct) {
+        return row >= 10_000 && row < base.size
+          ? score(2 * (row - 10_000) + Number(revised), card, direct)
+          : base.clueScore(row, card, direct);
+      },
+      warning(row, card, direct, support) {
+        if (!(row >= 10_000 && row < base.size)) return base.warning(row, card, direct, support);
+        // A weaker revised target link must never conceal an old hazard.
+        const previous = revised ? score(2 * (row - 10_000), card, direct) : support;
+        return Math.max(support, previous, warnDirect * direct, warnAssociation * base.score(row, card, direct));
+      },
+    };
+  }
+  return {
+    ...index, italianLinks: profile(true), italianBotLinks: profile(false),
+    loadedBytes: index.loadedBytes + index.owners.bytes,
+  };
+}
+
+// Both teams reuse one cached index. Select the view per turn.
+export function italianOwnerIndex(index, hasHuman) {
+  return !hasHuman && index.italianBotLinks
+    ? { ...index, italianLinks: index.italianBotLinks }
+    : index;
 }
 
 function decodeTable({ width, data }, rows, size) {
@@ -54,12 +119,17 @@ function decodeTable({ width, data }, rows, size) {
     throw new Error("Invalid Italian association metadata");
   }
   const raw = atob(data);
+  return unpackTable(width, rows, size, raw.length,
+    offset => raw.charCodeAt(offset) | (raw.charCodeAt(offset + 1) << 8));
+}
+
+function unpackTable(width, rows, size, byteLength, read) {
   const links = new Uint16Array(rows * width);
-  if (raw.length !== links.length * 2) {
+  if (byteLength !== links.length * 2) {
     throw new Error("Invalid Italian association table");
   }
   for (let i = 0; i < links.length; i++) {
-    links[i] = raw.charCodeAt(2 * i) | (raw.charCodeAt(2 * i + 1) << 8);
+    links[i] = read(2 * i);
     const card = links[i] & 1023;
     if (card >= size || (i % width !== 0 && card <= (links[i - 1] & 1023))) {
       throw new Error("Invalid Italian association column");

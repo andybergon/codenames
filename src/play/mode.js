@@ -20,6 +20,7 @@ import {
   loadClueIndexManifest,
   loadShardedClueIndex,
 } from "../clue-index.js";
+import { italianOwnerIndex } from "../italian-associations.js";
 import { centerEmbeddings, embedTerms } from "../embeddings.js";
 import {
   loadDeveloperSettings,
@@ -1685,7 +1686,8 @@ export function createPlayMode(options = {}) {
         centeringMean = index.centering.mean;
         italianLinks = index.italianLinks;
         if (withClues) {
-          result = analyzeEmbeddedBoard(boardForSide(cards, side), centered, index, {
+          const ownerIndex = italianOwnerIndex(index, side === current.humanSeat.side);
+          result = analyzeEmbeddedBoard(boardForSide(cards, side), centered, ownerIndex, {
             excludedClues, limit: RESULTS_PER_SIZE, language,
           });
         }

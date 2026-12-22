@@ -429,11 +429,23 @@
       "end": 10000,
       "file": "clues-3000-10000.json",
       "bytes": 3712248
+    },
+    {
+      "start": 10000,
+      "end": 30000,
+      "file": "clues-10000-30000.json",
+      "bytes": 10619420
     }
   ],
   "associations": {
     "file": "associations-v1.json",
     "bytes": 2696205,
     "sha256": "cbac2269cde6ee57ea5dab4955d37d5bee70804f1b5617c724f0d434220b0e3d"
+  },
+  "owners": {
+    "file": "owners-30k-v1.bin",
+    "bytes": 1280000,
+    "sha256": "6b225755ca492694de2881ac65b40b0220fbf7745ad2b02ec6d2a6992f53790b",
+    "base": "cbac2269cde6ee57ea5dab4955d37d5bee70804f1b5617c724f0d434220b0e3d"
   }
 }

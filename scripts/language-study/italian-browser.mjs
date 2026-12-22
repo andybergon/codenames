@@ -41,18 +41,24 @@ async function seedModelCache(page) {
   },{parts:Math.ceil(modelData.length/size),modelUrl});
 }
 
-function fixedGame(role,count) {
-  // A deliberately constructed diagnostic. E5 alone favors SPIAGGIA.
+function fixedGame(mode) {
+  const botOwner = mode==="owner" || mode==="pair";
   const data=Buffer.alloc(8);
   data.write("CODE");
-  data.writeUInt32BE(26101,4);
+  data.writeUInt32BE(botOwner ? 50501 : 26101,4);
   const seed=data.toString("base64url");
-  const {cards}=createGeneratedBoardState(seed,BOARD_ORDER.RANDOM,"extended","it");
-  cards.find(card=>card.team==="friendly").word="OMBRELLO";
-  cards.find(card=>card.team==="enemy").word="SPIAGGIA";
+  const {cards,randomLayoutOrder:order}=createGeneratedBoardState(seed,BOARD_ORDER.RANDOM,"extended","it");
+  if (botOwner) {
+    cards.sort((a,b)=>order.indexOf(a.layoutId)-order.indexOf(b.layoutId));
+  } else {
+    // A deliberately constructed diagnostic. E5 alone favors SPIAGGIA.
+    cards.find(card=>card.team==="friendly").word="OMBRELLO";
+    cards.find(card=>card.team==="enemy").word="SPIAGGIA";
+  }
   return encodePlayGame(createPlayGame({
-    language:"it",seed,cards,wordSet:"extended",humanSeat:{side:"blue",role},
-    botSettings:{candidateCount:count},
+    language:"it",seed,cards,wordSet:"extended",
+    humanSeat:{side:mode==="pair"?"red":"blue",role:botOwner?"operative":"spymaster"},
+    botSettings:mode==="legacy"?{candidateCount:3000}:undefined,
   }));
 }
 
@@ -106,29 +112,30 @@ async function exercise(mode,width,height) {
       await click('[data-language-value="it"]');
       await page.locator(".suggestion-table .explain-recommendation-button").first().waitFor();
       observed=await page.locator("#analysis-status").innerText();
-      assert.equal(requests.filter(name=>name.startsWith("clues-")).length,2);
+      assert.equal(requests.filter(name=>name.startsWith("clues-")).length,3);
     } else {
-      const who=mode==="owner"?"operative":"spymaster";
-      const code=fixedGame(who,mode==="hints"?3000:10000);
+      const code=fixedGame(mode);
       await page.goto(new URL("/?mode=play&g="+encodeURIComponent(code),origin).href);
       await page.locator("#play-board-grid .play-card").first().waitFor();
-      if(mode==="owner") {
-        await page.locator("#play-operative-controls").waitFor();
+      if(mode==="owner" || mode==="pair") {
+        await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key))?.history
+          .some(event=>event.type==="clue-given"),sessionKey);
         const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),sessionKey);
-        observed=[saved.currentTurn.clue,saved.currentTurn.number];
-        assert.ok(observed[0].length && Number.isInteger(observed[1]));
-        assert.equal(requests.filter(name=>name.startsWith("clues-")).length,2);
+        const opening=saved.history.find(e=>e.type==="clue-given");
+        observed=[opening.clue, opening.number, opening.intendedLayoutIds];
+        assert.deepEqual(observed,mode==="owner"?["MERCANTILE",2,[7,5]]:["PAGLIACCIO",3,[3,4,2]]);
+        assert.equal(requests.filter(name=>name.startsWith("clues-")).length,3);
       } else {
         await page.locator("#play-clue-form").waitFor();
         assert.deepEqual(requests,[],"No inference before a human asks for it");
-        if(mode==="hints") {
+        if(mode==="hints" || mode==="legacy") {
           await click("#toggle-play-suggestions");
           await page.locator(".play-suggestion").first().waitFor();
           await click("#toggle-play-suggestions");
           await click("#toggle-play-suggestions");
           observed=await page.locator(".play-suggestion strong").allTextContents();
           assert.ok(await page.locator(".play-suggestion").count()>0);
-          assert.deepEqual(requests.filter(name=>name.startsWith("clues-")),["clues-0-3000.json"]);
+          assert.equal(requests.filter(name=>name.startsWith("clues-")).length,mode==="legacy"?1:3);
         } else {
           await page.locator("#play-clue-input").fill("pioggia");
           await page.locator("#play-clue-number").selectOption("1");
@@ -144,6 +151,7 @@ async function exercise(mode,width,height) {
     }
     assert.equal(await page.locator("html").getAttribute("lang"),"it");
     assert.equal(requests.filter(n=>n===manifest.associations.file).length,1);
+    assert.equal(requests.filter(n=>n===manifest.owners.file).length,["typed","legacy"].includes(mode)?0:1);
     assert.ok(requests.includes("tokenizer.json"));
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
     assert.ok(overflow<=1,"page overflow "+overflow);
@@ -162,7 +170,8 @@ async function exercise(mode,width,height) {
   } finally { if(browser.isConnected()) await page.context().close(); }
 }
 try {
-  for(const [name,w,h] of [["typed",390,844],["hints",1440,900],["owner",360,800],["train",1280,900]]) {
+  for(const [name,w,h] of [["typed",390,844],["hints",1440,900],["legacy",768,1024],
+    ["owner",360,800],["pair",390,844],["train",1280,900]]) {
     if (!process.argv[3] || name===process.argv[3]) await exercise(name,w,h);
   }
 } finally { await browser.close(); }

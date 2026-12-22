@@ -1,5 +1,10 @@
 import { createSingleFlightRetryLoader } from "./load-retry.js";
-import { decodeItalianAssociations } from "./italian-associations.js";
+import {
+  decodeItalianAssociations,
+  decodeItalianOwners,
+  italianOwnerMetadata,
+  withItalianOwners,
+} from "./italian-associations.js";
 
 const fetchJson = createJsonLoader();
 
@@ -10,14 +15,28 @@ export async function loadShardedClueIndex(
 ) {
   const manifest = await fetchJson(manifestUrl, { ...options, label: "clue manifest" });
   const selectedShards = manifest.shards.filter((shard) => shard.start < candidateCount);
-  const [index, ...shardResponses] = await Promise.all([
+  const extended = manifest.language === "it" && candidateCount > 10_000;
+  const [index, owners, ...shardResponses] = await Promise.all([
     withAssociations(manifest, manifestUrl, options),
+    extended ? loadItalianOwners(manifest, manifestUrl, options) : null,
     ...selectedShards.map((shard) => fetchJson(
       new URL(shard.file, new URL(manifestUrl, location.origin)).href,
       { ...options, label: "clue shard" },
     )),
   ]);
-  return hydrateClueShards(index, shardResponses, candidateCount);
+  const hydrated = hydrateClueShards(index, shardResponses, candidateCount);
+  return owners ? withItalianOwners(hydrated, owners) : hydrated;
+}
+
+async function loadItalianOwners(manifest, manifestUrl, options) {
+  const owners = italianOwnerMetadata(manifest);
+  const url = new URL(owners.file, new URL(manifestUrl, location.origin));
+  url.searchParams.set("v", owners.sha256);
+  return fetchJson(url.href, {
+    ...options,
+    label: "Italian Owner scores",
+    decode: async response => decodeItalianOwners(await response.arrayBuffer(), manifest),
+  });
 }
 
 export async function loadClueIndexManifest(manifestUrl, options = {}) {
@@ -75,6 +94,9 @@ export function hydrateClueShards(manifest, shardResponses, candidateCount) {
     }
   }
   const clues = shardResponses.flatMap((shard) => shard.clues).slice(0, candidateCount);
+  if (manifest.italianLinks && clues.length !== candidateCount) {
+    throw new Error("Italian clue shards do not cover the requested vocabulary");
+  }
   if (manifest.italianLinks && clues.some((clue, i) => manifest.italianLinks.id(clue) !== i)) {
     throw new Error("Italian associations do not match the clue vocabulary");
   }

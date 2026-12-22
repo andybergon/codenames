@@ -40,7 +40,7 @@ The generator validates 800 unique Unicode-letter words and records the source S
 - **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Terms:** [Leipzig Corpora Collection usage terms](https://www.wortschatz.uni-leipzig.de/en/usage)
 
-The project extracts lowercase single-word frequency rows, removes function words and invalid forms, prioritizes the original board pool as game-friendly clue seeds, and builds a 30,000-candidate centering corpus. The checked 3,000 and 10,000 clue shards contain transformed words, frequencies, and quantized embeddings. The source archive is cached locally and is not checked into the repository.
+The project extracts lowercase single-word frequency rows, removes function words and invalid forms, prioritizes the original board pool as game-friendly clue seeds, and builds a 30,000-candidate centering corpus. The checked shards through 3,000, 10,000 and 30,000 clues contain transformed words, frequencies and quantized embeddings. The source archive is cached locally and is not checked into the repository.
 
 ### Embedding model
 
@@ -54,7 +54,9 @@ Both clue candidates and board terms use the model's symmetric `query: ` task pr
 
 ### Italian associations
 
-`associations-v1.json` uses the same attributed Leipzig corpus and original 800 cards. The generator keeps 30,000 filtered terms in index order and stores 24 quantized links per term for the guesser. It also stores 16 links per term for the Owner over the first 10,000 terms. The additional 20,000 terms serve typed clues. Training and bot clue search still use the existing shards.
+`associations-v1.json` uses the same attributed Leipzig corpus and original 800 cards. The generator keeps 30,000 filtered terms in index order and stores 24 quantized links per term for the guesser. It also stores 16 links per term for the Owner over the first 10,000 terms. [The Owner supplement](clue-engine.md#italian) covers the last 20,000 terms with 16 aggregate card scores for each of the two selected strategies. Only clue generation at 30k requests it.
+
+The original scores combine E5, EmbeddingGemma 2 and the fixed guesser. The revised scores also combine evidence from translated words, generated associates, isolated model ratings and agreement with the original 10k. Only the resulting quantized links ship. The supplement contains no glosses, prompts, judgments, raw responses, fitted models, player records, Padova norms or English Small World of Words data.
 
 Offline inputs include [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2/tree/f9972ac22e696a105c482202646979e33e4b5a1e), [multilingual MPNet](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2/tree/4328cf26390c98c5e3c738b4460a05b95f4911f5) and [Qwen3 8B, MLX 4-bit](https://huggingface.co/mlx-community/Qwen3-8B-4bit/tree/545dc4251c05440727734bcd94334791f6ab0192). The model cards list Apache 2.0. The table contains terms and scores only. The study keeps model weights, intermediate outputs, English private packs, human response data and game records out of this asset. See the [evaluation and build instructions](evaluations/language-study/README.md).
 

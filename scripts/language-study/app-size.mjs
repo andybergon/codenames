@@ -11,7 +11,9 @@ const index = "public/data/model-lab/it/multilingual-e5-small/";
 const read = f=>JSON.parse(readFileSync(f));
 const digest = b=>createHash("sha256").update(b).digest("hex");
 const study = "docs/evaluations/language-study/";
-const {associations, ...manifest} = read(index+"manifest.json");
+// Preserve the two-shard historical manifest used by the 3k/10k control.
+const {associations, owners, ...manifest} = read(index+"manifest.json");
+manifest.shards = manifest.shards.filter(s=>s.end<=10_000);
 const policy = read(study+"owner-selection.json"), latest = read(study+"meaning-selection.json");
 assert.equal(policy.name,latest.prior);
 

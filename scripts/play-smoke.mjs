@@ -544,7 +544,7 @@ assert.deepEqual(
   {
     ...DEFAULT_PLAY_BOT_SETTINGS,
     modelId: ITALIAN_MODEL_ID,
-    candidateCount: 10_000,
+    candidateCount: 30_000,
   },
 );
 
@@ -2087,6 +2087,15 @@ assert.equal(sharedActiveGame.phase, GAME_PHASE.AWAITING_GUESS);
 assert.equal(italianGame.origin, GAME_ORIGIN.LOCAL);
 assert.equal(sharedActiveGame.origin, GAME_ORIGIN.SHARED);
 assert.equal(sharedActiveGame.language, LANGUAGE.ITALIAN);
+assert.equal(sharedActiveGame.botSettings.candidateCount, 30_000);
+for (const candidateCount of [3_000, 10_000]) {
+  const legacy = createPlayGame({
+    cards: italianCards, language: LANGUAGE.ITALIAN, wordSet: WORD_SET.EXTENDED,
+    humanSeat: italianGame.humanSeat, seed: italianGame.seed, botSettings: { candidateCount },
+  });
+  assert.equal(validateStoredGame(legacy).botSettings.candidateCount, candidateCount);
+  assert.equal(decodePlayGame(encodePlayGame(legacy)).botSettings.candidateCount, candidateCount);
+}
 assert.equal(sharedActiveGame.currentTurn.clue, "OCEANO");
 assert.deepEqual(
   sharedActiveGame.history.slice(1),

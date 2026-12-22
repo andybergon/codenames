@@ -1,6 +1,7 @@
 import { isServerModel } from "./inference-models.js";
 import {
   CANDIDATE_OPTIONS,
+  DEFAULT_ITALIAN_CANDIDATE_COUNT,
   ITALIAN_CANDIDATE_OPTIONS,
   ITALIAN_MODEL_ID,
   PICKER_MODEL_OPTIONS,
@@ -64,7 +65,6 @@ const CANDIDATE_COUNTS = new Set(CANDIDATE_OPTIONS.map(({ count }) => count));
 const ITALIAN_CANDIDATE_COUNTS = new Set(
   ITALIAN_CANDIDATE_OPTIONS.map(({ count }) => count),
 );
-const DEFAULT_ITALIAN_CANDIDATE_COUNT = 10_000;
 const CLUE_POLICIES = new Set(Object.values(PLAY_CLUE_POLICY));
 const CLUE_REPEAT_POLICIES = new Set(
   Object.values(PLAY_CLUE_REPEAT_POLICY),

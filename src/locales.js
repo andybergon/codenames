@@ -71,13 +71,13 @@ const COPY = Object.freeze({
     guideGuesserDetail: "A guess has to clear two thresholds, the strength of the match and its lead over the runner-up. A cautious Pet passes sooner. A bold Pet accepts weaker links. A dynamic Pet adjusts to the remaining scores and chances of finishing.",
     guideConcept: "With English BGE-small and concept bridges on, a clue for two or more cards can trigger a WordNet lookup when every direct score is below 0.20. It compares word senses and keeps the direct score if the bridge is weaker after a 0.05 penalty.",
     guideRuleDetail: "Cats collect fish and Dogs collect bones. A friendly pick earns another chance. A vegetable ends the turn. An opponent’s treat also scores for them. Picking the Vet loses the game. With an extra guess enabled, a bot may try one more card after reaching the number.",
-    guideLocalDetail: "Local Play runs in the browser. English starts with BGE-small and 30,000 clues. Italian uses Multilingual E5 small and a table of word associations. The bot searches up to 10,000 clues and can look up 30,000 when you type one. For unfamiliar words it uses E5 alone.",
+    guideLocalDetail: "Local Play runs in the browser. English starts with BGE-small and 30,000 clues. Italian starts with Multilingual E5 small and 30,000 clues. Your team checks the meaning of the extra 20,000 words. Two bots playing together use the original scores. Both guessers use the same associations and rely on E5 alone for unfamiliar words.",
     guideServerDetail: "On an enabled host, English Server Play sends the key to the server for clue generation. BGE-small handles 30,000 clues and guesses for bot clues. Human clues use a separate embedding model. Guess requests contain public words and clues only.",
     guideGoogle: "This host offers Gemini Embedding 2. Google receives only uncached human clues and a fixed check word.",
     guideCloudflare: "This host offers EmbeddingGemma 2. Cloudflare receives only uncached human clues and a fixed check word.",
     guidePrivate: "This host offers EmbeddingGemma 2 on a private server for human clues.",
     guideUnavailable: "This host has local Play only.",
-    guideTraining: "Train runs locally and shows suggestions for either side. English starts with MiniLM-L6 and 10,000 clues. Italian uses Multilingual E5 small with the same word associations as Play.",
+    guideTraining: "Train runs locally and shows suggestions for either side. English starts with MiniLM-L6 and 10,000 clues. Italian starts with Multilingual E5 small and the same 30,000 clues and meaning checks as your team in Play.",
     guideBotClues: "Bot clues",
     guideHumanClues: "Human clues",
     guideKey: "Sees the key",
@@ -262,7 +262,7 @@ const COPY = Object.freeze({
     clues: "Clues",
     chooseSeat: "Choose your seat",
     italianPlayBeta:
-      "Italian Play beta uses the independent Extended pool and Multilingual E5. Bot behavior is experimental.",
+      "Italian Play beta uses the independent Extended pool and Multilingual E5. Bot behavior is experimental. At 30,000 clues your team uses extra meaning checks. The two opposing bots use the original scores.",
     randomize: "Pick a different random role",
     blue: "Cat team",
     red: "Dog team",
@@ -535,6 +535,7 @@ const COPY = Object.freeze({
     neutral: "Vegetable",
     officialUnavailable:
       "The official Italian vocabulary is unavailable pending redistribution permission.",
+    defaultVocabulary: " (default)",
     italianBetaSummary:
       "Italian beta uses Multilingual E5 small and an independently authored 800-word Extended pool.",
     loadingClues: ({ count, megabytes }) =>
@@ -644,13 +645,13 @@ const COPY = Object.freeze({
     guideGuesserDetail: "Per scegliere una carta, l’animale valuta sia la forza del legame sia il vantaggio sulla seconda carta. Se è prudente passa prima. Se è audace accetta legami più deboli. Se è dinamico considera il punteggio e la possibilità di chiudere la partita.",
     guideConcept: "Con BGE-small in inglese e i ponti concettuali attivi, il bot può consultare WordNet per indizi da due carte in su se tutti i punteggi diretti sono inferiori a 0,20. Confronta i significati e tiene il punteggio diretto se il ponte, penalizzato di 0,05, è più debole.",
     guideRuleDetail: "I gatti cercano pesci e i cani ossi. Se trovi un premio della tua squadra puoi continuare. Una verdura chiude il turno. Un premio avversario dà anche un punto all’altra squadra. Chi trova il veterinario perde. Se è consentito, il bot può tentare una carta in più dopo aver raggiunto il numero indicato.",
-    guideLocalDetail: "In locale, il gioco funziona nel browser. In inglese si parte con BGE-small e 30.000 indizi. In italiano il bot usa Multilingual E5 small e una tabella di associazioni. Cerca fra 10.000 indizi al massimo. Quando scrivi tu, ne riconosce 30.000 e per le altre parole usa solo E5.",
+    guideLocalDetail: "In locale, il gioco funziona nel browser. In inglese si parte con BGE-small e 30.000 indizi. In italiano si parte con Multilingual E5 small e 30.000 indizi. La tua squadra verifica anche il significato delle 20.000 parole aggiuntive. Due bot che giocano insieme usano i punteggi originali. Per indovinare, entrambi i bot usano le stesse associazioni e si affidano solo a E5 per le parole sconosciute.",
     guideServerDetail: "Se disponibile, il server per le partite in inglese riceve la soluzione per generare gli indizi. BGE-small valuta 30.000 indizi e interpreta quelli dei bot. Un secondo modello interpreta gli indizi delle persone. Per indovinare, il server riceve solo parole e indizi pubblici.",
     guideGoogle: "Qui è disponibile Gemini Embedding 2. Google riceve solo gli indizi delle persone assenti dalla cache e una parola di controllo.",
     guideCloudflare: "Qui è disponibile EmbeddingGemma 2. Cloudflare riceve solo gli indizi delle persone assenti dalla cache e una parola di controllo.",
     guidePrivate: "Per gli indizi delle persone è disponibile EmbeddingGemma 2 su un server privato.",
     guideUnavailable: "Qui si può giocare solo in locale.",
-    guideTraining: "L’allenamento è locale e mostra suggerimenti per entrambe le squadre. In inglese parte con MiniLM-L6 e 10.000 indizi. In italiano usa Multilingual E5 small e le stesse associazioni di parole della partita.",
+    guideTraining: "L’allenamento è locale e mostra suggerimenti per entrambe le squadre. In inglese parte con MiniLM-L6 e 10.000 indizi. In italiano parte con Multilingual E5 small, gli stessi 30.000 indizi e gli stessi controlli sul significato della tua squadra in partita.",
     guideBotClues: "Indizi dei bot",
     guideHumanClues: "Indizi delle persone",
     guideKey: "Vede la soluzione",
@@ -835,7 +836,7 @@ const COPY = Object.freeze({
     clues: "Indizi",
     chooseSeat: "Scegli il tuo ruolo",
     italianPlayBeta:
-      "La beta italiana usa l'insieme Esteso indipendente e Multilingual E5. Il comportamento dei bot è sperimentale.",
+      "La beta italiana usa l'insieme Esteso indipendente e Multilingual E5. Il comportamento dei bot è sperimentale. Con 30.000 indizi, la tua squadra usa controlli aggiuntivi sul significato. I due bot avversari usano i punteggi originali.",
     randomize: "Scegli un altro ruolo casuale",
     blue: "Squadra Gatti",
     red: "Squadra Cani",
@@ -1110,6 +1111,7 @@ const COPY = Object.freeze({
     neutral: "Verdura",
     officialUnavailable:
       "Il vocabolario italiano ufficiale non è disponibile senza un permesso di ridistribuzione.",
+    defaultVocabulary: " (predefinito)",
     italianBetaSummary:
       "La beta italiana usa Multilingual E5 small e un insieme Esteso originale di 800 parole.",
     loadingClues: ({ count, megabytes }) =>

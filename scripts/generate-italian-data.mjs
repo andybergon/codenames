@@ -29,7 +29,10 @@ const OUTPUT_DIR = resolve(
 );
 const BOARD_WORD_COUNT = 800;
 const CENTERING_COUNT = 30_000;
-const CUTS = [3_000, 10_000];
+const CUTS = [3_000, 10_000, CENTERING_COUNT];
+const OWNER_FILE = "owners-30k-v1.bin";
+const OWNER_HASH = "6b225755ca492694de2881ac65b40b0220fbf7745ad2b02ec6d2a6992f53790b";
+const BASE_HASH = "cbac2269cde6ee57ea5dab4955d37d5bee70804f1b5617c724f0d434220b0e3d";
 const SCALE = 127;
 const BATCH_SIZE = 128;
 
@@ -94,8 +97,38 @@ if (process.argv.includes("--vocabulary-only")) {
   await writeFile(path, JSON.stringify({ ...manifest, associations }, null, 2) + "\n");
 } else {
   const associations = await associationMetadata(await readFile(resolve(OUTPUT_DIR, "associations-v1.json")));
+  const owners = await ownerMetadata();
   await writeGeneratedWordData(boardWords, candidates);
-  await writeClueIndex(candidates.slice(0, CENTERING_COUNT), associations);
+  await writeClueIndex(candidates.slice(0, CENTERING_COUNT), associations, owners);
+}
+
+// Ordinary builds reuse the checked score asset. Only the explicit release
+// step needs the two frozen offline selections. Each clue gets two rows,
+// previous (bot pair) then revised (human), each with 16 two-byte links.
+async function ownerMetadata() {
+  const path = resolve(OUTPUT_DIR, OWNER_FILE);
+  const install = process.argv.includes("--install-owners");
+  let bytes;
+  if (install) {
+    const root = resolve(ROOT, ".cache/treats-language");
+    const previous = await readFile(resolve(root, "italian-plus/tail.u16"));
+    const revised = await readFile(resolve(root, "italian-quality/tables/pace/owner.u16"));
+    if (previous.length !== 640_000 || revised.length !== previous.length) {
+      throw new Error("Unexpected Italian Owner selections");
+    }
+    bytes = Buffer.alloc(previous.length * 2);
+    for (let i = 0; i < previous.length; i += 32) {
+      previous.copy(bytes, i * 2, i, i + 32);
+      revised.copy(bytes, i * 2 + 32, i, i + 32);
+    }
+  } else {
+    bytes = await readFile(path);
+  }
+  if (createHash("sha256").update(bytes).digest("hex") !== OWNER_HASH) {
+    throw new Error("Italian Owner scores do not match the two reviewed profiles");
+  }
+  if (install) await writeFile(path, bytes);
+  return { file: OWNER_FILE, bytes: bytes.length, sha256: OWNER_HASH, base: BASE_HASH };
 }
 
 async function associationMetadata(raw) {
@@ -105,6 +138,7 @@ async function associationMetadata(raw) {
     sha256: createHash("sha256").update(raw).digest("hex"),
   };
   const links = await decodeItalianAssociations(raw, metadata);
+  if (metadata.sha256 !== BASE_HASH) throw new Error("Revalidate the Italian Owner profiles against the new base");
   if (vocabulary.some((term, id) => links.id(term) !== id)) {
     throw new Error("Rebuild Italian associations for the new vocabulary before regenerating shards");
   }
@@ -244,7 +278,7 @@ export const ITALIAN_WORD_REPORT = Object.freeze(${JSON.stringify(
   await writeFile(GENERATED_WORDS_PATH, content);
 }
 
-async function writeClueIndex(candidates, associations) {
+async function writeClueIndex(candidates, associations, owners) {
   console.log(`Loading ${MODEL_ID} at ${MODEL_REVISION}`);
   const extractor = await pipeline("feature-extraction", MODEL_ID, {
     dtype: "q8",
@@ -328,6 +362,7 @@ async function writeClueIndex(candidates, associations) {
     },
     shards,
     associations,
+    owners,
   };
   await writeFile(
     resolve(OUTPUT_DIR, "manifest.json"),
