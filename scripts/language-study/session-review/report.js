@@ -778,7 +778,9 @@ function refreshPanel() {
     esc(groups[Number(p.key[0])]) +
     " · " +
     esc(p.base) +
-    ". Each file below shows its SHA-256 prefix. The two Italian extensions use local study revision 7bcaadb. The new application checks use release 86fb433. Older studies retain their original code and benchmarks.</p>" +
+    ". Each file below shows its SHA-256 prefix. The Italian studies use revision " +
+    esc(dataset.lab.slice(0, 7)) + ". The application checks use release " +
+    esc(dataset.release.slice(0, 7)) + ". Older studies retain their original code and benchmarks.</p>" +
     p.origin
       .split(" ")
       .map((key) => {

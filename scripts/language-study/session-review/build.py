@@ -1,5 +1,5 @@
 """Build the bilingual session review from aggregate scores and synthetic cases only.
-Run at repository root. Read the Italian experiments from their frozen local Git ref.
+Run from the root of a full clone. Both data revisions are in main's history.
 """
 
 import hashlib
@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
-lab = "7bcaadb011fc3f4e177c84ec89c04166ab4582e2"
+lab = "85b41be4e8544e6c5ae80eb70a0dc6059dc045c0"
 release = "86fb433b34d57ec177ddecd0d61c4b5f7484bbdd"
 docs = Path("docs/evaluations")
 roots = {
@@ -2494,6 +2494,7 @@ if __name__ == "__main__":
         "live": live,
         "fixed": fixed,
         "lab": lab,
+        "release": release,
     }
     raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     html = (here / "layout.html").read_text().replace("/*STYLES*/", (here / "style.css").read_text())

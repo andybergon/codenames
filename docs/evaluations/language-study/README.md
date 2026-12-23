@@ -2,7 +2,7 @@
 
 [Offline charts](comparison.html) · [Italian meaning filter](meaning.md) · [Extra Italian clues](italian-quality/README.md) · [English detail](english.md) · [How to reproduce](../../../scripts/language-study/README.md)
 
-**The local Italian beta searches 10,000 clues, checks their meaning and keeps a separate 30,000-word dictionary for guesses.** The third version passed the [six checks](meaning-confirmation.json) chosen before the final test. BGE-M3 was the main exception to the overall improvement. The English defaults stay the same.
+**Italian Play and Train now search 30,000 clues.** The [current setup](../../clue-engine.md#italian) uses revised scores for a human teammate and the original 30k scores for a pair of bots. The first three experiments below used a 10,000-clue baseline with a separate 30,000-word dictionary for guesses. The third version passed the [six checks](meaning-confirmation.json) chosen before the final test. BGE-M3 was the main exception to the overall improvement. The English defaults stay the same.
 
 | ID | Decision | Evidence |
 |---|---|---|
@@ -71,11 +71,11 @@ The improvement over split scores varied by partner. Italian SBERT and DistilUSE
 
 ## 1d. Italian Four, 30,000 clues and speaker associations
 
-The [eight-way comparison](italian-plus/README.md) tested all combinations with the same 800 cards. The larger bank won 891 of 1,024 follow-up games with the existing bot, but Astra and Sol recovered only 29.3% of intended pairs against 52.7% with the current bank. Four improved play with some other embedding models. The Padova data had too little coverage to establish a gameplay gain. Keep the current meaning filter for clues shown to people. The [interactive chart](italian-plus/comparison.html) separates the different guessers.
+The [eight-way comparison](italian-plus/README.md) tested all combinations with the same 800 cards. The larger bank won 891 of 1,024 follow-up games with the existing bot, but Astra and Sol recovered only 29.3% of intended pairs against 52.7% with the 10k baseline. Four improved play with some other embedding models. The Padova data had too little coverage to establish a gameplay gain. Keep the current meaning filter for clues shown to people. The [interactive chart](italian-plus/comparison.html) separates the different guessers.
 
 ## 1e. Meaning checks on all 30,000 Italian clues
 
-The [rerun](italian-quality/README.md) changed only the clue giver's scores for the extra 20,000 words. On 240 fresh boards, Astra and Sol found 1.57 correct cards per opening with the revision, 1.21 with the previous 30k and 1.58 with the current 10k. The previous 30k remains stronger with the built-in guesser. The [interactive chart](italian-quality/comparison.html) separates normal openings, extra-only clues, identical targets and complete games.
+The [rerun](italian-quality/README.md) changed only the clue giver's scores for the extra 20,000 words. On 240 fresh boards, Astra and Sol found 1.57 correct cards per opening with the revision, 1.21 with the previous 30k and 1.58 with the 10k baseline. The previous 30k remains stronger with the built-in guesser. The [interactive chart](italian-quality/comparison.html) separates normal openings, extra-only clues, identical targets and complete games.
 
 ## 2. English
 

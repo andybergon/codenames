@@ -2,7 +2,29 @@
 
 See the [findings](../../../docs/evaluations/language-study/italian-plus/README.md) and [interactive chart](../../../docs/evaluations/language-study/italian-plus/comparison.html). Run `python3 -m unittest discover -s scripts/language-study/italian-plus` with NumPy to check the published aggregates without private data.
 
-The [protocol](../../../docs/evaluations/language-study/italian-plus/protocol.json) and [selection](../../../docs/evaluations/language-study/italian-plus/selection.json) pin the eight configurations before confirmation. The reference is the published Italian table at 10,000 candidates. No Play settings, public files or hosted providers change.
+The [protocol](../../../docs/evaluations/language-study/italian-plus/protocol.json) and [selection](../../../docs/evaluations/language-study/italian-plus/selection.json) pin the eight configurations before confirmation. The study used the 10,000-candidate Italian table from `2bf27f3` as its baseline. Running the study in the isolated checkout below leaves production settings, files and providers unchanged.
+
+## Recreate the historical study
+
+Public aggregate checks run directly from a full clone. For the original simulations, first reconstruct the 10k game and its study-only generator in a **new temporary directory**. The production generator now writes 30k files and does not implement `--study-30k`. Never pass that flag to the production generator.
+
+The recorded selection `1f4095c` and first results `48aa525` correspond to `4e75ada` and `3032521` on main. The complete study files from `7bcaadb` are at `85b41be`. The original protocols retain their study IDs. This procedure restores the game code at `2bf27f3` and applies only the [study generator patch](generator.patch).
+
+```sh
+study=$(mktemp -d) || exit 1
+git archive 2bf27f3606de3a5f3b7b694be0d8ac422bb8518a | tar -x -C "$study"
+git archive 85b41be4e8544e6c5ae80eb70a0dc6059dc045c0 \
+  scripts/language-study/italian-plus scripts/language-study/italian-quality \
+  docs/evaluations/language-study/italian-plus docs/evaluations/language-study/italian-quality \
+  docs/evaluations/association-study/ledger.md | tar -x -C "$study"
+git -C "$study" init -q
+git -C "$study" apply "$study/scripts/language-study/italian-plus/generator.patch"
+cd "$study" || exit 1
+git check-ignore -q .cache/treats-language/italian-quality/italian-clue-examples.md || exit 1
+echo '7a7cd011dd2aac0e530d536f7e9bdefb28088c48ec958cea9adf305d7dc4b46b  scripts/generate-italian-data.mjs' | shasum -a 256 -c -
+```
+
+The temporary Git repository lets the private example generator check that its output is ignored. Continue in this directory only after the checksum passes. Install the project dependencies there and supply the private inputs described below. Keep the frozen reports intact when replaying the recorded decisions.
 
 ## 1. Inputs
 

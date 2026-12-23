@@ -6,6 +6,8 @@
 
 The report covers the English and Italian experiments through the 2026-12-22 game release `86fb433`. It includes 473 views of 4,147 results. Some views reuse the same observations, change the reader, or isolate one subset. They cannot be combined into a single success rate. There is no new human trial of bot-written clues in this report.
 
+For measurements after the report cutoff, see the [English](../english-precompute/README.md) and [Italian](../italian-precompute/README.md) cache benchmarks. The original timing comparisons below predate these optimizations.
+
 ## 1. What changed in English
 
 | Test | Before | After | Interpretation |
@@ -69,7 +71,7 @@ The [source map](sources.csv) gives each input's path, Git revision and SHA-256 
 
 Compare within a panel. Cultural Codes predictions use the public remaining cards, including untargeted teammates. The old role-dependent candidate pool is excluded from the headline comparison. Cross-fitting, stricter grouping and outside readers test different failure modes. Clue-family or board intervals cannot measure generalization to new players. The two primary Italian comparisons against previous 30k use 97.5% intervals. Other displayed paired gains use 95%. The larger set of exploratory comparisons has no global multiple-comparison correction.
 
-Open the HTML directly. No service, private assets or Vercel credentials are needed to view it. To rebuild from the repository root, use Python 3.9 or later and the local Italian study commit `7bcaadb` in addition to the public game history.
+Open the HTML directly. No service, private assets or Vercel credentials are needed to view it. To rebuild, use Python 3.9 or later from the root of a full clone. Git history contains the Italian study aggregates at `85b41be`, the release at `86fb433` and the earlier baseline at `2bf27f3`.
 
 ```sh
 python3 scripts/language-study/session-review/paired.py

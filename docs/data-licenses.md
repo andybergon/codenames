@@ -64,7 +64,7 @@ Offline inputs include [EmbeddingGemma 2](https://huggingface.co/google/embeddin
 
 The [offline strategy study](evaluations/language-study/italian-plus/README.md) uses the [Padova association norms](https://www.rivisteweb.it/doi/10.1421/1223) and [university workbooks](https://www.dpss.unipd.it/sites/dpss.unipd.it/files/associations.zip) for an experimental link table. It separately tests interpretation on [GhigliottinAI](https://huggingface.co/datasets/sapienzanlp/ghigliottinai). These sources do not enter the app or its downloadable data. Keep the original data, derived tables, fitted weights and individual responses in the ignored study cache. Public distribution of the experimental data has not been cleared.
 
-The [extra-word study](../scripts/language-study/italian-quality/README.md) uses isolated model-generated glosses, Italian associates and ratings for offline comparisons. Its English ablation uses the existing private Small World of Words association file. Keep the lexical records, source tables and model outputs in the ignored research cache. The downloadable Italian table and app vocabulary stay unchanged.
+The [extra-word study](../scripts/language-study/italian-quality/README.md) uses isolated model-generated glosses, Italian associates and ratings for offline comparisons. Its English ablation uses the existing private Small World of Words association file. Keep the lexical records, source tables and model outputs in the ignored research cache. The study left `associations-v1.json` and the 800 Italian cards unchanged. For the extra 20,000 clues, `owners-30k-v1.bin` ships only quantized aggregate links for the original and revised strategies. Neither uses the English Small World of Words data.
 
 ## Official Italian vocabulary
 

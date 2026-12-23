@@ -4,7 +4,7 @@
 
 ## 1. What changes
 
-The clue giver (Owner) can search the same ordered 30,000 words as the earlier experiment. The only adjustable data are the Owner's links from the final 20,000 words to the same 800 cards. The first 10,000 rows, the complete guesser, word order, legality, spelling adjustment and passing rules are fixed. The app still searches 3,000 or 10,000 clues.
+The clue giver (Owner) can search the same ordered 30,000 words as the earlier experiment. The only adjustable data are the Owner's links from the final 20,000 words to the same 800 cards. The first 10,000 rows, the complete guesser, word order, legality, spelling adjustment and passing rules are fixed. The app at `2bf27f3` offered searches of 3,000 or 10,000 clues. The current default is 30,000.
 
 - [Uniform control](uniform.py) predicts the production meaning scores from direct similarities and the cards' associated words. The published guesser already contains grades and translations on the first 10k rows. Using it to predict similar scores on those rows gives an unfair validation advantage. Reconstruct the ungraded input for all rows first. The model learns from the 9,200 non-card prefix words and validates on the last 1,000 before refitting. No games enter the fit.
 - [Lexical evidence](lexicon.py) asks Terra about words in isolation. One pass produces English glosses, Italian associates and familiarity. A separate pass grades 11 candidate links plus a shuffled weak control per word. The control grade stays out of scoring. [Counterbalancing](counterbalance.py) moves every option for 1,600 randomly sampled words. Its results are diagnostic.
@@ -13,6 +13,8 @@ The clue giver (Owner) can search the same ordered 30,000 words as the earlier e
 - [The ordinary Owner](sparse.mjs) uses the application decoder on two additional chunks. Its warning is at least the previous warning. [Guided Four](binding.mjs) can use revised scores to support friendly cards. For other cards it uses the larger of the old and new values before the monotone transform. Plain Four has no such term and serves as a negative control. The historical sources are hash-checked and remain unchanged on disk.
 
 ## 2. Private inputs
+
+For private replay, first [recreate the historical study](../italian-plus/README.md#recreate-the-historical-study). Its pinned inputs include the pre-cache game code. The public verification command in section 8 runs in the current repository without that setup.
 
 Use the repository root, Node with synchronous module hooks, Python 3.12 and the packages from the [prior harness](../italian-plus/README.md), including scikit-learn 1.10.0. Use the private source matrices in `.cache/treats-language/{it,italian-plus}`, the verified board vector cache, cached q8 weights in `.cache/huggingface` and the existing, hash-checked English research file `.cache/strategy-study/external/r123.csv`. The script [encode.mjs](encode.mjs) disables downloads and uses one lightweight encoder per process.
 
@@ -26,7 +28,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1
 ```
 
-All inputs, generated words, ratings, orders, tables, predictions and individual game records stay in `.cache/treats-language/italian-quality`. Only code, protocols, hashes and aggregates belong in the repository. The historical player surveys remain reserved. Results have no deployment effect.
+All inputs, generated words, ratings, orders, tables, predictions and individual game records stay in `.cache/treats-language/italian-quality`. Only code, protocols, hashes and aggregates belong in the repository. The historical player surveys remain reserved. Running these scripts in the reconstructed study checkout leaves production files unchanged.
 
 ### 2a. Verify and replay the evidence
 
@@ -101,7 +103,7 @@ node "$q/timing.mjs"
 
 The [exposure check](exposure.py) counts how many different extra words each strategy actually used. It also splits word IDs into four bands of 5,000 to show whether the changes reach the end of the vocabulary.
 
-The [fixed-target diagnostic](fixed_pairs.py) reuses the 512 embedding opening boards. The current 10k strategy chooses two intended cards. Both extensions must use the extra words to describe **those same two cards**. The seven other friendly cards become neutral distractors during clue selection. The guesser still sees the same 25 words. The main denominator for this diagnostic is every board where the 10k strategy offered a pair. A missing new clue counts as a failure. The subset on which both extensions find a clue is descriptive. These checks do not affect selection or the primary conclusions.
+The [fixed-target diagnostic](fixed_pairs.py) reuses the 512 embedding opening boards. The 10k baseline chooses two intended cards. Both extensions must use the extra words to describe **those same two cards**. The seven other friendly cards become neutral distractors during clue selection. The guesser still sees the same 25 words. The main denominator for this diagnostic is every board where the 10k strategy offered a pair. A missing new clue counts as a failure. The subset on which both extensions find a clue is descriptive. These checks do not affect selection or the primary conclusions.
 
 ```sh
 python3 "$q/fixed_pairs.py" dev
@@ -124,7 +126,7 @@ python3 "$q/fallback.py" fresh
 
 ## 6. Repeat the blind comparison
 
-[The repeat](repeat.py) addresses the borderline comparison with the current 10k strategy. Its [plan](../../../docs/evaluations/language-study/italian-quality/repeat-plan.json) keeps these 240 boards separate. The runner reproduces 36 prior decisions and checks each new board against all earlier seeds before projection. It uses the original public request builder and deducts previous requests from the cap. The commands below work offline with cached responses. Only `repeat.py --collect` can dispatch a new batch.
+[The repeat](repeat.py) addresses the borderline comparison with the 10k baseline. Its [plan](../../../docs/evaluations/language-study/italian-quality/repeat-plan.json) keeps these 240 boards separate. The runner reproduces 36 prior decisions and checks each new board against all earlier seeds before projection. It uses the original public request builder and deducts previous requests from the cap. The commands below work offline with cached responses. Only `repeat.py --collect` can dispatch a new batch.
 
 ```sh
 python3 "$q/repeat.py" --check

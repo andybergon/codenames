@@ -1,6 +1,8 @@
 # Italian clue strategies
 
-**Keep the current 10,000-clue meaning filter when a person guesses.** The strongest candidate for a bot playing with the existing Italian bot is the same strategy with 30,000 clues. It won **891 of 1,024** follow-up games. Its clues were much harder for Astra and Sol to interpret. No new human players took part.
+**This first experiment compared against the 10,000-clue meaning filter.** The strongest candidate for a bot playing with the existing Italian bot is the same strategy with 30,000 clues. It won **891 of 1,024** follow-up games. Its clues were much harder for Astra and Sol to interpret. No new human players took part.
+
+In this study “current” means the 10k baseline. A [follow-up](../italian-quality/README.md) revised the extra 20,000 scores. See the [deployed profiles](../../../clue-engine.md#italian) for today's settings.
 
 [Interactive comparison](comparison.html) · [Study design](protocol.json) · [Reproduction](../../../../scripts/language-study/italian-plus/README.md)
 
@@ -76,7 +78,7 @@ With an already loaded index and prepared board vectors, the current [warm media
 
 ### 3b. How to read the evidence
 
-- The [frozen selection](selection.json) at commit `1f4095c` preserves the deployed app at `2bf27f3`. The control reproduced 100 historical opening decisions. Italian Four uses multilingual E5-small, EmbeddingGemma 2, multilingual MPNet and multilingual MiniLM-L12. It scores candidate clues with all four models and rejects dangerous choices. Models used by the scorer differ from the three outside guessers. Italian SBERT and DistilUSE informed development. BGE-M3 stayed out of this round of selection.
+- The [frozen selection](selection.json) from `1f4095c` is preserved at `4e75ada`. The study used the app at `2bf27f3`. The control reproduced 100 historical opening decisions. Italian Four uses multilingual E5-small, EmbeddingGemma 2, multilingual MPNet and multilingual MiniLM-L12. It scores candidate clues with all four models and rejects dangerous choices. Models used by the scorer differ from the three outside guessers. Italian SBERT and DistilUSE informed development. BGE-M3 stayed out of this round of selection.
 - The [opening scores](openings.json) use 512 paired boards. Four primary contrasts use Bonferroni-adjusted intervals. Other intervals are descriptive 95% intervals. The analysis uses 10,000 paired resamples of boards, keeping guessers and color swaps together. Puzzle intervals resample solution cues. These intervals describe board or cue variation and do not estimate variation across real players.
 - The [blind check](blind.json) uses 464 unique requests for public selections after deduplicating 2,048 offers. Astra and Sol each answered all 464 cases in 58 batches. There were no invalid responses, retries, fallbacks or new metered charges. All four records share the same 116 included subscription calls.
 - The [audit](audit.json) covers 40,960 completed simulation games across the initial tests and follow-ups. The board counts above are the relevant sample sizes. The [full combination](duels.json) was selected before the initial duel, the [six additional matchups](additional-duels.json) used the same boards, and the [follow-up](replication-plan.json) fixed three matches before scoring a separate board set. Keep private model tables and speaker data out of the shipped assets.

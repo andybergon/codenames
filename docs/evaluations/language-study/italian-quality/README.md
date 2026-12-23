@@ -1,12 +1,12 @@
 # Italian clues outside the first 10,000 words
 
-**Use the revised 30k scores for the next trial with Italian speakers. Keep the existing 10k setting for human play until that trial.** With the built-in guesser the previous 30k strategy remains much stronger. The app and its downloadable data are unchanged.
+**The revised 30k scores helped the two blind readers. The built-in guesser did better with the previous 30k scores.** The study used 10k as the baseline, labeled “current” in the tables. The [subsequent release](../../../clue-engine.md#italian) selected the revised 30k profile for people and the previous 30k profile for bot pairs. The reader tests do not establish how people play.
 
 [Interactive comparison](comparison.html) · [Earlier experiment](../italian-plus/README.md) · [Setup and reproduction](../../../../scripts/language-study/italian-quality/README.md) · [Locked design](protocol.json)
 
 | 🎯 Goal | 🏆 Pick | 💰 Added API spend | 📏 Evidence |
 |---|---|---:|---|
-| 🧑 Play with people today | Current 10k | $0 | No comparison with new human players |
+| 🧑 Conservative choice at study time | 10k baseline | $0 | No comparison with new human players |
 | 🌿 Make the extra words clearer | Revised 30k | $0 | 56.9% exact pairs vs 19.4% on the fresh blind sample |
 | 🐾 Use the existing bot to guess | Previous 30k | $0 | 80.3% wins against the revision on fresh boards |
 
